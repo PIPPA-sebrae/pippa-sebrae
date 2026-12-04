@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PIPPA ALEGs — Radar Legislativo Estadual</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script>(function(){var t=localStorage.getItem('pippa-alegs-theme');if(!t)t=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
+  <style>
+    :root {
+      --bg: #f0f2f5;
+      --surface: #ffffff;
+      --surface2: #f7f8fa;
+      --border: #e0e3ea;
+      --text: #1a1d27;
+      --text-muted: #6b7280;
+      --accent: #22c55e;
+      --accent-hover: #16a34a;
+      --p0: #dc2626;
+      --p1: #ea580c;
+      --p2: #d97706;
+      --p3: #0d9488;
+      --p4: #6b7280;
+      --central: #dc2626;
+      --alta: #ea580c;
+      --media: #d97706;
+      --baixa: #0d9488;
+      --nula: #6b7280;
+      --success: #16a34a;
+      --radius: 10px;
+      --shadow: 0 1px 3px rgba(0,0,0,0.08);
+      --chart-border: #ffffff;
+      --chart-grid: #e0e3ea;
+      --header-bg: linear-gradient(135deg, #ffffff 0%, #f7f8fa 100%);
+      --header-border-top: 3px solid #22c55e;
+      --overlay-bg: rgba(255,255,255,0.9);
+    }
+    [data-theme="dark"] {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --surface2: #242836;
+      --border: #2e3348;
+      --text: #e4e6ef;
+      --text-muted: #8b8fa8;
+      --p0: #ff4d6a;
+      --p1: #ff8c42;
+      --p2: #ffc542;
+      --p3: #4ecdc4;
+      --p4: #8b8fa8;
+      --central: #ff4d6a;
+      --alta: #ff8c42;
+      --media: #ffc542;
+      --baixa: #4ecdc4;
+      --nula: #8b8fa8;
+      --success: #22c55e;
+      --shadow: 0 2px 12px rgba(0,0,0,0.3);
+      --chart-border: #1a1d27;
+      --chart-grid: #2e3348;
+      --header-bg: linear-gradient(135deg, #1a1d27 0%, #242836 100%);
+      --header-border-top: 3px solid #22c55e;
+      --overlay-bg: rgba(15,17,23,0.85);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .header {
+      background: var(--header-bg);
+      border-top: var(--header-border-top);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-left { display: flex; align-items: center; gap: 16px; }
+    .logo { font-size: 22px; font-weight: 700; background: linear-gradient(135deg, #22c55e, #0d9488); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -0.5px; }
+    .logo-sub { font-size: 13px; color: var(--text-muted); font-weight: 400; }
+    .theme-toggle { background: transparent; border: 1px solid var(--border); color: var(--text-muted); width: 32px; height: 32px; border-radius: 50%; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; flex-shrink: 0; }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+    .icon-sun { display: none; }
+    [data-theme="dark"] .icon-sun { display: block; }
+    [data-theme="dark"] .icon-moon { display: none; }
+    .header-controls { display: flex; align-items: center; gap: 12px; }
+    .date-input { background: var(--surface2); border: 1px solid var(--border); color: var(--text); padding: 8px 14px; border-radius: var(--radius); font-size: 14px; outline: none; cursor: pointer; }
+    .date-input:focus { border-color: var(--accent); }
+    .btn { background: var(--accent); color: #fff; border: none; padding: 8px 20px; border-radius: var(--radius); font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 6px; }
+    .btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); background: transparent; }
+    .thermometer { display: flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; }
+    .thermo-green { background: rgba(34,197,94,0.15); color: #22c55e; }
+    .thermo-yellow { background: rgba(255,197,66,0.15); color: #ffc542; }
+    .thermo-orange { background: rgba(255,140,66,0.15); color: #ff8c42; }
+    .thermo-red { background: rgba(255,77,106,0.15); color: #ff4d6a; }
+
+    .layout { display: grid; grid-template-columns: 280px 1fr; min-height: calc(100vh - 64px); }
+    .sidebar { background: var(--surface); border-right: 1px solid var(--border); padding: 16px; overflow-y: auto; max-height: calc(100vh - 64px); position: sticky; top: 64px; }
+    .filter-section { margin-bottom: 4px; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .filter-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; cursor: pointer; background: var(--surface2); transition: background 0.2s; user-select: none; }
+    .filter-header:hover { background: var(--border); }
+    .filter-title { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .filter-arrow { font-size: 10px; color: var(--text-muted); transition: transform 0.2s; }
+    .filter-section.open .filter-arrow { transform: rotate(180deg); }
+    .filter-badge { background: var(--accent); color: #fff; font-size: 10px; min-width: 18px; height: 18px; border-radius: 9px; display: none; align-items: center; justify-content: center; padding: 0 5px; font-weight: 700; }
+    .filter-badge.visible { display: flex; }
+    .filter-body { max-height: 0; overflow: hidden; transition: max-height 0.25s ease, padding 0.25s ease; padding: 0 12px; }
+    .filter-section.open .filter-body { max-height: 300px; padding: 10px 12px; }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-chip { background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); padding: 4px 12px; border-radius: 16px; font-size: 12px; cursor: pointer; transition: all 0.2s; user-select: none; }
+    .filter-chip:hover { border-color: var(--accent); color: var(--text); }
+    .filter-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .filter-chip.active-p0 { background: var(--p0); border-color: var(--p0); color: #fff; }
+    .filter-chip.active-p1 { background: var(--p1); border-color: var(--p1); color: #fff; }
+    .filter-chip.active-p2 { background: var(--p2); border-color: var(--p2); color: #000; }
+    .filter-chip.active-p3 { background: var(--p3); border-color: var(--p3); color: #000; }
+    .filter-chip.active-p4 { background: var(--p4); border-color: var(--p4); color: #fff; }
+    .filter-clear { font-size: 11px; color: var(--accent); cursor: pointer; margin-top: 8px; display: block; text-align: right; }
+    .filter-clear:hover { text-decoration: underline; }
+    .filter-group-dynamic { display: flex; flex-wrap: wrap; gap: 6px; max-height: 200px; overflow-y: auto; }
+    .search-input { width: 100%; background: var(--surface2); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: var(--radius); font-size: 13px; outline: none; margin-bottom: 16px; }
+    .search-input:focus { border-color: var(--accent); }
+    .search-input::placeholder { color: var(--text-muted); }
+
+    .main { padding: 20px 24px; overflow-y: auto; }
+    .kpi-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; text-align: center; }
+    .kpi-value { font-size: 32px; font-weight: 700; line-height: 1; margin-bottom: 4px; }
+    .kpi-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .kpi-bar-secondary { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px; margin-bottom: 24px; }
+    .kpi-card-sm { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; text-align: center; }
+    .kpi-card-sm .kpi-value { font-size: 24px; }
+    .kpi-card-sm .kpi-label { font-size: 11px; }
+    .kpi-tipo { color: var(--accent); }
+
+    .charts-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .chart-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; min-width: 0; overflow: hidden; }
+    .chart-card-wide { grid-column: span 2; }
+    .chart-title { font-size: 14px; font-weight: 600; margin-bottom: 12px; color: var(--text); }
+    .chart-wrapper { position: relative; height: 220px; }
+
+    .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .section-title { font-size: 16px; font-weight: 600; }
+    .section-count { font-size: 13px; color: var(--text-muted); background: var(--surface2); padding: 4px 10px; border-radius: 12px; }
+    .prop-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+    .prop-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: all 0.2s; }
+    .prop-card:hover { border-color: var(--accent); box-shadow: var(--shadow); }
+    .prop-header { padding: 16px; display: flex; align-items: flex-start; gap: 12px; cursor: pointer; }
+    .prop-priority { min-width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+    .priority-P0 { background: rgba(255,77,106,0.2); color: var(--p0); }
+    .priority-P1 { background: rgba(255,140,66,0.2); color: var(--p1); }
+    .priority-P2 { background: rgba(255,197,66,0.2); color: var(--p2); }
+    .priority-P3 { background: rgba(78,205,196,0.2); color: var(--p3); }
+    .priority-P4 { background: rgba(139,143,168,0.2); color: var(--p4); }
+    .prop-info { flex: 1; min-width: 0; }
+    .prop-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .prop-uf { font-size: 10px; padding: 2px 8px; border-radius: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+    .prop-ementa { font-size: 13px; color: var(--text-muted); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .prop-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .prop-tag { font-size: 11px; padding: 2px 8px; border-radius: 10px; background: var(--surface2); color: var(--text-muted); }
+    .prop-tag-eixo { background: rgba(34,197,94,0.15); color: var(--accent); }
+    .prop-tag-relevancia { background: rgba(255,140,66,0.15); color: var(--alta); }
+    .prop-expand { color: var(--text-muted); font-size: 18px; cursor: pointer; transition: transform 0.2s; flex-shrink: 0; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 6px; }
+    .prop-expand:hover { background: var(--surface2); }
+    .prop-card.expanded .prop-expand { transform: rotate(180deg); }
+    .prop-details { display: none; padding: 0 16px 16px; border-top: 1px solid var(--border); }
+    .prop-card.expanded .prop-details { display: block; }
+    .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
+    .detail-item { display: flex; flex-direction: column; gap: 2px; }
+    .detail-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .detail-value { font-size: 13px; color: var(--text); }
+
+    .classification-editor { background: var(--surface2); border-radius: var(--radius); padding: 16px; margin-top: 12px; }
+    .class-title { font-size: 13px; font-weight: 600; margin-bottom: 12px; color: var(--accent); }
+    .class-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .class-field { display: flex; flex-direction: column; gap: 4px; }
+    .class-field label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .class-field select { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 6px 10px; border-radius: 6px; font-size: 12px; outline: none; cursor: pointer; }
+    .class-field select:focus { border-color: var(--accent); }
+    .btn-save-class { margin-top: 12px; background: var(--success); font-size: 12px; padding: 6px 16px; }
+
+    .loading-overlay { display: none; position: fixed; inset: 0; background: var(--overlay-bg); z-index: 200; align-items: center; justify-content: center; flex-direction: column; gap: 16px; }
+    .loading-overlay.active { display: flex; }
+    .spinner { width: 48px; height: 48px; border: 4px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-text { color: var(--text); font-size: 14px; }
+    .loading-progress { color: var(--text-muted); font-size: 12px; }
+    .empty-state { text-align: center; padding: 60px 20px; color: var(--text-muted); }
+    .empty-state-icon { font-size: 48px; margin-bottom: 16px; }
+    .empty-state-title { font-size: 18px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: var(--overlay-bg); z-index: 300; align-items: center; justify-content: center; }
+    .modal-backdrop.active { display: flex; }
+    .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; max-width: 600px; width: 90%; max-height: 80vh; overflow-y: auto; }
+    .modal-title { font-size: 18px; font-weight: 600; margin-bottom: 16px; }
+    .modal-content { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; font-size: 13px; white-space: pre-wrap; line-height: 1.6; max-height: 400px; overflow-y: auto; font-family: 'Segoe UI', sans-serif; }
+    .modal-actions { display: flex; gap: 8px; margin-top: 16px; justify-content: flex-end; }
+
+    .toast { position: fixed; bottom: 24px; right: 24px; background: var(--success); color: #fff; padding: 10px 20px; border-radius: var(--radius); font-size: 13px; font-weight: 600; z-index: 400; opacity: 0; transform: translateY(10px); transition: all 0.3s; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .info-btn { background: transparent; border: 1px solid var(--border); color: var(--text-muted); width: 32px; height: 32px; border-radius: 50%; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; flex-shrink: 0; }
+    .info-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .methodology-backdrop { display: none; position: fixed; inset: 0; background: var(--overlay-bg); z-index: 300; align-items: flex-start; justify-content: center; padding-top: 40px; overflow-y: auto; }
+    .methodology-backdrop.active { display: flex; }
+    .methodology-modal { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 32px; max-width: 820px; width: 92%; margin-bottom: 40px; }
+    .methodology-modal h2 { font-size: 20px; margin-bottom: 20px; color: var(--accent); }
+    .methodology-modal h3 { font-size: 15px; margin: 20px 0 8px; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    .methodology-modal p, .methodology-modal li { font-size: 13px; line-height: 1.7; color: var(--text-muted); }
+    .methodology-modal ul { padding-left: 20px; margin-bottom: 12px; }
+    .priority-table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; }
+    .priority-table th, .priority-table td { padding: 10px 12px; text-align: left; font-size: 13px; border-bottom: 1px solid var(--border); }
+    .priority-table th { color: var(--text); font-weight: 600; background: var(--surface2); }
+    .priority-table td { color: var(--text-muted); }
+    .priority-table .p-badge { display: inline-block; padding: 2px 10px; border-radius: 6px; font-weight: 700; font-size: 12px; }
+    .score-formula { background: var(--surface2); padding: 12px 16px; border-radius: 8px; font-family: 'Consolas', monospace; font-size: 13px; color: var(--accent); margin: 12px 0; }
+    .action-buttons { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .btn-action { background: var(--surface2); border: 1px solid var(--border); color: var(--text); padding: 6px 14px; border-radius: 8px; font-size: 12px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 6px; text-decoration: none; }
+    .btn-action:hover { border-color: var(--accent); color: var(--accent); }
+    .loading-authors { font-size: 12px; color: var(--text-muted); padding: 8px 16px; background: var(--surface2); border-radius: var(--radius); margin-bottom: 16px; display: none; align-items: center; gap: 8px; }
+    .loading-authors.active { display: flex; }
+    .mini-spinner { width: 14px; height: 14px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; flex-shrink: 0; }
+    .pippa-home-btn{display:flex;align-items:center;gap:6px;background:var(--surface2);border:1px solid var(--border);color:var(--accent);padding:7px 14px;border-radius:8px;font-size:11.5px;font-weight:600;font-family:inherit;cursor:pointer;text-decoration:none;transition:all .2s;}
+    .pippa-home-btn:hover{background:rgba(34,197,94,.1);border-color:var(--accent);color:var(--accent-hover);}
+    .pippa-home-btn svg{width:13px;height:13px;}
+    .sidebar-footer { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 11px; color: var(--text-muted); text-align: center; line-height: 1.6; }
+
+    .status-bar { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 16px; margin-bottom: 16px; display: none; }
+    .status-bar.active { display: block; }
+    .status-items { display: flex; flex-wrap: wrap; gap: 6px; }
+    .status-item { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; padding: 3px 10px; border-radius: 10px; font-weight: 500; }
+    .status-ok { background: rgba(34,197,94,0.12); color: #22c55e; }
+    .status-err { background: rgba(255,77,106,0.12); color: #ff4d6a; }
+
+    .state-selector-grid { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+    .state-toggle { padding: 4px 10px; border-radius: 16px; font-size: 11px; font-weight: 600; cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); transition: all 0.15s; user-select: none; }
+    .state-toggle:hover { border-color: var(--accent); color: var(--text); }
+    .state-toggle.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .state-actions { display: flex; gap: 8px; margin-bottom: 6px; }
+    .state-actions button { background: none; border: none; color: var(--accent); font-size: 11px; cursor: pointer; padding: 0; }
+    .state-actions button:hover { text-decoration: underline; }
+
+    @media (max-width: 768px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; max-height: none; border-right: none; border-bottom: 1px solid var(--border); }
+      .header { flex-wrap: wrap; gap: 12px; }
+      .kpi-bar { grid-template-columns: repeat(2, 1fr); }
+      .charts-row { grid-template-columns: 1fr; }
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-left">
+      <div>
+        <div class="logo">PIPPA ALEGs</div>
+        <div class="logo-sub">Plataforma de Inteligencia em Politicas Publicas Aplicadas</div>
+      </div>
+      <button class="info-btn" onclick="showMethodology()" title="Metodologia de classificacao">&#8505;</button>
+    </div>
+    <div class="header-controls">
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Alternar tema"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button>
+      <a href="../pippa-portal/index.html" class="pippa-home-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> PIPPA Portal</a>
+      <div id="thermometer" class="thermometer thermo-green">Sem dados carregados</div>
+      <input type="date" id="dateInputInicio" class="date-input" title="Data inicio">
+      <span style="color:var(--text-muted);font-size:13px">a</span>
+      <input type="date" id="dateInputFim" class="date-input" title="Data fim">
+      <button class="btn" id="btnFetch" onclick="fetchData()">Consultar ALEGs</button>
+      <button class="btn btn-outline" onclick="exportWhatsApp()" style="display:flex;align-items:center;gap:6px">&#128172; WhatsApp</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <input type="text" class="search-input" id="searchInput" placeholder="Buscar ementa, tipo ou estado..." oninput="applyFilters()">
+
+      <div class="filter-section open" data-section="assembleias">
+        <div class="filter-header" onclick="toggleSection(this)">
+          <div class="filter-title">Assembleias <span class="filter-badge" id="badge-assembleias"></span></div>
+          <span class="filter-arrow">&#9660;</span>
+        </div>
+        <div class="filter-body">
+          <div class="state-actions">
+            <button onclick="selectAllStates()">Selecionar todas</button>
+            <button onclick="deselectAllStates()">Limpar</button>
+          </div>
+          <div class="state-selector-grid" id="stateSelector"></div>
+        </div>
+      </div>
+
+      <div class="filter-section" data-section="prioridade">
+        <div class="filter-header" onclick="toggleSection(this)">
+          <div class="filter-title">Prioridade <span class="filter-badge" id="badge-prioridade"></span></div>
+          <span class="filter-arrow">&#9660;</span>
+        </div>
+        <div class="filter-body">
+          <div class="filter-group">
+            <span class="filter-chip" data-filter="prioridade" data-value="P0" onclick="toggleFilter(this)">P0 Critica</span>
+            <span class="filter-chip" data-filter="prioridade" data-value="P1" onclick="toggleFilter(this)">P1 Alta</span>
+            <span class="filter-chip" data-filter="prioridade" data-value="P2" onclick="toggleFilter(this)">P2 Media</span>
+            <span class="filter-chip" data-filter="prioridade" data-value="P3" onclick="toggleFilter(this)">P3 Baixa</span>
+            <span class="filter-chip" data-filter="prioridade" data-value="P4" onclick="toggleFilter(this)">P4 Arquivar</span>
+          </div>
+          <span class="filter-clear" onclick="clearFilter('prioridade')">Limpar</span>
+        </div>
+      </div>
+
+      <div class="filter-section" data-section="relevancia">
+        <div class="filter-header" onclick="toggleSection(this)">
+          <div class="filter-title">Relevancia Sebrae <span class="filter-badge" id="badge-relevancia"></span></div>
+          <span class="filter-arrow">&#9660;</span>
+        </div>
+        <div class="filter-body">
+          <div class="filter-group">
+            <span class="filter-chip" data-filter="relevancia" data-value="Central" onclick="toggleFilter(this)">Central</span>
+            <span class="filter-chip" data-filter="relevancia" data-value="Alta" onclick="toggleFilter(this)">Alta</span>
+            <span class="filter-chip" data-filter="relevancia" data-value="Media" onclick="toggleFilter(this)">Media</span>
+            <span class="filter-chip" data-filter="relevancia" data-value="Baixa" onclick="toggleFilter(this)">Baixa</span>
+            <span class="filter-chip" data-filter="relevancia" data-value="Nula" onclick="toggleFilter(this)">Nula</span>
+          </div>
+          <span class="filter-clear" onclick="clearFilter('relevancia')">Limpar</span>
+        </div>
+      </div>
+
+      <div class="filter-section" data-section="aleg">
+        <div class="filter-header" onclick="toggleSection(this)">
+          <div class="filter-title">Assembleia Legislativa <span class="filter-badge" id="badge-aleg"></span></div>
+          <span class="filter-arrow">&#9660;</span>
+        </div>
+        <div class="filter-body">
+          <div class="filter-group-dynamic" id="filterAleg">
+            <span style="font-size:11px;color:var(--text-muted)">Carregue os dados para ver as ALEGs</span>
+          </div>
+          <span class="filter-clear" onclick="clearFilter('aleg')">Limpar</span>
+        </div>
+      </div>
+
+      <div class="filter-section" data-section="eixo">
+        <div class="filter-header" onclick="toggleSection(this)">
+          <div class="filter-title">Eixo Estrategico <span class="filter-badge" id="badge-eixo"></span></div>
+          <span class="filter-arrow">&#9660;</span>
+        </div>
+        <div class="filter-body">
+          <div class="filter-group">
+            <span class="filter-chip" data-filter="eixo" data-value="Ambiente de negocios" onclick="toggleFilter(this)">Ambiente negocios</span>
+            <span class="filter-chip" data-filter="eixo" data-value="MEI e Simples" onclick="toggleFilter(this)">MEI/Simples</span>
+            <span class="filter-chip" data-filter="eixo" data-value="Credito e financiamento" onclick="toggleFilter(this)">Credito</span>
+            <span class="filter-chip" data-filter="eixo" data-value="Compras publicas" onclick="toggleFilter(this)">Compras publicas</span>
+            <span class="filter-chip" data-filter="eixo" data-value="Inovacao e digital" onclick="toggleFilter(this)">Inovacao</span>
+            <span class="filter-chip" data-filter="eixo" data-value="Educacao empreendedora" onclick="toggleFilter(this)">Educacao</span>
+            <span class="filter-chip" data-filter="eixo" data-value="Desenvolvimento territorial" onclick="toggleFilter(this)">Territorial</span>
+            <span class="filter-chip" data-filter="eixo" data-value="Inclusao produtiva" onclick="toggleFilter(this)">Inclusao</span>
+            <span class="filter-chip" data-filter="eixo" data-value="Setorial/corporativa" onclick="toggleFilter(this)">Setorial</span>
+            <span class="filter-chip" data-filter="eixo" data-value="Sem conexao" onclick="toggleFilter(this)">Sem conexao</span>
+          </div>
+          <span class="filter-clear" onclick="clearFilter('eixo')">Limpar</span>
+        </div>
+      </div>
+
+      <div class="filter-section" data-section="impacto">
+        <div class="filter-header" onclick="toggleSection(this)">
+          <div class="filter-title">Tipo de Impacto <span class="filter-badge" id="badge-impacto"></span></div>
+          <span class="filter-arrow">&#9660;</span>
+        </div>
+        <div class="filter-body">
+          <div class="filter-group">
+            <span class="filter-chip" data-filter="impacto" data-value="Direto MPE/MEI" onclick="toggleFilter(this)">Direto MPE</span>
+            <span class="filter-chip" data-filter="impacto" data-value="Direto Sebrae" onclick="toggleFilter(this)">Direto Sebrae</span>
+            <span class="filter-chip" data-filter="impacto" data-value="Indireto" onclick="toggleFilter(this)">Indireto</span>
+            <span class="filter-chip" data-filter="impacto" data-value="Setorial" onclick="toggleFilter(this)">Setorial</span>
+            <span class="filter-chip" data-filter="impacto" data-value="Corporativo/profissional" onclick="toggleFilter(this)">Corporativo</span>
+            <span class="filter-chip" data-filter="impacto" data-value="Social amplo" onclick="toggleFilter(this)">Social amplo</span>
+            <span class="filter-chip" data-filter="impacto" data-value="Sem impacto identificado" onclick="toggleFilter(this)">Sem impacto</span>
+          </div>
+          <span class="filter-clear" onclick="clearFilter('impacto')">Limpar</span>
+        </div>
+      </div>
+
+      <div class="filter-section" data-section="papel">
+        <div class="filter-header" onclick="toggleSection(this)">
+          <div class="filter-title">Papel do Sebrae <span class="filter-badge" id="badge-papel"></span></div>
+          <span class="filter-arrow">&#9660;</span>
+        </div>
+        <div class="filter-body">
+          <div class="filter-group">
+            <span class="filter-chip" data-filter="papel" data-value="Incidencia ativa" onclick="toggleFilter(this)">Incidencia ativa</span>
+            <span class="filter-chip" data-filter="papel" data-value="Monitoramento estrategico" onclick="toggleFilter(this)">Monit. estrategico</span>
+            <span class="filter-chip" data-filter="papel" data-value="Subsidio tecnico" onclick="toggleFilter(this)">Subsidio tecnico</span>
+            <span class="filter-chip" data-filter="papel" data-value="Monitoramento passivo" onclick="toggleFilter(this)">Monit. passivo</span>
+          </div>
+          <span class="filter-clear" onclick="clearFilter('papel')">Limpar</span>
+        </div>
+      </div>
+
+      <div class="filter-section" data-section="institucional">
+        <div class="filter-header" onclick="toggleSection(this)">
+          <div class="filter-title">Institucional Sebrae/S <span class="filter-badge" id="badge-institucional"></span></div>
+          <span class="filter-arrow">&#9660;</span>
+        </div>
+        <div class="filter-body">
+          <div class="filter-group">
+            <span class="filter-chip" data-filter="institucional" data-value="sim" onclick="toggleFilter(this)">Sim</span>
+            <span class="filter-chip" data-filter="institucional" data-value="nao" onclick="toggleFilter(this)">Nao</span>
+          </div>
+          <span class="filter-clear" onclick="clearFilter('institucional')">Limpar</span>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        PIPPA ALEGs v1.0<br>
+        Sebrae Nacional — Observatorio<br>
+        SAPL 3.x (AC, AL, AM, PB, PI, RO, RR, TO) · ALMG
+      </div>
+    </aside>
+
+    <main class="main" id="mainContent">
+      <div class="kpi-bar">
+        <div class="kpi-card">
+          <div class="kpi-value" style="color:var(--accent)" id="kpiTotal">—</div>
+          <div class="kpi-label">Proposicoes</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value" style="color:var(--p3)" id="kpiEstados">—</div>
+          <div class="kpi-label">Estados</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value" style="color:var(--success)" id="kpiRelevantes">—</div>
+          <div class="kpi-label">Relevantes Sebrae</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value" style="color:var(--p0)" id="kpiCriticas">—</div>
+          <div class="kpi-label">P0 + P1</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value" style="color:var(--p2)" id="kpiMonitorar">—</div>
+          <div class="kpi-label">P2 Monitorar</div>
+        </div>
+      </div>
+
+      <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;font-weight:600">Por Tipo de Proposicao</div>
+      <div class="kpi-bar-secondary" id="kpiTipos"></div>
+
+      <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;margin-top:8px;font-weight:600">Painel Estrategico</div>
+      <div class="kpi-bar-secondary">
+        <div class="kpi-card-sm" style="min-width:140px">
+          <div class="kpi-value kpi-tipo" id="kpiUFTop" style="font-size:14px">—</div>
+          <div class="kpi-label">Estado mais ativo</div>
+        </div>
+        <div class="kpi-card-sm" style="min-width:140px">
+          <div class="kpi-value kpi-tipo" id="kpiEixoTop" style="font-size:14px">—</div>
+          <div class="kpi-label">Eixo em destaque</div>
+        </div>
+        <div class="kpi-card-sm" style="min-width:120px">
+          <div class="kpi-value kpi-tipo" id="kpiGrauAlto">—</div>
+          <div class="kpi-label">Impacto Alto+</div>
+        </div>
+      </div>
+
+      <div class="status-bar" id="statusBar">
+        <div style="font-size:11px;color:var(--text-muted);margin-bottom:6px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px">Status por Assembleia</div>
+        <div class="status-items" id="statusItems"></div>
+      </div>
+
+      <div class="charts-row">
+        <div class="chart-card"><div class="chart-title">Distribuicao por Prioridade</div><div class="chart-wrapper"><canvas id="chartPrioridade"></canvas></div></div>
+        <div class="chart-card"><div class="chart-title">Distribuicao por Eixo</div><div class="chart-wrapper"><canvas id="chartEixo"></canvas></div></div>
+        <div class="chart-card"><div class="chart-title">Por ALEG</div><div class="chart-wrapper"><canvas id="chartEstados"></canvas></div></div>
+        <div class="chart-card"><div class="chart-title">Relevancia Sebrae</div><div class="chart-wrapper"><canvas id="chartRelevancia"></canvas></div></div>
+      </div>
+
+      <div class="loading-authors" id="loadingStatus">
+        <div class="mini-spinner"></div>
+        <span id="loadingStatusText">Consultando assembleias...</span>
+      </div>
+
+      <div id="propContainer">
+        <div class="empty-state">
+          <div class="empty-state-icon">&#127963;</div>
+          <div class="empty-state-title">Selecione assembleias, datas e clique em "Consultar ALEGs"</div>
+          <p>O painel consultara as APIs abertas das Assembleias Legislativas via SAPL 3.x, filtrara as proposicoes relevantes para o Sebrae e aplicara a pre-classificacao automatica P0-P4.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+    <div class="loading-text" id="loadingText">Consultando Assembleias Legislativas...</div>
+    <div class="loading-progress" id="loadingProgress"></div>
+  </div>
+
+  <div class="modal-backdrop" id="exportModal">
+    <div class="modal">
+      <div class="modal-title">Exportar para WhatsApp</div>
+      <div class="modal-content" id="exportContent"></div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal()">Fechar</button>
+        <button class="btn btn-outline" onclick="copyExport()">Copiar</button>
+        <button class="btn" onclick="sendWhatsApp()" style="background:#25d366">&#128172; Enviar WhatsApp</button>
+        <button class="btn btn-outline" onclick="downloadCSV()">&#128190; CSV</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="methodology-backdrop" id="methodologyModal">
+    <div class="methodology-modal">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <h2>Metodologia de Classificacao PIPPA ALEGs</h2>
+        <button class="btn btn-outline" onclick="closeMethodologyModal()" style="flex-shrink:0">Fechar</button>
+      </div>
+      <h3>Niveis de Prioridade (P0 a P4)</h3>
+      <p>Cada proposicao estadual e classificada automaticamente em um dos cinco niveis de prioridade, com base na analise semantica da ementa e no cruzamento com os criterios estrategicos do Sebrae — a mesma metodologia do PIPPA Legislativo federal:</p>
+      <table class="priority-table">
+        <thead><tr><th>Nivel</th><th>Nome</th><th>Criterio</th><th>Acao Esperada</th></tr></thead>
+        <tbody>
+          <tr><td><span class="p-badge" style="background:rgba(255,77,106,0.2);color:#ff4d6a">P0</span></td><td>Critica</td><td>Filtro institucional ativado — materia menciona governanca, orcamento ou regime juridico do Sebrae/Sistema S</td><td>Incidencia ativa imediata</td></tr>
+          <tr><td><span class="p-badge" style="background:rgba(255,140,66,0.2);color:#ff8c42">P1</span></td><td>Alta</td><td>Relevancia Central (MEI, Simples Nacional, LC 123) ou Alta (2+ palavras-chave de eixos)</td><td>Incidencia ativa ou monit. estrategico</td></tr>
+          <tr><td><span class="p-badge" style="background:rgba(255,197,66,0.2);color:#ffc542">P2</span></td><td>Media</td><td>Exatamente 1 palavra-chave de eixo estrategico</td><td>Subsidio tecnico e monitoramento</td></tr>
+          <tr><td><span class="p-badge" style="background:rgba(78,205,196,0.2);color:#4ecdc4">P3</span></td><td>Baixa</td><td>Temas corporativos ou sociais amplos, sem conexao direta com MPE</td><td>Monitoramento passivo</td></tr>
+          <tr><td><span class="p-badge" style="background:rgba(139,143,168,0.2);color:#8b8fa8">P4</span></td><td>Arquivar</td><td>Sem palavras-chave ou tipo processual/simbolico</td><td>Fora do escopo</td></tr>
+        </tbody>
+      </table>
+      <h3>Pontuacao (Score)</h3>
+      <div class="score-formula">Score = (nucleo x 3) + (eixo x 1) + (institucional x 4)</div>
+      <h3>Fontes de Dados</h3>
+      <table class="priority-table">
+        <thead><tr><th>Tipo</th><th>Estados</th><th>Endpoint</th></tr></thead>
+        <tbody>
+          <tr><td>SAPL 3.x</td><td>AC, AL, AM, PB, PI, RO, RR, TO</td><td>sapl.al.{uf}.leg.br/api/</td></tr>
+          <tr><td>API propria</td><td>MG</td><td>dadosabertos.almg.gov.br/ws/</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:16px;font-size:12px;color:var(--text-muted)">A classificacao automatica e uma pre-triagem por palavras-chave. A validacao final deve ser feita por um analista de politicas publicas. Assembleias com CORS bloqueado podem nao retornar dados — verifique a barra de status.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copiado!</div>
+
+<script>
+const ALEGS = [
+  { uf:'AC', nome:'Acre', sigla:'ALEAC', api:'sapl', base:'https://sapl.al.ac.leg.br', regiao:'Norte' },
+  { uf:'AL', nome:'Alagoas', sigla:'ALE-AL', api:'sapl', base:'https://sapl.al.al.leg.br', regiao:'Nordeste' },
+  { uf:'AM', nome:'Amazonas', sigla:'ALEAM', api:'sapl', base:'https://sapl.al.am.leg.br', regiao:'Norte' },
+  { uf:'MG', nome:'Minas Gerais', sigla:'ALMG', api:'almg', base:'https://dadosabertos.almg.gov.br', regiao:'Sudeste' },
+  { uf:'PB', nome:'Paraiba', sigla:'ALPB', api:'sapl', base:'https://sapl.al.pb.leg.br', regiao:'Nordeste' },
+  { uf:'PI', nome:'Piaui', sigla:'ALEPI', api:'sapl', base:'https://sapl.al.pi.leg.br', regiao:'Nordeste' },
+  { uf:'RO', nome:'Rondonia', sigla:'ALE-RO', api:'sapl', base:'https://sapl.al.ro.leg.br', regiao:'Norte' },
+  { uf:'RR', nome:'Roraima', sigla:'ALE-RR', api:'sapl', base:'https://sapl.al.rr.leg.br', regiao:'Norte' },
+  { uf:'TO', nome:'Tocantins', sigla:'ALTO', api:'sapl', base:'https://sapl.al.to.leg.br', regiao:'Norte' },
+];
+
+const UF_COLORS = { AC:'#e74c3c', AL:'#e67e22', AM:'#2ecc71', MG:'#9b59b6', PB:'#2563eb', PI:'#f39c12', RO:'#c0392b', RR:'#27ae60', TO:'#d35400' };
+
+let selectedStates = new Set();
+let allPropositions = [];
+let filteredPropositions = [];
+let activeFilters = { prioridade:[], relevancia:[], aleg:[], eixo:[], impacto:[], papel:[], institucional:[] };
+let tipoMapCache = {};
+let fetchStatus = {};
+let chartPrioridade, chartEixo, chartEstados, chartRelevancia;
+
+document.getElementById('dateInputInicio').valueAsDate = new Date();
+document.getElementById('dateInputFim').valueAsDate = new Date();
+
+function initStateSelector() {
+  const c = document.getElementById('stateSelector');
+  c.innerHTML = ALEGS.map(s =>
+    `<span class="state-toggle" data-uf="${s.uf}" onclick="toggleState('${s.uf}',this)">${s.uf}</span>`
+  ).join('');
+}
+function toggleState(uf,el){ if(selectedStates.has(uf)){selectedStates.delete(uf);el.classList.remove('active')}else{selectedStates.add(uf);el.classList.add('active')} updateAssembleiaBadge(); }
+function selectAllStates(){ ALEGS.forEach(s=>selectedStates.add(s.uf)); document.querySelectorAll('.state-toggle').forEach(e=>e.classList.add('active')); updateAssembleiaBadge(); }
+function deselectAllStates(){ selectedStates.clear(); document.querySelectorAll('.state-toggle').forEach(e=>e.classList.remove('active')); updateAssembleiaBadge(); }
+function updateAssembleiaBadge(){ const b=document.getElementById('badge-assembleias'); if(selectedStates.size>0){b.textContent=selectedStates.size;b.classList.add('visible')}else{b.classList.remove('visible')} }
+
+function toggleSection(el) { el.closest('.filter-section').classList.toggle('open'); }
+
+function normalize(text) { if(!text) return ''; return text.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(); }
+function matchesKeyword(text,kw) { const e=kw.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); return new RegExp('\\b'+e+'\\b').test(text); }
+function escapeHtml(t) { const d=document.createElement('div'); d.textContent=t; return d.innerHTML; }
+
+const SIGLAS_PROCESSUAIS=['REQ','RIC','RCP','MOC','INC','DVS','RQS','AVS'];
+const KEYWORDS_PROCESSUAIS=['sessao solene','mocao de pesar','mocao de repudio','mocao de apoio','voto de pesar','voto de congratulacoes','voto de louvor','voto de aplauso','homenagem postuma'];
+const KEYWORDS_CORE=['simples nacional','lei complementar 123','lei complementar no 123','lc 123','lc no 123','microempreendedor individual','microempresa','empresa de pequeno porte','contribuicao compulsoria','contribuicoes compulsorias','lei 8029','lei no 8029','servico social autonomo','servicos sociais autonomos'];
+const KEYWORDS_CORE_SHORT=['mei','mpe','epp','fampe'];
+const EIXO_DEFINITIONS=[
+  {eixo:'MEI e Simples',keywords:['simples nacional','lei complementar 123','lei complementar no 123','lc 123','microempreendedor individual','microempresa','empresa de pequeno porte','formalizacao','enquadramento','limite de receita','exclusao do simples','obrigacoes do mei'],shortKeywords:['mei','mpe','epp']},
+  {eixo:'Credito e financiamento',keywords:['microcredito','credito orientado','fundo garantidor','renegociacao de dividas','financiamento empresarial','inclusao financeira','credito produtivo','garantia de credito'],shortKeywords:['fampe']},
+  {eixo:'Compras publicas',keywords:['licitacao','compras publicas','tratamento favorecido','subcontratacao','cota para microempresa','preferencia em licitacao','pregao eletronico','dispensa de licitacao']},
+  {eixo:'Inovacao e digital',keywords:['inovacao empresarial','propriedade intelectual','inteligencia artificial','transformacao digital','digitalizacao','automacao empresarial','modernizacao produtiva','marco legal das startups','sandbox regulatorio'],shortKeywords:['startups']},
+  {eixo:'Educacao empreendedora',keywords:['educacao empreendedora','capacitacao empresarial','formacao gerencial','educacao financeira empresarial','cultura empreendedora','qualificacao empreendedora']},
+  {eixo:'Desenvolvimento territorial',keywords:['desenvolvimento regional','desenvolvimento territorial','transicao ecologica','bioeconomia','economia circular','ecossistema de inovacao','arranjo produtivo local','territorio empreendedor','economia sustentavel']},
+  {eixo:'Inclusao produtiva',keywords:['empreendedorismo feminino','empreendedorismo negro','empreendedorismo jovem','empreendedorismo periferico','inclusao produtiva','economia solidaria','empreendedorismo social','cooperativismo']},
+  {eixo:'Ambiente de negocios',keywords:['desburocratizacao','abertura de empresas','licenciamento','obrigacoes acessorias','seguranca juridica','custos regulatorios','reforma tributaria','regime diferenciado','beneficio fiscal','nota fiscal','registro empresarial','tributacao','ambiente de negocios','imposto seletivo','aliquota','empreendedorismo','icms','ipva'],shortKeywords:['ibs','cbs','cnpj']}
+];
+const KEYWORDS_INSTITUTIONAL_DIRECT=['contribuicao compulsoria','contribuicoes compulsorias','lei 8029','lei no 8029','servico social autonomo','governanca do sistema s','governanca do sebrae','orcamento do sebrae','orcamento do sistema s','conselho deliberativo do sebrae','auditoria do sistema s','auditoria do sebrae','regime juridico do sistema s','destinacao de recursos do sistema s','competencias do sebrae','organizacao do sebrae','arrecadacao do sistema s','fiscalizacao do sistema s','transparencia do sistema s','prestacao de contas do sistema s','tcu sistema s','contribuicao sobre folha','art 240'];
+const KEYWORDS_INSTITUTIONAL_ENTITIES=['sesi','senai','sesc','senac','sest','senat','sescoop','apex-brasil','apex brasil','abdi'];
+const GOV_CONTEXT_TERMS=['contribuicao','orcamento','governanca','controle','auditoria','fiscalizacao','regime juridico','competencia','extincao','reorganizacao','receita','destinacao','gestao','contratacao','transparencia','prestacao de contas','obrigacao','despesa','vinculacao','alteracao','lei 8029','art 240'];
+const KEYWORDS_SOCIAL_AMPLO=['saude publica','educacao basica','educacao infantil','assistencia social','seguridade social','previdencia social','sistema unico de saude','politica habitacional','politica cultural'];
+const KEYWORDS_CORPORATIVO=['conselho profissional','regulamentacao profissional','categoria profissional','piso salarial','jornada de trabalho','exercicio profissional','atividade privativa','registro profissional','conselho de classe','anuidade profissional'];
+
+function classifyRelevance(ementa,sigla){
+  const norm=normalize(ementa).replace(/º/g,'o').replace(/ª/g,'a');
+  const siglaUpper=(sigla||'').toUpperCase().replace(/[^A-Z]/g,'');
+  const isProcessual=SIGLAS_PROCESSUAIS.includes(siglaUpper)||KEYWORDS_PROCESSUAIS.some(kw=>norm.includes(kw));
+  if(isProcessual) return {relevancia:'Nula',prioridade:'P4',eixo:'Sem conexao',impacto:'Processual ou simbolico',papel:'Arquivar',institucional:'nao',score:0,grauSigaLei:'Sem impacto',posicionamento:'Nao aplicavel',matchedPrimary:[],matchedSecondary:[],matchedInstitutional:[],allMatched:['ato processual/simbolico']};
+  let matchedCore=[],matchedEixoMap={},matchedInstitutional=[],matchedSocial=[],matchedCorporativo=[],allMatched=[];
+  for(const kw of KEYWORDS_CORE){if(matchesKeyword(norm,kw)){matchedCore.push(kw);allMatched.push(kw)}}
+  for(const kw of KEYWORDS_CORE_SHORT){if(matchesKeyword(norm,kw)){matchedCore.push(kw);allMatched.push(kw)}}
+  for(const def of EIXO_DEFINITIONS){matchedEixoMap[def.eixo]=[];for(const kw of(def.keywords||[])){if(matchesKeyword(norm,kw)){matchedEixoMap[def.eixo].push(kw);allMatched.push(kw)}}for(const kw of(def.shortKeywords||[])){if(matchesKeyword(norm,kw)){matchedEixoMap[def.eixo].push(kw);allMatched.push(kw)}}}
+  for(const kw of KEYWORDS_INSTITUTIONAL_DIRECT){if(norm.includes(kw)){matchedInstitutional.push(kw);allMatched.push(kw)}}
+  for(const kw of KEYWORDS_INSTITUTIONAL_ENTITIES){if(matchesKeyword(norm,kw)){allMatched.push(kw);if(GOV_CONTEXT_TERMS.some(ctx=>norm.includes(ctx)))matchedInstitutional.push(kw)}}
+  for(const term of['sebrae','sistema s']){if(matchesKeyword(norm,term)){allMatched.push(term);if(GOV_CONTEXT_TERMS.some(ctx=>norm.includes(ctx)))matchedInstitutional.push(term)}}
+  for(const kw of KEYWORDS_SOCIAL_AMPLO){if(norm.includes(kw))matchedSocial.push(kw)}
+  for(const kw of KEYWORDS_CORPORATIVO){if(norm.includes(kw))matchedCorporativo.push(kw)}
+  allMatched=[...new Set(allMatched)];
+  let eixo='Sem conexao';for(const def of EIXO_DEFINITIONS){if(matchedEixoMap[def.eixo].length>0){eixo=def.eixo;break}}
+  if(matchedCorporativo.length>0&&matchedCore.length===0&&eixo==='Sem conexao')eixo='Setorial/corporativa';
+  const institucional=matchedInstitutional.length>0?'sim':'nao';
+  const totalEixoMatches=Object.values(matchedEixoMap).reduce((s,a)=>s+a.length,0);
+  let relevancia;if(institucional==='sim'||matchedCore.length>0)relevancia='Central';else if(totalEixoMatches>=2)relevancia='Alta';else if(totalEixoMatches===1)relevancia='Media';else if(matchedCorporativo.length>0||matchedSocial.length>0)relevancia='Baixa';else relevancia='Nula';
+  let impacto;if(institucional==='sim')impacto='Direto Sebrae';else if(matchedCore.length>0)impacto='Direto MPE/MEI';else if(matchedSocial.length>0&&totalEixoMatches===0)impacto='Social amplo';else if(matchedCorporativo.length>0&&matchedCore.length===0)impacto='Corporativo/profissional';else if(eixo==='Setorial/corporativa')impacto='Setorial';else if(totalEixoMatches>0)impacto='Indireto';else impacto='Sem impacto identificado';
+  let prioridade;if(institucional==='sim')prioridade='P0';else if(relevancia==='Central'||relevancia==='Alta')prioridade='P1';else if(relevancia==='Media')prioridade='P2';else if(relevancia==='Baixa')prioridade='P3';else prioridade='P4';
+  let papel;if(prioridade==='P0')papel='Incidencia ativa';else if(prioridade==='P1'&&relevancia==='Central')papel='Incidencia ativa';else if(prioridade==='P1')papel='Monitoramento estrategico';else if(prioridade==='P2')papel='Subsidio tecnico';else if(prioridade==='P3')papel='Monitoramento passivo';else papel='Fora do escopo';
+  const score=matchedCore.length*3+totalEixoMatches+matchedInstitutional.length*4;
+  let grauSigaLei;if(impacto==='Direto MPE/MEI'&&(relevancia==='Central'||institucional==='sim'))grauSigaLei='Muito alto';else if(impacto==='Direto MPE/MEI'||impacto==='Direto Sebrae')grauSigaLei='Alto';else if(impacto==='Indireto')grauSigaLei='Medio';else if(impacto==='Setorial'||impacto==='Corporativo/profissional')grauSigaLei='Baixo';else grauSigaLei='Sem impacto';
+  const posicionamento='Neutro / em analise';
+  return {relevancia,prioridade,eixo,impacto,papel,institucional,score,grauSigaLei,posicionamento,matchedPrimary:matchedCore,matchedSecondary:Object.values(matchedEixoMap).flat(),matchedInstitutional,allMatched};
+}
+
+function showLoading(t,p){const o=document.getElementById('loadingOverlay');o.classList.add('active');document.getElementById('loadingText').textContent=t||'Consultando...';document.getElementById('loadingProgress').textContent=p||'';}
+function hideLoading(){document.getElementById('loadingOverlay').classList.remove('active');}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000);}
+
+async function fetchWithTimeout(url,timeout=30000){const c=new AbortController();const id=setTimeout(()=>c.abort(),timeout);try{const r=await fetch(url,{signal:c.signal,headers:{'Accept':'application/json'}});clearTimeout(id);if(!r.ok)throw new Error(`HTTP ${r.status}`);return await r.json();}catch(e){clearTimeout(id);throw e;}}
+
+async function fetchSAPLTipos(state){
+  if(tipoMapCache[state.uf])return tipoMapCache[state.uf];
+  try{const d=await fetchWithTimeout(`${state.base}/api/materia/tipomaterialegislativa/?page_size=100&format=json`,20000);const m={};const r=d.results||d||[];for(const t of r){m[t.id]=(t.sigla_tipo||t.sigla||'').toUpperCase()}tipoMapCache[state.uf]=m;return m;}catch(e){return {};}
+}
+
+async function fetchSAPL(state,dateStart,dateEnd){
+  const tipoMap=await fetchSAPLTipos(state);
+  let props=[];let page=1;let hasMore=true;
+  while(hasMore){
+    const url=`${state.base}/api/materia/materialegislativa/?data_apresentacao__gte=${dateStart}&data_apresentacao__lte=${dateEnd}&o=-data_apresentacao&page_size=100&page=${page}&format=json`;
+    try{const d=await fetchWithTimeout(url,30000);const r=d.results||[];
+      for(const m of r){
+        const dt=m.data_apresentacao||'';
+        const sigla=tipoMap[m.tipo]||'';
+        props.push({id:`${state.uf}-${m.id}`,sigla,numero:m.numero||'',ano:m.ano||dateStart.substring(0,4),ementa:m.ementa||'',uf:state.uf,assembleia:state.sigla,siglaTipo:sigla,dataApresentacao:dt,url:`${state.base}/materia/${m.id}`,em_tramitacao:m.em_tramitacao});
+      }
+      if(!d.next||r.length<100)hasMore=false;else page++;
+    }catch(e){hasMore=false;if(props.length===0)throw e;}
+  }
+  return props;
+}
+
+async function fetchALMG(state,dateStart,dateEnd){
+  let props=[];const tipos=['PL','PLC','PEC','PDL'];const year=dateStart.substring(0,4);
+  for(const tipo of tipos){
+    let page=1;let hasMore=true;let missStreak=0;
+    while(hasMore){
+      try{
+        const url=`${state.base}/ws/proposicoes/pesquisa/direcionada?tipo=${tipo}&ano=${year}&formato=json&numPagina=${page}`;
+        const d=await fetchWithTimeout(url,30000);
+        const r=d?.resultado||{};const items=r.listaItem||[];
+        let pageHits=0;
+        for(const p of items){if(!p)continue;
+          const dt=(p.dataPublicacao||'').substring(0,10);
+          if(dt&&dt>=dateStart&&dt<=dateEnd){pageHits++;
+            props.push({id:`MG-${p.numero}-${p.ano}`,sigla:p.siglaTipoProjeto||tipo,numero:p.numero||'',ano:p.ano||year,ementa:p.ementa||p.assunto||'',uf:'MG',assembleia:'ALMG',siglaTipo:p.siglaTipoProjeto||tipo,dataApresentacao:dt,url:`https://www.almg.gov.br/proposicoes/pesquisa/?tipoProjeto=${tipo}&numProjeto=${p.numero}&anoProjeto=${p.ano||year}`,em_tramitacao:true});
+          }
+        }
+        if(pageHits===0)missStreak++;else missStreak=0;
+        const total=r.noOcorrencias||0;const pageSize=r.tamanhoPagina||20;
+        if(page*pageSize>=total||items.length===0||missStreak>=3)hasMore=false;else page++;
+      }catch(e){hasMore=false;console.warn(`ALMG ${tipo} p${page}:`,e.message);}
+    }
+  }
+  return props;
+}
+
+async function fetchState(state,dateStart,dateEnd){
+  if(state.api==='sapl')return await fetchSAPL(state,dateStart,dateEnd);
+  if(state.api==='almg')return await fetchALMG(state,dateStart,dateEnd);
+  return [];
+}
+
+async function fetchData(){
+  if(selectedStates.size===0){alert('Selecione pelo menos uma assembleia legislativa.');return;}
+  const dateStart=document.getElementById('dateInputInicio').value;
+  const dateEnd=document.getElementById('dateInputFim').value;
+  if(!dateStart||!dateEnd){alert('Selecione data inicio e data fim.');return;}
+  if(dateEnd<dateStart){alert('Data fim deve ser >= data inicio.');return;}
+  const btn=document.getElementById('btnFetch');btn.disabled=true;
+  allPropositions=[];fetchStatus={};
+  const states=ALEGS.filter(s=>selectedStates.has(s.uf));
+  showLoading('Consultando Assembleias Legislativas...',`0 de ${states.length} estados...`);
+  let completed=0;
+  const promises=states.map(async state=>{
+    try{
+      const props=await fetchState(state,dateStart,dateEnd);
+      fetchStatus[state.uf]={ok:true,count:props.length};completed++;
+      showLoading('Consultando Assembleias Legislativas...',`${completed} de ${states.length} concluidos`);
+      return props;
+    }catch(e){
+      fetchStatus[state.uf]={ok:false,error:e.message};completed++;
+      showLoading('Consultando Assembleias Legislativas...',`${completed} de ${states.length} concluidos`);
+      return [];
+    }
+  });
+  const results=await Promise.allSettled(promises);
+  showLoading('Classificando proposicoes...','');
+  const TIPOS_RELEVANTES=['PL','PLC','PLP','PEC','PDL','PLE','PDC'];
+  for(const result of results){
+    const props=result.status==='fulfilled'?result.value:[];
+    for(const prop of props){
+      const su=(prop.siglaTipo||'').toUpperCase();
+      if(TIPOS_RELEVANTES.includes(su)||su.startsWith('P')){
+        const cls=classifyRelevance(prop.ementa,prop.siglaTipo);
+        allPropositions.push({...prop,...cls});
+      }
+    }
+  }
+  allPropositions.sort((a,b)=>{const o={P0:0,P1:1,P2:2,P3:3,P4:4};return(o[a.prioridade]||5)-(o[b.prioridade]||5);});
+  updateKPIs();updateStatusBar();populateAlegFilter();populateTipoKPIs();applyFilters();
+  hideLoading();btn.disabled=false;
+}
+
+function updateStatusBar(){
+  const bar=document.getElementById('statusBar');const items=document.getElementById('statusItems');
+  bar.classList.add('active');
+  let html='';
+  for(const s of ALEGS){
+    if(!selectedStates.has(s.uf))continue;const st=fetchStatus[s.uf];
+    if(!st)html+=`<span class="status-item" style="background:var(--surface2);color:var(--text-muted)">${s.uf}: —</span>`;
+    else if(st.ok)html+=`<span class="status-item status-ok">${s.uf}: ${st.count}</span>`;
+    else{const msg=st.error.includes('Failed to fetch')||st.error.includes('NetworkError')?'CORS/rede':st.error.substring(0,20);html+=`<span class="status-item status-err" title="${escapeHtml(st.error)}">${s.uf}: ${msg}</span>`;}
+  }
+  items.innerHTML=html;
+}
+
+function updateKPIs(){
+  const total=allPropositions.length;
+  const criticas=allPropositions.filter(p=>p.prioridade==='P0'||p.prioridade==='P1').length;
+  const monitorar=allPropositions.filter(p=>p.prioridade==='P2').length;
+  const estados=new Set(allPropositions.map(p=>p.uf)).size;
+  const relevantes=allPropositions.filter(p=>p.score>0).length;
+  document.getElementById('kpiTotal').textContent=total;
+  document.getElementById('kpiEstados').textContent=estados;
+  document.getElementById('kpiRelevantes').textContent=relevantes;
+  document.getElementById('kpiCriticas').textContent=criticas;
+  document.getElementById('kpiMonitorar').textContent=monitorar;
+  const ufCount={};allPropositions.forEach(p=>{ufCount[p.uf]=(ufCount[p.uf]||0)+1});
+  const topUF=Object.entries(ufCount).sort((a,b)=>b[1]-a[1])[0];
+  document.getElementById('kpiUFTop').textContent=topUF?`${topUF[0]} (${topUF[1]})`:'-';
+  const eixoCount={};allPropositions.filter(p=>p.eixo!=='Sem conexao').forEach(p=>{eixoCount[p.eixo]=(eixoCount[p.eixo]||0)+1});
+  const topEixo=Object.entries(eixoCount).sort((a,b)=>b[1]-a[1])[0];
+  document.getElementById('kpiEixoTop').textContent=topEixo?topEixo[0].substring(0,20):'-';
+  const grauAlto=allPropositions.filter(p=>p.grauSigaLei==='Muito alto'||p.grauSigaLei==='Alto').length;
+  document.getElementById('kpiGrauAlto').textContent=grauAlto;
+  updateThermometer();
+}
+
+function populateTipoKPIs(){
+  const tipoCount={};allPropositions.forEach(p=>{const s=(p.siglaTipo||'?').toUpperCase();tipoCount[s]=(tipoCount[s]||0)+1});
+  const sorted=Object.entries(tipoCount).sort((a,b)=>b[1]-a[1]);
+  const c=document.getElementById('kpiTipos');
+  c.innerHTML=sorted.map(([t,n])=>`<div class="kpi-card-sm"><div class="kpi-value kpi-tipo">${n}</div><div class="kpi-label">${t}</div></div>`).join('');
+}
+
+function updateThermometer(){
+  const el=document.getElementById('thermometer');const criticas=allPropositions.filter(p=>p.prioridade==='P0'||p.prioridade==='P1').length;const total=allPropositions.length;
+  el.className='thermometer';
+  if(total===0){el.classList.add('thermo-green');el.textContent='Sem dados carregados';}
+  else if(criticas===0){el.classList.add('thermo-green');el.textContent='SEM ALERTAS — Nenhuma proposicao critica';}
+  else if(criticas<=3){el.classList.add('thermo-yellow');el.textContent=`ATENCAO — ${criticas} proposicao(oes) prioritaria(s)`;}
+  else if(criticas<=8){el.classList.add('thermo-orange');el.textContent=`ALTO IMPACTO — ${criticas} proposicoes de alta prioridade`;}
+  else{el.classList.add('thermo-red');el.textContent=`ALERTA MAXIMO — ${criticas} proposicoes criticas`;}
+}
+
+function populateAlegFilter(){
+  const c=document.getElementById('filterAleg');const alegs=[...new Set(allPropositions.map(p=>p.assembleia))].sort();
+  if(alegs.length===0){c.innerHTML='<span style="font-size:11px;color:var(--text-muted)">Carregue os dados</span>';return;}
+  c.innerHTML=alegs.map(a=>{const st=ALEGS.find(s=>s.sigla===a);const label=st?`${a} (${st.uf})`:a;return `<span class="filter-chip" data-filter="aleg" data-value="${a}" onclick="toggleFilter(this)">${label}</span>`}).join('');
+}
+
+function toggleFilter(el){const f=el.dataset.filter;const v=el.dataset.value;if(el.classList.contains('active')){el.classList.remove('active');activeFilters[f]=activeFilters[f].filter(x=>x!==v)}else{el.classList.add('active');if(!activeFilters[f])activeFilters[f]=[];activeFilters[f].push(v)}updateFilterBadges();applyFilters();}
+function clearFilter(f){activeFilters[f]=[];document.querySelectorAll(`[data-filter="${f}"]`).forEach(e=>e.classList.remove('active'));updateFilterBadges();applyFilters();}
+function updateFilterBadges(){for(const[k,v]of Object.entries(activeFilters)){const b=document.getElementById(`badge-${k}`);if(b){if(v.length>0){b.textContent=v.length;b.classList.add('visible')}else{b.classList.remove('visible')}}}}
+
+function applyFilters(){
+  const search=normalize(document.getElementById('searchInput').value);
+  filteredPropositions=allPropositions.filter(p=>{
+    if(activeFilters.prioridade.length>0&&!activeFilters.prioridade.includes(p.prioridade))return false;
+    if(activeFilters.relevancia.length>0&&!activeFilters.relevancia.includes(p.relevancia))return false;
+    if(activeFilters.aleg.length>0&&!activeFilters.aleg.includes(p.assembleia))return false;
+    if(activeFilters.eixo.length>0&&!activeFilters.eixo.includes(p.eixo))return false;
+    if(activeFilters.impacto.length>0&&!activeFilters.impacto.includes(p.impacto))return false;
+    if(activeFilters.papel.length>0&&!activeFilters.papel.includes(p.papel))return false;
+    if(activeFilters.institucional.length>0&&!activeFilters.institucional.includes(p.institucional))return false;
+    if(search&&!normalize(p.ementa).includes(search)&&!normalize(p.sigla).includes(search)&&!normalize(p.uf).includes(search))return false;
+    return true;
+  });
+  renderPropositions();updateCharts();
+}
+
+function renderPropositions(){
+  const c=document.getElementById('propContainer');
+  if(filteredPropositions.length===0&&allPropositions.length===0){c.innerHTML='<div class="empty-state"><div class="empty-state-icon">&#127963;</div><div class="empty-state-title">Selecione assembleias, datas e clique em "Consultar ALEGs"</div><p>O painel consultara as APIs abertas das Assembleias Legislativas.</p></div>';return;}
+  if(filteredPropositions.length===0){c.innerHTML='<div class="empty-state"><div class="empty-state-icon">&#128269;</div><div class="empty-state-title">Nenhuma proposicao com esses filtros</div><p>Ajuste os filtros na barra lateral.</p></div>';return;}
+  const groups={P0:[],P1:[],P2:[],P3:[],P4:[]};
+  filteredPropositions.forEach(p=>{if(!groups[p.prioridade])groups[p.prioridade]=[];groups[p.prioridade].push(p)});
+  const labels={P0:'Proposicoes Criticas (P0)',P1:'Prioridade Alta (P1)',P2:'Monitoramento (P2)',P3:'Radar Passivo (P3)',P4:'Baixa Prioridade (P4)'};
+  let html='';
+  for(const[prio,props]of Object.entries(groups)){
+    if(props.length===0)continue;
+    html+=`<div class="section-header"><div class="section-title">${labels[prio]||prio}</div><span class="section-count">${props.length} proposicoes</span></div><div class="prop-list">${props.map(p=>renderPropCard(p)).join('')}</div>`;
+  }
+  c.innerHTML=html;
+}
+
+function renderPropCard(prop){
+  const ufColor=UF_COLORS[prop.uf]||'#22c55e';
+  const keywords=prop.allMatched.slice(0,3).map(k=>`<span class="prop-tag">${k}</span>`).join('');
+  return `<div class="prop-card" id="prop-${prop.id}">
+    <div class="prop-header" onclick="toggleProp('${prop.id}')">
+      <div class="prop-priority priority-${prop.prioridade}">${prop.prioridade}</div>
+      <div class="prop-info">
+        <div class="prop-title">${prop.sigla} ${prop.numero}/${prop.ano} <span class="prop-uf" style="background:${ufColor}22;color:${ufColor};border:1px solid ${ufColor}44">${prop.uf} — ${prop.assembleia}</span></div>
+        <div class="prop-ementa">${escapeHtml(prop.ementa)}</div>
+        <div class="prop-tags">
+          <span class="prop-tag prop-tag-relevancia">${prop.relevancia}</span>
+          <span class="prop-tag prop-tag-eixo">${prop.eixo}</span>
+          <span class="prop-tag" style="background:${prop.grauSigaLei==='Muito alto'||prop.grauSigaLei==='Alto'?'rgba(255,77,106,0.15);color:#ff4d6a':prop.grauSigaLei==='Medio'?'rgba(255,197,66,0.15);color:#ffc542':'rgba(139,143,168,0.15);color:#8b8fa8'}">${prop.grauSigaLei}</span>
+          ${keywords}
+        </div>
+      </div>
+      <div class="prop-expand">&#9660;</div>
+    </div>
+    <div class="prop-details">
+      <div class="detail-grid">
+        <div class="detail-item"><span class="detail-label">Sigla / Numero</span><span class="detail-value">${prop.sigla} ${prop.numero}/${prop.ano}</span></div>
+        <div class="detail-item"><span class="detail-label">Assembleia</span><span class="detail-value">${prop.assembleia} (${prop.uf})</span></div>
+        <div class="detail-item"><span class="detail-label">Data Apresentacao</span><span class="detail-value">${prop.dataApresentacao}</span></div>
+        <div class="detail-item"><span class="detail-label">Score Relevancia</span><span class="detail-value">${prop.score} pontos</span></div>
+        <div class="detail-item" style="grid-column:1/-1"><span class="detail-label">Ementa Completa</span><span class="detail-value">${escapeHtml(prop.ementa)}</span></div>
+        ${prop.url?`<div class="detail-item"><span class="detail-label">Link Oficial</span><span class="detail-value"><a href="${prop.url}" target="_blank" rel="noopener" style="color:var(--accent)">${prop.url.length>60?prop.url.substring(0,60)+'...':prop.url} &#8599;</a></span></div>`:''}
+      </div>
+      <div class="action-buttons">
+        ${prop.url?`<a href="${prop.url}" target="_blank" rel="noopener" class="btn-action" onclick="event.stopPropagation()" style="text-decoration:none">&#128279; Acessar na Assembleia</a>`:''}
+      </div>
+      <div class="classification-editor">
+        <div class="class-title">Classificacao — Criterios Sebrae</div>
+        <div class="class-grid">
+          <div class="class-field"><label>Papel do Sebrae</label><select id="cls-papel-${prop.id}" onchange="updateClassification('${prop.id}')"><option ${prop.papel==='Incidencia ativa'?'selected':''}>Incidencia ativa</option><option ${prop.papel==='Monitoramento estrategico'?'selected':''}>Monitoramento estrategico</option><option ${prop.papel==='Subsidio tecnico'?'selected':''}>Subsidio tecnico</option><option ${prop.papel==='Monitoramento passivo'?'selected':''}>Monitoramento passivo</option><option>Delegar a Sebrae UF</option><option>Arquivar</option></select></div>
+          <div class="class-field"><label>Relevancia</label><select id="cls-relevancia-${prop.id}" onchange="updateClassification('${prop.id}')"><option ${prop.relevancia==='Central'?'selected':''}>Central</option><option ${prop.relevancia==='Alta'?'selected':''}>Alta</option><option ${prop.relevancia==='Media'?'selected':''}>Media</option><option ${prop.relevancia==='Baixa'?'selected':''}>Baixa</option><option ${prop.relevancia==='Nula'?'selected':''}>Nula</option></select></div>
+          <div class="class-field"><label>Eixo Estrategico</label><select id="cls-eixo-${prop.id}" onchange="updateClassification('${prop.id}')"><option ${prop.eixo==='Ambiente de negocios'?'selected':''}>Ambiente de negocios</option><option ${prop.eixo==='MEI e Simples'?'selected':''}>MEI e Simples</option><option ${prop.eixo==='Credito e financiamento'?'selected':''}>Credito e financiamento</option><option ${prop.eixo==='Compras publicas'?'selected':''}>Compras publicas</option><option ${prop.eixo==='Inovacao e digital'?'selected':''}>Inovacao e digital</option><option ${prop.eixo==='Educacao empreendedora'?'selected':''}>Educacao empreendedora</option><option ${prop.eixo==='Desenvolvimento territorial'?'selected':''}>Desenvolvimento territorial</option><option ${prop.eixo==='Inclusao produtiva'?'selected':''}>Inclusao produtiva</option><option ${prop.eixo==='Setorial/corporativa'?'selected':''}>Setorial/corporativa</option><option ${prop.eixo==='Sem conexao'?'selected':''}>Sem conexao</option></select></div>
+          <div class="class-field"><label>Prioridade</label><select id="cls-prioridade-${prop.id}" onchange="updateClassification('${prop.id}')"><option ${prop.prioridade==='P0'?'selected':''}>P0 — Critica</option><option ${prop.prioridade==='P1'?'selected':''}>P1 — Alta</option><option ${prop.prioridade==='P2'?'selected':''}>P2 — Media</option><option ${prop.prioridade==='P3'?'selected':''}>P3 — Baixa</option><option ${prop.prioridade==='P4'?'selected':''}>P4 — Arquivar</option></select></div>
+          <div class="class-field"><label>Tipo de Impacto</label><select id="cls-impacto-${prop.id}" onchange="updateClassification('${prop.id}')"><option ${prop.impacto==='Direto MPE/MEI'?'selected':''}>Direto MPE/MEI</option><option ${prop.impacto==='Direto Sebrae'?'selected':''}>Direto Sebrae</option><option ${prop.impacto==='Indireto'?'selected':''}>Indireto</option><option ${prop.impacto==='Setorial'?'selected':''}>Setorial</option><option ${prop.impacto==='Corporativo/profissional'?'selected':''}>Corporativo/profissional</option><option ${prop.impacto==='Social amplo'?'selected':''}>Social amplo</option><option ${prop.impacto==='Sem impacto identificado'?'selected':''}>Sem impacto identificado</option></select></div>
+          <div class="class-field"><label>Institucional</label><select id="cls-institucional-${prop.id}" onchange="updateClassification('${prop.id}')"><option ${prop.institucional==='sim'?'selected':''}>Sim</option><option ${prop.institucional==='nao'?'selected':''}>Nao</option></select></div>
+        </div>
+        ${(prop.prioridade==='P0'||prop.prioridade==='P1')?'<div style="margin:8px 0;padding:8px 12px;background:rgba(255,197,66,0.1);border-left:3px solid var(--p2);border-radius:4px;font-size:12px;color:var(--p2)">&#9888; Classificacao P0/P1 requer validacao humana antes de decisao institucional</div>':''}
+        <button class="btn btn-save-class" onclick="saveClassification('${prop.id}')">Salvar Classificacao</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function toggleProp(id){document.getElementById(`prop-${id}`).classList.toggle('expanded');}
+function updateClassification(id){const p=allPropositions.find(x=>String(x.id)===String(id));if(!p)return;const g=s=>document.getElementById(s);const v=(el)=>el?el.value:'';
+  const pr=g(`cls-prioridade-${id}`);if(pr)p.prioridade=pr.value.split(' ')[0];
+  const rl=g(`cls-relevancia-${id}`);if(rl)p.relevancia=rl.value;
+  const ex=g(`cls-eixo-${id}`);if(ex)p.eixo=ex.value;
+  const im=g(`cls-impacto-${id}`);if(im)p.impacto=im.value;
+  const pa=g(`cls-papel-${id}`);if(pa)p.papel=pa.value;
+  const ins=g(`cls-institucional-${id}`);if(ins)p.institucional=ins.value;
+}
+function saveClassification(id){updateClassification(id);allPropositions.sort((a,b)=>{const o={P0:0,P1:1,P2:2,P3:3,P4:4};return(o[a.prioridade]||5)-(o[b.prioridade]||5)});applyFilters();showToast('Classificacao salva!');}
+
+function updateCharts(){
+  const hasFilter=Object.values(activeFilters).some(f=>f.length>0)||(document.getElementById('searchInput').value.trim().length>0);
+  const data=hasFilter?filteredPropositions:allPropositions;
+  const prioCounts={P0:0,P1:0,P2:0,P3:0,P4:0};const eixoCounts={};const alegCounts={};const relCounts={Central:0,Alta:0,Media:0,Baixa:0,Nula:0};
+  data.forEach(p=>{prioCounts[p.prioridade]=(prioCounts[p.prioridade]||0)+1;eixoCounts[p.eixo]=(eixoCounts[p.eixo]||0)+1;alegCounts[p.assembleia]=(alegCounts[p.assembleia]||0)+1;relCounts[p.relevancia]=(relCounts[p.relevancia]||0)+1;});
+  const isDark=document.documentElement.getAttribute('data-theme')==='dark';
+  const chartTextColor=isDark?'#8b8fa8':'#6b7280';
+  const chartBorderColor=isDark?'#1a1d27':'#ffffff';
+  const chartGridColor=isDark?'#2e3348':'#e0e3ea';
+  Chart.defaults.color=chartTextColor;Chart.defaults.font.family="'Segoe UI', sans-serif";
+  if(chartPrioridade)chartPrioridade.destroy();
+  chartPrioridade=new Chart(document.getElementById('chartPrioridade'),{type:'doughnut',data:{labels:['P0 Critica','P1 Alta','P2 Media','P3 Baixa','P4 Arquivar'],datasets:[{data:[prioCounts.P0,prioCounts.P1,prioCounts.P2,prioCounts.P3,prioCounts.P4],backgroundColor:isDark?['#ff4d6a','#ff8c42','#ffc542','#4ecdc4','#8b8fa8']:['#dc2626','#ea580c','#d97706','#0d9488','#6b7280'],borderColor:chartBorderColor,borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:10,padding:6,font:{size:10}}}}}});
+  if(chartEixo)chartEixo.destroy();
+  const eixoLabels=Object.keys(eixoCounts).sort((a,b)=>eixoCounts[b]-eixoCounts[a]);
+  const eixoColors=['#22c55e','#0d9488','#dc2626','#ea580c','#d97706','#7c3aed','#2563eb','#db2777','#64748b','#6366f1'];
+  chartEixo=new Chart(document.getElementById('chartEixo'),{type:'bar',data:{labels:eixoLabels.map(l=>l.length>18?l.substring(0,18)+'...':l),datasets:[{data:eixoLabels.map(l=>eixoCounts[l]),backgroundColor:eixoColors,borderRadius:4,barPercentage:0.7}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{grid:{color:chartGridColor},ticks:{font:{size:11}}},y:{grid:{display:false},ticks:{font:{size:11}}}}}});
+  if(chartEstados)chartEstados.destroy();
+  const alegLabels=Object.keys(alegCounts).sort();
+  chartEstados=new Chart(document.getElementById('chartEstados'),{type:'bar',data:{labels:alegLabels,datasets:[{data:alegLabels.map(a=>alegCounts[a]),backgroundColor:alegLabels.map(a=>{const st=ALEGS.find(s=>s.sigla===a);return st?UF_COLORS[st.uf]||'#22c55e':'#22c55e'}),borderRadius:4,barPercentage:0.7}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{font:{size:10}}},y:{grid:{color:chartGridColor},ticks:{font:{size:11}}}}}});
+  if(chartRelevancia)chartRelevancia.destroy();
+  chartRelevancia=new Chart(document.getElementById('chartRelevancia'),{type:'doughnut',data:{labels:Object.keys(relCounts),datasets:[{data:Object.values(relCounts),backgroundColor:isDark?['#ff4d6a','#ff8c42','#ffc542','#4ecdc4','#8b8fa8']:['#dc2626','#ea580c','#d97706','#0d9488','#6b7280'],borderColor:chartBorderColor,borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:10,padding:6,font:{size:10}}}}}});
+}
+
+function exportWhatsApp(){
+  if(!allPropositions.length){alert('Consulte os dados primeiro.');return;}
+  const ds=document.getElementById('dateInputInicio').value;const de=document.getElementById('dateInputFim').value;
+  const dObjS=new Date(ds+'T12:00:00');const dObjE=new Date(de+'T12:00:00');
+  const dStrS=dObjS.toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'});
+  const dStrE=dObjE.toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'});
+  const dateStr=ds===de?dStrS:`${dStrS} a ${dStrE}`;
+  const ufs=[...new Set(allPropositions.map(p=>p.uf))].sort();
+  const relevantes=allPropositions.filter(p=>p.score>0).length;
+  const p0=allPropositions.filter(p=>p.prioridade==='P0');const p1=allPropositions.filter(p=>p.prioridade==='P1');
+  const p0p1=[...p0,...p1];const p2=allPropositions.filter(p=>p.prioridade==='P2');
+  const p3p4=allPropositions.filter(p=>p.prioridade==='P3'||p.prioridade==='P4');
+  const eixos={};allPropositions.filter(p=>p.score>0).forEach(p=>{eixos[p.eixo]=(eixos[p.eixo]||0)+1});
+  const eixosOrdenados=Object.entries(eixos).sort((a,b)=>b[1]-a[1]);
+  let text=`*PIPPA — Plataforma de Inteligência em Políticas Públicas Aplicadas*\n`;
+  text+=`*Radar Legislativo Estadual (ALEGs)*\n`;
+  text+=`${dateStr}\n`;
+  text+=`${allPropositions.length} proposições analisadas em ${ufs.length} estados (${ufs.join(', ')}) · ${relevantes} relevantes para o Sebrae\n\n`;
+  text+=`*Painel Estratégico*\n\n`;
+  const grauAlto=allPropositions.filter(p=>p.grauSigaLei==='Muito alto'||p.grauSigaLei==='Alto').length;
+  text+=`• Estados: ${ufs.join(', ')}\n`;
+  text+=`• P0+P1: ${p0p1.length} · P2: ${p2.length} · P3/P4: ${p3p4.length}\n`;
+  text+=`• Impacto Alto+: ${grauAlto} proposições\n\n`;
+  text+=`*O que aconteceu no período?*\n\n`;
+  if(p0p1.length>0){
+    const partes=[];if(p0.length>0)partes.push(`${p0.length} crítica${p0.length!==1?'s':''} (P0)`);if(p1.length>0)partes.push(`${p1.length} de alta prioridade (P1)`);
+    text+=`Foram identificadas ${p0p1.length} proposições prioritárias: ${partes.join(' e ')}. `;
+    for(const p of p0p1.slice(0,3)){text+=`\n\n• *${p.sigla} ${p.numero}/${p.ano}* (${p.assembleia}/${p.uf})\n_Ementa:_ ${p.ementa.substring(0,180).trim()}${p.ementa.length>180?'...':''}\n_Prioridade:_ ${p.prioridade} | _Grau (Siga Lei):_ ${p.grauSigaLei}\n_Eixo:_ ${p.eixo} | _Impacto:_ ${p.impacto}\n_Posicionamento Sebrae:_ ${p.posicionamento}\n`}
+    if(p0p1.length>3)text+=`\nOutras ${p0p1.length-3} proposições prioritárias também foram registradas. `;
+    text+=`\n\n⚠️ _Proposições P0/P1 requerem validação humana antes de decisão institucional._\n\n`;
+  } else if(p2.length>0){text+=`Não foram identificadas proposições críticas (P0) ou de alta prioridade (P1). ${p2.length} proposição(ões) em monitoramento (P2).\n\n`;
+  } else {text+=`Sem movimentação legislativa relevante para a pauta Sebrae nas proposições consultadas.\n\n`;}
+  if(p2.length>0&&p0p1.length>0){text+=`Além das prioritárias, ${p2.length} proposições estão em monitoramento (P2), abrangendo temas como ${eixosOrdenados.slice(0,3).map(e=>e[0]).join(', ')}.\n\n`;}
+  text+=`O que significa para pequenos negócios?\n\n`;
+  if(p0p1.length>0){const eixosPrio=[...new Set(p0p1.map(p=>p.eixo))];const papeis=[...new Set(p0p1.map(p=>p.papel))].filter(p=>p&&p!=='Arquivar');text+=`As proposições prioritárias tratam de ${eixosPrio.join(', ')} — temas com impacto direto nos pequenos negócios. `;if(papeis.length>0)text+=`Papéis identificados para o Sebrae: ${papeis.join(', ')}. `;text+=`A tramitação dessas matérias merece acompanhamento próximo.\n\n`;}
+  else {text+=`Sem matérias de alto impacto identificadas. Os eixos mais ativos foram: ${eixosOrdenados.slice(0,3).map(e=>`${e[0]} (${e[1]})`).join(', ')||'nenhum'}.\n\n`;}
+  text+=`Pontos de atenção\n\n`;
+  const pontos=[];for(const p of p0.slice(0,2))pontos.push(`${p.sigla} ${p.numero}/${p.ano} (${p.uf}): ${p.impacto} — prioridade crítica (P0)`);
+  for(const p of p1.slice(0,3))pontos.push(`${p.sigla} ${p.numero}/${p.ano} (${p.uf}): ${p.impacto} — prioridade alta (P1)`);
+  if(p2.length>0)pontos.push(`${p2.length} proposições em monitoramento (P2) — acompanhar evolução`);
+  if(p3p4.length>0)pontos.push(`${p3p4.length} proposições de baixa prioridade (P3/P4) identificadas`);
+  const instit=allPropositions.filter(p=>p.institucional==='sim');
+  if(instit.length>0)pontos.push(`${instit.length} proposição(ões) com menção institucional direta ao Sebrae ou sistema S`);
+  if(pontos.length===0)pontos.push('Sem pontos críticos identificados');
+  for(const p of pontos)text+=`* ${p}\n`;text+=`\n`;
+  const el=document.getElementById('thermometer');const thermoText=el.textContent;let thermoEmoji='🟢';if(el.classList.contains('thermo-red'))thermoEmoji='🔴';else if(el.classList.contains('thermo-orange'))thermoEmoji='🟠';else if(el.classList.contains('thermo-yellow'))thermoEmoji='🟡';
+  text+=`Termômetro: ${thermoEmoji} ${thermoText}\n\n`;
+  text+=`Próximos desdobramentos: `;const desdobramentos=[];if(p0p1.length>0)desdobramentos.push(`Acompanhar tramitação de ${p0p1.length} matéria(s) prioritária(s)`);if(p2.length>5)desdobramentos.push(`Monitorar ${p2.length} proposições em pauta`);const eixosPrincipais=eixosOrdenados.slice(0,2).map(e=>e[0]);if(eixosPrincipais.length>0)desdobramentos.push(`Eixos em destaque: ${eixosPrincipais.join(', ')}`);if(desdobramentos.length===0)desdobramentos.push('Acompanhar pauta legislativa nos próximos dias');text+=desdobramentos.join(' · ')+'\n\n';
+  text+=`—\nFontes: APIs SAPL 3.x (AC, AL, AM, PB, PI, RO, RR, TO) · API Dados Abertos ALMG (MG)\n`;
+  if(p0p1.length>0){text+=`Links das proposições prioritárias: `;text+=p0p1.filter(p=>p.url).slice(0,5).map(p=>`${p.sigla} ${p.numero}/${p.ano} (${p.url})`).join(', ');text+=`\n`;}
+  text+=`\nConteúdo gerado por Inteligência Artificial (IA)`;
+  document.getElementById('exportContent').textContent=text;
+  document.getElementById('exportModal').classList.add('active');
+}
+function closeModal(){document.getElementById('exportModal').classList.remove('active');}
+function copyExport(){navigator.clipboard.writeText(document.getElementById('exportContent').textContent).then(()=>showToast('Copiado!'));}
+function sendWhatsApp(){const text=document.getElementById('exportContent').textContent;window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');}
+function downloadCSV(){
+  if(!filteredPropositions.length)return;
+  const h=['UF','Assembleia','Sigla','Numero','Ano','Data','Ementa','Prioridade','Relevancia','Eixo','Impacto','Papel','Score','URL'];
+  const rows=filteredPropositions.map(p=>[p.uf,p.assembleia,p.sigla,p.numero,p.ano,p.dataApresentacao,`"${(p.ementa||'').replace(/"/g,'""')}"`,p.prioridade,p.relevancia,p.eixo,p.impacto,p.papel,p.score,p.url]);
+  const csv=[h.join(';'),...rows.map(r=>r.join(';'))].join('\n');
+  const blob=new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8;'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`pippa-alegs-${document.getElementById('dateInputInicio').value}.csv`;a.click();
+}
+
+function showMethodology(){document.getElementById('methodologyModal').classList.add('active');}
+function closeMethodologyModal(){document.getElementById('methodologyModal').classList.remove('active');}
+function toggleTheme(){const h=document.documentElement;const n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('pippa-alegs-theme',n);if(allPropositions.length>0)updateCharts();}
+
+initStateSelector();
+</script>
+</body>
+</html>
