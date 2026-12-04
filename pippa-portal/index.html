@@ -343,7 +343,7 @@ body{font-family:var(--font-body);background:var(--bg-page);color:var(--text-pri
 <section class="grid-section">
   <div class="grid-header">
     <h2>Ferramentas Disponíveis</h2>
-    <div class="grid-count">Exibindo <span id="showCount">21</span> de 21</div>
+    <div class="grid-count">Exibindo <span id="showCount">22</span> de 22</div>
   </div>
   <div class="cards" id="cardsGrid"></div>
 </section>
@@ -599,6 +599,17 @@ const TOOLS = [
     descricao: "Dashboard de analise de impacto regulatorio da Instrucao Normativa do IBAMA que institui a lista de 52 especies silvestres nativas propostas para criacao e comercializacao como animais de estimacao. Universo economico de referencia: 182 mil estabelecimentos e 238 mil empregos formais (RAIS 2025) em 7 CNAEs — pet shops, veterinarias, criadores de estimacao, criadores de aves, fabricantes e atacadistas de racao — com mapa coropletico, classificacao por porte, nota metodologica e pontos de incidencia pro-MPE.",
     features: ["7 CNAEs — universo economico de referencia", "182.721 estabelecimentos mapeados", "238.287 empregos formais (RAIS 2025)", "Mapa coropletico com 9 filtros", "Classificacao por porte (96,5% MPE)", "52 especies propostas no Anexo I", "Nota metodologica (universo vs. impacto direto)", "Pontos de incidencia e posicionamento SEBRAE", "Exportar WhatsApp"],
     destaque: "Dimensione o universo economico impactado pela IN IBAMA sobre fauna silvestre. 182 mil estabelecimentos e 238 mil empregos em 7 segmentos — com nota metodologica distinguindo universo de referencia e impacto regulatorio direto, e pontos de incidencia para o SEBRAE na consulta publica (encerra 14/12/2026)."
+  },
+  {
+    id: "alegs",
+    nome: "PIPPA ALEGs",
+    subtitulo: "Radar Legislativo Estadual",
+    accent: "#61b466",
+    icon: "🏛️",
+    url: "../pippa-alegs/index.html",
+    descricao: "Radar legislativo estadual que consulta APIs das Assembleias Legislativas via SAPL 3.x e ALMG, filtra proposicoes relevantes ao SEBRAE e aplica a mesma classificacao automatica de prioridade (P0-P4) do nivel federal. Cobre 9 estados (AC, AL, AM, MG, PB, PI, RO, RR, TO) com filtro por assembleia, tema claro/escuro e exportacao WhatsApp narrativa.",
+    features: ["9 Assembleias Legislativas", "SAPL 3.x + ALMG API", "Classificacao P0-P4 automatica", "Filtro por assembleia", "Scoring SEBRAE", "Tema claro/escuro", "Exportar WhatsApp"],
+    destaque: "Monitore proposicoes nas Assembleias Legislativas estaduais com a mesma inteligencia do nivel federal — selecione o periodo, escolha as assembleias e consulte as APIs SAPL e ALMG para classificar projetos de lei por prioridade ao SEBRAE."
   }
 ];
 
@@ -638,7 +649,7 @@ const QUESTIONS = [
   { texto: "Quais audiencias publicas estao abertas esta semana?", ferramentas: ["consultas"], macro: "legislativo" },
   { texto: "Onde o SEBRAE pode incidir antes das normas sairem?", ferramentas: ["consultas", "regulatorio"], macro: "legislativo" },
   { texto: "Quais consultas publicas sao relevantes para MPEs?", ferramentas: ["consultas"], macro: "legislativo" },
-  { texto: "Preciso de um panorama completo de articulacao legislativa", ferramentas: ["stakeholders", "legislativo", "consultas", "regulatorio"], macro: "legislativo" },
+  { texto: "Preciso de um panorama completo de articulacao legislativa", ferramentas: ["stakeholders", "legislativo", "alegs", "consultas", "regulatorio"], macro: "legislativo" },
   { texto: "Como esta a Selic e o credito para PJ?", ferramentas: ["credito"], macro: "orcamento" },
   { texto: "Qual a taxa media de juros para pequenas empresas?", ferramentas: ["credito"], macro: "orcamento" },
   { texto: "Qual o cenario de inadimplencia e spread bancario?", ferramentas: ["credito"], macro: "orcamento" },
@@ -654,7 +665,10 @@ const QUESTIONS = [
   { texto: "Qual o impacto da IN IBAMA sobre o setor PET?", ferramentas: ["regulacaopet"], macro: "legislativo" },
   { texto: "Quantos estabelecimentos e empregos tem a cadeia PET?", ferramentas: ["regulacaopet"], macro: "territorial" },
   { texto: "Quais especies silvestres podem ser criadas como animais de estimacao?", ferramentas: ["regulacaopet"], macro: "legislativo" },
-  { texto: "Preciso de analise regulatoria completa para MPEs", ferramentas: ["regulacaopet", "regulatorio", "legislativo"], macro: "legislativo" }
+  { texto: "Preciso de analise regulatoria completa para MPEs", ferramentas: ["regulacaopet", "regulatorio", "legislativo"], macro: "legislativo" },
+  { texto: "Quais projetos de lei tramitam nas Assembleias Legislativas estaduais?", ferramentas: ["alegs"], macro: "legislativo" },
+  { texto: "Preciso monitorar proposicoes estaduais relevantes para MPEs", ferramentas: ["alegs"], macro: "legislativo" },
+  { texto: "Quero uma visao legislativa completa — federal e estadual", ferramentas: ["legislativo", "alegs"], macro: "legislativo" }
 ];
 
 const MACRO_TEMAS = [
