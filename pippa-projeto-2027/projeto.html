@@ -454,10 +454,11 @@
         .milestone-tag.teal { background: var(--teal-dim); color: var(--teal); }
 
         @media print {
-            @page { size: A4; margin: 16mm 18mm 20mm 18mm; }
-            body { background: #fff !important; color: #1a1a1a !important; font-size: 9pt !important; line-height: 1.55 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; max-width: 210mm; margin: 0 auto; }
+            @page { size: A4; margin: 0; }
+            body { background: #fff !important; color: #1a1a1a !important; font-size: 9pt !important; line-height: 1.55 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; max-width: 210mm; margin: 0 auto; padding: 0 !important; }
+            .print-content-wrap { padding: 16mm 18mm 20mm 18mm; }
             .top-nav, .glossary-fab, .modal-overlay, .theme-toggle, .hero-badge { display: none !important; }
-            .print-cover { display: block !important; page-break-after: always; margin: -16mm -18mm 0 -18mm !important; width: calc(100% + 36mm) !important; height: 297mm !important; }
+            .print-cover { display: block !important; page-break-after: always; width: 210mm !important; height: 297mm !important; padding: 0 !important; margin: 0 !important; overflow: hidden !important; }
             .print-glossary-annex { display: block !important; }
             .print-glossary-annex .glossary-section-title { font-size: 9pt !important; font-weight: 700 !important; text-transform: uppercase !important; letter-spacing: .5px !important; margin: 12px 0 6px !important; padding-bottom: 4px !important; border-bottom: 1px solid #e5e7eb !important; color: #0b2574 !important; column-span: all; }
             .print-glossary-annex .glossary-section-title:first-child { margin-top: 0 !important; }
@@ -527,7 +528,7 @@
 <body>
 
 <!-- PRINT COVER (visible only in PDF) -->
-<div class="print-cover" style="width:210mm;height:297mm;margin:-16mm -18mm 0 -18mm;padding:0;position:relative;overflow:hidden;background:linear-gradient(135deg,#0b2574 0%,#1a3a8f 30%,#2a4fda 60%,#1e5fc2 80%,#0b2574 100%);">
+<div class="print-cover" style="position:relative;overflow:hidden;background:linear-gradient(135deg,#0b2574 0%,#1a3a8f 30%,#2a4fda 60%,#1e5fc2 80%,#0b2574 100%);">
     <!-- Geometric shapes -->
     <div style="position:absolute;top:15%;right:5%;width:180px;height:12px;background:rgba(101,183,251,.35);transform:skewX(-25deg);border-radius:2px;"></div>
     <div style="position:absolute;top:18%;right:15%;width:120px;height:10px;background:rgba(42,79,218,.5);transform:skewX(-25deg);border-radius:2px;"></div>
@@ -551,6 +552,7 @@
     </div>
 </div>
 
+<div class="print-content-wrap">
 <!-- PRINT HEADER (visible only in PDF) -->
 <div class="print-doc-header">
     <div>
@@ -2894,5 +2896,6 @@ document.addEventListener('keydown', e => {
 })();
 </script>
 <script>function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('pippa-theme',n)}</script>
+</div><!-- /.print-content-wrap -->
 </body>
 </html>
