@@ -457,6 +457,7 @@
             @page { size: A4; margin: 16mm 18mm 20mm 18mm; }
             body { background: #fff !important; color: #1a1a1a !important; font-size: 9pt !important; line-height: 1.55 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; max-width: 210mm; margin: 0 auto; }
             .top-nav, .glossary-fab, .modal-overlay, .theme-toggle, .hero-badge { display: none !important; }
+            .print-cover { display: block !important; page-break-after: always; }
             .print-doc-header, .print-doc-footer { display: flex !important; }
             .hero { background: linear-gradient(45deg, #0b2574, #2a4fda) !important; border-radius: 8px; padding: 20px 24px !important; margin-bottom: 20px; color: #fff !important; }
             .hero h1 { font-size: 15pt !important; color: #fff !important; letter-spacing: -1px; }
@@ -495,7 +496,7 @@
             .footer { border-top: 2px solid #2a4fda !important; font-size: 7pt !important; color: #9ca3af !important; }
             .flow-box, .ceremony-card, .milestone { font-size: 8pt !important; }
         }
-        .print-doc-header, .print-doc-footer { display: none; }
+        .print-cover, .print-doc-header, .print-doc-footer { display: none; }
         .print-doc-header {
             align-items: flex-start; justify-content: space-between;
             border-bottom: 3px solid #2a4fda; padding-bottom: 12px; margin-bottom: 18px;
@@ -518,6 +519,31 @@
 </style>
 </head>
 <body>
+
+<!-- PRINT COVER (visible only in PDF) -->
+<div class="print-cover" style="width:210mm;height:297mm;margin:-16mm -18mm 0 -18mm;padding:0;position:relative;overflow:hidden;background:linear-gradient(135deg,#0b2574 0%,#1a3a8f 30%,#2a4fda 60%,#1e5fc2 80%,#0b2574 100%);">
+    <!-- Geometric shapes -->
+    <div style="position:absolute;top:15%;right:5%;width:180px;height:12px;background:rgba(101,183,251,.35);transform:skewX(-25deg);border-radius:2px;"></div>
+    <div style="position:absolute;top:18%;right:15%;width:120px;height:10px;background:rgba(42,79,218,.5);transform:skewX(-25deg);border-radius:2px;"></div>
+    <div style="position:absolute;top:35%;left:-2%;width:200px;height:14px;background:rgba(101,183,251,.2);transform:skewX(-25deg);border-radius:2px;"></div>
+    <div style="position:absolute;top:37%;left:8%;width:140px;height:10px;background:rgba(255,255,255,.08);transform:skewX(-25deg);border-radius:2px;"></div>
+    <div style="position:absolute;bottom:25%;right:0;width:280px;height:16px;background:rgba(42,79,218,.4);transform:skewX(-25deg);border-radius:2px;"></div>
+    <div style="position:absolute;bottom:22%;right:10%;width:200px;height:12px;background:rgba(101,183,251,.3);transform:skewX(-25deg);border-radius:2px;"></div>
+    <div style="position:absolute;bottom:20%;left:15%;width:160px;height:14px;background:rgba(255,255,255,.12);transform:skewX(-25deg);border-radius:2px;"></div>
+    <div style="position:absolute;bottom:17%;right:25%;width:100px;height:10px;background:rgba(255,255,255,.15);transform:skewX(-25deg);border-radius:2px;"></div>
+    <div style="position:absolute;bottom:14%;left:5%;width:120px;height:12px;background:rgba(42,79,218,.5);transform:skewX(-25deg);border-radius:2px;"></div>
+    <!-- SEBRAE logo -->
+    <div style="position:absolute;top:60px;left:60px;">
+        <svg viewBox="0 0 110 46" width="120" height="50"><g transform="translate(5,0) skewX(-10)"><rect x="38" y="2" width="28" height="3.5" rx="0.5" fill="#fff"/><rect x="38" y="8" width="28" height="3.5" rx="0.5" fill="#fff"/><text x="52" y="30" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif" font-weight="800" font-size="18" fill="#fff">SEBRAE</text><rect x="38" y="34" width="28" height="3.5" rx="0.5" fill="#fff"/><rect x="38" y="40" width="28" height="3.5" rx="0.5" fill="#fff"/></g></svg>
+    </div>
+    <!-- Title area -->
+    <div style="position:absolute;bottom:30%;left:60px;right:60px;">
+        <div style="font-family:'Figtree',sans-serif;font-size:22pt;color:rgba(255,255,255,.75);font-weight:300;line-height:1.3;margin-bottom:16px;">Serviço de Apoio às Micro e<br>Pequenas Empresas</div>
+        <div style="width:60px;height:3px;background:#65b7fb;border-radius:2px;margin-bottom:20px;"></div>
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:28pt;font-weight:800;color:#fff;letter-spacing:-1.5px;line-height:1.15;margin-bottom:8px;">Projeto de Implantação<br>Nacional PIPPA 2027</div>
+        <div style="font-family:'Figtree',sans-serif;font-size:11pt;color:rgba(255,255,255,.6);font-weight:400;margin-top:12px;">Unidade de Políticas Públicas · Dezembro 2026</div>
+    </div>
+</div>
 
 <!-- PRINT HEADER (visible only in PDF) -->
 <div class="print-doc-header">
@@ -563,16 +589,16 @@
     <div class="card" style="text-align:center;padding:1.25rem;border-top:3px solid var(--emerald);">
         <div style="font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--emerald);font-weight:700;margin-bottom:.75rem;">🔭 Plataforma</div>
         <div style="display:flex;justify-content:center;gap:1.5rem;">
-            <div class="stat-item"><div class="stat-value">20</div><div class="stat-label">Ferramentas</div></div>
-            <div class="stat-item"><div class="stat-value">34</div><div class="stat-label">Dashboards</div></div>
+            <div class="stat-item"><div class="stat-value">22</div><div class="stat-label">Ferramentas</div></div>
+            <div class="stat-item"><div class="stat-value">35</div><div class="stat-label">Dashboards</div></div>
         </div>
     </div>
     <div class="card" style="text-align:center;padding:1.25rem;border-top:3px solid var(--blue);">
         <div style="font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--blue);font-weight:700;margin-bottom:.75rem;">📊 Dados</div>
         <div style="display:flex;justify-content:center;gap:1.5rem;">
-            <div class="stat-item"><div class="stat-value">24</div><div class="stat-label">Fontes</div></div>
-            <div class="stat-item"><div class="stat-value">68</div><div class="stat-label">Cubos</div></div>
-            <div class="stat-item"><div class="stat-value">88</div><div class="stat-label">Indicadores</div></div>
+            <div class="stat-item"><div class="stat-value">25</div><div class="stat-label">Fontes</div></div>
+            <div class="stat-item"><div class="stat-value">70</div><div class="stat-label">Cubos</div></div>
+            <div class="stat-item"><div class="stat-value">98</div><div class="stat-label">Indicadores</div></div>
         </div>
     </div>
     <div class="card" style="text-align:center;padding:1.25rem;border-top:3px solid var(--purple);">
