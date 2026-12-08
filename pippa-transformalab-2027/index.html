@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TransformaLab — Plano Nacional de Implementação 2027</title>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script>(function(){var t=localStorage.getItem('pippa-theme');if(!t)t=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
+    <style>
+        :root {
+            --azul-sebrae:#2a4fda;--atlantico:#0b2574;--ceu:#65b7fb;--offwhite:#eff3ee;
+            --font-heading:'Plus Jakarta Sans',sans-serif;--font-body:'Figtree',sans-serif;
+            --bg-primary:#eff3ee;--bg-card:#ffffff;--bg-card-hover:#f5f7f4;--bg-surface:#e5eae4;
+            --text-primary:#1a1a1a;--text-secondary:#4a5568;--text-muted:#6b7280;
+            --emerald:#2a4fda;--emerald-dim:rgba(42,79,218,.08);--emerald-glow:rgba(42,79,218,.15);
+            --blue:#2563eb;--blue-dim:rgba(37,99,235,.08);
+            --purple:#7c3aed;--purple-dim:rgba(124,58,237,.08);
+            --amber:#d97706;--amber-dim:rgba(217,119,6,.08);
+            --pink:#db2777;--pink-dim:rgba(219,39,119,.08);
+            --cyan:#0891b2;--cyan-dim:rgba(8,145,178,.08);
+            --red:#dc2626;--red-dim:rgba(220,38,38,.08);
+            --teal:#059669;--teal-dim:rgba(5,150,105,.08);
+            --border:rgba(0,0,0,.1);--border-accent:rgba(42,79,218,.2);
+        }
+        [data-theme="dark"] {
+            --bg-primary:#080f1e;--bg-card:#0f1a2e;--bg-card-hover:#162038;--bg-surface:#0c1525;
+            --text-primary:#eff3ee;--text-secondary:#a8c4e0;--text-muted:#8b9dc3;
+            --emerald:#65b7fb;--emerald-dim:rgba(101,183,251,.12);--emerald-glow:rgba(101,183,251,.2);
+            --blue:#65b7fb;--blue-dim:rgba(101,183,251,.15);
+            --purple:#be64e3;--purple-dim:rgba(190,100,227,.15);
+            --amber:#f39d72;--amber-dim:rgba(243,157,114,.15);
+            --pink:#ff80c8;--pink-dim:rgba(255,128,200,.15);
+            --cyan:#65b7fb;--cyan-dim:rgba(101,183,251,.15);
+            --red:#e0565d;--red-dim:rgba(224,86,93,.15);
+            --teal:#90d275;--teal-dim:rgba(144,210,117,.15);
+            --border:rgba(255,255,255,.08);--border-accent:rgba(101,183,251,.25);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Figtree', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .top-nav {
+            position: sticky; top: 0; z-index: 100;
+            background: var(--bg-card); backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 1.5rem; height: 52px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .nav-brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; }
+        .nav-logo {
+            width: 32px; height: 32px; border-radius: 8px;
+            background: var(--emerald);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 14px; color: #fff;
+        }
+        .nav-title { font-weight: 700; font-size: 15px; color: var(--text-primary); }
+        .nav-subtitle { font-size: 11px; color: var(--text-muted); }
+        .nav-links { display: flex; gap: 1.5rem; }
+        .nav-links a {
+            color: var(--text-muted); text-decoration: none; font-size: 13px; font-weight: 500;
+            transition: color .2s;
+        }
+        .nav-links a:hover { color: var(--emerald); }
+        .nav-links a.active { color: var(--emerald); }
+
+        .hero {
+            text-align: center; padding: 4rem 2rem 3rem;
+            background: linear-gradient(180deg, rgba(42,79,218,0.06) 0%, transparent 100%);
+        }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: .5rem;
+            background: var(--emerald-dim); border: 1px solid var(--border-accent);
+            border-radius: 999px; padding: .35rem 1rem; font-size: 12px;
+            color: var(--emerald); font-weight: 600; margin-bottom: 1.5rem;
+        }
+        .hero h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: .5rem; letter-spacing: -1px; }
+        .hero h1 span { color: var(--emerald); }
+        .hero p { color: var(--text-secondary); font-size: 1rem; max-width: 700px; margin: 0 auto; }
+
+        .stats-row {
+            display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;
+            padding: 1.5rem 2rem; margin-bottom: 2rem;
+        }
+        .stat-item { text-align: center; }
+        .stat-value { font-size: 1.5rem; font-weight: 800; color: var(--emerald); }
+        .stat-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .5px; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem 4rem; }
+
+        .toc {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+            padding: 1.5rem 2rem; margin-bottom: 3rem;
+        }
+        .toc h3 { font-size: 14px; font-weight: 700; color: var(--emerald); margin-bottom: 1rem; text-transform: uppercase; letter-spacing: .5px; }
+        .toc a {
+            color: var(--text-secondary); text-decoration: none; font-size: 13px; padding: .35rem .5rem;
+            border-radius: 6px; transition: all .2s; display: flex; align-items: center; gap: .5rem;
+        }
+        .toc a:hover { background: var(--emerald-dim); color: var(--emerald); }
+        .toc-num { color: var(--text-muted); font-weight: 600; font-size: 11px; min-width: 24px; }
+
+        .section { margin-bottom: 3rem; }
+        .section-header {
+            display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;
+            padding-bottom: .75rem; border-bottom: 1px solid var(--border);
+        }
+        .section-num {
+            width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center;
+            justify-content: center; font-weight: 800; font-size: 14px; color: #fff; flex-shrink: 0;
+        }
+        .section-title { font-size: 1.25rem; font-weight: 700; }
+        .section-subtitle { font-size: 13px; color: var(--text-muted); }
+
+        .card {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+            padding: 1.5rem; margin-bottom: 1rem; transition: border-color .2s;
+        }
+        .card:hover { border-color: var(--border-accent); }
+        .card-title { font-size: 15px; font-weight: 700; margin-bottom: .5rem; }
+        .card-text { font-size: 13px; color: var(--text-secondary); line-height: 1.7; }
+
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1rem; }
+        .card-grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+        .card-grid-4 { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
+
+        .accent-card {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+            padding: 1.5rem; border-left: 3px solid var(--emerald);
+        }
+        .accent-card.blue { border-left-color: var(--blue); }
+        .accent-card.purple { border-left-color: var(--purple); }
+        .accent-card.amber { border-left-color: var(--amber); }
+        .accent-card.pink { border-left-color: var(--pink); }
+        .accent-card.cyan { border-left-color: var(--cyan); }
+        .accent-card.red { border-left-color: var(--red); }
+        .accent-card.teal { border-left-color: var(--teal); }
+
+        .highlight-box {
+            background: var(--emerald-dim); border: 1px solid var(--border-accent);
+            border-radius: 12px; padding: 1.5rem; margin: 1rem 0;
+        }
+        .highlight-box p { color: var(--text-primary); font-size: 14px; }
+        .highlight-box strong { color: var(--emerald); }
+
+        .table-wrap {
+            overflow-x: auto; border-radius: 12px; border: 1px solid var(--border);
+            margin: 1rem 0;
+        }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        thead { background: var(--bg-surface); }
+        th {
+            padding: .75rem 1rem; text-align: left; font-weight: 600; font-size: 11px;
+            text-transform: uppercase; letter-spacing: .5px; color: var(--text-muted);
+            border-bottom: 1px solid var(--border);
+        }
+        td {
+            padding: .65rem 1rem; border-bottom: 1px solid var(--border);
+            color: var(--text-secondary); vertical-align: top;
+        }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: rgba(42, 79, 218, 0.03); }
+        td strong { color: var(--text-primary); }
+        td.num { text-align: right; font-variant-numeric: tabular-nums; }
+        .total-row td { font-weight: 700; color: var(--emerald); background: var(--emerald-dim); }
+
+        .tag {
+            display: inline-flex; align-items: center; padding: .2rem .6rem;
+            border-radius: 6px; font-size: 11px; font-weight: 600; gap: .3rem;
+        }
+        .tag.emerald { background: var(--emerald-dim); color: var(--emerald); }
+        .tag.blue { background: var(--blue-dim); color: var(--blue); }
+        .tag.purple { background: var(--purple-dim); color: var(--purple); }
+        .tag.amber { background: var(--amber-dim); color: var(--amber); }
+        .tag.pink { background: var(--pink-dim); color: var(--pink); }
+        .tag.cyan { background: var(--cyan-dim); color: var(--cyan); }
+        .tag.red { background: var(--red-dim); color: var(--red); }
+        .tag.teal { background: var(--teal-dim); color: var(--teal); }
+
+        .timeline { position: relative; padding-left: 2rem; }
+        .timeline::before {
+            content: ''; position: absolute; left: 7px; top: 0; bottom: 0;
+            width: 2px; background: var(--border);
+        }
+        .timeline-item { position: relative; margin-bottom: 2rem; }
+        .timeline-dot {
+            position: absolute; left: -2rem; top: 4px; width: 16px; height: 16px;
+            border-radius: 50%; border: 3px solid var(--emerald); background: var(--bg-primary);
+        }
+        .timeline-dot.blue { border-color: var(--blue); }
+        .timeline-dot.purple { border-color: var(--purple); }
+        .timeline-dot.amber { border-color: var(--amber); }
+
+        .flow { display: flex; align-items: center; justify-content: center; gap: .5rem; flex-wrap: wrap; margin: 1.5rem 0; }
+        .flow-box {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+            padding: .75rem 1.25rem; text-align: center; min-width: 120px;
+        }
+        .flow-box.active { border-color: var(--emerald); background: var(--emerald-dim); }
+        .flow-box-title { font-size: 12px; font-weight: 700; color: var(--text-primary); }
+        .flow-box-sub { font-size: 10px; color: var(--text-muted); }
+        .flow-arrow { color: var(--text-muted); font-size: 18px; }
+
+        .ceremony-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .75rem; }
+        .ceremony-card {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+            padding: 1rem; text-align: center;
+        }
+        .ceremony-icon { font-size: 1.5rem; margin-bottom: .5rem; }
+        .ceremony-name { font-size: 13px; font-weight: 700; margin-bottom: .25rem; }
+        .ceremony-detail { font-size: 11px; color: var(--text-muted); }
+
+        details { margin-bottom: .5rem; }
+        summary {
+            cursor: pointer; padding: .75rem 1rem; background: var(--bg-card);
+            border: 1px solid var(--border); border-radius: 8px; font-size: 13px;
+            font-weight: 600; color: var(--text-primary); list-style: none;
+            display: flex; align-items: center; gap: .75rem; transition: all .2s;
+        }
+        summary:hover { border-color: var(--border-accent); }
+        summary::before { content: '\25B8'; color: var(--emerald); transition: transform .2s; }
+        details[open] summary::before { transform: rotate(90deg); }
+        details[open] summary { border-radius: 8px 8px 0 0; border-bottom: none; }
+        .details-content {
+            padding: 1rem 1.25rem; background: var(--bg-card);
+            border: 1px solid var(--border); border-top: none; border-radius: 0 0 8px 8px;
+            font-size: 13px; color: var(--text-secondary); line-height: 1.8;
+        }
+
+        .okr-block { margin-bottom: 1.5rem; }
+        .okr-objective {
+            font-size: 14px; font-weight: 700; color: var(--text-primary);
+            padding: .75rem 1rem; background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 10px 10px 0 0; border-bottom: none;
+        }
+        .okr-kr {
+            padding: .5rem 1rem .5rem 2rem; background: var(--bg-card);
+            border: 1px solid var(--border); border-top: none; font-size: 13px;
+            color: var(--text-secondary); display: flex; align-items: center; gap: .75rem;
+        }
+        .okr-kr:last-child { border-radius: 0 0 10px 10px; }
+        .okr-kr-tag { font-size: 10px; font-weight: 700; color: var(--emerald); min-width: 28px; }
+
+        .milestones {
+            display: flex; align-items: flex-start; gap: 0; margin: 1.5rem 0 3rem;
+            overflow-x: auto; padding-bottom: .5rem; position: relative;
+        }
+        .milestone {
+            flex: 1; min-width: 140px; text-align: center; position: relative; padding-top: 2rem;
+        }
+        .milestone::before {
+            content: ''; position: absolute; top: 11px; left: 0; right: 0;
+            height: 2px; background: var(--border);
+        }
+        .milestone:first-child::before { left: 50%; }
+        .milestone:last-child::before { right: 50%; }
+        .milestone-dot {
+            width: 22px; height: 22px; border-radius: 50%;
+            border: 3px solid var(--emerald); background: var(--bg-primary);
+            position: absolute; top: 1px; left: 50%; transform: translateX(-50%); z-index: 2;
+        }
+        .milestone-dot.blue { border-color: var(--blue); }
+        .milestone-dot.purple { border-color: var(--purple); }
+        .milestone-dot.amber { border-color: var(--amber); }
+        .milestone-dot.red { border-color: var(--red); }
+        .milestone-dot.teal { border-color: var(--teal); }
+        .milestone-dot.big {
+            width: 28px; height: 28px; top: -2px;
+            background: var(--emerald); border-color: var(--emerald);
+        }
+        .milestone-dot.big.amber { background: var(--amber); border-color: var(--amber); }
+        .milestone-date {
+            font-size: 10px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: .5px; color: var(--text-muted); margin-bottom: .25rem;
+        }
+        .milestone-label {
+            font-size: 11px; font-weight: 600; color: var(--text-primary);
+            line-height: 1.4; padding: 0 .25rem;
+        }
+        .milestone-tag {
+            display: inline-block; margin-top: .35rem; padding: .15rem .5rem;
+            border-radius: 4px; font-size: 9px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: .5px;
+        }
+        .milestone-tag.emerald { background: var(--emerald-dim); color: var(--emerald); }
+        .milestone-tag.blue { background: var(--blue-dim); color: var(--blue); }
+        .milestone-tag.purple { background: var(--purple-dim); color: var(--purple); }
+        .milestone-tag.amber { background: var(--amber-dim); color: var(--amber); }
+        .milestone-tag.red { background: var(--red-dim); color: var(--red); }
+        .milestone-tag.teal { background: var(--teal-dim); color: var(--teal); }
+
+        .risk-grid {
+            display: grid; grid-template-columns: auto repeat(3, 1fr); gap: 2px;
+            font-size: 12px; margin: 1rem 0;
+        }
+        .risk-cell { padding: .75rem; text-align: center; border-radius: 4px; font-weight: 500; }
+        .risk-header { background: var(--bg-surface); color: var(--text-muted); font-weight: 700; font-size: 11px; text-transform: uppercase; }
+        .risk-label { background: var(--bg-surface); color: var(--text-secondary); font-weight: 600; text-align: right; padding-right: 1rem; }
+        .risk-low { background: rgba(42, 79, 218, 0.1); color: var(--emerald); }
+        .risk-med { background: rgba(243, 157, 114, 0.1); color: var(--amber); }
+        .risk-high { background: rgba(224, 86, 93, 0.1); color: var(--red); }
+
+        ul, ol { padding-left: 1.5rem; }
+        li { margin-bottom: .35rem; font-size: 13px; color: var(--text-secondary); }
+        li strong { color: var(--text-primary); }
+
+        .text-emerald { color: var(--emerald); }
+        .text-blue { color: var(--blue); }
+        .text-purple { color: var(--purple); }
+        .text-amber { color: var(--amber); }
+        .text-muted { color: var(--text-muted); }
+        .text-sm { font-size: 13px; }
+        .text-xs { font-size: 11px; }
+        .fw-700 { font-weight: 700; }
+        .mb-1 { margin-bottom: 1rem; }
+        .mb-2 { margin-bottom: 2rem; }
+        .mt-1 { margin-top: 1rem; }
+        .mt-2 { margin-top: 2rem; }
+
+        .divider { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+
+        .footer {
+            text-align: center; padding: 2rem; border-top: 1px solid var(--border);
+            color: var(--text-muted); font-size: 12px;
+        }
+        .footer strong { color: var(--emerald); }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.75rem; }
+            .card-grid, .card-grid-3, .card-grid-4 { grid-template-columns: 1fr; }
+            .stats-row { gap: 1rem; }
+            .container { padding: 0 1rem 4rem; }
+        }
+
+        .glossary-fab {
+            position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
+            width: 48px; height: 48px; border-radius: 50%;
+            background: linear-gradient(45deg, var(--emerald), #2345c0);
+            border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 20px rgba(42, 79, 218, 0.4);
+            transition: transform .2s, box-shadow .2s;
+            font-family: 'Figtree', serif; font-size: 20px; font-weight: 800; color: #fff; font-style: italic;
+        }
+        .glossary-fab:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(42, 79, 218, 0.5); }
+
+        .modal-overlay {
+            display: none; position: fixed; inset: 0; z-index: 300;
+            background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(6px);
+            align-items: center; justify-content: center; padding: 2rem;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+            width: 100%; max-width: 860px; max-height: 85vh; display: flex; flex-direction: column;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+        }
+        .modal-header {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border); flex-shrink: 0;
+        }
+        .modal-title { font-size: 16px; font-weight: 700; }
+        .modal-close {
+            width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border);
+            background: transparent; color: var(--text-secondary); cursor: pointer;
+            font-size: 18px; display: flex; align-items: center; justify-content: center; transition: all .2s;
+        }
+        .modal-close:hover { background: var(--red-dim); color: var(--red); border-color: var(--red); }
+        .modal-body { padding: 1.5rem; overflow-y: auto; flex: 1; }
+        .glossary-section-title {
+            font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px;
+            margin: 1.5rem 0 .75rem; padding-bottom: .5rem; border-bottom: 1px solid var(--border);
+        }
+        .glossary-section-title:first-child { margin-top: 0; }
+        .glossary-item { margin-bottom: .75rem; }
+        .glossary-term { font-size: 13px; font-weight: 700; color: var(--text-primary); display: inline; }
+        .glossary-def { font-size: 13px; color: var(--text-secondary); display: inline; }
+        .modal-search {
+            width: 100%; padding: .6rem 1rem; border-radius: 8px;
+            border: 1px solid var(--border); background: var(--bg-surface);
+            color: var(--text-primary); font-size: 13px; font-family: 'Figtree', sans-serif;
+            margin-bottom: 1rem; outline: none; transition: border-color .2s;
+        }
+        .modal-search:focus { border-color: var(--emerald); }
+        .modal-search::placeholder { color: var(--text-muted); }
+
+        @media print {
+            @page { size: A4; margin: 0; }
+            body { background: #fff !important; color: #1a1a1a !important; font-size: 9pt !important; line-height: 1.55 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; max-width: 210mm; margin: 0 auto; padding: 0 !important; }
+            .print-content-wrap { padding: 16mm 18mm 20mm 18mm; }
+            .top-nav, .glossary-fab, .modal-overlay, .theme-toggle, .hero-badge { display: none !important; }
+            .print-cover { display: block !important; page-break-after: always; width: 210mm !important; height: 297mm !important; padding: 0 !important; margin: 0 !important; overflow: hidden !important; }
+            .print-glossary-annex { display: block !important; }
+            .print-glossary-annex .glossary-section-title { font-size: 9pt !important; font-weight: 700 !important; text-transform: uppercase !important; letter-spacing: .5px !important; margin: 12px 0 6px !important; padding-bottom: 4px !important; border-bottom: 1px solid #e5e7eb !important; color: #0b2574 !important; column-span: all; }
+            .print-glossary-annex .glossary-section-title:first-child { margin-top: 0 !important; }
+            .print-glossary-annex .glossary-item { margin-bottom: 4px !important; break-inside: avoid; }
+            .print-glossary-annex .glossary-term { font-size: 8.5pt !important; font-weight: 700 !important; color: #1a1a1a !important; }
+            .print-glossary-annex .glossary-def { font-size: 8pt !important; color: #4b5563 !important; }
+            .print-doc-header, .print-doc-footer { display: flex !important; }
+            .hero { background: linear-gradient(45deg, #0b2574, #2a4fda) !important; border-radius: 8px; padding: 20px 24px !important; margin-bottom: 20px; color: #fff !important; }
+            .hero h1 { font-size: 15pt !important; color: #fff !important; letter-spacing: -1px; }
+            .hero h1 span { color: #65b7fb !important; }
+            .hero p { color: rgba(255,255,255,.8) !important; font-size: 9.5pt !important; }
+            .container { max-width: 100% !important; padding: 0 !important; }
+            .card, .accent-card, .toc, .ceremony-card, details, summary {
+                background: #fff !important; border-color: #e5e7eb !important; color: #1a1a1a !important;
+                break-inside: avoid; page-break-inside: avoid;
+            }
+            .section { margin-bottom: 18px !important; }
+            .section-header { border-bottom-color: #2a4fda !important; }
+            .section-title { font-size: 12pt !important; color: #0b2574 !important; }
+            .section-subtitle { font-size: 8pt !important; }
+            .table-wrap { break-inside: avoid; page-break-inside: avoid; }
+            table { font-size: 8.5pt !important; }
+            th { background: #2a4fda !important; color: #fff !important; font-size: 8pt !important; padding: 6px 8px !important; }
+            td { padding: 6px 8px !important; border-bottom-color: #e5e7eb !important; color: #4b5563 !important; }
+            td strong { color: #1a1a1a !important; }
+            tr:nth-child(even) td { background: #f9fafb !important; }
+            .total-row td { background: rgba(42,79,218,.08) !important; color: #2a4fda !important; }
+            li { font-size: 8.5pt !important; color: #4b5563 !important; }
+            li strong { color: #1a1a1a !important; }
+            .card-text { font-size: 8.5pt !important; color: #4b5563 !important; }
+            .card-title { font-size: 9.5pt !important; }
+            .okr-kr { font-size: 8.5pt !important; }
+            .details-content { font-size: 8.5pt !important; color: #4b5563 !important; }
+            .tag { border: 1px solid #ccc; font-size: 7pt !important; }
+            details[open] summary { border-bottom: 1px solid #e5e7eb !important; }
+            .highlight-box { background: rgba(42,79,218,.05) !important; border-left: 4px solid #2a4fda !important; border-color: rgba(42,79,218,.15) !important; border-radius: 0 6px 6px 0 !important; }
+            .highlight-box p { font-size: 8.5pt !important; }
+            .stat-value { color: #2a4fda !important; font-size: 14pt !important; }
+            .stat-label { font-size: 7pt !important; }
+            a { text-decoration: none !important; color: inherit !important; }
+            .toc { page-break-after: always; }
+            .footer { border-top: 2px solid #2a4fda !important; font-size: 7pt !important; color: #9ca3af !important; }
+            .flow-box, .ceremony-card, .milestone { font-size: 8pt !important; }
+        }
+        .print-cover, .print-doc-header, .print-doc-footer, .print-glossary-annex { display: none; }
+        .print-doc-header {
+            align-items: flex-start; justify-content: space-between;
+            border-bottom: 3px solid #2a4fda; padding-bottom: 12px; margin-bottom: 18px;
+            font-family: var(--font-body);
+        }
+        .print-doc-header .brand-org { font-family: var(--font-heading); font-size: 9.5pt; font-weight: 700; color: #2a4fda; letter-spacing: -.4px; }
+        .print-doc-header .brand-unit { font-size: 7.5pt; color: #6b7280; font-weight: 500; }
+        .print-doc-header .doc-type { font-family: var(--font-heading); font-size: 7.5pt; font-weight: 700; color: #fff; background: #2a4fda; padding: 3px 10px; border-radius: 4px; display: inline-block; letter-spacing: .5px; }
+        .print-doc-header .doc-date { font-size: 7pt; color: #6b7280; margin-top: 3px; text-align: right; }
+        .print-doc-footer {
+            margin-top: 24px; padding-top: 10px; border-top: 2px solid #2a4fda;
+            justify-content: space-between; font-size: 7pt; color: #9ca3af;
+        }
+        .print-doc-footer .classification { font-family: var(--font-heading); font-weight: 700; color: #2a4fda; font-size: 7pt; }
+        .theme-toggle{background:transparent;border:1px solid var(--border);color:var(--text-muted);width:34px;height:34px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0}
+        .theme-toggle:hover{border-color:var(--emerald);color:var(--emerald);background:var(--bg-surface)}
+        .icon-sun{display:none}
+        [data-theme="dark"] .icon-sun{display:block}
+        [data-theme="dark"] .icon-moon{display:none}
+    </style>
+</head>
+<body>
+
+<!-- PRINT COVER -->
+<div class="print-cover" style="position:relative;overflow:hidden;background:linear-gradient(135deg,#0b2574 0%,#1a3a8f 30%,#2a4fda 60%,#1e5fc2 80%,#0b2574 100%);">
+    <div style="position:absolute;top:15%;right:5%;width:180px;height:12px;background:rgba(101,183,251,.35);transform:skewX(-25deg);border-radius:2px;"></div>
+    <div style="position:absolute;top:18%;right:15%;width:120px;height:10px;background:rgba(42,79,218,.5);transform:skewX(-25deg);border-radius:2px;"></div>
+    <div style="position:absolute;top:35%;left:-2%;width:200px;height:14px;background:rgba(101,183,251,.2);transform:skewX(-25deg);border-radius:2px;"></div>
+    <div style="position:absolute;top:37%;left:8%;width:140px;height:10px;background:rgba(255,255,255,.08);transform:skewX(-25deg);border-radius:2px;"></div>
+    <div style="position:absolute;bottom:25%;right:0;width:280px;height:16px;background:rgba(42,79,218,.4);transform:skewX(-25deg);border-radius:2px;"></div>
+    <div style="position:absolute;bottom:22%;right:10%;width:200px;height:12px;background:rgba(101,183,251,.3);transform:skewX(-25deg);border-radius:2px;"></div>
+    <div style="position:absolute;bottom:20%;left:15%;width:160px;height:14px;background:rgba(255,255,255,.12);transform:skewX(-25deg);border-radius:2px;"></div>
+    <div style="position:absolute;bottom:17%;right:25%;width:100px;height:10px;background:rgba(255,255,255,.15);transform:skewX(-25deg);border-radius:2px;"></div>
+    <div style="position:absolute;bottom:14%;left:5%;width:120px;height:12px;background:rgba(42,79,218,.5);transform:skewX(-25deg);border-radius:2px;"></div>
+    <div style="position:absolute;top:60px;left:60px;">
+        <svg viewBox="0 0 110 46" width="120" height="50"><g transform="translate(5,0) skewX(-10)"><rect x="38" y="2" width="28" height="3.5" rx="0.5" fill="#fff"/><rect x="38" y="8" width="28" height="3.5" rx="0.5" fill="#fff"/><text x="52" y="30" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif" font-weight="800" font-size="18" fill="#fff">SEBRAE</text><rect x="38" y="34" width="28" height="3.5" rx="0.5" fill="#fff"/><rect x="38" y="40" width="28" height="3.5" rx="0.5" fill="#fff"/></g></svg>
+    </div>
+    <div style="position:absolute;bottom:30%;left:60px;right:60px;">
+        <div style="font-family:'Figtree',sans-serif;font-size:22pt;color:rgba(255,255,255,.75);font-weight:300;line-height:1.3;margin-bottom:16px;">Serviço de Apoio às Micro e<br>Pequenas Empresas</div>
+        <div style="width:60px;height:3px;background:#65b7fb;border-radius:2px;margin-bottom:20px;"></div>
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:28pt;font-weight:800;color:#fff;letter-spacing:-1.5px;line-height:1.15;margin-bottom:8px;">Plano Nacional de<br>Implementação<br>TransformaLab 2027</div>
+        <div style="font-family:'Figtree',sans-serif;font-size:11pt;color:rgba(255,255,255,.6);font-weight:400;margin-top:12px;">Unidade de Políticas Públicas · Dezembro 2026</div>
+    </div>
+</div>
+
+<div class="print-content-wrap">
+<div class="print-doc-header">
+    <div>
+        <div class="brand-org">TransformaLab — Laboratórios de Políticas Públicas Sebrae</div>
+        <div class="brand-unit">Unidade de Políticas Públicas · Sebrae Nacional</div>
+    </div>
+    <div style="text-align:right;">
+        <span class="doc-type">PLANO DE IMPLEMENTAÇÃO</span>
+        <div class="doc-date">Dezembro de 2026</div>
+    </div>
+</div>
+
+<!-- NAV -->
+<nav class="top-nav">
+    <a class="nav-brand" href="../pippa-portal/index.html">
+        <div class="nav-logo">T</div>
+        <div>
+            <div class="nav-title">TransformaLab</div>
+            <div class="nav-subtitle">Plano Nacional de Implementação 2027</div>
+        </div>
+    </a>
+    <div class="nav-links">
+        <a href="../pippa-portal/index.html">Portal PIPPA</a>
+        <a href="../pippa-transformalab/index.html">TransformaLab</a>
+        <a href="#" class="active">Plano 2027</a>
+        <button class="theme-toggle" onclick="toggleTheme()" title="Alternar tema">
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-badge">PLANO NACIONAL DE IMPLEMENTAÇÃO 2027</div>
+    <h1>Plano Nacional <span>TransformaLab</span></h1>
+    <p>Transição do TransformaLab Maranhense para uma operação nacional sustentável — Laboratórios de Políticas Públicas do Sebrae para transformação do ambiente de negócios</p>
+</section>
+
+<!-- STATS -->
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;padding:1.5rem 2rem;max-width:1200px;margin:0 auto;">
+    <div class="card" style="text-align:center;padding:1.25rem;border-top:3px solid var(--emerald);">
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--emerald);font-weight:700;margin-bottom:.75rem;">Modelos de Laboratório</div>
+        <div style="display:flex;justify-content:center;gap:1.5rem;">
+            <div class="stat-item"><div class="stat-value">3</div><div class="stat-label">Tipologias</div></div>
+            <div class="stat-item"><div class="stat-value">6</div><div class="stat-label">Etapas Framework</div></div>
+        </div>
+    </div>
+    <div class="card" style="text-align:center;padding:1.25rem;border-top:3px solid var(--blue);">
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--blue);font-weight:700;margin-bottom:.75rem;">Capacitação</div>
+        <div style="display:flex;justify-content:center;gap:1.5rem;">
+            <div class="stat-item"><div class="stat-value">4</div><div class="stat-label">Trilhas</div></div>
+            <div class="stat-item"><div class="stat-value">348h</div><div class="stat-label">Carga Horária</div></div>
+        </div>
+    </div>
+    <div class="card" style="text-align:center;padding:1.25rem;border-top:3px solid var(--purple);">
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--purple);font-weight:700;margin-bottom:.75rem;">Rede Nacional</div>
+        <div style="display:flex;justify-content:center;gap:1.5rem;">
+            <div class="stat-item"><div class="stat-value">27</div><div class="stat-label">UFs Elegíveis</div></div>
+            <div class="stat-item"><div class="stat-value">1</div><div class="stat-label">Piloto Validado</div></div>
+        </div>
+    </div>
+    <div class="card" style="text-align:center;padding:1.25rem;border-top:3px solid var(--amber);">
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--amber);font-weight:700;margin-bottom:.75rem;">Hub TransformaLab</div>
+        <div style="display:flex;justify-content:center;gap:1.5rem;">
+            <div class="stat-item"><div class="stat-value">4</div><div class="stat-label">Funções</div></div>
+            <div class="stat-item"><div class="stat-value">24</div><div class="stat-label">Módulos</div></div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+
+<!-- TOC -->
+<div class="toc">
+    <h3>Sumário do Plano — 5 Partes</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem;">
+        <div>
+            <div style="font-size:12px;font-weight:700;color:var(--emerald);margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.5px;">Parte 1 — O que é o TransformaLab</div>
+            <a href="#visao"><span class="toc-num">01</span> Visão e Propósito</a>
+            <a href="#modelos"><span class="toc-num">02</span> Modelos de Laboratório</a>
+            <a href="#framework"><span class="toc-num">03</span> Framework de Implantação</a>
+        </div>
+        <div>
+            <div style="font-size:12px;font-weight:700;color:var(--blue);margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.5px;">Parte 2 — O que queremos</div>
+            <a href="#okrs"><span class="toc-num">04</span> Objetivos Estratégicos (OKRs)</a>
+            <a href="#sucesso"><span class="toc-num">11</span> Critérios de Sucesso</a>
+            <a href="#maturidade"><span class="toc-num">12</span> Radar de Maturidade</a>
+        </div>
+        <div>
+            <div style="font-size:12px;font-weight:700;color:var(--purple);margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.5px;">Parte 3 — Como vamos fazer</div>
+            <a href="#hub"><span class="toc-num">05</span> Hub TransformaLab</a>
+            <a href="#capacitacao"><span class="toc-num">06</span> Programa de Capacitação</a>
+            <a href="#dados"><span class="toc-num">07</span> Arquitetura de Dados</a>
+        </div>
+        <div>
+            <div style="font-size:12px;font-weight:700;color:var(--amber);margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.5px;">Parte 4 — Governança e Recursos</div>
+            <a href="#governanca"><span class="toc-num">08</span> Governança da Rede</a>
+            <a href="#roadmap"><span class="toc-num">09</span> Roadmap de Implementação</a>
+            <a href="#riscos"><span class="toc-num">10</span> Gestão de Riscos</a>
+        </div>
+        <div>
+            <div style="font-size:12px;font-weight:700;color:var(--cyan);margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.5px;">Parte 5 — Referências</div>
+            <a href="#case-ma"><span class="toc-num">13</span> Case Maranhão</a>
+            <a href="#referencias"><span class="toc-num">14</span> Referências Internacionais</a>
+        </div>
+    </div>
+</div>
+
+<!-- 4 PERGUNTAS FUNDACIONAIS -->
+<div class="card" style="margin-bottom: 2rem;">
+    <div class="card-title">4 Perguntas Fundacionais</div>
+    <div class="card-text">Toda construção dentro dos TransformaLabs — laboratório, piloto, experimento ou instrumento de incidência — parte destas quatro perguntas:</div>
+    <div class="card-grid-4 mt-1">
+        <div class="accent-card">
+            <div class="card-title text-emerald" style="font-size: 13px;">Para quê?</div>
+            <div class="card-text">Transformar o ambiente de negócios brasileiro por meio da experimentação, inovação e incidência em políticas e serviços públicos</div>
+        </div>
+        <div class="accent-card blue">
+            <div class="card-title text-blue" style="font-size: 13px;">Para quem?</div>
+            <div class="card-text">Gestores públicos, cidadãos, empreendedores e micro e pequenas empresas que interagem com serviços públicos e enfrentam barreiras regulatórias</div>
+        </div>
+        <div class="accent-card purple">
+            <div class="card-title text-purple" style="font-size: 13px;">Por quem?</div>
+            <div class="card-text">Hub TransformaLab Nacional + equipes UPP dos Sebrae-UF, em articulação com academia, sociedade civil e poder público local</div>
+        </div>
+        <div class="accent-card amber">
+            <div class="card-title text-amber" style="font-size: 13px;">Como?</div>
+            <div class="card-text">Ciclo integrado de Experimentação, Sistematização e Incidência — gerando evidências que informam políticas públicas baseadas em dados</div>
+        </div>
+    </div>
+</div>
+
+<!-- MARCOS CRÍTICOS -->
+<section class="section" id="marcos" style="margin-bottom: 2rem;">
+    <div class="section-header">
+        <div class="section-num" style="background: linear-gradient(45deg, var(--cyan), #0891b2);">&#9201;</div>
+        <div>
+            <div class="section-title">Marcos Críticos — 2027</div>
+            <div class="section-subtitle">Linha do tempo com entregas-chave para a nacionalização do TransformaLab</div>
+        </div>
+    </div>
+    <div class="milestones">
+        <div class="milestone">
+            <div class="milestone-dot big"></div>
+            <div class="milestone-date">Jan 2027</div>
+            <div class="milestone-label">Kick-off Nacional e Publicação da Cartilha LPP</div>
+            <span class="milestone-tag emerald">Gate 0</span>
+        </div>
+        <div class="milestone">
+            <div class="milestone-dot blue"></div>
+            <div class="milestone-date">Mar 2027</div>
+            <div class="milestone-label">Seleção das UFs Piloto (Onda 1)</div>
+            <span class="milestone-tag blue">Seleção</span>
+        </div>
+        <div class="milestone">
+            <div class="milestone-dot purple"></div>
+            <div class="milestone-date">Mai 2027</div>
+            <div class="milestone-label">Início das Trilhas de Capacitação</div>
+            <span class="milestone-tag purple">Capacitação</span>
+        </div>
+        <div class="milestone">
+            <div class="milestone-dot"></div>
+            <div class="milestone-date">Jul 2027</div>
+            <div class="milestone-label">Primeiros Labs Implantados (Etapa 0-1)</div>
+            <span class="milestone-tag emerald">Implantação</span>
+        </div>
+        <div class="milestone">
+            <div class="milestone-dot amber"></div>
+            <div class="milestone-date">Set 2027</div>
+            <div class="milestone-label">Pilotos Controlados em Território</div>
+            <span class="milestone-tag amber">Pilotos</span>
+        </div>
+        <div class="milestone">
+            <div class="milestone-dot teal"></div>
+            <div class="milestone-date">Nov 2027</div>
+            <div class="milestone-label">Sistematização de Evidências e Incidência</div>
+            <span class="milestone-tag teal">Evidências</span>
+        </div>
+        <div class="milestone">
+            <div class="milestone-dot big amber"></div>
+            <div class="milestone-date">Dez 2027</div>
+            <div class="milestone-label">Avaliação Nacional e Planejamento Onda 2</div>
+            <span class="milestone-tag amber">Gate Final</span>
+        </div>
+    </div>
+</section>
+
+<!-- 01 VISÃO E PROPÓSITO -->
+<section class="section" id="visao">
+    <div class="section-header">
+        <div class="section-num" style="background: linear-gradient(45deg, var(--emerald), #1e3faa);">01</div>
+        <div>
+            <div class="section-title">Visão e Propósito</div>
+            <div class="section-subtitle">Conceito, alinhamento estratégico e ciclo de transformação</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">O que são os Laboratórios de Políticas Públicas (LPPs)</div>
+        <div class="card-text">
+            <p>Os LPPs são espaços de inovação que permitem ao Sebrae experimentar, testar e validar soluções para problemas públicos complexos antes de implementá-las em larga escala. Funcionam como ambientes seguros para experimentação controlada, onde é permitido falhar rapidamente, aprender com evidências e ajustar soluções.</p>
+            <p class="mt-1">A atuação do Sebrae em políticas públicas se organiza em três frentes integradas:</p>
+        </div>
+        <div class="card-grid-3 mt-1">
+            <div class="accent-card">
+                <div class="card-title text-emerald" style="font-size:13px;">Advocacy (Defesa de Causas)</div>
+                <div class="card-text">Articulação político-institucional para influenciar a agenda legislativa e regulatória em favor dos pequenos negócios</div>
+            </div>
+            <div class="accent-card blue">
+                <div class="card-title text-blue" style="font-size:13px;">TransformaLab</div>
+                <div class="card-text">Laboratórios de experimentação que testam soluções inovadoras em território real, gerando evidências para escala</div>
+            </div>
+            <div class="accent-card purple">
+                <div class="card-title text-purple" style="font-size:13px;">Observatório (OPP)</div>
+                <div class="card-text">Monitoramento, análise e avaliação de políticas públicas com dados e indicadores que alimentam as demais frentes</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="highlight-box">
+        <p><strong>Alinhamento Estratégico:</strong> Os TransformaLabs estão alinhados ao Planejamento Estratégico Sebrae 2035 e à Missão B — "Desburocratizar e melhorar o ambiente de negócios para as MPEs". A abordagem de inovação orientada por missões (Mazzucato) fundamenta a lógica de intervenção, posicionando o Sebrae não apenas como corretor de falhas de mercado, mas como agente que molda mercados e orienta transformações estruturais.</p>
+    </div>
+
+    <div class="card mt-1">
+        <div class="card-title">Ciclo Integrado de Transformação</div>
+        <div class="card-text mb-1">O TransformaLab opera em um ciclo contínuo de três fases que se retroalimentam:</div>
+        <div class="flow">
+            <div class="flow-box active">
+                <div class="flow-box-title">Experimentação</div>
+                <div class="flow-box-sub">Design Sprint, Prototipagem, Piloto Controlado</div>
+            </div>
+            <span class="flow-arrow">&rarr;</span>
+            <div class="flow-box">
+                <div class="flow-box-title">Sistematização</div>
+                <div class="flow-box-sub">Evidências, Métricas, Relatórios</div>
+            </div>
+            <span class="flow-arrow">&rarr;</span>
+            <div class="flow-box">
+                <div class="flow-box-title">Incidência</div>
+                <div class="flow-box-sub">Policy Briefs, Minutas, Recomendações</div>
+            </div>
+            <span class="flow-arrow">&rarr;</span>
+            <div class="flow-box" style="border-style: dashed;">
+                <div class="flow-box-title">Novo Ciclo</div>
+                <div class="flow-box-sub">Retroalimentação via OPP</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 02 MODELOS DE LABORATÓRIO -->
+<section class="section" id="modelos">
+    <div class="section-header">
+        <div class="section-num" style="background: linear-gradient(45deg, var(--blue), #1d4ed8);">02</div>
+        <div>
+            <div class="section-title">Modelos de Laboratório</div>
+            <div class="section-subtitle">Três tipologias complementares para diferentes contextos territoriais</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title text-emerald">A. Lab Design e Experimentação</div>
+        <div class="card-text">
+            <p><strong>Foco:</strong> Experimentação controlada, descoberta e redesenho de processos, serviços e jornadas com foco na experiência do usuário e na geração de evidências para tomada de decisão.</p>
+            <p class="mt-1"><strong>Público-alvo:</strong> Gestores públicos, cidadãos e empreendedores que interagem com serviços públicos e necessitam de soluções centradas em suas necessidades reais.</p>
+        </div>
+        <div class="card-grid mt-1">
+            <div class="accent-card">
+                <div class="card-title" style="font-size:13px;">Metodologias</div>
+                <div class="card-text">
+                    <ul>
+                        <li>Design Thinking e Design de Serviços</li>
+                        <li>Prototipagem rápida e teste em ambiente controlado</li>
+                        <li>Imersões profundas com usuários reais</li>
+                        <li>Cocriação com stakeholders múltiplos</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="accent-card blue">
+                <div class="card-title" style="font-size:13px;">Resultados Esperados</div>
+                <div class="card-text">
+                    <ul>
+                        <li>Redução de tempo/custo/etapas para acesso a serviços públicos</li>
+                        <li>Aumento de satisfação do usuário e taxa de conclusão de processos</li>
+                        <li>Geração de evidências mensuráveis sobre eficácia de intervenções</li>
+                        <li>Artefatos reutilizáveis por outros territórios</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title text-blue">B. Lab Pró-Negócios</div>
+        <div class="card-text">
+            <p><strong>Foco:</strong> Desburocratização, simplificação regulatória e experimentação de novos arranjos institucionais que melhorem o ambiente de negócios para empreendedores.</p>
+            <p class="mt-1"><strong>Público-alvo:</strong> Micro e pequenos empreendedores, startups e empresas que enfrentam barreiras regulatórias, burocráticas ou de acesso a oportunidades públicas.</p>
+        </div>
+        <div class="card-grid mt-1">
+            <div class="accent-card">
+                <div class="card-title" style="font-size:13px;">Metodologias</div>
+                <div class="card-text">
+                    <ul>
+                        <li>Sandbox regulatório com licença para experimentar</li>
+                        <li>Análise de Impacto Regulatório (RIA)</li>
+                        <li>Inovação aberta e chamadas públicas</li>
+                        <li>Propostas normativas baseadas em evidências</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="accent-card blue">
+                <div class="card-title" style="font-size:13px;">Resultados Esperados</div>
+                <div class="card-text">
+                    <ul>
+                        <li>Redução de tempo e custo para abertura e formalização de negócios</li>
+                        <li>Barreiras regulatórias identificadas, testadas e simplificadas</li>
+                        <li>Empresas beneficiadas por sandboxes que evoluem para operação regular</li>
+                        <li>Recomendações regulatórias baseadas em evidências</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title text-purple">C. Insight Lab</div>
+        <div class="card-text">
+            <p><strong>Foco:</strong> Análise comportamental, ciência de dados e experimentação de intervenções baseadas em evidências para otimizar políticas públicas e programas de fomento.</p>
+            <p class="mt-1"><strong>Público-alvo:</strong> Gestores públicos, formuladores de políticas e equipes de programas que buscam aumentar a efetividade de suas ações através de insights comportamentais e dados.</p>
+        </div>
+        <div class="card-grid mt-1">
+            <div class="accent-card">
+                <div class="card-title" style="font-size:13px;">Metodologias</div>
+                <div class="card-text">
+                    <ul>
+                        <li>Ciência comportamental (Kahneman, Thaler)</li>
+                        <li>Testes A/B e experimentos controlados</li>
+                        <li>Análise de dados e avaliação de impacto</li>
+                        <li>Nudges e intervenções comportamentais</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="accent-card purple">
+                <div class="card-title" style="font-size:13px;">Resultados Esperados</div>
+                <div class="card-text">
+                    <ul>
+                        <li>Aumento de taxa de adesão e conclusão em programas otimizados</li>
+                        <li>Redução de custos via intervenções comportamentais de baixo custo</li>
+                        <li>Políticas formuladas/ajustadas com base em evidências produzidas</li>
+                        <li>Tempo reduzido de decisão por diagnósticos rápidos e análises preditivas</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="highlight-box">
+        <p><strong>Arquitetura Integrada:</strong> Na prática, organizações maduras frequentemente combinam elementos dos três modelos em diferentes estágios do ciclo de política pública: gerar inteligência com Insight Lab, experimentar soluções com Lab Design, e viabilizar implementação através de Lab Pró-Negócios. Essa arquitetura integrada preserva agilidade territorial enquanto cria rotas claras de institucionalização.</p>
+    </div>
+
+    <!-- Tabela de Critérios de Seleção -->
+    <div class="table-wrap mt-1">
+        <table>
+            <thead>
+                <tr>
+                    <th>Critério</th>
+                    <th>Lab Design e Experimentação</th>
+                    <th>Lab Pró-Negócios</th>
+                    <th>Insight Lab</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Natureza do problema</strong></td>
+                    <td>Experiência do usuário, processos mal desenhados, falta de evidências práticas</td>
+                    <td>Barreiras regulatórias/burocráticas, necessidade de simplificação normativa</td>
+                    <td>Otimizar políticas existentes, melhorar adesão, decisões data-driven</td>
+                </tr>
+                <tr>
+                    <td><strong>Capacidade requerida</strong></td>
+                    <td>Design thinking, pesquisa com usuários, prototipagem</td>
+                    <td>Análise jurídica, regulatória e sandbox</td>
+                    <td>Ciência de dados, economia comportamental, avaliação de impacto</td>
+                </tr>
+                <tr>
+                    <td><strong>Risco metodológico</strong></td>
+                    <td>Baixo — ciclos rápidos de teste e ajuste</td>
+                    <td>Moderado — depende de regulador e contexto jurídico</td>
+                    <td>Alto — requer rigor metodológico e analítico</td>
+                </tr>
+                <tr>
+                    <td><strong>Rota de escala</strong></td>
+                    <td>Redesenho de serviços e jornadas</td>
+                    <td>Mudanças regulatórias e simplificação de processos</td>
+                    <td>Políticas baseadas em evidências comportamentais</td>
+                </tr>
+                <tr>
+                    <td><strong>Exemplo de aplicação</strong></td>
+                    <td>Ambulante Daqui (TransformaLab MA)</td>
+                    <td>Sandbox regulatório para MEIs (B-Ready)</td>
+                    <td>Nudges para adesão ao MEI (testes A/B)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- 03 FRAMEWORK DE IMPLANTAÇÃO -->
+<section class="section" id="framework">
+    <div class="section-header">
+        <div class="section-num" style="background: linear-gradient(45deg, var(--purple), #6d28d9);">03</div>
+        <div>
+            <div class="section-title">Framework de Implantação</div>
+            <div class="section-subtitle">Seis etapas com gates de decisão para implantar um TransformaLab em qualquer UF</div>
+        </div>
+    </div>
+
+    <div class="flow">
+        <div class="flow-box active">
+            <div class="flow-box-title">Etapa 0</div>
+            <div class="flow-box-sub">Elegibilidade e Seleção</div>
+        </div>
+        <span class="flow-arrow">&rarr;</span>
+        <div class="flow-box">
+            <div class="flow-box-title">Etapa 1</div>
+            <div class="flow-box-sub">Descoberta</div>
+        </div>
+        <span class="flow-arrow">&rarr;</span>
+        <div class="flow-box">
+            <div class="flow-box-title">Etapa 2</div>
+            <div class="flow-box-sub">Prototipagem</div>
+        </div>
+        <span class="flow-arrow">&rarr;</span>
+        <div class="flow-box">
+            <div class="flow-box-title">Etapa 3</div>
+            <div class="flow-box-sub">Piloto Controlado</div>
+        </div>
+        <span class="flow-arrow">&rarr;</span>
+        <div class="flow-box">
+            <div class="flow-box-title">Etapa 4</div>
+            <div class="flow-box-sub">Recomendação e Escala</div>
+        </div>
+        <span class="flow-arrow">&rarr;</span>
+        <div class="flow-box">
+            <div class="flow-box-title">Etapa 5</div>
+            <div class="flow-box-sub">Institucionalização</div>
+        </div>
+    </div>
+
+    <details>
+        <summary>Etapa 0 — Elegibilidade e Seleção do Modelo</summary>
+        <div class="details-content">
+            <p><strong>Objetivo:</strong> Avaliar a natureza do problema, contexto institucional, disponibilidade de dados, riscos regulatórios e urgência/tempo para selecionar o modelo de laboratório mais adequado.</p>
+            <p class="mt-1"><strong>Gate de decisão:</strong> A escolha do modelo depende dos objetivos estratégicos da unidade federativa, das capacidades existentes, das parcerias disponíveis e do contexto institucional de atuação.</p>
+            <p class="mt-1"><strong>Entregáveis:</strong> Diagnóstico territorial, mapeamento de stakeholders, definição do modelo (A, B ou C), plano de trabalho preliminar.</p>
+        </div>
+    </details>
+    <details>
+        <summary>Etapa 1 — Descoberta</summary>
+        <div class="details-content">
+            <p><strong>Objetivo:</strong> Imersão territorial, entrevistas com stakeholders, análise de processos e dados, definição de hipóteses e métricas de sucesso.</p>
+            <p class="mt-1"><strong>Atividades-chave:</strong> Pesquisa qualitativa com usuários, escuta territorial, mapeamento de dores e oportunidades, análise de dados disponíveis, definição de baseline de indicadores.</p>
+            <p class="mt-1"><strong>Entregáveis:</strong> Relatório de imersão, mapa de stakeholders, hipóteses testáveis, métricas de referência (baseline).</p>
+        </div>
+    </details>
+    <details>
+        <summary>Etapa 2 — Prototipagem</summary>
+        <div class="details-content">
+            <p><strong>Objetivo:</strong> Design e testes rápidos de baixa/média fidelidade com avaliação de viabilidade e riscos.</p>
+            <p class="mt-1"><strong>Atividades-chave:</strong> Design Sprint com atores do território, cocriação de soluções, construção de protótipos testáveis, validação com usuários reais.</p>
+            <p class="mt-1"><strong>Entregáveis:</strong> Protótipo funcional, relatório de viabilidade, plano de piloto, critérios de sucesso definidos.</p>
+        </div>
+    </details>
+    <details>
+        <summary>Etapa 3 — Piloto Controlado</summary>
+        <div class="details-content">
+            <p><strong>Objetivo:</strong> Execução com população/escopo limitados, monitoramento em tempo real, ajustes iterativos.</p>
+            <p class="mt-1"><strong>Atividades-chave:</strong> Implementação do piloto em território definido, coleta de dados durante o piloto (formulários, observação, entrevistas), análise de resultados e documentação de aprendizados.</p>
+            <p class="mt-1"><strong>Entregáveis:</strong> Dados do piloto, relatório de resultados, ajustes documentados, decisão go/no-go para escala.</p>
+        </div>
+    </details>
+    <details>
+        <summary>Etapa 4 — Recomendação e Escala</summary>
+        <div class="details-content">
+            <p><strong>Objetivo:</strong> Desenho da rota de escala, minuta normativa/operacional, plano de financiamento, acordo de governança.</p>
+            <p class="mt-1"><strong>Decisões possíveis:</strong> (1) Escalar a intervenção, (2) Adaptar e testar novamente, (3) Pivotar para outra solução, (4) Encerrar com documentação, (5) Transferir para outro ator.</p>
+            <p class="mt-1"><strong>Entregáveis:</strong> Policy brief, minuta normativa, plano de implementação, recomendações baseadas em evidências.</p>
+        </div>
+    </details>
+    <details>
+        <summary>Etapa 5 — Institucionalização e Disseminação</summary>
+        <div class="details-content">
+            <p><strong>Objetivo:</strong> Incorporação a normas, fluxos e contratações; publicação de ativos no repositório; capacitação; comunicação de evidências; avaliação pós-implementação.</p>
+            <p class="mt-1"><strong>Atividades-chave:</strong> Integração a programas existentes (Cidade Empreendedora, etc.), publicação de guias e templates, capacitação de multiplicadores, avaliação de impacto final.</p>
+            <p class="mt-1"><strong>Entregáveis:</strong> Ativos publicados no repositório nacional, equipes capacitadas, relatório de impacto, modelo documentado para replicação.</p>
+        </div>
+    </details>
+
+    <div class="highlight-box mt-1">
+        <p><strong>Governança dual:</strong> A implementação combina <strong>liderança territorial</strong> (execução e articulação local pelo Sebrae-UF) com o <strong>Hub TransformaLab</strong> (padrões, capacitação, repositório e curadoria metodológica pelo Sebrae Nacional). Os indicadores operam em 3 camadas: resultados finalísticos (impacto público), resultados estratégicos (capacidades institucionais) e aprendizagem (evidências e ativos reutilizáveis).</p>
+    </div>
+</section>
+
+<!-- 04 OKRs -->
+<section class="section" id="okrs">
+    <div class="section-header">
+        <div class="section-num" style="background: linear-gradient(45deg, var(--teal), #047857);">04</div>
+        <div>
+            <div class="section-title">Objetivos Estratégicos (OKRs)</div>
+            <div class="section-subtitle">Alinhados ao Planejamento Estratégico Sebrae 2035, Missão B</div>
+        </div>
+    </div>
+
+    <div class="okr-block">
+        <div class="okr-objective">O1 — Estabelecer a rede nacional de TransformaLabs como infraestrutura de inovação em políticas públicas</div>
+        <div class="okr-kr"><span class="okr-kr-tag">KR1</span> Implantar TransformaLabs em pelo menos 5 UFs na primeira onda (2027)</div>
+        <div class="okr-kr"><span class="okr-kr-tag">KR2</span> Capacitar no mínimo 50 profissionais (Sebrae + parceiros) nas 4 trilhas de formação</div>
+        <div class="okr-kr"><span class="okr-kr-tag">KR3</span> Publicar a Cartilha LPP e repositório de ativos metodológicos acessível a todas as UFs</div>
+    </div>
+
+    <div class="okr-block">
+        <div class="okr-objective">O2 — Gerar evidências que transformem o ambiente de negócios para MPEs</div>
+        <div class="okr-kr"><span class="okr-kr-tag">KR1</span> Conduzir pelo menos 5 pilotos controlados com métricas de impacto documentadas</div>
+        <div class="okr-kr"><span class="okr-kr-tag">KR2</span> Produzir no mínimo 3 policy briefs ou minutas normativas baseadas em evidências dos labs</div>
+        <div class="okr-kr"><span class="okr-kr-tag">KR3</span> Reduzir em pelo menos 20% algum indicador de barreira regulatória em território-piloto</div>
+    </div>
+
+    <div class="okr-block">
+        <div class="okr-objective">O3 — Integrar TransformaLabs ao ecossistema PIPPA de inteligência em políticas públicas</div>
+        <div class="okr-kr"><span class="okr-kr-tag">KR1</span> Integrar dados dos pilotos ao Observatório de Políticas Públicas (dashboard PIPPA)</div>
+        <div class="okr-kr"><span class="okr-kr-tag">KR2</span> Estabelecer ciclo de retroalimentação OPP &rarr; TransformaLab &rarr; Advocacy em 3+ UFs</div>
+        <div class="okr-kr"><span class="okr-kr-tag">KR3</span> Disponibilizar indicadores de monitoramento dos labs nos dashboards PIPPA</div>
+    </div>
+
+    <div class="okr-block">
+        <div class="okr-objective">O4 — Desenvolver capacidades dinâmicas de inovação pública no Sistema Sebrae</div>
+        <div class="okr-kr"><span class="okr-kr-tag">KR1</span> Formar multiplicadores em cada UF participante (mínimo 2 por UF)</div>
+        <div class="okr-kr"><span class="okr-kr-tag">KR2</span> Realizar pelo menos 12 sessões da Comunidade de Aprendizagem TransformaLab</div>
+        <div class="okr-kr"><span class="okr-kr-tag">KR3</span> Documentar e publicar no repositório todos os ativos gerados (templates, guias, cases)</div>
+    </div>
+</section>
+
+<!-- 05 HUB TRANSFORMALAB -->
+<section class="section" id="hub">
+    <div class="section-header">
+        <div class="section-num" style="background: linear-gradient(45deg, var(--amber), #b45309);">05</div>
+        <div>
+            <div class="section-title">Hub TransformaLab</div>
+            <div class="section-subtitle">Estrutura nacional de coordenação, capacitação e curadoria metodológica</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">Funções do Hub Nacional</div>
+        <div class="card-text mb-1">O Hub TransformaLab opera como instância nacional de articulação, garantindo padrões de qualidade, compartilhamento de aprendizados e suporte metodológico às UFs.</div>
+        <div class="card-grid-4">
+            <div class="ceremony-card">
+                <div class="ceremony-icon">&#127919;</div>
+                <div class="ceremony-name">Liderança</div>
+                <div class="ceremony-detail">Direcionamento estratégico, alinhamento com PE 2035 e articulação com a agenda nacional de PP</div>
+            </div>
+            <div class="ceremony-card">
+                <div class="ceremony-icon">&#128279;</div>
+                <div class="ceremony-name">Gestão da Rede</div>
+                <div class="ceremony-detail">Coordenação das UFs, monitoramento de resultados, gestão do repositório nacional de ativos</div>
+            </div>
+            <div class="ceremony-card">
+                <div class="ceremony-icon">&#128218;</div>
+                <div class="ceremony-name">Expertise em PP</div>
+                <div class="ceremony-detail">Curadoria metodológica, capacitação, suporte técnico e conexão com referências nacionais e internacionais</div>
+            </div>
+            <div class="ceremony-card">
+                <div class="ceremony-icon">&#128202;</div>
+                <div class="ceremony-name">Ciência de Dados</div>
+                <div class="ceremony-detail">Arquitetura de dados, integração com Observatórios existentes, indicadores e dashboards de monitoramento</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mt-1">
+        <div class="card-title">Integração com Programas Existentes</div>
+        <div class="card-text">Os TransformaLabs devem operar integrados a programas já existentes do Sebrae, evitando a criação de estruturas paralelas ou desconectadas da gestão pública. O modelo de governança colaborativa do piloto MA demonstrou a viabilidade de integrar o lab à agenda do Cidade Empreendedora.</div>
+        <div class="card-grid-3 mt-1">
+            <div class="accent-card teal">
+                <div class="card-title" style="font-size:13px;">Cidade Empreendedora</div>
+                <div class="card-text">Principal veículo de integração territorial — o lab opera dentro do contrato existente, conferindo legitimidade e previsibilidade de recursos</div>
+            </div>
+            <div class="accent-card cyan">
+                <div class="card-title" style="font-size:13px;">PIPPA / OPP</div>
+                <div class="card-text">Os Observatórios alimentam o lab com dados e indicadores; o lab retroalimenta o OPP com evidências inéditas dos pilotos</div>
+            </div>
+            <div class="accent-card amber">
+                <div class="card-title" style="font-size:13px;">Advocacy / Defesa de Causas</div>
+                <div class="card-text">As evidências dos pilotos subsidiam a articulação política e a produção de minutas normativas para incidência</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 06 PROGRAMA DE CAPACITAÇÃO -->
+<section class="section" id="capacitacao">
+    <div class="section-header">
+        <div class="section-num" style="background: linear-gradient(45deg, var(--cyan), #0e7490);">06</div>
+        <div>
+            <div class="section-title">Programa de Capacitação</div>
+            <div class="section-subtitle">4 trilhas especializadas + 1 integradora — 348h de carga horária total</div>
+        </div>
+    </div>
+
+    <div class="card mb-1">
+        <div class="card-title">Público e Perfis de Formação</div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Perfil</th>
+                        <th>Trilha Recomendada</th>
+                        <th>Carga</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Analistas e coordenadores do Sebrae-UF</strong> designados para operar o laboratório</td>
+                        <td>Trilha completa (3 especializações + integradora)</td>
+                        <td class="num">348h</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Gerentes estaduais de PP</strong> que coordenam o LPP</td>
+                        <td>Trilha integradora + 1 especialização à escolha</td>
+                        <td class="num">168h</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Servidores públicos municipais/estaduais</strong> que serão contrapartes nos experimentos</td>
+                        <td>1 especialização à escolha</td>
+                        <td class="num">96h</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Acadêmicos, sociedade civil, setor privado</strong></td>
+                        <td>Módulos selecionados conforme papel no ecossistema</td>
+                        <td class="num">Variável</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">Trilha 1 — Lab Design e Experimentação <span class="tag emerald">96h</span></div>
+        <div class="card-text mb-1">Formar profissionais capazes de aplicar design centrado no usuário, prototipagem rápida e experimentação controlada para redesenhar serviços públicos e jornadas do empreendedor.</div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>Fase</th><th>Módulo</th><th>Carga</th><th>Formato</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td rowspan="2"><strong>Para a Prática</strong></td><td>1.1 Fundamentos de Design Thinking para PP</td><td class="num">16h</td><td>Oficina presencial (2 dias)</td></tr>
+                    <tr><td>1.2 Pesquisa com Usuários e Etnografia Aplicada</td><td class="num">16h</td><td>Oficina prática (2 dias)</td></tr>
+                    <tr><td rowspan="2"><strong>Na Prática</strong></td><td>1.3 Prototipagem Rápida de Serviços Públicos</td><td class="num">24h</td><td>Projeto (4 sem, 6h/sem)</td></tr>
+                    <tr><td>1.4 Piloto Controlado: Testando em Ambiente Real</td><td class="num">24h</td><td>Campo (8 sem, 3h/sem)</td></tr>
+                    <tr><td rowspan="2"><strong>Sobre a Prática</strong></td><td>1.5 Sistematização e Comunicação de Evidências</td><td class="num">8h</td><td>Oficina de reflexão (1 dia)</td></tr>
+                    <tr><td>1.6 Mentoria Estruturada e Portfólio Profissional</td><td class="num">8h</td><td>Mentoria individual (4x2h)</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">Trilha 2 — Lab Pró-Negócios <span class="tag blue">96h</span></div>
+        <div class="card-text mb-1">Formar profissionais capazes de diagnosticar barreiras regulatórias, operar sandboxes e construir propostas normativas baseadas em evidências para simplificação do ambiente de negócios.</div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>Fase</th><th>Módulo</th><th>Carga</th><th>Formato</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td rowspan="2"><strong>Para a Prática</strong></td><td>2.1 Ambiente Regulatório e Simplificação para MPEs</td><td class="num">16h</td><td>Oficina presencial (2 dias)</td></tr>
+                    <tr><td>2.2 Inovação Aberta e Hackathons para PP</td><td class="num">16h</td><td>Oficina prática (2 dias)</td></tr>
+                    <tr><td rowspan="2"><strong>Na Prática</strong></td><td>2.3 Laboratório de Propostas Normativas</td><td class="num">24h</td><td>Projeto (4 sem, 6h/sem)</td></tr>
+                    <tr><td>2.4 Operação de Sandbox e Gestão de Inovação Aberta</td><td class="num">24h</td><td>Campo (8 sem, 3h/sem)</td></tr>
+                    <tr><td rowspan="2"><strong>Sobre a Prática</strong></td><td>2.5 Análise de Impacto Regulatório e Sistematização</td><td class="num">8h</td><td>Oficina de reflexão (1 dia)</td></tr>
+                    <tr><td>2.6 Mentoria Estruturada e Portfólio Profissional</td><td class="num">8h</td><td>Mentoria individual (4x2h)</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">Trilha 3 — Insight Lab <span class="tag purple">96h</span></div>
+        <div class="card-text mb-1">Formar profissionais capazes de aplicar ciência comportamental, análise de dados, nudges e avaliação de impacto para otimizar políticas públicas e programas do Sebrae.</div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>Fase</th><th>Módulo</th><th>Carga</th><th>Formato</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td rowspan="2"><strong>Para a Prática</strong></td><td>3.1 Ciência Comportamental Aplicada a PP</td><td class="num">16h</td><td>Oficina presencial (2 dias)</td></tr>
+                    <tr><td>3.2 Análise de Dados e Avaliação de Impacto</td><td class="num">16h</td><td>Oficina prática com computador</td></tr>
+                    <tr><td rowspan="2"><strong>Na Prática</strong></td><td>3.3 Laboratório de Nudges: Do Diagnóstico ao Teste A/B</td><td class="num">24h</td><td>Projeto (4 sem, 6h/sem)</td></tr>
+                    <tr><td>3.4 Avaliação de Impacto de Experimentos do LPP</td><td class="num">24h</td><td>Campo (8 sem, 3h/sem)</td></tr>
+                    <tr><td rowspan="2"><strong>Sobre a Prática</strong></td><td>3.5 Meta-análise e Construção de Repositórios de Evidências</td><td class="num">8h</td><td>Oficina de reflexão (1 dia)</td></tr>
+                    <tr><td>3.6 Mentoria Estruturada e Portfólio Profissional</td><td class="num">8h</td><td>Mentoria individual (4x2h)</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">Trilha 4 — Integradora (Gestão e Liderança de LPPs) <span class="tag amber">60h</span></div>
+        <div class="card-text mb-1">Capacitar gestores e coordenadores para liderar TransformaLabs com visão sistêmica, governança colaborativa e conexão com redes de inovação pública.</div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>Módulo</th><th>Conteúdo Principal</th><th>Carga</th><th>Formato</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>4.1 Fundamentos de LPPs e Inovação Pública</strong></td><td>Inovação orientada por missões (Mazzucato), tipologias de LPPs, modelo triangular TransformaLab, teoria da mudança</td><td class="num">8h</td><td>Presencial (1 dia)</td></tr>
+                    <tr><td><strong>4.2 Governança Colaborativa e Engajamento de Stakeholders</strong></td><td>Arranjos institucionais, mediação de conflitos, construção de legitimidade</td><td class="num">8h</td><td>Presencial (1 dia)</td></tr>
+                    <tr><td><strong>4.3 Gestão de Projetos de Experimentação</strong></td><td>Planejamento ágil, gestão de riscos, orçamento e prestação de contas</td><td class="num">8h</td><td>EAD + projeto</td></tr>
+                    <tr><td><strong>4.4 Comunidade de Aprendizagem TransformaLab</strong></td><td>Sessões temáticas com especialistas, apresentação de cases, peer-coaching</td><td class="num">24h</td><td>Mensal (2h x 12 meses)</td></tr>
+                    <tr><td><strong>4.5 Imersão em Referências</strong></td><td>Visita técnica a labs de referência, estudo de caso aprofundado</td><td class="num">12h</td><td>Visita técnica (2 dias)</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- 07 ARQUITETURA DE DADOS -->
+<section class="section" id="dados">
+    <div class="section-header">
+        <div class="section-num" style="background: linear-gradient(45deg, var(--pink), #be185d);">07</div>
+        <div>
+            <div class="section-title">Arquitetura Mínima de Dados</div>
+            <div class="section-subtitle">Integração com Observatórios existentes e geração de evidências</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">Bases de Dados Integradas</div>
+        <div class="card-text mb-1">A arquitetura não pressupõe sistemas complexos, mas sim a articulação estratégica de bases já existentes, combinadas à geração de dados oriundos da experimentação. O LPP atua como orquestrador e usuário estratégico.</div>
+        <div class="card-grid-3">
+            <div class="accent-card">
+                <div class="card-title" style="font-size:13px;">Observatório Setorial Territorial</div>
+                <div class="card-text">Dados econômicos, sociais e demográficos dos territórios de atuação — base para diagnósticos e seleção de problemas</div>
+            </div>
+            <div class="accent-card blue">
+                <div class="card-title" style="font-size:13px;">DATA MPE Sebrae</div>
+                <div class="card-text">Indicadores de desempenho das micro e pequenas empresas — baseline para medir impacto das intervenções</div>
+            </div>
+            <div class="accent-card purple">
+                <div class="card-title" style="font-size:13px;">Dados dos Pilotos</div>
+                <div class="card-text">Evidências geradas pela experimentação — retroalimentam o Observatório, qualificando análises e recomendações</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mt-1">
+        <div class="card-title">Indicadores-Chave de Monitoramento</div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>Indicador</th><th>Fonte</th><th>Periodicidade</th><th>Relevância</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Tempo médio de abertura de empresas</strong></td><td>REDESIM / Junta Comercial</td><td>Mensal</td><td>Mede eficiência do ambiente de negócios</td></tr>
+                    <tr><td><strong>Taxa de formalização (MEI)</strong></td><td>Portal do Empreendedor</td><td>Mensal</td><td>Avalia inclusão produtiva</td></tr>
+                    <tr><td><strong>Custo regulatório para pequenos negócios</strong></td><td>B-Ready / GEM NECI</td><td>Anual</td><td>Benchmark internacional</td></tr>
+                    <tr><td><strong>Taxa de sobrevivência de empresas</strong></td><td>IBGE / Sebrae</td><td>Anual</td><td>Impacto de longo prazo das intervenções</td></tr>
+                    <tr><td><strong>Acesso ao crédito e inadimplência</strong></td><td>BCB / Sebrae</td><td>Trimestral</td><td>Saúde financeira dos beneficiários</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="highlight-box mt-1">
+        <p><strong>Ficha Mínima de Indicador:</strong> Para ampliar a consistência entre projetos, cada indicador deve conter: definição clara, fórmula de cálculo, unidade de medida, fonte, periodicidade, linha de base (baseline) e meta ou parâmetro esperado. Essa padronização permite comparar resultados entre UFs e produzir meta-análises nacionais.</p>
+    </div>
+</section>
+
+<!-- 08 GOVERNANÇA DA REDE -->
+<section class="section" id="governanca">
+    <div class="section-header">
+        <div class="section-num" style="background: linear-gradient(45deg, var(--red), #b91c1c);">08</div>
+        <div>
+            <div class="section-title">Governança da Rede</div>
+            <div class="section-subtitle">Arranjo colaborativo entre Hub Nacional, Sebrae-UF e parceiros locais</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">Modelo de Governança em 3 Níveis</div>
+        <div class="flow">
+            <div class="flow-box active">
+                <div class="flow-box-title">Hub Nacional</div>
+                <div class="flow-box-sub">Sebrae Nacional / UPP</div>
+            </div>
+            <span class="flow-arrow">&darr;</span>
+            <div class="flow-box">
+                <div class="flow-box-title">Coordenação Estadual</div>
+                <div class="flow-box-sub">Sebrae-UF / Gerente PP</div>
+            </div>
+            <span class="flow-arrow">&darr;</span>
+            <div class="flow-box">
+                <div class="flow-box-title">Operação Territorial</div>
+                <div class="flow-box-sub">Lab + Parceiros Locais</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-wrap mt-1">
+        <table>
+            <thead>
+                <tr><th>Nível</th><th>Ator</th><th>Responsabilidades</th><th>Cadência</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Estratégico</strong></td>
+                    <td>Hub TransformaLab (Sebrae Nacional)</td>
+                    <td>Direcionamento, padrões metodológicos, capacitação, repositório, articulação com referências internacionais</td>
+                    <td>Mensal</td>
+                </tr>
+                <tr>
+                    <td><strong>Tático</strong></td>
+                    <td>Sebrae-UF (Gerente PP + equipe)</td>
+                    <td>Gestão do lab estadual, articulação com poder público, acompanhamento de pilotos, reporte ao Hub</td>
+                    <td>Quinzenal</td>
+                </tr>
+                <tr>
+                    <td><strong>Operacional</strong></td>
+                    <td>Equipe do Lab + parceiros</td>
+                    <td>Execução de pilotos, coleta de dados, cocriação com stakeholders, documentação de aprendizados</td>
+                    <td>Semanal</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card mt-1">
+        <div class="card-title">Arranjo Colaborativo Local</div>
+        <div class="card-text">A governança territorial deve ser estruturada como arranjo colaborativo, envolvendo múltiplos atores para garantir legitimidade e sustentabilidade:</div>
+        <div class="card-grid-4 mt-1">
+            <div class="ceremony-card">
+                <div class="ceremony-icon">&#127970;</div>
+                <div class="ceremony-name">Sebrae-UF</div>
+                <div class="ceremony-detail">Coordenação, recursos e metodologia</div>
+            </div>
+            <div class="ceremony-card">
+                <div class="ceremony-icon">&#127963;</div>
+                <div class="ceremony-name">Gestão Pública</div>
+                <div class="ceremony-detail">Poder público municipal/estadual</div>
+            </div>
+            <div class="ceremony-card">
+                <div class="ceremony-icon">&#129309;</div>
+                <div class="ceremony-name">Sociedade Civil</div>
+                <div class="ceremony-detail">OSCs, lideranças territoriais</div>
+            </div>
+            <div class="ceremony-card">
+                <div class="ceremony-icon">&#127891;</div>
+                <div class="ceremony-name">Academia</div>
+                <div class="ceremony-detail">Universidades, centros de pesquisa</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="highlight-box mt-1">
+        <p><strong>Lição do piloto MA:</strong> Governança colaborativa é fator crítico de sucesso. Soluções sustentáveis emergem quando há transparência nos processos de decisão, espaços seguros para escuta e experimentação, e clareza sobre papéis, limites e expectativas dos atores envolvidos.</p>
+    </div>
+</section>
+
+<!-- 09 ROADMAP -->
+<section class="section" id="roadmap">
+    <div class="section-header">
+        <div class="section-num" style="background: linear-gradient(45deg, var(--emerald), #1e3faa);">09</div>
+        <div>
+            <div class="section-title">Roadmap de Implementação</div>
+            <div class="section-subtitle">Cronograma de nacionalização em ondas — 2027</div>
+        </div>
+    </div>
+
+    <div class="timeline">
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="card">
+                <div class="card-title">T1/2027 — Preparação e Seleção <span class="tag emerald">Jan–Mar</span></div>
+                <div class="card-text">
+                    <ul>
+                        <li><strong>Publicação da Cartilha LPP</strong> — versão final disponível para todas as UFs</li>
+                        <li><strong>Chamada nacional</strong> — processo de seleção das UFs da Onda 1 (critérios: alinhamento PE estadual, capacidade institucional, parceiros mobilizados)</li>
+                        <li><strong>Diagnóstico de capacidades</strong> — avaliação das capacidades dinâmicas de cada UF candidata</li>
+                        <li><strong>Configuração do Hub</strong> — estruturação da equipe nacional, repositório de ativos e plataforma de comunicação</li>
+                        <li><strong>Gate 0:</strong> Seleção das UFs e definição dos modelos de laboratório por UF</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-dot blue"></div>
+            <div class="card">
+                <div class="card-title">T2/2027 — Capacitação e Descoberta <span class="tag blue">Abr–Jun</span></div>
+                <div class="card-text">
+                    <ul>
+                        <li><strong>Trilhas de capacitação</strong> — início das formações para equipes Sebrae-UF e parceiros (Fases 1 e 2)</li>
+                        <li><strong>Etapa 0-1 do Framework</strong> — Elegibilidade, diagnósticos territoriais e imersões de descoberta</li>
+                        <li><strong>Mapeamento de stakeholders</strong> — identificação e engajamento de parceiros locais</li>
+                        <li><strong>Definição de desafios</strong> — processo de escuta qualificada para identificar problemas prioritários</li>
+                        <li><strong>Gate 1:</strong> Hipóteses validadas e métricas de baseline definidas</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-dot purple"></div>
+            <div class="card">
+                <div class="card-title">T3/2027 — Prototipagem e Piloto <span class="tag purple">Jul–Set</span></div>
+                <div class="card-text">
+                    <ul>
+                        <li><strong>Etapa 2-3 do Framework</strong> — Design Sprints, prototipagem e pilotos controlados</li>
+                        <li><strong>Cocriação territorial</strong> — workshops com stakeholders para desenhar soluções testáveis</li>
+                        <li><strong>Coleta de dados</strong> — monitoramento em tempo real dos pilotos com indicadores padronizados</li>
+                        <li><strong>Comunidade de Aprendizagem</strong> — sessões mensais de compartilhamento entre UFs</li>
+                        <li><strong>Gate 2-3:</strong> Protótipos validados e pilotos com dados de impacto preliminares</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-dot amber"></div>
+            <div class="card">
+                <div class="card-title">T4/2027 — Sistematização e Institucionalização <span class="tag amber">Out–Dez</span></div>
+                <div class="card-text">
+                    <ul>
+                        <li><strong>Etapa 4-5 do Framework</strong> — sistematização de evidências, recomendações e rotas de escala</li>
+                        <li><strong>Produção de policy briefs</strong> — documentos de incidência baseados nos resultados dos pilotos</li>
+                        <li><strong>Publicação de ativos</strong> — templates, guias, cases no repositório nacional</li>
+                        <li><strong>Avaliação nacional</strong> — consolidação de indicadores e balanço dos resultados da Onda 1</li>
+                        <li><strong>Planejamento Onda 2</strong> — definição das novas UFs e ajustes metodológicos para 2028</li>
+                        <li><strong>Gate Final:</strong> Avaliação de resultados e decisão sobre escala nacional</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 10 GESTÃO DE RISCOS -->
+<section class="section" id="riscos">
+    <div class="section-header">
+        <div class="section-num" style="background: linear-gradient(45deg, var(--red), #991b1b);">10</div>
+        <div>
+            <div class="section-title">Gestão de Riscos</div>
+            <div class="section-subtitle">Riscos identificados e estratégias de mitigação para a nacionalização</div>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>Risco</th><th>Prob.</th><th>Impacto</th><th>Mitigação</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Baixa adesão das UFs</strong> — falta de interesse ou capacidade institucional das unidades federativas</td>
+                    <td><span class="tag amber">Média</span></td>
+                    <td><span class="tag red">Alto</span></td>
+                    <td>Processo de seleção com critérios claros; suporte intensivo do Hub; integração com programas existentes</td>
+                </tr>
+                <tr>
+                    <td><strong>Resistência do poder público local</strong> — parceiros governamentais não engajados na cocriação</td>
+                    <td><span class="tag amber">Média</span></td>
+                    <td><span class="tag red">Alto</span></td>
+                    <td>Governança colaborativa desde o início; espaços seguros de diálogo; demonstração de ganhos rápidos (quick wins)</td>
+                </tr>
+                <tr>
+                    <td><strong>Descontinuidade por mudança política</strong> — transições de governo que eliminam estruturas inovadoras</td>
+                    <td><span class="tag amber">Média</span></td>
+                    <td><span class="tag red">Alto</span></td>
+                    <td>Ancoragem institucional robusta; integração a programas permanentes; documentação de evidências de impacto</td>
+                </tr>
+                <tr>
+                    <td><strong>Dificuldade de mensurar impacto</strong> — benefícios intangíveis de mudança cultural e processos melhorados</td>
+                    <td><span class="tag red">Alta</span></td>
+                    <td><span class="tag amber">Médio</span></td>
+                    <td>Modelos mistos de avaliação desde o início; indicadores padronizados (ficha mínima); baseline antes de cada intervenção</td>
+                </tr>
+                <tr>
+                    <td><strong>Vale da morte piloto-escala</strong> — inovações que morrem entre o piloto e a implementação em larga escala</td>
+                    <td><span class="tag amber">Média</span></td>
+                    <td><span class="tag red">Alto</span></td>
+                    <td>Planos de implementação com responsabilidades claras já no design do projeto; integração com Advocacy para incidência</td>
+                </tr>
+                <tr>
+                    <td><strong>Capacidade analítica insuficiente</strong> — equipes sem competências para gerar evidências robustas</td>
+                    <td><span class="tag amber">Média</span></td>
+                    <td><span class="tag amber">Médio</span></td>
+                    <td>Programa de capacitação com 348h; mentoria estruturada; suporte do Hub em ciência de dados</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- 11 CRITÉRIOS DE SUCESSO -->
+<section class="section" id="sucesso">
+    <div class="section-header">
+        <div class="section-num" style="background: linear-gradient(45deg, var(--teal), #047857);">11</div>
+        <div>
+            <div class="section-title">Critérios de Sucesso</div>
+            <div class="section-subtitle">Indicadores em 3 camadas para avaliar a rede nacional</div>
+        </div>
+    </div>
+
+    <div class="card-grid-3">
+        <div class="card">
+            <div class="card-title text-emerald">Resultados Finalísticos</div>
+            <div class="card-text">Impacto público mensurável no ambiente de negócios</div>
+            <ul class="mt-1">
+                <li>Redução de barreiras regulatórias em territórios-piloto</li>
+                <li>Aumento de formalização de empreendedores</li>
+                <li>Melhoria de indicadores de ambiente de negócios (B-Ready)</li>
+                <li>Políticas públicas criadas/ajustadas com base em evidências</li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="card-title text-blue">Resultados Estratégicos</div>
+            <div class="card-text">Capacidades institucionais e mudanças no Sistema Sebrae</div>
+            <ul class="mt-1">
+                <li>Equipes capacitadas em inovação pública em cada UF</li>
+                <li>Labs integrados a programas existentes (Cidade Empreendedora)</li>
+                <li>Governança colaborativa estabelecida com parceiros locais</li>
+                <li>Hub nacional operando com padrões e curadoria</li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="card-title text-purple">Aprendizagem</div>
+            <div class="card-text">Evidências e ativos reutilizáveis pela rede</div>
+            <ul class="mt-1">
+                <li>Repositório nacional com templates, guias e cases documentados</li>
+                <li>Comunidade de aprendizagem ativa com sessões mensais</li>
+                <li>Meta-análises nacionais cruzando dados de múltiplas UFs</li>
+                <li>Modelo de replicação validado e documentado</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- 12 RADAR DE MATURIDADE -->
+<section class="section" id="maturidade">
+    <div class="section-header">
+        <div class="section-num" style="background: linear-gradient(45deg, var(--purple), #6d28d9);">12</div>
+        <div>
+            <div class="section-title">Radar de Maturidade</div>
+            <div class="section-subtitle">Avaliação de capacidade dinâmica para inovação pública</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">Dimensões de Maturidade do TransformaLab</div>
+        <div class="card-text mb-1">A avaliação de maturidade de cada UF permite diagnosticar capacidades instaladas, identificar gargalos e direcionar investimentos de capacitação. Baseada no conceito de capacidades dinâmicas (Teece, 2007) e inovação orientada por missões (Mazzucato, 2018).</div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>Dimensão</th><th>Nível 1 — Inicial</th><th>Nível 2 — Em Desenvolvimento</th><th>Nível 3 — Consolidado</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Sensoriamento (Sensing)</strong></td>
+                        <td>Identificação reativa de problemas públicos</td>
+                        <td>Monitoramento ativo com dados do OPP</td>
+                        <td>Antecipação de tendências com análise preditiva</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Captura (Seizing)</strong></td>
+                        <td>Respostas pontuais sem metodologia</td>
+                        <td>Uso do framework de 6 etapas com gates</td>
+                        <td>Ciclo contínuo de experimentação com portfólio</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Transformação</strong></td>
+                        <td>Projetos isolados sem institucionalização</td>
+                        <td>Integração a programas existentes</td>
+                        <td>Políticas alteradas com base em evidências dos labs</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Governança</strong></td>
+                        <td>Sebrae opera sozinho</td>
+                        <td>Arranjo colaborativo com 2+ parceiros</td>
+                        <td>Ecossistema auto-sustentável com múltiplos atores</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Aprendizagem</strong></td>
+                        <td>Relatórios pontuais sem padronização</td>
+                        <td>Documentação sistemática com fichas de indicador</td>
+                        <td>Repositório ativo alimentando meta-análises nacionais</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- 13 CASE MARANHÃO -->
+<section class="section" id="case-ma">
+    <div class="section-header">
+        <div class="section-num" style="background: linear-gradient(45deg, var(--cyan), #0e7490);">13</div>
+        <div>
+            <div class="section-title">Case — TransformaLab Maranhão</div>
+            <div class="section-subtitle">A experiência-piloto que originou o modelo nacional</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">O Piloto Ambulante Daqui</div>
+        <div class="card-text">
+            <p>O TransformaLab Maranhão foi a experiência-piloto que deu origem ao modelo de Laboratórios de Políticas Públicas do Sebrae. Implantado por meio de parceria estratégica entre o Sebrae Nacional e o Sebrae Maranhão, o laboratório experimentou em território real novas formas de inovar em políticas públicas para melhorar o ambiente de negócios.</p>
+            <p class="mt-1">O primeiro protótipo — <strong>Ambulante Daqui</strong> — foi desenvolvido para o Centro Histórico de São Luís, território que reúne forte presença de empreendedorismo informal, conflitos no uso do espaço público, fragilidades regulatórias e alta relevância cultural e turística.</p>
+        </div>
+    </div>
+
+    <div class="card mt-1">
+        <div class="card-title">Cronologia do Piloto</div>
+        <div class="flow">
+            <div class="flow-box active">
+                <div class="flow-box-title">Dez 2024</div>
+                <div class="flow-box-sub">Imersão e Escuta Territorial</div>
+            </div>
+            <span class="flow-arrow">&rarr;</span>
+            <div class="flow-box">
+                <div class="flow-box-title">Abr 2025</div>
+                <div class="flow-box-sub">Design Sprint e Cocriação</div>
+            </div>
+            <span class="flow-arrow">&rarr;</span>
+            <div class="flow-box">
+                <div class="flow-box-title">Jun 2025</div>
+                <div class="flow-box-sub">Prototipagem da Solução</div>
+            </div>
+            <span class="flow-arrow">&rarr;</span>
+            <div class="flow-box">
+                <div class="flow-box-title">Set 2025</div>
+                <div class="flow-box-sub">Testes e Ajustes</div>
+            </div>
+            <span class="flow-arrow">&rarr;</span>
+            <div class="flow-box">
+                <div class="flow-box-title">Dez 2025</div>
+                <div class="flow-box-sub">Sistematização e Incidência</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-grid mt-1">
+        <div class="card">
+            <div class="card-title">Elementos Metodológicos Replicáveis</div>
+            <div class="card-text">Aplicáveis a qualquer UF que implante um TransformaLab:</div>
+            <ul class="mt-1">
+                <li>Ciclo de imersão &rarr; cocriação &rarr; prototipagem &rarr; piloto &rarr; sistematização</li>
+                <li>Design Sprint para identificar e testar hipóteses com usuários reais</li>
+                <li>Governança colaborativa (Sebrae + poder público + sociedade civil)</li>
+                <li>Integração a programas existentes (Cidade Empreendedora)</li>
+                <li>Produção de evidências documentadas como base para incidência</li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="card-title">Elementos Contextuais (Não Transferíveis)</div>
+            <div class="card-text">Específicos do Maranhão, não reproduzíveis diretamente:</div>
+            <ul class="mt-1">
+                <li>O Centro Histórico de São Luís como território de alta informalidade urbana</li>
+                <li>O desafio dos ambulantes como objeto do primeiro piloto</li>
+                <li>Os parceiros locais mobilizados e arranjos políticos específicos</li>
+                <li>A estrutura do Sebrae Maranhão e recursos disponíveis naquele momento</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="highlight-box mt-1">
+        <p><strong>Dados da pesquisa com ambulantes:</strong> 92% possuem smartphone com acesso à internet; 69% acessam com frequência; 81% usariam app para divulgar produtos; 73% se sentiriam confortáveis em usar app para organizar vendas. Os insights fundamentaram o app Ambulante Daqui como solução tecnológica para ponte entre informalidade e formalização em MEI.</p>
+    </div>
+
+    <div class="card mt-1">
+        <div class="card-title">Aprendizados para a Nacionalização</div>
+        <div class="card-grid">
+            <div class="accent-card">
+                <div class="card-title" style="font-size:13px;">Começar com desafio real do território</div>
+                <div class="card-text">A escolha do problema não deve partir de solução predefinida, mas de processo de escuta qualificada</div>
+            </div>
+            <div class="accent-card blue">
+                <div class="card-title" style="font-size:13px;">Corresponsabilização entre atores</div>
+                <div class="card-text">Sebrae, poder público e sociedade civil organizada devem compartilhar responsabilidades desde o início</div>
+            </div>
+            <div class="accent-card purple">
+                <div class="card-title" style="font-size:13px;">Integração a programas existentes</div>
+                <div class="card-text">Operar dentro de contratos existentes confere legitimidade, previsibilidade de recursos e alinhamento</div>
+            </div>
+            <div class="accent-card amber">
+                <div class="card-title" style="font-size:13px;">Experimentação simultânea</div>
+                <div class="card-text">Testar simultaneamente soluções para o território e processos institucionais do próprio laboratório</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mt-1">
+        <div class="card-title">Instrumentos de Incidência Produzidos</div>
+        <div class="card-text mb-1">O piloto produziu minutas normativas para 3 municípios maranhenses, demonstrando a rota de incidência em políticas públicas:</div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>Município</th><th>Instrumento</th><th>Objetivo</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Barra do Corda</strong></td><td>Minuta de Lei — Programa Cashback BDC</td><td>Incentivo fiscal para formalização de ambulantes via cashback</td></tr>
+                    <tr><td><strong>Caxias</strong></td><td>Minuta de Lei — Festival Histórico Cultural</td><td>Regulamentação e fomento do comércio ambulante em festivais culturais</td></tr>
+                    <tr><td><strong>Santa Helena</strong></td><td>Minuta de Lei — Santa Helena Produtiva</td><td>Programa municipal de apoio ao empreendedorismo informal</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- 14 REFERÊNCIAS INTERNACIONAIS -->
+<section class="section" id="referencias">
+    <div class="section-header">
+        <div class="section-num" style="background: linear-gradient(45deg, var(--amber), #b45309);">14</div>
+        <div>
+            <div class="section-title">Referências Internacionais</div>
+            <div class="section-subtitle">Laboratórios de inovação pública que inspiram o modelo TransformaLab</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">MindLab — Dinamarca (2002–2018)</div>
+        <div class="card-text">
+            <p>Primeiro laboratório de inovação no setor público em escala mundial. Operou como espaço neutro interministerial entre três ministérios que regulavam 80% da carga administrativa sobre empresas dinamarquesas. Conduziu mais de 280 workshops e consolidou toolkit de métodos centrados no usuário adaptados ao contexto de políticas públicas.</p>
+        </div>
+        <div class="card-grid mt-1">
+            <div class="accent-card">
+                <div class="card-title" style="font-size:13px;">Entregas para Ambiente de Negócios</div>
+                <div class="card-text">
+                    <ul>
+                        <li>Projetos interministeriais de simplificação regulatória</li>
+                        <li>Cocriação de serviços com empreendedores</li>
+                        <li>Introdução de prototipagem rápida em órgãos reguladores</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="accent-card amber">
+                <div class="card-title" style="font-size:13px;">Lições para o TransformaLab</div>
+                <div class="card-text">
+                    <ul>
+                        <li>Estrutura cross-sectorial é chave para reduzir silos</li>
+                        <li>Balancear autonomia operacional com ancoragem institucional robusta</li>
+                        <li>Desenvolver modelos mistos de avaliação desde o início</li>
+                        <li>Facilitação &#8800; implementação — incluir planos concretos de escala</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mt-1">
+        <div class="card-title">Fintech Regulatory Sandbox — Singapura (MAS, desde 2016)</div>
+        <div class="card-text">
+            <p>A Monetary Authority of Singapore criou ambiente controlado onde startups fintech testam produtos inovadores com clientes reais, sob supervisão do regulador e relaxamento temporário de requisitos regulatórios. Modelo que demonstra que instrumentos regulatórios bem desenhados podem simultaneamente proteger consumidores e catalisar inovação.</p>
+        </div>
+        <div class="card-grid mt-1">
+            <div class="accent-card blue">
+                <div class="card-title" style="font-size:13px;">Resultados Mensuráveis</div>
+                <div class="card-text">
+                    <ul>
+                        <li>Aumento de 15% no capital levantado pós-entrada no sandbox</li>
+                        <li>Probabilidade de levantar fundos aumenta 50%</li>
+                        <li>Aplicação de 21 dias vs. 18-36 meses para licença tradicional</li>
+                        <li>Singapura como hub fintech líder da ASEAN</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="accent-card purple">
+                <div class="card-title" style="font-size:13px;">Relevância para Lab Pró-Negócios</div>
+                <div class="card-text">
+                    <ul>
+                        <li>Modelo de sandbox como inspiração para simplificação regulatória</li>
+                        <li>Regulador como habilitador, não adversário</li>
+                        <li>Evidências que informam regulamentações definitivas</li>
+                        <li>Replicado em dezenas de países (incluindo Brasil — BCB, CVM, Susep)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+</div><!-- /container -->
+
+<!-- FOOTER -->
+<div class="footer">
+    <p><strong>TransformaLab</strong> — Laboratórios de Políticas Públicas Sebrae</p>
+    <p>Unidade de Políticas Públicas · Sebrae Nacional · Dezembro 2026</p>
+    <p style="margin-top: .5rem;">Baseado na Cartilha de Laboratórios de Políticas Públicas do Sebrae (v. 8.9.26)</p>
+</div>
+
+<!-- PRINT FOOTER -->
+<div class="print-doc-footer">
+    <span>TransformaLab — Plano Nacional de Implementação 2027</span>
+    <span class="classification">USO INTERNO</span>
+    <span>Sebrae Nacional · UPP · Dez 2026</span>
+</div>
+
+</div><!-- /print-content-wrap -->
+
+<!-- GLOSSARY FAB -->
+<button class="glossary-fab" onclick="document.getElementById('glossaryModal').classList.add('active')" title="Glossário">G</button>
+
+<!-- GLOSSARY MODAL -->
+<div class="modal-overlay" id="glossaryModal">
+    <div class="modal">
+        <div class="modal-header">
+            <div class="modal-title">Glossário — TransformaLab</div>
+            <button class="modal-close" onclick="this.closest('.modal-overlay').classList.remove('active')">&times;</button>
+        </div>
+        <div class="modal-body">
+            <input type="text" class="modal-search" placeholder="Buscar termo..." oninput="filterGlossary(this.value)">
+
+            <div class="glossary-section-title">Conceitos Fundamentais</div>
+
+            <div class="glossary-item"><span class="glossary-term">LPP (Laboratório de Políticas Públicas): </span><span class="glossary-def">Espaço de inovação que permite experimentar, testar e validar soluções para problemas públicos complexos antes de implementá-las em larga escala.</span></div>
+            <div class="glossary-item"><span class="glossary-term">TransformaLab: </span><span class="glossary-def">Programa de Laboratórios de Políticas Públicas do Sebrae, estruturado em 3 modelos de atuação para transformação do ambiente de negócios.</span></div>
+            <div class="glossary-item"><span class="glossary-term">Hub TransformaLab: </span><span class="glossary-def">Instância nacional do Sebrae que coordena a rede de TransformaLabs, garantindo padrões metodológicos, capacitação e curadoria de ativos.</span></div>
+            <div class="glossary-item"><span class="glossary-term">Advocacy (Defesa de Causas): </span><span class="glossary-def">Articulação político-institucional do Sebrae para influenciar a agenda legislativa e regulatória em favor dos pequenos negócios.</span></div>
+            <div class="glossary-item"><span class="glossary-term">OPP (Observatório de Políticas Públicas): </span><span class="glossary-def">Instituição que monitora, analisa e avalia políticas governamentais e seus impactos, promovendo transparência e eficácia.</span></div>
+            <div class="glossary-item"><span class="glossary-term">PIPPA: </span><span class="glossary-def">Plataforma de Inteligência em Políticas Públicas Aplicadas — ecossistema de ferramentas de BI e IA do Sebrae Nacional para inteligência em políticas públicas.</span></div>
+
+            <div class="glossary-section-title">Modelos de Laboratório</div>
+
+            <div class="glossary-item"><span class="glossary-term">Lab Design e Experimentação (Modelo A): </span><span class="glossary-def">Modelo focado em experimentação controlada, redesenho de processos e jornadas centradas no usuário, gerando evidências para decisão.</span></div>
+            <div class="glossary-item"><span class="glossary-term">Lab Pró-Negócios (Modelo B): </span><span class="glossary-def">Modelo focado em desburocratização, simplificação regulatória e sandbox para melhorar o ambiente de negócios.</span></div>
+            <div class="glossary-item"><span class="glossary-term">Insight Lab (Modelo C): </span><span class="glossary-def">Modelo focado em ciência comportamental, análise de dados e nudges para otimizar políticas públicas e programas de fomento.</span></div>
+
+            <div class="glossary-section-title">Metodologias e Instrumentos</div>
+
+            <div class="glossary-item"><span class="glossary-term">Design Sprint: </span><span class="glossary-def">Metodologia ágil (Google Ventures) que vai do problema à solução em poucos dias, validando ideias por prototipagem rápida e teste com stakeholders.</span></div>
+            <div class="glossary-item"><span class="glossary-term">Sandbox Regulatório: </span><span class="glossary-def">Ambiente controlado onde inovações são testadas com usuários reais sob relaxamento temporário de requisitos regulatórios e supervisão do regulador.</span></div>
+            <div class="glossary-item"><span class="glossary-term">Inovação Aberta: </span><span class="glossary-def">Estratégia que envolve colaboração com agentes externos (startups, universidades) para gerar soluções para desafios públicos específicos.</span></div>
+            <div class="glossary-item"><span class="glossary-term">Nudge: </span><span class="glossary-def">Intervenção comportamental de baixo custo que altera a arquitetura de escolhas para influenciar decisões sem restringir opções (Thaler & Sunstein).</span></div>
+            <div class="glossary-item"><span class="glossary-term">Policy Brief: </span><span class="glossary-def">Documento conciso que sintetiza evidências de pesquisa/experimentação e oferece recomendações para tomadores de decisão em políticas públicas.</span></div>
+            <div class="glossary-item"><span class="glossary-term">RIA (Regulatory Impact Assessment): </span><span class="glossary-def">Análise de impacto regulatório — metodologia para avaliar custos, benefícios e riscos de propostas regulatórias antes da implementação.</span></div>
+            <div class="glossary-item"><span class="glossary-term">Teste A/B: </span><span class="glossary-def">Experimento controlado que compara duas versões de uma intervenção para determinar qual produz melhores resultados.</span></div>
+            <div class="glossary-item"><span class="glossary-term">Placemaking: </span><span class="glossary-def">Abordagem que coloca as pessoas no centro do processo de urbanização, criando espaços mais humanos e conectados à identidade local.</span></div>
+            <div class="glossary-item"><span class="glossary-term">Living Lab: </span><span class="glossary-def">Ambiente de inovação aberta centrado no cidadão, que integra pesquisa, inovação e processos de cocriação em contextos da vida real.</span></div>
+
+            <div class="glossary-section-title">Framework e Governança</div>
+
+            <div class="glossary-item"><span class="glossary-term">Gate de Decisão: </span><span class="glossary-def">Ponto de verificação entre etapas do framework onde se avalia se o projeto deve avançar, pivotar, iterar ou ser encerrado.</span></div>
+            <div class="glossary-item"><span class="glossary-term">Capacidades Dinâmicas: </span><span class="glossary-def">Habilidade organizacional de integrar, construir e reconfigurar competências internas e externas para responder a mudanças (Teece, 2007).</span></div>
+            <div class="glossary-item"><span class="glossary-term">Inovação Orientada por Missões: </span><span class="glossary-def">Abordagem (Mazzucato, 2018) que posiciona o Estado como agente que molda mercados e orienta transformações, não apenas corretor de falhas.</span></div>
+            <div class="glossary-item"><span class="glossary-term">Governança Colaborativa: </span><span class="glossary-def">Arranjo institucional onde múltiplos atores (Sebrae, governo, sociedade civil, academia) compartilham responsabilidades e decisões.</span></div>
+            <div class="glossary-item"><span class="glossary-term">Cidade Empreendedora: </span><span class="glossary-def">Programa do Sebrae de desenvolvimento territorial que serve como veículo de integração para os TransformaLabs.</span></div>
+
+            <div class="glossary-section-title">Siglas</div>
+
+            <div class="glossary-item"><span class="glossary-term">B-Ready: </span><span class="glossary-def">Business Ready — índice do Banco Mundial que avalia o ambiente de negócios de países (substituto do antigo Doing Business).</span></div>
+            <div class="glossary-item"><span class="glossary-term">GEM NECI: </span><span class="glossary-def">Global Entrepreneurship Monitor — National Entrepreneurship Context Index, índice que avalia as condições para empreendedorismo.</span></div>
+            <div class="glossary-item"><span class="glossary-term">MEI: </span><span class="glossary-def">Microempreendedor Individual — regime simplificado de formalização para empreendedores com faturamento até R$ 81 mil/ano.</span></div>
+            <div class="glossary-item"><span class="glossary-term">MPE: </span><span class="glossary-def">Micro e Pequenas Empresas — principal público-alvo do Sistema Sebrae.</span></div>
+            <div class="glossary-item"><span class="glossary-term">PE 2035: </span><span class="glossary-def">Planejamento Estratégico Sebrae 2035 — documento que orienta a atuação do Sistema Sebrae até 2035.</span></div>
+            <div class="glossary-item"><span class="glossary-term">UF: </span><span class="glossary-def">Unidade Federativa — estado brasileiro com respectivo Sebrae estadual.</span></div>
+            <div class="glossary-item"><span class="glossary-term">UPP: </span><span class="glossary-def">Unidade de Políticas Públicas — unidade do Sebrae Nacional responsável pela agenda de políticas públicas.</span></div>
+            <div class="glossary-item"><span class="glossary-term">REDESIM: </span><span class="glossary-def">Rede Nacional para a Simplificação do Registro e da Legalização de Empresas e Negócios.</span></div>
+            <div class="glossary-item"><span class="glossary-term">MAS: </span><span class="glossary-def">Monetary Authority of Singapore — regulador financeiro de Singapura que opera o Fintech Regulatory Sandbox.</span></div>
+        </div>
+    </div>
+</div>
+
+<!-- PRINT GLOSSARY ANNEX -->
+<div class="print-glossary-annex" id="printGlossary"></div>
+
+<script>
+function toggleTheme(){
+    var r=document.documentElement;
+    var t=r.getAttribute('data-theme')==='dark'?'light':'dark';
+    r.setAttribute('data-theme',t);
+    localStorage.setItem('pippa-theme',t);
+}
+
+function filterGlossary(q){
+    q=q.toLowerCase();
+    document.querySelectorAll('#glossaryModal .glossary-item').forEach(function(el){
+        var text=el.textContent.toLowerCase();
+        el.style.display=text.includes(q)?'':'none';
+    });
+}
+
+document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){
+        document.getElementById('glossaryModal').classList.remove('active');
+    }
+});
+
+window.addEventListener('beforeprint',function(){
+    var src=document.querySelector('#glossaryModal .modal-body');
+    var dst=document.getElementById('printGlossary');
+    if(src&&dst){
+        dst.innerHTML='<h3 style="font-size:12pt;font-weight:700;color:#0b2574;margin-bottom:12px;page-break-before:always;">Glossário</h3>';
+        src.querySelectorAll('.glossary-section-title, .glossary-item').forEach(function(el){
+            dst.appendChild(el.cloneNode(true));
+        });
+    }
+});
+</script>
+</body>
+</html>
