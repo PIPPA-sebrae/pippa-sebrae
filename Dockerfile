@@ -28,7 +28,6 @@ COPY pippa-pauta-legislativa/ /usr/share/nginx/html/pippa-pauta-legislativa/
 COPY pippa-pesquisas-eleitorais/ /usr/share/nginx/html/pippa-pesquisas-eleitorais/
 COPY pippa-portal/       /usr/share/nginx/html/pippa-portal/
 COPY pippa-raio-x/       /usr/share/nginx/html/pippa-raio-x/
-COPY pippa-projeto-2027/ /usr/share/nginx/html/pippa-projeto-2027/
 COPY pippa-quem-somos/   /usr/share/nginx/html/pippa-quem-somos/
 COPY pippa-reforma-dashboard/ /usr/share/nginx/html/pippa-reforma-dashboard/
 COPY pippa-regulatorio/  /usr/share/nginx/html/pippa-regulatorio/

@@ -447,7 +447,7 @@ if __name__ == '__main__':
     targets = sys.argv[1:] if len(sys.argv) > 1 else [
         'pippa-atuacao-upp/index.html',
         'pippa-legislativo/index.html',
-        'pippa-projeto-2027/index.html',
+        'pippa-portal/index.html',
     ]
     for t in targets:
         path = os.path.join(base, t)
