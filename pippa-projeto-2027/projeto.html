@@ -457,7 +457,13 @@
             @page { size: A4; margin: 16mm 18mm 20mm 18mm; }
             body { background: #fff !important; color: #1a1a1a !important; font-size: 9pt !important; line-height: 1.55 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; max-width: 210mm; margin: 0 auto; }
             .top-nav, .glossary-fab, .modal-overlay, .theme-toggle, .hero-badge { display: none !important; }
-            .print-cover { display: block !important; page-break-after: always; }
+            .print-cover { display: block !important; page-break-after: always; margin: -16mm -18mm 0 -18mm !important; width: calc(100% + 36mm) !important; height: 297mm !important; }
+            .print-glossary-annex { display: block !important; }
+            .print-glossary-annex .glossary-section-title { font-size: 9pt !important; font-weight: 700 !important; text-transform: uppercase !important; letter-spacing: .5px !important; margin: 12px 0 6px !important; padding-bottom: 4px !important; border-bottom: 1px solid #e5e7eb !important; color: #0b2574 !important; column-span: all; }
+            .print-glossary-annex .glossary-section-title:first-child { margin-top: 0 !important; }
+            .print-glossary-annex .glossary-item { margin-bottom: 4px !important; break-inside: avoid; }
+            .print-glossary-annex .glossary-term { font-size: 8.5pt !important; font-weight: 700 !important; color: #1a1a1a !important; }
+            .print-glossary-annex .glossary-def { font-size: 8pt !important; color: #4b5563 !important; }
             .print-doc-header, .print-doc-footer { display: flex !important; }
             .hero { background: linear-gradient(45deg, #0b2574, #2a4fda) !important; border-radius: 8px; padding: 20px 24px !important; margin-bottom: 20px; color: #fff !important; }
             .hero h1 { font-size: 15pt !important; color: #fff !important; letter-spacing: -1px; }
@@ -496,7 +502,7 @@
             .footer { border-top: 2px solid #2a4fda !important; font-size: 7pt !important; color: #9ca3af !important; }
             .flow-box, .ceremony-card, .milestone { font-size: 8pt !important; }
         }
-        .print-cover, .print-doc-header, .print-doc-footer { display: none; }
+        .print-cover, .print-doc-header, .print-doc-footer, .print-glossary-annex { display: none; }
         .print-doc-header {
             align-items: flex-start; justify-content: space-between;
             border-bottom: 3px solid #2a4fda; padding-bottom: 12px; margin-bottom: 18px;
@@ -2849,6 +2855,42 @@ document.addEventListener('keydown', e => {
             }
         });
     });
+})();
+</script>
+<!-- PRINT GLOSSARY ANNEX (visible only in PDF) -->
+<div class="print-glossary-annex" id="printGlossaryAnnex" style="page-break-before:always;">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;border-bottom:3px solid #2a4fda;padding-bottom:12px;margin-bottom:18px;">
+        <div>
+            <div style="font-family:var(--font-heading);font-size:9.5pt;font-weight:700;color:#2a4fda;letter-spacing:-.4px;">PIPPA — Plataforma de Inteligência em Políticas Públicas Aplicadas</div>
+            <div style="font-size:7.5pt;color:#6b7280;font-weight:500;">Unidade de Políticas Públicas · Sebrae Nacional</div>
+        </div>
+        <div style="text-align:right;">
+            <span style="font-family:var(--font-heading);font-size:7.5pt;font-weight:700;color:#fff;background:#2a4fda;padding:3px 10px;border-radius:4px;display:inline-block;letter-spacing:.5px;">ANEXO</span>
+        </div>
+    </div>
+    <div style="background:linear-gradient(45deg,#0b2574,#2a4fda);border-radius:8px;padding:16px 20px;margin-bottom:16px;color:#fff;">
+        <h2 style="font-family:var(--font-heading);font-size:14pt;font-weight:800;color:#fff;margin:0 0 4px;border:none;padding:0;">Glossário Completo</h2>
+        <div style="font-size:9pt;color:rgba(255,255,255,.75);">Termos técnicos, metodológicos e institucionais utilizados neste documento</div>
+    </div>
+    <div id="printGlossaryContent" style="font-size:8.5pt;line-height:1.6;columns:2;column-gap:24px;"></div>
+    <div style="margin-top:24px;padding-top:10px;border-top:2px solid #2a4fda;display:flex;justify-content:space-between;font-size:7pt;color:#9ca3af;">
+        <div><span style="font-family:var(--font-heading);font-weight:700;color:#2a4fda;font-size:7pt;">USO INTERNO — SEBRAE NACIONAL</span></div>
+        <div>PIPPA — UPP · Sebrae Nacional · Dezembro 2026</div>
+    </div>
+</div>
+
+<script>
+// Clone glossary content into print annex
+(function(){
+    var src = document.querySelector('#glossaryModal .modal-body');
+    var dst = document.getElementById('printGlossaryContent');
+    if(src && dst){
+        var clone = src.cloneNode(true);
+        // Remove search input from clone
+        var search = clone.querySelector('.modal-search');
+        if(search) search.remove();
+        dst.innerHTML = clone.innerHTML;
+    }
 })();
 </script>
 <script>function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('pippa-theme',n)}</script>
