@@ -454,13 +454,22 @@
         .milestone-tag.teal { background: var(--teal-dim); color: var(--teal); }
 
         @media print {
-            body { background: #fff; color: #000; }
-            .top-nav, .glossary-fab { display: none; }
+            body { background: #fff !important; color: #000 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .top-nav, .glossary-fab, .modal-overlay, .theme-toggle { display: none !important; }
+            .hero { background: none !important; }
             .card, .accent-card, .toc, .sprint-card, .ceremony-card, details, summary {
-                background: #fff; border-color: #ddd; color: #000;
+                background: #fff !important; border-color: #ddd !important; color: #000 !important;
+                break-inside: avoid;
             }
-            td, th, li, .card-text, .okr-kr, .details-content { color: #333; }
+            .section { break-inside: avoid; page-break-inside: avoid; }
+            .table-wrap { break-inside: avoid; }
+            td, th, li, .card-text, .okr-kr, .details-content { color: #333 !important; }
             .tag { border: 1px solid #999; }
+            details[open] summary { border-bottom: 1px solid #ddd !important; }
+            .highlight-box { background: #f0f0f0 !important; border-color: #ccc !important; }
+            .stat-value { color: #2a4fda !important; }
+            a { text-decoration: none !important; color: inherit !important; }
+            @page { margin: 1.5cm; size: A4; }
         }
     .theme-toggle{background:transparent;border:1px solid var(--border);color:var(--text-muted);width:34px;height:34px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0}
 .theme-toggle:hover{border-color:var(--emerald);color:var(--emerald);background:var(--bg-surface)}
@@ -498,38 +507,73 @@
     <p>Escopo, backlog, equipe, roadmap e governança ágil para a implantação da PIPPA em escala nacional — alinhado ao Planejamento Estratégico Sebrae 2035, Missão B</p>
 </section>
 
-<!-- STATS -->
-<div class="stats-row">
-    <div class="stat-item"><div class="stat-value">20</div><div class="stat-label">Ferramentas</div></div>
-    <div class="stat-item"><div class="stat-value">34</div><div class="stat-label">Dashboards</div></div>
-    <div class="stat-item"><div class="stat-value">24</div><div class="stat-label">Fontes de Dados</div></div>
-    <div class="stat-item"><div class="stat-value">68</div><div class="stat-label">Cubos Analíticos</div></div>
-    <div class="stat-item"><div class="stat-value">88</div><div class="stat-label">Indicadores</div></div>
-    <div class="stat-item"><div class="stat-value">29</div><div class="stat-label">Agentes Python</div></div>
-    <div class="stat-item"><div class="stat-value">16</div><div class="stat-label">APIs Integradas</div></div>
-    <div class="stat-item"><div class="stat-value">R$ 2,3M</div><div class="stat-label">Orçamento 2027</div></div>
+<!-- STATS — TEMAS -->
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;padding:1.5rem 2rem;max-width:1200px;margin:0 auto;">
+    <div class="card" style="text-align:center;padding:1.25rem;border-top:3px solid var(--emerald);">
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--emerald);font-weight:700;margin-bottom:.75rem;">🔭 Plataforma</div>
+        <div style="display:flex;justify-content:center;gap:1.5rem;">
+            <div class="stat-item"><div class="stat-value">20</div><div class="stat-label">Ferramentas</div></div>
+            <div class="stat-item"><div class="stat-value">34</div><div class="stat-label">Dashboards</div></div>
+        </div>
+    </div>
+    <div class="card" style="text-align:center;padding:1.25rem;border-top:3px solid var(--blue);">
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--blue);font-weight:700;margin-bottom:.75rem;">📊 Dados</div>
+        <div style="display:flex;justify-content:center;gap:1.5rem;">
+            <div class="stat-item"><div class="stat-value">24</div><div class="stat-label">Fontes</div></div>
+            <div class="stat-item"><div class="stat-value">68</div><div class="stat-label">Cubos</div></div>
+            <div class="stat-item"><div class="stat-value">88</div><div class="stat-label">Indicadores</div></div>
+        </div>
+    </div>
+    <div class="card" style="text-align:center;padding:1.25rem;border-top:3px solid var(--purple);">
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--purple);font-weight:700;margin-bottom:.75rem;">🤖 Tecnologia</div>
+        <div style="display:flex;justify-content:center;gap:1.5rem;">
+            <div class="stat-item"><div class="stat-value">29</div><div class="stat-label">Agentes IA</div></div>
+            <div class="stat-item"><div class="stat-value">16</div><div class="stat-label">APIs</div></div>
+        </div>
+    </div>
+    <div class="card" style="text-align:center;padding:1.25rem;border-top:3px solid var(--amber);">
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--amber);font-weight:700;margin-bottom:.75rem;">💰 Investimento</div>
+        <div style="display:flex;justify-content:center;gap:1.5rem;">
+            <div class="stat-item"><div class="stat-value">R$ 1,9M</div><div class="stat-label">Orçamento 2027</div></div>
+        </div>
+    </div>
 </div>
 
 <div class="container">
 
 <!-- TOC -->
 <div class="toc">
-    <h3>Sumário do Escopo</h3>
-    <div class="toc-grid">
-        <a href="#visao"><span class="toc-num">01</span> Visão do Produto</a>
-        <a href="#okrs"><span class="toc-num">02</span> Objetivos Estratégicos (OKRs)</a>
-        <a href="#arquitetura"><span class="toc-num">03</span> Arquitetura da Plataforma</a>
-        <a href="#stack"><span class="toc-num">04</span> Stack Tecnológica</a>
-        <a href="#backlog"><span class="toc-num">05</span> Product Backlog (Epics)</a>
-        <a href="#equipe"><span class="toc-num">06</span> Equipe e Papéis Ágeis</a>
-        <a href="#roadmap"><span class="toc-num">07</span> Roadmap de Releases</a>
-        <a href="#governanca"><span class="toc-num">08</span> Governança Ágil</a>
-        <a href="#orcamento"><span class="toc-num">09</span> Orçamento Detalhado</a>
-        <a href="#riscos"><span class="toc-num">10</span> Gestão de Riscos</a>
-        <a href="#sucesso"><span class="toc-num">11</span> Critérios de Sucesso</a>
-        <a href="#maturidade"><span class="toc-num">12</span> Radar de Maturidade do Observatório</a>
-        <a href="#metodologia"><span class="toc-num">13</span> Base Metodológica</a>
-        <a href="#ferramentas"><span class="toc-num">14</span> Catálogo de Ferramentas Construídas</a>
+    <h3>Sumário do Escopo — 5 Partes</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem;">
+        <div>
+            <div style="font-size:12px;font-weight:700;color:var(--emerald);margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.5px;">Parte 1 — O que é a PIPPA</div>
+            <a href="#visao"><span class="toc-num">01</span> Visão do Produto</a>
+            <a href="#metodologia"><span class="toc-num">13</span> Base Metodológica</a>
+            <a href="#ferramentas"><span class="toc-num">14</span> Catálogo de Ferramentas</a>
+        </div>
+        <div>
+            <div style="font-size:12px;font-weight:700;color:var(--blue);margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.5px;">Parte 2 — O que queremos</div>
+            <a href="#okrs"><span class="toc-num">02</span> Objetivos Estratégicos (OKRs)</a>
+            <a href="#sucesso"><span class="toc-num">11</span> Critérios de Sucesso</a>
+            <a href="#maturidade"><span class="toc-num">12</span> Radar de Maturidade</a>
+        </div>
+        <div>
+            <div style="font-size:12px;font-weight:700;color:var(--purple);margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.5px;">Parte 3 — Como vamos fazer</div>
+            <a href="#arquitetura"><span class="toc-num">03</span> Arquitetura da Plataforma</a>
+            <a href="#stack"><span class="toc-num">04</span> Stack Tecnológica</a>
+            <a href="#backlog"><span class="toc-num">05</span> Product Backlog (Epics)</a>
+        </div>
+        <div>
+            <div style="font-size:12px;font-weight:700;color:var(--amber);margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.5px;">Parte 4 — Quem faz e quanto custa</div>
+            <a href="#equipe"><span class="toc-num">06</span> Equipe e Papéis Ágeis</a>
+            <a href="#orcamento"><span class="toc-num">09</span> Orçamento Detalhado</a>
+        </div>
+        <div>
+            <div style="font-size:12px;font-weight:700;color:var(--cyan);margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.5px;">Parte 5 — Quando entrega</div>
+            <a href="#roadmap"><span class="toc-num">07</span> Roadmap de Releases</a>
+            <a href="#governanca"><span class="toc-num">08</span> Governança Ágil</a>
+            <a href="#riscos"><span class="toc-num">10</span> Gestão de Riscos</a>
+        </div>
     </div>
 </div>
 
@@ -648,6 +692,9 @@
     </div>
 </section>
 
+<!-- ======== PARTE 1 ======== -->
+<div style="text-align:center;margin:2rem 0 1.5rem;"><span style="display:inline-block;padding:.5rem 1.5rem;border-radius:999px;background:var(--emerald-dim);border:1px solid var(--border-accent);font-size:13px;font-weight:700;color:var(--emerald);letter-spacing:.5px;">PARTE 1 — O QUE É A PIPPA</span></div>
+
 <!-- ===== SECTION 1: VISÃO ===== -->
 <section class="section" id="visao">
     <div class="section-header">
@@ -682,6 +729,9 @@
         </div>
     </div>
 </section>
+
+<!-- ======== PARTE 2 ======== -->
+<div style="text-align:center;margin:2rem 0 1.5rem;"><span style="display:inline-block;padding:.5rem 1.5rem;border-radius:999px;background:var(--blue-dim);border:1px solid rgba(37,99,235,.2);font-size:13px;font-weight:700;color:var(--blue);letter-spacing:.5px;">PARTE 2 — O QUE QUEREMOS</span></div>
 
 <!-- ===== SECTION 2: OKRs ===== -->
 <section class="section" id="okrs">
@@ -721,6 +771,9 @@
         <div class="okr-kr"><span class="okr-kr-tag">KR3</span> RAG avançado sobre base de conhecimento PIPPA (Cartilha + livro + 70 cubos) até Q2</div>
     </div>
 </section>
+
+<!-- ======== PARTE 3 ======== -->
+<div style="text-align:center;margin:2rem 0 1.5rem;"><span style="display:inline-block;padding:.5rem 1.5rem;border-radius:999px;background:var(--purple-dim);border:1px solid rgba(124,58,237,.2);font-size:13px;font-weight:700;color:var(--purple);letter-spacing:.5px;">PARTE 3 — COMO VAMOS FAZER</span></div>
 
 <!-- ===== SECTION 3: ARQUITETURA ===== -->
 <section class="section" id="arquitetura">
@@ -1162,6 +1215,9 @@
     </div>
 </section>
 
+<!-- ======== PARTE 4 ======== -->
+<div style="text-align:center;margin:2rem 0 1.5rem;"><span style="display:inline-block;padding:.5rem 1.5rem;border-radius:999px;background:var(--amber-dim);border:1px solid rgba(217,119,6,.2);font-size:13px;font-weight:700;color:var(--amber);letter-spacing:.5px;">PARTE 4 — QUEM FAZ E QUANTO CUSTA</span></div>
+
 <!-- ===== SECTION 6: EQUIPE ===== -->
 <section class="section" id="equipe">
     <div class="section-header">
@@ -1341,6 +1397,9 @@
     </div>
     <p class="text-xs text-muted mt-1"><strong>R</strong> = Responsável (executa) | <strong>A</strong> = Accountable (aprova) | <strong>C</strong> = Consultado | <strong>I</strong> = Informado</p>
 </section>
+
+<!-- ======== PARTE 5 ======== -->
+<div style="text-align:center;margin:2rem 0 1.5rem;"><span style="display:inline-block;padding:.5rem 1.5rem;border-radius:999px;background:var(--cyan-dim);border:1px solid rgba(8,145,178,.2);font-size:13px;font-weight:700;color:var(--cyan);letter-spacing:.5px;">PARTE 5 — QUANDO ENTREGA</span></div>
 
 <!-- ===== SECTION 7: ROADMAP ===== -->
 <section class="section" id="roadmap">
@@ -1597,7 +1656,7 @@
         <div class="section-num" style="background: linear-gradient(45deg, var(--amber), #d97706);">09</div>
         <div>
             <div class="section-title">Orçamento Detalhado</div>
-            <div class="section-subtitle">R$ 2.339.362,56 — UPP 2027</div>
+            <div class="section-subtitle">R$ 1.900.000,00 — UPP 2027</div>
         </div>
     </div>
 
@@ -1611,96 +1670,64 @@
                 <tr>
                     <td><strong>Eng. Dados Sênior</strong></td>
                     <td>176h/mês × R$ 165,31/h — Arquitetura, pipelines, APIs, IA/ML</td>
-                    <td class="num">29.094,56</td><td class="num">12</td><td class="num"><strong>349.134,72</strong></td><td class="num">14,9%</td>
+                    <td class="num">29.094,56</td><td class="num">12</td><td class="num"><strong>349.134,72</strong></td><td class="num">18,4%</td>
                 </tr>
                 <tr>
                     <td><strong>Business Intelligence Pleno (×2)</strong></td>
                     <td>2 profissionais × 176h/mês × R$ 92,97/h — Dashboards, KPIs, cubos OLAP</td>
-                    <td class="num">32.725,44</td><td class="num">12</td><td class="num"><strong>392.705,28</strong></td><td class="num">16,8%</td>
+                    <td class="num">32.725,44</td><td class="num">12</td><td class="num"><strong>392.705,28</strong></td><td class="num">20,7%</td>
                 </tr>
                 <tr>
                     <td><strong>Cientista de Dados Pleno</strong></td>
                     <td>176h/mês × R$ 117,03/h — LLMs, agentes IA, modelos preditivos</td>
-                    <td class="num">20.597,28</td><td class="num">12</td><td class="num"><strong>247.167,36</strong></td><td class="num">10,6%</td>
+                    <td class="num">20.597,28</td><td class="num">12</td><td class="num"><strong>247.167,36</strong></td><td class="num">13,0%</td>
                 </tr>
                 <tr>
                     <td><strong>UX Designer Sênior</strong></td>
                     <td>176h/mês × R$ 96,75/h — Design system, interfaces, acessibilidade</td>
-                    <td class="num">17.028,00</td><td class="num">12</td><td class="num"><strong>204.336,00</strong></td><td class="num">8,7%</td>
+                    <td class="num">17.028,00</td><td class="num">12</td><td class="num"><strong>204.336,00</strong></td><td class="num">10,8%</td>
                 </tr>
                 <tr>
                     <td><strong>Solução de Dados Especialista (×2)</strong></td>
                     <td>2 profissionais × 176h/mês × R$ 142,05/h — Gestão de projetos, requisitos, implantação estadual</td>
-                    <td class="num">50.001,60</td><td class="num">12</td><td class="num"><strong>600.019,20</strong></td><td class="num">25,6%</td>
+                    <td class="num">50.001,60</td><td class="num">12</td><td class="num"><strong>600.019,20</strong></td><td class="num">31,6%</td>
                 </tr>
                 <tr style="background: var(--emerald-dim);">
                     <td colspan="2"><strong>Subtotal Equipe (7 profissionais)</strong></td>
-                    <td class="num"><strong>149.446,88</strong></td><td class="num">12</td><td class="num"><strong>1.793.362,56</strong></td><td class="num"><strong>76,7%</strong></td>
+                    <td class="num"><strong>149.446,88</strong></td><td class="num">12</td><td class="num"><strong>1.793.362,56</strong></td><td class="num"><strong>94,4%</strong></td>
                 </tr>
 
                 <tr><td colspan="6" style="background: var(--blue-dim); color: var(--blue); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .5px;">Infraestrutura e Cloud</td></tr>
                 <tr>
                     <td><strong>Google Cloud Platform</strong></td>
                     <td>BigQuery, Cloud Run, GCS, Vertex AI, Cloud Functions, Monitoring</td>
-                    <td class="num">10.000,00</td><td class="num">12</td><td class="num"><strong>120.000,00</strong></td><td class="num">5,1%</td>
+                    <td class="num">4.000,00</td><td class="num">12</td><td class="num"><strong>48.000,00</strong></td><td class="num">2,5%</td>
                 </tr>
                 <tr>
                     <td><strong>APIs e LLMs</strong></td>
                     <td>Gemini API, Claude API, embeddings, tokens de consumo</td>
-                    <td class="num">3.500,00</td><td class="num">12</td><td class="num"><strong>42.000,00</strong></td><td class="num">1,8%</td>
+                    <td class="num">1.500,00</td><td class="num">12</td><td class="num"><strong>18.000,00</strong></td><td class="num">0,9%</td>
                 </tr>
                 <tr>
                     <td><strong>Domínios e Hosting</strong></td>
                     <td>Domínios pippa.sebrae.com.br, CDN, SSL, DNS</td>
-                    <td class="num">1.500,00</td><td class="num">12</td><td class="num"><strong>18.000,00</strong></td><td class="num">0,8%</td>
+                    <td class="num">500,00</td><td class="num">12</td><td class="num"><strong>6.000,00</strong></td><td class="num">0,3%</td>
                 </tr>
                 <tr style="background: rgba(101,183,251,0.05);">
                     <td colspan="2"><strong>Subtotal Infraestrutura</strong></td>
-                    <td class="num"><strong>15.000,00</strong></td><td class="num">12</td><td class="num"><strong>180.000,00</strong></td><td class="num"><strong>7,7%</strong></td>
-                </tr>
-
-                <tr><td colspan="6" style="background: var(--purple-dim); color: var(--purple); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .5px;">Capacitação e Formação</td></tr>
-                <tr>
-                    <td><strong>Trilhas de Capacitação</strong></td>
-                    <td>Produção de conteúdo (348h, 3+1 trilhas), gravação, edição</td>
-                    <td class="num">—</td><td class="num">—</td><td class="num"><strong>80.000,00</strong></td><td class="num">3,4%</td>
-                </tr>
-                <tr>
-                    <td><strong>Workshops Presenciais</strong></td>
-                    <td>Implantação estadual, TransformaLabs (viagens, materiais)</td>
-                    <td class="num">—</td><td class="num">—</td><td class="num"><strong>70.000,00</strong></td><td class="num">3,0%</td>
-                </tr>
-                <tr style="background: rgba(190,100,227,0.05);">
-                    <td colspan="2"><strong>Subtotal Capacitação</strong></td>
-                    <td class="num">—</td><td class="num">—</td><td class="num"><strong>150.000,00</strong></td><td class="num"><strong>6,4%</strong></td>
-                </tr>
-
-                <tr><td colspan="6" style="background: var(--amber-dim); color: var(--amber); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .5px;">Eventos e Comunicação</td></tr>
-                <tr>
-                    <td><strong>Demo Days e Lançamentos</strong></td>
-                    <td>4 Demo Days (1/release) + evento de lançamento nacional</td>
-                    <td class="num">—</td><td class="num">—</td><td class="num"><strong>60.000,00</strong></td><td class="num">2,6%</td>
-                </tr>
-                <tr>
-                    <td><strong>Encontros TransformaLab</strong></td>
-                    <td>Workshops de experimentação com estados piloto</td>
-                    <td class="num">—</td><td class="num">—</td><td class="num"><strong>60.000,00</strong></td><td class="num">2,6%</td>
-                </tr>
-                <tr style="background: rgba(243,157,114,0.05);">
-                    <td colspan="2"><strong>Subtotal Eventos</strong></td>
-                    <td class="num">—</td><td class="num">—</td><td class="num"><strong>120.000,00</strong></td><td class="num"><strong>5,1%</strong></td>
+                    <td class="num"><strong>6.000,00</strong></td><td class="num">12</td><td class="num"><strong>72.000,00</strong></td><td class="num"><strong>3,8%</strong></td>
                 </tr>
 
                 <tr><td colspan="6" style="background: var(--cyan-dim); color: var(--cyan); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .5px;">Licenças e Ferramentas</td></tr>
                 <tr>
                     <td><strong>Licenças de Software</strong></td>
                     <td>GitLab Premium, ferramentas de design (Figma), monitoramento</td>
-                    <td class="num">8.000,00</td><td class="num">12</td><td class="num"><strong>96.000,00</strong></td><td class="num">4,1%</td>
+                    <td class="num">2.886,37</td><td class="num">12</td><td class="num"><strong>34.637,44</strong></td><td class="num">1,8%</td>
                 </tr>
 
                 <tr class="total-row">
                     <td colspan="4"><strong>TOTAL ORÇAMENTO 2027</strong></td>
-                    <td class="num"><strong>2.339.362,56</strong></td>
+                    <td class="num"><strong>1.900.000,00</strong></td>
                     <td class="num"><strong>100%</strong></td>
                 </tr>
             </tbody>
@@ -1710,7 +1737,7 @@
     <div class="card mt-1" style="border-left: 3px solid var(--emerald);">
         <div class="card-title">Composição do Orçamento</div>
         <div class="card-text">
-            Com a equipe ampliada para 7 profissionais via ARP 027/2025, o investimento em pessoas representa <strong>76,7% do orçamento total</strong> — refletindo que a PIPPA é fundamentalmente um projeto de inteligência de dados onde o capital humano qualificado é o principal ativo. Os demais 23,3% cobrem infraestrutura cloud, capacitação dos estados, eventos de implantação e licenças de ferramentas.
+            Com a equipe de 7 profissionais via ARP 027/2025, o investimento em pessoas representa <strong>94,4% do orçamento total</strong> — refletindo que a PIPPA é fundamentalmente um projeto de inteligência de dados onde o capital humano qualificado é o principal ativo. Os demais 5,6% cobrem infraestrutura cloud (GCP, APIs, hosting) e licenças de ferramentas (GitLab, Figma). Capacitação e eventos são absorvidos pelo escopo da equipe e orçamento operacional da UPP.
         </div>
     </div>
 </section>
@@ -2261,8 +2288,8 @@
     <div class="card-grid">
         <div class="accent-card amber">
             <div class="card-title">🚀 Projeto de Implantação Nacional 2027</div>
-            <div class="card-text">Este documento. 3 eixos, 15 epics, 69 features, 17 sprints, 4 releases trimestrais. Orçamento R$ 2.339.362,56, equipe de 7 profissionais ARP, radar de maturidade em 6 dimensões, OKRs e RACI.</div>
-            <div style="margin-top: .5rem;"><span class="tag amber">3 eixos</span> <span class="tag amber">69 features</span> <span class="tag amber">R$ 2,3M</span></div>
+            <div class="card-text">Este documento. 3 eixos, 15 epics, 69 features, 17 sprints, 4 releases trimestrais. Orçamento R$ 1.900.000, equipe de 7 profissionais ARP, radar de maturidade em 6 dimensões, OKRs e RACI.</div>
+            <div style="margin-top: .5rem;"><span class="tag amber">3 eixos</span> <span class="tag amber">69 features</span> <span class="tag amber">R$ 1,9M</span></div>
         </div>
         <div class="accent-card amber">
             <div class="card-title">📊 PIPPA Impacto</div>
@@ -2320,6 +2347,11 @@
 </footer>
 
 </div><!-- container -->
+
+<!-- PDF FAB -->
+<button class="glossary-fab" style="right:5.5rem;background:linear-gradient(45deg,#0891b2,#065f73);" onclick="window.print()" title="Exportar PDF">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+</button>
 
 <!-- GLOSSARY FAB -->
 <button class="glossary-fab" onclick="document.getElementById('glossaryModal').classList.add('active')" title="Glossário de Termos">i</button>
