@@ -379,43 +379,47 @@ footer{text-align:center;padding:28px;border-top:1px solid var(--border);font-si
     <div class="insight-grid" id="caged26Insights"></div>
   </div>
 
-  <!-- TAB 2 — ATUAÇÃO SEBRAE -->
+  <!-- TAB 2 — ATUAÇÃO SEBRAE (Análise Unificada 2024–2026) -->
   <div id="tab2" class="tab-content">
-    <div class="section-title"><span class="dot" style="background:var(--purple)"></span> Atendimentos Sebrae — Evolução Anual</div>
+    <div class="section-title"><span class="dot" style="background:var(--purple)"></span> Atuação Sebrae — Análise 2024 · 2025 · 2026</div>
+    <div class="source-bar" style="margin-bottom:14px">
+      <span class="source-dot" style="background:var(--accent)"></span> <strong>2024–2025:</strong> OLAP Sebrae (público)
+      <span style="margin:0 6px;color:var(--border)">|</span>
+      <span class="source-dot" style="background:var(--green)"></span> <strong>2026:</strong> DataSebrae — Dashboards de Gestão · Jan–Out · Extração 09/12/2026
+    </div>
     <div class="insight-grid" id="atendInsights"></div>
+
     <div class="grid-2">
       <div class="chart-card">
-        <div class="chart-header"><span class="chart-title">Atendimentos por Ano</span><span class="chart-badge">Sebrae OLAP</span></div>
+        <div class="chart-header"><span class="chart-title">Atendimentos por Ano (2022–2026)</span><span class="chart-badge">OLAP + DataSebrae</span></div>
         <div class="chart-wrap" style="height:320px"><canvas id="chartAtendAno"></canvas></div>
       </div>
       <div class="chart-card">
-        <div class="chart-header"><span class="chart-title">Evolução Mensal — Último Ano</span><span class="chart-badge">Sebrae OLAP</span></div>
+        <div class="chart-header"><span class="chart-title">Evolução Mensal — 2025</span><span class="chart-badge">Sebrae OLAP</span></div>
         <div class="chart-wrap" style="height:320px"><canvas id="chartAtendMes"></canvas></div>
       </div>
     </div>
-    <div class="section-title"><span class="dot" style="background:var(--accent)"></span> Atendimentos por UF — Último Ano</div>
+
+    <div class="section-title"><span class="dot" style="background:var(--green)"></span> Atendimentos 2026 por Público-Alvo</div>
+    <div class="grid-2">
+      <div class="chart-card">
+        <div class="chart-header"><span class="chart-title">Volume por Público-Alvo (Jan–Out 2026)</span><span class="chart-badge">DataSebrae</span></div>
+        <div class="chart-wrap" style="height:320px"><canvas id="chartPublico"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header"><span class="chart-title">NPS Mensal — 2026</span><span class="chart-badge">DataSebrae</span></div>
+        <div class="chart-wrap" style="height:320px"><canvas id="chartNps"></canvas></div>
+      </div>
+    </div>
+
+    <div class="section-title"><span class="dot" style="background:var(--accent)"></span> Atendimentos por UF — 2025</div>
     <div class="chart-card chart-full">
       <div class="chart-header"><span class="chart-title">Top 15 UFs por Volume de Atendimentos</span><span class="chart-badge">Sebrae OLAP</span></div>
       <div class="chart-wrap" style="height:440px"><canvas id="chartAtendUF"></canvas></div>
     </div>
 
-    <div style="margin-top:24px">
-      <div class="section-title"><span class="dot" style="background:var(--green)"></span> Dados Internos Sebrae — 2026 (Jan–Out)</div>
-      <div class="source-bar" style="margin-bottom:14px"><span class="source-dot" style="background:var(--green)"></span><strong>Fonte:</strong> DataSebrae — Dashboards de Gestão e Monitoramento · Extração: 09/12/2026</div>
-      <div class="insight-grid" id="internalInsights"></div>
-      <div class="grid-2">
-        <div class="chart-card">
-          <div class="chart-header"><span class="chart-title">Atendimentos por Público-Alvo</span><span class="chart-badge">DataSebrae 2026</span></div>
-          <div class="chart-wrap" style="height:320px"><canvas id="chartPublico"></canvas></div>
-        </div>
-        <div class="chart-card">
-          <div class="chart-header"><span class="chart-title">NPS Mensal — 2026</span><span class="chart-badge">DataSebrae 2026</span></div>
-          <div class="chart-wrap" style="height:320px"><canvas id="chartNps"></canvas></div>
-        </div>
-      </div>
-      <div class="section-title" style="margin-top:18px"><span class="dot" style="background:var(--amber)"></span> Indicadores Estratégicos — Execução 2026</div>
-      <div id="indicadoresGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px"></div>
-    </div>
+    <div class="section-title" style="margin-top:18px"><span class="dot" style="background:var(--amber)"></span> Indicadores Estratégicos — Execução 2026</div>
+    <div id="indicadoresGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px"></div>
   </div>
 
   <!-- TAB 3 — CRÉDITO & FOMENTO -->
@@ -795,11 +799,23 @@ function buildCharts(){
   if(DATA.atendAnos.length){
     var anoLabels=DATA.atendAnos.map(function(a){return String(a.ano)});
     var anoVals=DATA.atendAnos.map(function(a){return a.atend});
-    var anoColors=anoVals.map(function(v,i){return i===anoVals.length-1?(isDark()?'#c084fc':'#9333ea'):(isDark()?'#65b7fb':'#2a4fda')});
+    anoLabels.push('2026*');
+    anoVals.push(SEBRAE_2026.atend);
+    var anoColors=anoVals.map(function(v,i){
+      if(i===anoVals.length-1)return isDark()?'#4ade80':'#16a34a';
+      if(i===anoVals.length-2)return isDark()?'#c084fc':'#9333ea';
+      return isDark()?'#65b7fb':'#2a4fda';
+    });
+    var anoBorders=anoVals.map(function(v,i){
+      if(i===anoVals.length-1)return isDark()?'#4ade80':'#16a34a';
+      return 'transparent';
+    });
+    var anoBorderW=anoVals.map(function(v,i){return i===anoVals.length-1?2:0});
+    var anoBorderDash=[];
     charts.atendAno=new Chart(document.getElementById('chartAtendAno'),{
       type:'bar',
-      data:{labels:anoLabels,datasets:[{data:anoVals,backgroundColor:anoColors,borderRadius:8,maxBarThickness:72}]},
-      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return fN(c.raw)+' atendimentos'}}}},scales:{y:{grid:{color:gridColor()},ticks:{color:txtColor(),callback:function(v){return fN(v)},font:{size:11}}},x:{grid:{display:false},ticks:{color:txtColor(),font:{size:13,weight:'700'}}}}}
+      data:{labels:anoLabels,datasets:[{data:anoVals,backgroundColor:anoColors,borderColor:anoBorders,borderWidth:anoBorderW,borderRadius:8,maxBarThickness:72}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){var suf=c.label==='2026*'?' (Jan–Out, parcial)':'';return fN(c.raw)+' atendimentos'+suf}}}},scales:{y:{grid:{color:gridColor()},ticks:{color:txtColor(),callback:function(v){return fN(v)},font:{size:11}}},x:{grid:{display:false},ticks:{color:txtColor(),font:{size:13,weight:'700'}}}}}
     });
   }
 
@@ -867,20 +883,25 @@ function buildAtendInsights(){
   var el=document.getElementById('atendInsights');
   var items=[];
   var anos=DATA.atendAnos;
-  if(anos.length){
-    var last=anos[anos.length-1];
-    items.push({value:fN(last.atend),label:'Atendimentos realizados pelo Sebrae em '+last.ano,cls:''});
-    if(anos.length>1){
-      var prev=anos[anos.length-2];
-      var cres=((last.atend/prev.atend-1)*100);
-      items.push({value:(cres>0?'+':'')+cres.toFixed(1).replace('.',',')+'%',label:'Crescimento '+prev.ano+' → '+last.ano,cls:cres>0?'ok':'warn'});
-    }
+  var S=SEBRAE_2026;
+  var a24=null,a25=null;
+  for(var i=0;i<anos.length;i++){
+    if(anos[i].ano===2024)a24=anos[i];
+    if(anos[i].ano===2025)a25=anos[i];
   }
-  if(DATA.atendMeses.length){
-    var media=DATA.atendMeses.reduce(function(s,m){return s+m.atend},0)/DATA.atendMeses.length;
-    items.push({value:fN(Math.round(media)),label:'Média mensal de atendimentos',cls:''});
+  if(a25){items.push({value:fN(a25.atend),label:'Atendimentos em 2025 (consolidado)',cls:''})}
+  items.push({value:fN(S.atend),label:'Atendimentos em 2026 (Jan–Out, parcial)',cls:'ok'});
+  if(a24&&a25){
+    var cres=((a25.atend/a24.atend-1)*100);
+    items.push({value:(cres>0?'+':'')+cres.toFixed(1).replace('.',',')+'%',label:'Crescimento 2024 → 2025',cls:cres>0?'ok':'warn'});
   }
-  if(DATA.atendUF.length){items.push({value:DATA.atendUF[0].nome,label:'Estado com mais atendimentos ('+fN(DATA.atendUF[0].atend)+')',cls:''})}
+  items.push({value:S.nps.toFixed(1).replace('.',',')+' NPS',label:fPct(S.npsProm)+' promotores · '+fN(S.npsRespostas)+' respostas (2026)',cls:'ok'});
+  if(a25){
+    var proj26=Math.round(S.atend/10*12);
+    var cres26=((proj26/a25.atend-1)*100);
+    items.push({value:fN(proj26),label:'Projeção 2026 (12 meses): '+(cres26>0?'+':'')+cres26.toFixed(1).replace('.',',')+'% vs 2025',cls:cres26>0?'ok':'warn'});
+  }
+  items.push({value:fN(S.clientes),label:'Clientes únicos atendidos em 2026',cls:''});
   el.innerHTML=items.map(function(it){return'<div class="insight-card '+it.cls+'"><div class="insight-value">'+it.value+'</div><div class="insight-label">'+it.label+'</div></div>'}).join('');
 }
 
@@ -899,16 +920,6 @@ function buildCreditInsights(){
 
 function renderInternalData(){
   var S=SEBRAE_2026;
-  var el=document.getElementById('internalInsights');
-  if(el){
-    var items=[
-      {value:fN(S.atend),label:'Atendimentos realizados (Jan–Out 2026)',cls:''},
-      {value:fN(S.clientes),label:'Clientes únicos atendidos em 2026',cls:'ok'},
-      {value:S.nps.toFixed(1).replace('.',',')+' NPS',label:fPct(S.npsProm)+' promotores ('+S.npsRespostas.toLocaleString('pt-BR')+' respostas)',cls:'ok'},
-      {value:fN(S.estudantes),label:'Estudantes pela Ed. Empreendedora (122,9% da meta)',cls:'ok'}
-    ];
-    el.innerHTML=items.map(function(it){return'<div class="insight-card '+it.cls+'"><div class="insight-value">'+it.value+'</div><div class="insight-label">'+it.label+'</div></div>'}).join('');
-  }
 
   var caged26=document.getElementById('caged26Insights');
   if(caged26){
@@ -1108,6 +1119,7 @@ function buildSourcesTable(){
 function rebuildCharts(){
   Object.keys(charts).forEach(function(k){if(charts[k]){charts[k].destroy();charts[k]=null}});
   buildCharts();
+  buildAtendInsights();
   renderInternalData();
   buildCreditEnhanced();
 }
