@@ -1280,7 +1280,7 @@ async function exportPanoramaPDF(){
     '</tbody></table>';
   document.body.appendChild(ufTable);
 
-  await new Promise(r=>setTimeout(r,400));
+  await new Promise(r=>setTimeout(r,200));
 
   try{
     const {jsPDF}=window.jspdf;
@@ -1319,38 +1319,10 @@ async function exportPanoramaPDF(){
       pdf.text('Pagina '+pageNum+' de '+totalPages,pageW-margin,pageH-footerH+5,{align:'right'});
     }
 
-    const sections=[];
-    const kpiBar=panorama.querySelector('.kpi-bar');
-    if(kpiBar)sections.push({el:kpiBar,tag:'kpi'});
-    const cardGrids=panorama.querySelectorAll('.card-grid');
-    cardGrids.forEach(g=>sections.push({el:g,tag:'grid'}));
-    sections.push({el:ufTable,tag:'uftable'});
-
-    const reportTitle=panorama.querySelector('.section-title');
-    const reportContainer=document.getElementById('reportCnaeContainer');
-    let reportWrapper=null;
-    if(reportTitle&&reportContainer){
-      reportWrapper=document.createElement('div');
-      reportWrapper.appendChild(reportTitle.cloneNode(true));
-      reportWrapper.appendChild(reportContainer.cloneNode(true));
-      reportWrapper.style.padding='0';
-      panorama.appendChild(reportWrapper);
-      sections.push({el:reportWrapper,tag:'report'});
-    }
-
-    const canvases=[];
-    for(const sec of sections){
-      const c=await html2canvas(sec.el,{
-        scale:2,
-        useCORS:true,
-        backgroundColor:'#ffffff',
-        logging:false,
-        windowWidth:1200
-      });
-      canvases.push(c);
-    }
-
-    if(reportWrapper&&reportWrapper.parentNode===panorama)panorama.removeChild(reportWrapper);
+    const h2cOpts={scale:1.5,useCORS:true,backgroundColor:'#ffffff',logging:false,windowWidth:1100};
+    const capPanorama=await html2canvas(panorama,h2cOpts);
+    const capTable=await html2canvas(ufTable,h2cOpts);
+    const canvases=[capPanorama,capTable];
 
     let currentY=headerH+3;
     let pageCount=1;
