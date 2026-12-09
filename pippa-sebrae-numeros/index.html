@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIPPA Sebrae em Números — Defesa Institucional</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script>(function(){var t=localStorage.getItem('pippa-theme');if(!t)t=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+<style>
+:root{
+  --azul:#2a4fda;--atlantico:#0b2574;--ceu:#65b7fb;--offwhite:#eff3ee;
+  --font-heading:'Plus Jakarta Sans',sans-serif;--font-body:'Figtree',sans-serif;
+  --bg:#eff3ee;--surface:#ffffff;--surface2:#f5f7f4;
+  --border:rgba(0,0,0,.1);--border-hover:rgba(42,79,218,.35);
+  --text:#1a1a1a;--text2:#374151;--muted:#6b7280;--accent:#2a4fda;
+  --accent-hover:#1e3fb8;--accent-light:rgba(42,79,218,.08);
+  --green:#61b466;--purple:#be64e3;--red:#e0565d;--amber:#f39d72;--cyan:#65b7fb;
+  --shadow:0 1px 3px rgba(0,0,0,.06);--shadow-md:0 4px 12px rgba(0,0,0,.08);
+  --radius:12px;
+  --scrollbar-track:#eff3ee;--scrollbar-thumb:rgba(42,79,218,.2);
+}
+[data-theme="dark"]{
+  --bg:#080f1e;--surface:#0f1a2e;--surface2:#162038;
+  --border:rgba(255,255,255,.08);--border-hover:rgba(101,183,251,.35);
+  --text:#eff3ee;--text2:#c8d6e5;--muted:#8b9dc3;--accent:#65b7fb;
+  --accent-hover:#90ccfd;--accent-light:rgba(101,183,251,.08);
+  --shadow:0 1px 3px rgba(0,0,0,.3);--shadow-md:0 4px 12px rgba(0,0,0,.4);
+  --scrollbar-track:#080f1e;--scrollbar-thumb:rgba(42,79,218,.3);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);min-height:100vh;transition:background .3s,color .3s}
+
+.header{background:var(--surface);border-bottom:1px solid var(--border);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)}
+.header-left{display:flex;align-items:center;gap:14px}
+.logo{font-family:var(--font-heading);font-size:20px;font-weight:800;color:var(--accent);letter-spacing:-.5px}
+.logo-sub{font-size:12px;color:var(--muted);font-weight:400;margin-left:4px}
+.header-actions{display:flex;gap:8px;align-items:center}
+.btn-sm{padding:6px 14px;border-radius:8px;font-size:11px;font-weight:600;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-family:var(--font-body)}
+.btn-sm:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-light)}
+.info-btn{width:30px;height:30px;border-radius:50%;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.info-btn:hover{border-color:var(--accent);color:var(--accent)}
+.theme-toggle{width:30px;height:30px;border-radius:50%;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
+.icon-sun{display:none}[data-theme="dark"] .icon-sun{display:block}[data-theme="dark"] .icon-moon{display:none}
+
+.hero{background:linear-gradient(45deg,var(--atlantico),var(--azul));padding:48px 24px 36px;text-align:center;position:relative;overflow:hidden}
+.hero-label{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--ceu);margin-bottom:8px}
+.hero-title{font-family:var(--font-heading);font-size:42px;font-weight:800;color:#fff;letter-spacing:-2px;margin-bottom:4px}
+.hero-subtitle{font-size:14px;color:rgba(255,255,255,.7);max-width:620px;margin:0 auto;line-height:1.6}
+
+.container{max-width:1320px;margin:0 auto;padding:24px}
+.source-bar{background:var(--accent-light);border:1px solid var(--border);border-radius:var(--radius);padding:10px 16px;font-size:11px;color:var(--muted);margin-bottom:20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.source-bar strong{color:var(--text)}
+.source-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:24px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;text-align:center;transition:border-color .2s}
+.kpi:hover{border-color:var(--border-hover)}
+.kpi-value{font-family:var(--font-heading);font-size:24px;font-weight:800;line-height:1.1}
+.kpi-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-top:6px}
+.kpi-detail{font-size:10px;color:var(--muted);margin-top:2px}
+.kpi-blue .kpi-value{color:var(--accent)}.kpi-green .kpi-value{color:var(--green)}.kpi-purple .kpi-value{color:var(--purple)}.kpi-red .kpi-value{color:var(--red)}.kpi-amber .kpi-value{color:var(--amber)}.kpi-cyan .kpi-value{color:var(--cyan)}
+
+.tabs{display:flex;gap:4px;margin-bottom:16px;border-bottom:1px solid var(--border);padding-bottom:8px;flex-wrap:wrap}
+.tab{padding:8px 16px;border-radius:8px 8px 0 0;font-size:12px;font-weight:600;cursor:pointer;color:var(--muted);background:transparent;border:none;transition:all .2s;font-family:var(--font-body)}
+.tab.active{color:var(--accent);background:var(--accent-light);border-bottom:2px solid var(--accent)}
+.tab:hover{color:var(--text)}
+.tab-content{display:none}.tab-content.active{display:block}
+
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px;margin-bottom:16px}
+.chart-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.chart-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:12px}
+.chart-full{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:16px}
+
+.insight-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:16px}
+.insight-card{background:var(--accent-light);border:1px solid var(--border);border-radius:var(--radius);padding:14px;border-left:3px solid var(--accent)}
+.insight-card.warn{border-left-color:var(--red)}
+.insight-card.ok{border-left-color:var(--green)}
+.insight-value{font-family:var(--font-heading);font-size:22px;font-weight:800;color:var(--text)}
+.insight-label{font-size:11px;color:var(--muted);margin-top:2px}
+
+.report-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;line-height:1.9;font-size:13px;color:var(--text2)}
+.report-box h3{font-family:var(--font-heading);font-size:16px;font-weight:700;color:var(--text);margin:20px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.report-box h3:first-child{margin-top:0}
+.report-box .hl{color:var(--accent);font-weight:700}
+.report-box .pos{color:var(--green);font-weight:600}
+.report-box .neg{color:var(--red);font-weight:600}
+.report-actions{display:flex;gap:8px;margin-top:16px}
+.btn-primary{padding:10px 20px;border-radius:var(--radius);font-size:12px;font-weight:600;border:none;cursor:pointer;background:var(--accent);color:#fff;transition:all .2s;display:inline-flex;align-items:center;gap:6px;font-family:var(--font-body)}
+.btn-primary:hover{background:var(--accent-hover)}
+
+.sources-table{width:100%;border-collapse:collapse;margin-top:16px;font-size:12px}
+.sources-table th{text-align:left;padding:8px;border-bottom:2px solid var(--border);font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted)}
+.sources-table td{padding:8px;border-bottom:1px solid var(--border);color:var(--text2)}
+.sources-table code{background:var(--accent-light);padding:2px 6px;border-radius:4px;font-size:10px;color:var(--accent)}
+
+.loading{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px;color:var(--muted);font-size:13px;gap:12px}
+.spinner{width:28px;height:28px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.error-box{background:rgba(224,86,93,.08);border:1px solid rgba(224,86,93,.2);border-radius:var(--radius);padding:16px;color:var(--red);font-size:13px;margin:16px 0}
+
+.meth-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:300;align-items:flex-start;justify-content:center;padding-top:40px;overflow-y:auto;backdrop-filter:blur(4px)}
+.meth-backdrop.active{display:flex}
+.meth-modal{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px;max-width:780px;width:92%;margin-bottom:40px}
+.meth-modal h2{font-family:var(--font-heading);font-size:18px;font-weight:700;color:var(--accent);margin-bottom:16px}
+.meth-modal h3{font-size:14px;margin:16px 0 6px;color:var(--text);border-bottom:1px solid var(--border);padding-bottom:4px}
+.meth-modal p,.meth-modal li{font-size:12px;line-height:1.7;color:var(--text2)}
+.meth-modal ul{padding-left:18px;margin-bottom:10px}
+.meth-close{float:right;width:28px;height:28px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-size:16px}
+
+footer{text-align:center;padding:24px;border-top:1px solid var(--border);font-size:10px;color:var(--muted);margin-top:16px}
+
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--scrollbar-track)}::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:3px}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:768px){.hero-title{font-size:28px}.kpi-row{grid-template-columns:repeat(2,1fr)}.grid-2{grid-template-columns:1fr}.header{padding:10px 12px}.container{padding:12px}}
+</style>
+</head>
+<body>
+
+<nav class="header">
+  <div class="header-left">
+    <a href="../pippa-portal/index.html" class="btn-sm">&#8592; Portal</a>
+    <span class="logo">PIPPA <span class="logo-sub">Sebrae em Números</span></span>
+  </div>
+  <div class="header-actions">
+    <button class="info-btn" onclick="openMeth()" title="Metodologia">i</button>
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Alternar tema">
+      <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-label">Defesa Institucional</div>
+  <h1 class="hero-title">Sebrae em Números</h1>
+  <p class="hero-subtitle">Dados públicos, rastreáveis e atualizados em tempo real que demonstram a relevância do Sebrae para os pequenos negócios brasileiros.</p>
+</section>
+
+<div id="loadingArea" class="loading">
+  <div class="spinner"></div>
+  Consultando APIs públicas — Receita Federal, Banco Central e IBGE...
+</div>
+
+<main id="mainContent" style="display:none">
+<div class="container">
+
+  <div class="source-bar">
+    <span class="source-dot" style="background:var(--accent)"></span> <strong>Fontes:</strong>
+    Receita Federal via Observatório Sebrae (OLAP) ·
+    Banco Central do Brasil (SGS) ·
+    IBGE (Agregados v3)
+    <span style="margin-left:auto;font-weight:600">Atualizado em <span id="dataDate"></span></span>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi kpi-blue"><div class="kpi-value" id="kEmpresas">—</div><div class="kpi-label">Empresas Ativas</div><div class="kpi-detail">Receita Federal</div></div>
+    <div class="kpi kpi-cyan"><div class="kpi-value" id="kMei">—</div><div class="kpi-label">MEI</div><div class="kpi-detail">Microempreendedor</div></div>
+    <div class="kpi kpi-green"><div class="kpi-value" id="kMeEpp">—</div><div class="kpi-label">ME + EPP</div><div class="kpi-detail">Micro e Pequenas</div></div>
+    <div class="kpi kpi-purple"><div class="kpi-value" id="kPctMpe">—</div><div class="kpi-label">% MPE</div><div class="kpi-detail">do total de empresas</div></div>
+    <div class="kpi kpi-blue"><div class="kpi-value" id="kCredito">—</div><div class="kpi-label">Crédito MPE</div><div class="kpi-detail" id="kCreditoRef">BCB SGS 20543</div></div>
+    <div class="kpi kpi-red"><div class="kpi-value" id="kInad">—</div><div class="kpi-label">Inadimplência MPE</div><div class="kpi-detail" id="kInadRef">BCB SGS 21112</div></div>
+    <div class="kpi kpi-amber"><div class="kpi-value" id="kSelic">—</div><div class="kpi-label">Taxa Selic</div><div class="kpi-detail" id="kSelicRef">BCB SGS 432</div></div>
+    <div class="kpi kpi-cyan"><div class="kpi-value" id="kPop">—</div><div class="kpi-label">População</div><div class="kpi-detail">IBGE Estimativa</div></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab(0)">Força Empresarial</button>
+    <button class="tab" onclick="switchTab(1)">Crédito MPE</button>
+    <button class="tab" onclick="switchTab(2)">Nota Técnica</button>
+  </div>
+
+  <!-- TAB 0 — FORÇA EMPRESARIAL -->
+  <div id="tab0" class="tab-content active">
+    <div class="grid-2">
+      <div class="chart-box">
+        <div class="chart-title">Empresas por Porte — Classificação Sebrae</div>
+        <canvas id="chartPorte" height="260"></canvas>
+      </div>
+      <div class="chart-box">
+        <div class="chart-title">Distribuição Percentual por Porte</div>
+        <canvas id="chartDoughnut" height="260"></canvas>
+      </div>
+    </div>
+    <div class="chart-full">
+      <div class="chart-title">Top 10 UFs por Número de Empresas Ativas</div>
+      <canvas id="chartUFs" height="280"></canvas>
+    </div>
+    <div class="chart-full">
+      <div class="chart-title">Empresas por Setor Econômico — Top 10</div>
+      <canvas id="chartSetores" height="280"></canvas>
+    </div>
+  </div>
+
+  <!-- TAB 1 — CRÉDITO MPE -->
+  <div id="tab1" class="tab-content">
+    <div class="insight-row" id="creditInsights"></div>
+    <div class="grid-2">
+      <div class="chart-box">
+        <div class="chart-title">Saldo de Crédito PJ — Série 24 meses (R$ milhões)</div>
+        <canvas id="chartCredito" height="280"></canvas>
+      </div>
+      <div class="chart-box">
+        <div class="chart-title">Inadimplência PJ — Série 24 meses (%)</div>
+        <canvas id="chartInad" height="280"></canvas>
+      </div>
+    </div>
+    <div class="chart-full">
+      <div class="chart-title">Selic — Série 24 meses (% a.a.)</div>
+      <canvas id="chartSelic" height="220"></canvas>
+    </div>
+  </div>
+
+  <!-- TAB 2 — NOTA TÉCNICA -->
+  <div id="tab2" class="tab-content">
+    <div class="report-box" id="reportContent"></div>
+    <div class="report-actions">
+      <button class="btn-primary" onclick="exportPDF()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Exportar Nota Técnica (PDF)
+      </button>
+    </div>
+    <table class="sources-table">
+      <thead><tr><th>Fonte</th><th>Endpoint / Série</th><th>Indicador</th><th>Período</th></tr></thead>
+      <tbody id="sourcesBody"></tbody>
+    </table>
+  </div>
+
+</div>
+</main>
+
+<!-- Modal Metodologia -->
+<div class="meth-backdrop" id="methModal" onclick="if(event.target===this)closeMeth()">
+  <div class="meth-modal">
+    <button class="meth-close" onclick="closeMeth()">&times;</button>
+    <h2>Metodologia — Sebrae em Números</h2>
+    <h3>Objetivo</h3>
+    <p>Dashboard de defesa institucional que consolida dados públicos para demonstrar a relevância do Sebrae e do Sistema S para os pequenos negócios brasileiros. Todos os dados são obtidos em tempo real via APIs públicas, sem nenhum dado sintético ou estimado.</p>
+    <h3>Fontes de Dados</h3>
+    <ul>
+      <li><strong>Receita Federal (RF)</strong> — via Observatório Sebrae (API OLAP/Tesseract). Cubo RF com empresas ativas por porte (classificação Sebrae: MEI, ME, EPP), estado e setor econômico. Filtro: Registration Status = 2 (ativas), Sebrae Commercial Company Indicator = 1.</li>
+      <li><strong>Banco Central do Brasil (BCB)</strong> — API SGS (Sistema Gerenciador de Séries Temporais). Séries: 432 (Selic), 20539 (crédito PJ total), 20543 (crédito MPE), 21085 (inadimplência PJ), 21112 (inadimplência MPE). Unidade de crédito: R$ milhões.</li>
+      <li><strong>IBGE</strong> — API Agregados v3. Tabela 6579 (população estimada, variável 9324).</li>
+    </ul>
+    <h3>Classificação de Porte</h3>
+    <ul>
+      <li><strong>MEI</strong> — Microempreendedor Individual (Company Size Sebrae ID = 5)</li>
+      <li><strong>ME</strong> — Microempresa, até 9 empregados no comércio/serviços ou 19 na indústria (ID = 4)</li>
+      <li><strong>EPP</strong> — Empresa de Pequeno Porte (ID = 3)</li>
+      <li><strong>MPE</strong> = MEI + ME + EPP — universo de atuação do Sebrae</li>
+    </ul>
+    <h3>Rastreabilidade</h3>
+    <p>Cada indicador exibido inclui referência à API, série e período do dado. A tabela de fontes na aba "Nota Técnica" lista todos os endpoints consultados. Nenhum dado foi estimado, interpolado ou gerado sinteticamente.</p>
+    <h3>Limitações</h3>
+    <ul>
+      <li>Dados de atendimentos, projetos e indicadores internos do Sebrae (ALI, Sebraetec, FAMPE, NPS) não estão disponíveis via API pública e não são incluídos neste painel.</li>
+      <li>O crédito BCB refere-se ao Sistema Financeiro Nacional, não especificamente ao FAMPE ou programas Sebrae.</li>
+      <li>A defasagem dos dados varia por fonte: BCB atualiza mensalmente, RF trimestralmente, IBGE anualmente.</li>
+    </ul>
+  </div>
+</div>
+
+<footer>
+  PIPPA — Plataforma de Inteligência em Políticas Públicas Aplicadas | SEBRAE Nacional |
+  Dados: Receita Federal · Banco Central · IBGE | <span id="footerDate"></span>
+</footer>
+
+<script>
+const OLAP='https://apiv2-observatorio.sebrae.com.br/tesseract/data.jsonrecords';
+const OLAP_TOKEN='f38eaf2bd57685d925db8db0a91979db';
+const BCB='https://api.bcb.gov.br/dados/serie/bcdata.sgs';
+const IBGE='https://servicodados.ibge.gov.br/api/v3/agregados';
+const RF_FILTERS='Registration%20Status=2&Sebrae%20Commercial%20Company%20Indicator=1';
+
+function olapUrl(drilldown){return`${OLAP}?token=${OLAP_TOKEN}&cube=RF&drilldowns=${encodeURIComponent(drilldown)}&measures=Establishments&${RF_FILTERS}`}
+
+function isDark(){return document.documentElement.getAttribute('data-theme')==='dark'}
+function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('pippa-theme',n);rebuildCharts()}
+function openMeth(){document.getElementById('methModal').classList.add('active');document.body.style.overflow='hidden'}
+function closeMeth(){document.getElementById('methModal').classList.remove('active');document.body.style.overflow=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMeth()});
+
+function fN(v){if(v==null)return'N/D';var a=Math.abs(v);if(a>=1e12)return(v/1e12).toFixed(1).replace('.',',')+' tri';if(a>=1e9)return(v/1e9).toFixed(1).replace('.',',')+' bi';if(a>=1e6)return(v/1e6).toFixed(1).replace('.',',')+' mi';if(a>=1e3)return(v/1e3).toFixed(1).replace('.',',')+' mil';return v.toLocaleString('pt-BR')}
+function fMoney(v){if(v==null)return'N/D';var a=Math.abs(v);if(a>=1e6)return'R$ '+(v/1e6).toFixed(2).replace('.',',')+' tri';if(a>=1e3)return'R$ '+(v/1e3).toFixed(1).replace('.',',')+' bi';return'R$ '+v.toFixed(0)+' mi'}
+function fPct(v){return v!=null?v.toFixed(1).replace('.',',')+'%':'N/D'}
+function fPctInt(v){return v!=null?v.toFixed(0)+'%':'N/D'}
+
+function txtColor(){return isDark()?'#8b9dc3':'#6b7280'}
+function gridColor(){return isDark()?'rgba(255,255,255,.06)':'rgba(0,0,0,.06)'}
+function accentColor(){return isDark()?'#65b7fb':'#2a4fda'}
+
+async function safeFetch(url){
+  try{
+    var c=new AbortController();var t=setTimeout(function(){c.abort()},15000);
+    var r=await fetch(url,{signal:c.signal});clearTimeout(t);
+    if(!r.ok)return null;return r.json();
+  }catch(e){console.warn('Fetch:',url,e);return null}
+}
+
+let DATA={};
+let charts={};
+
+function switchTab(n){
+  document.querySelectorAll('.tab').forEach(function(t,i){t.classList.toggle('active',i===n)});
+  document.querySelectorAll('.tab-content').forEach(function(t,i){t.classList.toggle('active',i===n)});
+}
+
+async function init(){
+  try{
+    var results=await Promise.all([
+      safeFetch(olapUrl('Company Size Sebrae')),
+      safeFetch(olapUrl('State')),
+      safeFetch(olapUrl('Sector')),
+      safeFetch(BCB+'.432/dados/ultimos/24?formato=json'),
+      safeFetch(BCB+'.20539/dados/ultimos/24?formato=json'),
+      safeFetch(BCB+'.20543/dados/ultimos/24?formato=json'),
+      safeFetch(BCB+'.21085/dados/ultimos/24?formato=json'),
+      safeFetch(BCB+'.21112/dados/ultimos/24?formato=json'),
+      safeFetch(IBGE+'/6579/periodos/last/variaveis/9324?localidades=N1[all]')
+    ]);
+
+    var rfPorte=results[0], rfState=results[1], rfSector=results[2];
+    var bcbSelic=results[3], bcbCredTotal=results[4], bcbCredMpe=results[5];
+    var bcbInadPj=results[6], bcbInadMpe=results[7], ibgePop=results[8];
+
+    DATA.porte=parsePorte(rfPorte);
+    DATA.states=parseStates(rfState);
+    DATA.sectors=parseSectors(rfSector);
+    DATA.selic=bcbSelic||[];
+    DATA.credTotal=bcbCredTotal||[];
+    DATA.credMpe=bcbCredMpe||[];
+    DATA.inadPj=bcbInadPj||[];
+    DATA.inadMpe=bcbInadMpe||[];
+    DATA.pop=parsePop(ibgePop);
+
+    renderKPIs();
+    buildCharts();
+    buildCreditInsights();
+    buildReport();
+    buildSourcesTable();
+
+    document.getElementById('dataDate').textContent=new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+    document.getElementById('footerDate').textContent=new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'});
+    document.getElementById('loadingArea').style.display='none';
+    document.getElementById('mainContent').style.display='block';
+
+  }catch(e){
+    console.error('Init error:',e);
+    document.getElementById('loadingArea').innerHTML='<div class="error-box">Erro ao consultar APIs. Verifique a conexão e recarregue a página.<br><small>'+e.message+'</small></div>';
+  }
+}
+
+function parsePorte(json){
+  var out={total:0,mei:0,me:0,epp:0,outros:0};
+  if(!json||!json.data)return out;
+  json.data.forEach(function(r){
+    var n=r.Establishments||0;
+    out.total+=n;
+    var id=r['Company Size Sebrae ID'];
+    if(id===5)out.mei=n;
+    else if(id===4)out.me=n;
+    else if(id===3)out.epp=n;
+    else out.outros+=n;
+  });
+  return out;
+}
+
+function parseStates(json){
+  if(!json||!json.data)return[];
+  return json.data.map(function(r){return{nome:r.State||'?',id:r['State ID'],qtd:r.Establishments||0}}).filter(function(r){return r.qtd>0}).sort(function(a,b){return b.qtd-a.qtd});
+}
+
+function parseSectors(json){
+  if(!json||!json.data)return[];
+  return json.data.map(function(r){
+    var nome=r.Sector||'?';
+    if(nome.length>35)nome=nome.substring(0,32)+'...';
+    return{nome:nome,qtd:r.Establishments||0};
+  }).filter(function(r){return r.qtd>0}).sort(function(a,b){return b.qtd-a.qtd});
+}
+
+function parsePop(json){
+  if(!json||!json[0])return null;
+  try{
+    var series=json[0].resultados[0].series[0].serie;
+    var keys=Object.keys(series);
+    return parseInt(series[keys[keys.length-1]]);
+  }catch(e){return null}
+}
+
+function lastBCB(arr){
+  if(!arr||!arr.length)return null;
+  return parseFloat(arr[arr.length-1].valor);
+}
+
+function renderKPIs(){
+  var p=DATA.porte;
+  var mpe=p.mei+p.me+p.epp;
+  var pctMpe=p.total>0?(mpe/p.total*100):0;
+  var credMpe=lastBCB(DATA.credMpe);
+  var inadMpe=lastBCB(DATA.inadMpe);
+  var selic=lastBCB(DATA.selic);
+
+  document.getElementById('kEmpresas').textContent=fN(p.total);
+  document.getElementById('kMei').textContent=fN(p.mei);
+  document.getElementById('kMeEpp').textContent=fN(p.me+p.epp);
+  document.getElementById('kPctMpe').textContent=fPct(pctMpe);
+  document.getElementById('kCredito').textContent=credMpe!=null?fMoney(credMpe):'N/D';
+  document.getElementById('kInad').textContent=inadMpe!=null?fPct(inadMpe):'N/D';
+  document.getElementById('kSelic').textContent=selic!=null?fPct(selic):'N/D';
+  document.getElementById('kPop').textContent=DATA.pop?fN(DATA.pop):'N/D';
+
+  if(DATA.credMpe.length){var d=DATA.credMpe[DATA.credMpe.length-1].data;document.getElementById('kCreditoRef').textContent='BCB 20543 · '+d}
+  if(DATA.inadMpe.length){var d2=DATA.inadMpe[DATA.inadMpe.length-1].data;document.getElementById('kInadRef').textContent='BCB 21112 · '+d2}
+  if(DATA.selic.length){var d3=DATA.selic[DATA.selic.length-1].data;document.getElementById('kSelicRef').textContent='BCB 432 · '+d3}
+}
+
+function buildCharts(){
+  var p=DATA.porte;
+  var dk=isDark();
+  var colors=[accentColor(),'#61b466','#be64e3','#8b9dc3'];
+  var labels=['MEI','ME','EPP','Outros'];
+  var values=[p.mei,p.me,p.epp,p.outros];
+
+  charts.porte=new Chart(document.getElementById('chartPorte'),{
+    type:'bar',
+    data:{labels:labels,datasets:[{data:values,backgroundColor:colors,borderRadius:6,maxBarThickness:60}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return fN(c.raw)+' empresas'}}}},scales:{y:{grid:{color:gridColor()},ticks:{color:txtColor(),callback:function(v){return fN(v)}}},x:{grid:{display:false},ticks:{color:txtColor()}}}}
+  });
+
+  charts.doughnut=new Chart(document.getElementById('chartDoughnut'),{
+    type:'doughnut',
+    data:{labels:labels,datasets:[{data:values,backgroundColor:colors,borderWidth:0,hoverOffset:8}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{position:'right',labels:{color:txtColor(),font:{size:12},padding:12,usePointStyle:true,pointStyleWidth:10}},tooltip:{callbacks:{label:function(c){var pct=(c.raw/p.total*100).toFixed(1);return c.label+': '+fN(c.raw)+' ('+pct+'%)'}}}}}
+  });
+
+  var top10=DATA.states.slice(0,10);
+  charts.ufs=new Chart(document.getElementById('chartUFs'),{
+    type:'bar',
+    data:{labels:top10.map(function(s){return s.nome}),datasets:[{data:top10.map(function(s){return s.qtd}),backgroundColor:accentColor()+'99',borderColor:accentColor(),borderWidth:1,borderRadius:4,maxBarThickness:40}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return fN(c.raw)+' empresas'}}}},scales:{x:{grid:{color:gridColor()},ticks:{color:txtColor(),callback:function(v){return fN(v)}}},y:{grid:{display:false},ticks:{color:txtColor(),font:{size:11}}}}}
+  });
+
+  var top10s=DATA.sectors.slice(0,10);
+  var sColors=['#2a4fda','#61b466','#be64e3','#f39d72','#65b7fb','#e0565d','#fbbf24','#22c55e','#8b9dc3','#ff80c8'];
+  if(dk)sColors=['#65b7fb','#61b466','#be64e3','#f39d72','#90ccfd','#e0565d','#fbbf24','#9ff0bd','#8b9dc3','#ff80c8'];
+  charts.setores=new Chart(document.getElementById('chartSetores'),{
+    type:'bar',
+    data:{labels:top10s.map(function(s){return s.nome}),datasets:[{data:top10s.map(function(s){return s.qtd}),backgroundColor:sColors,borderRadius:4,maxBarThickness:50}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return fN(c.raw)+' empresas'}}}},scales:{y:{grid:{color:gridColor()},ticks:{color:txtColor(),callback:function(v){return fN(v)}}},x:{grid:{display:false},ticks:{color:txtColor(),font:{size:10},maxRotation:45}}}}
+  });
+
+  var selicLabels=DATA.selic.map(function(d){return d.data.substring(3)});
+  var selicVals=DATA.selic.map(function(d){return parseFloat(d.valor)});
+  charts.selic=new Chart(document.getElementById('chartSelic'),{
+    type:'line',
+    data:{labels:selicLabels,datasets:[{label:'Selic (% a.a.)',data:selicVals,borderColor:'#f39d72',backgroundColor:'rgba(243,157,114,.1)',fill:true,tension:.3,pointRadius:2}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:txtColor()}}},scales:{y:{grid:{color:gridColor()},ticks:{color:txtColor(),callback:function(v){return v+'%'}}},x:{grid:{display:false},ticks:{color:txtColor(),maxTicksLimit:12}}}}
+  });
+
+  var credLabels=DATA.credTotal.map(function(d){return d.data.substring(3)});
+  charts.credito=new Chart(document.getElementById('chartCredito'),{
+    type:'line',
+    data:{labels:credLabels,datasets:[
+      {label:'PJ Total',data:DATA.credTotal.map(function(d){return parseFloat(d.valor)}),borderColor:'#8b9dc3',backgroundColor:'rgba(139,157,195,.08)',fill:false,tension:.3,pointRadius:2,borderWidth:2},
+      {label:'MPE',data:DATA.credMpe.map(function(d){return parseFloat(d.valor)}),borderColor:accentColor(),backgroundColor:accentColor()+'15',fill:true,tension:.3,pointRadius:2,borderWidth:2}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:txtColor()}},tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+fMoney(c.raw)}}}},scales:{y:{grid:{color:gridColor()},ticks:{color:txtColor(),callback:function(v){return fMoney(v)}}},x:{grid:{display:false},ticks:{color:txtColor(),maxTicksLimit:12}}}}
+  });
+
+  var inadLabels=DATA.inadPj.map(function(d){return d.data.substring(3)});
+  charts.inad=new Chart(document.getElementById('chartInad'),{
+    type:'line',
+    data:{labels:inadLabels,datasets:[
+      {label:'PJ Total',data:DATA.inadPj.map(function(d){return parseFloat(d.valor)}),borderColor:'#8b9dc3',fill:false,tension:.3,pointRadius:2,borderWidth:2},
+      {label:'MPE',data:DATA.inadMpe.map(function(d){return parseFloat(d.valor)}),borderColor:'#e0565d',backgroundColor:'rgba(224,86,93,.08)',fill:true,tension:.3,pointRadius:2,borderWidth:2}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:txtColor()}},tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+c.raw.toFixed(2)+'%'}}}},scales:{y:{grid:{color:gridColor()},ticks:{color:txtColor(),callback:function(v){return v+'%'}}},x:{grid:{display:false},ticks:{color:txtColor(),maxTicksLimit:12}}}}
+  });
+}
+
+function buildCreditInsights(){
+  var el=document.getElementById('creditInsights');
+  var credT=lastBCB(DATA.credTotal);
+  var credM=lastBCB(DATA.credMpe);
+  var inadP=lastBCB(DATA.inadPj);
+  var inadM=lastBCB(DATA.inadMpe);
+  var selic=lastBCB(DATA.selic);
+
+  var items=[];
+  if(credT!=null&&credM!=null){
+    var share=(credM/credT*100);
+    items.push({value:fPct(share),label:'Participação MPE no Crédito PJ Total',cls:''});
+  }
+  if(inadP!=null&&inadM!=null){
+    var spread=inadM-inadP;
+    items.push({value:(spread>0?'+':'')+spread.toFixed(2).replace('.',',')+' p.p.',label:'Spread de Inadimplência MPE vs. PJ Total',cls:spread>2?'warn':'ok'});
+  }
+  if(selic!=null){items.push({value:fPct(selic),label:'Taxa Selic Meta (a.a.)',cls:''})}
+  if(credM!=null){items.push({value:fMoney(credM),label:'Saldo Crédito MPE (SFN)',cls:''})}
+
+  el.innerHTML=items.map(function(it){return'<div class="insight-card '+it.cls+'"><div class="insight-value">'+it.value+'</div><div class="insight-label">'+it.label+'</div></div>'}).join('');
+}
+
+function buildReport(){
+  var p=DATA.porte;
+  var mpe=p.mei+p.me+p.epp;
+  var pctMpe=p.total>0?(mpe/p.total*100):0;
+  var credT=lastBCB(DATA.credTotal);
+  var credM=lastBCB(DATA.credMpe);
+  var inadP=lastBCB(DATA.inadPj);
+  var inadM=lastBCB(DATA.inadMpe);
+  var selic=lastBCB(DATA.selic);
+  var top3=DATA.states.slice(0,3);
+  var top3s=DATA.sectors.slice(0,3);
+
+  var html='<h3>1. Força dos Pequenos Negócios</h3>';
+  html+='<p>O Brasil possui <span class="hl">'+fN(p.total)+'</span> empresas comerciais ativas registradas na Receita Federal. ';
+  html+='Desse total, <span class="hl">'+fN(mpe)+'</span> são micro e pequenas empresas (MPEs), o que representa <span class="hl">'+fPct(pctMpe)+'</span> do universo empresarial brasileiro.</p>';
+  html+='<p>A composição por porte mostra: <span class="hl">'+fN(p.mei)+'</span> Microempreendedores Individuais (MEI), ';
+  html+='<span class="hl">'+fN(p.me)+'</span> Microempresas (ME) e <span class="hl">'+fN(p.epp)+'</span> Empresas de Pequeno Porte (EPP). ';
+  html+='Apenas <span class="hl">'+fN(p.outros)+'</span> empresas se enquadram em outras categorias (médias e grandes).</p>';
+
+  if(top3.length>=3){
+    html+='<p>Os estados com maior concentração empresarial são: <strong>'+top3[0].nome+'</strong> ('+fN(top3[0].qtd)+'), ';
+    html+='<strong>'+top3[1].nome+'</strong> ('+fN(top3[1].qtd)+') e <strong>'+top3[2].nome+'</strong> ('+fN(top3[2].qtd)+').</p>';
+  }
+  if(top3s.length>=3){
+    html+='<p>Os setores com maior número de empresas são: <strong>'+top3s[0].nome+'</strong> ('+fN(top3s[0].qtd)+'), ';
+    html+='<strong>'+top3s[1].nome+'</strong> ('+fN(top3s[1].qtd)+') e <strong>'+top3s[2].nome+'</strong> ('+fN(top3s[2].qtd)+').</p>';
+  }
+
+  html+='<h3>2. Crédito e Inclusão Financeira</h3>';
+  if(credT!=null&&credM!=null){
+    var share=(credM/credT*100);
+    html+='<p>O saldo de operações de crédito para pessoas jurídicas no Sistema Financeiro Nacional totaliza <span class="hl">'+fMoney(credT)+'</span>. ';
+    html+='Desse montante, <span class="hl">'+fMoney(credM)+'</span> são destinados a MPEs, correspondendo a <span class="hl">'+fPct(share)+'</span> do total.</p>';
+  }
+  if(inadP!=null&&inadM!=null){
+    var spread=inadM-inadP;
+    html+='<p>A taxa de inadimplência das MPEs é de <span class="'+(inadM>inadP?'neg':'pos')+'">'+fPct(inadM)+'</span>, ';
+    html+=spread>0?'<strong>acima</strong>':'<strong>abaixo</strong>';
+    html+=' da inadimplência geral PJ de <span class="hl">'+fPct(inadP)+'</span> ';
+    html+='(spread de '+(spread>0?'+':'')+spread.toFixed(2).replace('.',',')+' p.p.). ';
+    if(spread>0)html+='Isso indica maior vulnerabilidade financeira dos pequenos negócios, reforçando a necessidade de programas de apoio e capacitação como os oferecidos pelo Sebrae.</p>';
+    else html+='</p>';
+  }
+  if(selic!=null){
+    html+='<p>A taxa Selic encontra-se em <span class="hl">'+fPct(selic)+'</span> a.a., impactando diretamente o custo de crédito para as MPEs, que frequentemente enfrentam taxas significativamente superiores à taxa básica.</p>';
+  }
+
+  html+='<h3>3. Contexto e Relevância</h3>';
+  if(DATA.pop){
+    html+='<p>Com uma população estimada de <span class="hl">'+fN(DATA.pop)+'</span> habitantes (IBGE), ';
+    var razao=p.total>0?(DATA.pop/p.total).toFixed(0):'N/D';
+    html+='o Brasil tem aproximadamente 1 empresa ativa para cada <span class="hl">'+razao+'</span> habitantes. ';
+  }
+  html+='A concentração de <span class="hl">'+fPct(pctMpe)+'</span> de empresas no segmento MPE demonstra que o ecossistema empresarial brasileiro é fundamentalmente composto por pequenos negócios.</p>';
+  html+='<p>Esses dados reforçam a relevância do Sistema S e, em particular, do Sebrae como principal instituição de apoio ao desenvolvimento dos pequenos negócios, com atuação em capacitação, acesso a crédito, inovação e simplificação do ambiente regulatório.</p>';
+
+  html+='<h3>4. Notas Metodológicas</h3>';
+  html+='<p><strong>Fonte empresarial:</strong> Receita Federal do Brasil, via API OLAP do Observatório Sebrae. Filtros aplicados: empresas com situação cadastral ativa (Registration Status = 2) e indicador Sebrae de empresa comercial = 1. Classificação de porte conforme critério Sebrae.</p>';
+  html+='<p><strong>Fonte financeira:</strong> Banco Central do Brasil, Sistema Gerenciador de Séries Temporais (SGS). Séries oficiais públicas, sem autenticação. Valores de crédito em R$ milhões (u.m.c.).</p>';
+  html+='<p><strong>Fonte demográfica:</strong> Instituto Brasileiro de Geografia e Estatística (IBGE), API Agregados v3. Estimativa de população residente.</p>';
+  html+='<p><strong>Data de consulta:</strong> '+new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})+'</p>';
+
+  document.getElementById('reportContent').innerHTML=html;
+}
+
+function buildSourcesTable(){
+  var rows=[
+    ['Receita Federal (OLAP)','Observatório Sebrae — cube=RF, drilldowns=Company Size Sebrae','Empresas por porte','Trimestral (última atualização)'],
+    ['Receita Federal (OLAP)','Observatório Sebrae — cube=RF, drilldowns=State','Empresas por UF','Trimestral'],
+    ['Receita Federal (OLAP)','Observatório Sebrae — cube=RF, drilldowns=Sector','Empresas por setor','Trimestral'],
+    ['BCB SGS','Série 432','Taxa Selic Meta (% a.a.)',DATA.selic.length?DATA.selic[0].data+' a '+DATA.selic[DATA.selic.length-1].data:'—'],
+    ['BCB SGS','Série 20539','Saldo crédito PJ total (R$ mi)',DATA.credTotal.length?DATA.credTotal[0].data+' a '+DATA.credTotal[DATA.credTotal.length-1].data:'—'],
+    ['BCB SGS','Série 20543','Saldo crédito MPE (R$ mi)',DATA.credMpe.length?DATA.credMpe[0].data+' a '+DATA.credMpe[DATA.credMpe.length-1].data:'—'],
+    ['BCB SGS','Série 21085','Inadimplência PJ total (%)',DATA.inadPj.length?DATA.inadPj[0].data+' a '+DATA.inadPj[DATA.inadPj.length-1].data:'—'],
+    ['BCB SGS','Série 21112','Inadimplência MPE (%)',DATA.inadMpe.length?DATA.inadMpe[0].data+' a '+DATA.inadMpe[DATA.inadMpe.length-1].data:'—'],
+    ['IBGE Agregados v3','Tabela 6579, variável 9324','População residente estimada','Último período disponível']
+  ];
+  document.getElementById('sourcesBody').innerHTML=rows.map(function(r){
+    return'<tr><td><strong>'+r[0]+'</strong></td><td><code>'+r[1]+'</code></td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>';
+  }).join('');
+}
+
+function rebuildCharts(){
+  Object.keys(charts).forEach(function(k){if(charts[k]){charts[k].destroy();charts[k]=null}});
+  buildCharts();
+}
+
+async function exportPDF(){
+  var jsPDF=window.jspdf.jsPDF;
+  var doc=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+  var w=doc.internal.pageSize.getWidth();
+  var m=15;
+  var y=15;
+
+  doc.setFont('helvetica','bold');doc.setFontSize(18);
+  doc.setTextColor(42,79,218);
+  doc.text('Sebrae em Números — Nota Técnica',m,y);y+=8;
+  doc.setFontSize(10);doc.setTextColor(107,114,128);
+  doc.text('PIPPA — Plataforma de Inteligência em Políticas Públicas Aplicadas | '+new Date().toLocaleDateString('pt-BR'),m,y);y+=10;
+
+  doc.setDrawColor(42,79,218);doc.setLineWidth(0.5);doc.line(m,y,w-m,y);y+=8;
+
+  var reportEl=document.getElementById('reportContent');
+  var text=reportEl.innerText;
+  doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(55,65,81);
+
+  var lines=doc.splitTextToSize(text,w-2*m);
+  for(var i=0;i<lines.length;i++){
+    if(y>doc.internal.pageSize.getHeight()-15){doc.addPage();y=15}
+    var line=lines[i];
+    if(line.match(/^\d\./)){doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(42,79,218);y+=4}
+    else{doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(55,65,81)}
+    doc.text(line,m,y);y+=5;
+  }
+
+  y+=6;if(y>doc.internal.pageSize.getHeight()-30){doc.addPage();y=15}
+  doc.setDrawColor(42,79,218);doc.line(m,y,w-m,y);y+=6;
+  doc.setFont('helvetica','italic');doc.setFontSize(8);doc.setTextColor(107,114,128);
+  doc.text('Fontes: Receita Federal (Observatório Sebrae OLAP) · Banco Central (SGS séries 432, 20539, 20543, 21085, 21112) · IBGE (Agregados v3, tabela 6579)',m,y);y+=4;
+  doc.text('Gerado por PIPPA — SEBRAE Nacional — '+new Date().toLocaleString('pt-BR'),m,y);
+
+  doc.save('sebrae-em-numeros-nota-tecnica.pdf');
+}
+
+document.getElementById('footerDate').textContent=new Date().toLocaleDateString('pt-BR');
+init();
+</script>
+</body>
+</html>

@@ -255,7 +255,7 @@ body{font-family:var(--font-body);background:var(--bg-page);color:var(--text-pri
   <div class="hero-stats-wrap">
     <button class="btn-info" onclick="openDictModal()" title="O que significam esses números?">i</button>
     <div class="hero-stats">
-      <div class="hero-stat"><div class="hero-stat-value" id="statTotal">22</div><div class="hero-stat-label">Ferramentas</div></div>
+      <div class="hero-stat"><div class="hero-stat-value" id="statTotal">23</div><div class="hero-stat-label">Ferramentas</div></div>
       <div class="hero-stat"><div class="hero-stat-value">35</div><div class="hero-stat-label">Dashboards</div></div>
       <div class="hero-stat"><div class="hero-stat-value">25</div><div class="hero-stat-label">Fontes de Dados</div></div>
       <div class="hero-stat"><div class="hero-stat-value">70</div><div class="hero-stat-label">Cubos Analíticos</div></div>
@@ -277,8 +277,8 @@ body{font-family:var(--font-body);background:var(--bg-page);color:var(--text-pri
     </div>
     <div class="modal-body">
       <div class="dict-item">
-        <div class="dict-term"><span class="dict-value">22</span><span class="dict-label">Ferramentas</span></div>
-        <div class="dict-desc">Módulos independentes da plataforma PIPPA, cada um dedicado a um tema de inteligência (legislativo, orçamentário, territorial, tributário etc.). Cada ferramenta é um HTML standalone acessível via navegador.</div>
+        <div class="dict-term"><span class="dict-value">23</span><span class="dict-label">Ferramentas</span></div>
+        <div class="dict-desc">Módulos independentes da plataforma PIPPA, cada um dedicado a um tema de inteligência (legislativo, orçamentário, territorial, tributário, defesa institucional etc.). Cada ferramenta é um HTML standalone acessível via navegador.</div>
       </div>
       <div class="dict-item">
         <div class="dict-term"><span class="dict-value">35</span><span class="dict-label">Dashboards</span></div>
@@ -334,8 +334,8 @@ body{font-family:var(--font-body);background:var(--bg-page);color:var(--text-pri
     <div class="sidebar-desc">Selecione uma necessidade para filtrar as ferramentas.</div>
     <div class="questions-wrap" id="questionsWrap"></div>
     <div class="sidebar-stats">
-      <div class="sidebar-stat"><div class="sidebar-stat-val" id="statVisiveis">22</div><div class="sidebar-stat-lbl">Visíveis</div></div>
-      <div class="sidebar-stat"><div class="sidebar-stat-val">22</div><div class="sidebar-stat-lbl">Total</div></div>
+      <div class="sidebar-stat"><div class="sidebar-stat-val" id="statVisiveis">23</div><div class="sidebar-stat-lbl">Visíveis</div></div>
+      <div class="sidebar-stat"><div class="sidebar-stat-val">23</div><div class="sidebar-stat-lbl">Total</div></div>
     </div>
   </div>
 </aside>
@@ -343,7 +343,7 @@ body{font-family:var(--font-body);background:var(--bg-page);color:var(--text-pri
 <section class="grid-section">
   <div class="grid-header">
     <h2>Ferramentas Disponíveis</h2>
-    <div class="grid-count">Exibindo <span id="showCount">22</span> de 22</div>
+    <div class="grid-count">Exibindo <span id="showCount">23</span> de 23</div>
   </div>
   <div class="cards" id="cardsGrid"></div>
 </section>
@@ -621,6 +621,17 @@ const TOOLS = [
     descricao: "Radar legislativo estadual que consulta APIs das Assembleias Legislativas via SAPL 3.x e ALMG, filtra proposicoes relevantes ao SEBRAE e aplica a mesma classificacao automatica de prioridade (P0-P4) do nivel federal. Cobre 9 estados (AC, AL, AM, MG, PB, PI, RO, RR, TO) com filtro por assembleia, tema claro/escuro e exportacao WhatsApp narrativa.",
     features: ["9 Assembleias Legislativas", "SAPL 3.x + ALMG API", "Classificacao P0-P4 automatica", "Filtro por assembleia", "Scoring SEBRAE", "Tema claro/escuro", "Exportar WhatsApp"],
     destaque: "Monitore proposicoes nas Assembleias Legislativas estaduais com a mesma inteligencia do nivel federal — selecione o periodo, escolha as assembleias e consulte as APIs SAPL e ALMG para classificar projetos de lei por prioridade ao SEBRAE."
+  },
+  {
+    id: "sebraenumeros",
+    nome: "PIPPA Sebrae em Números",
+    subtitulo: "Defesa Institucional — Dados em Tempo Real",
+    accent: "#2a4fda",
+    icon: "🛡️",
+    url: "../pippa-sebrae-numeros/index.html",
+    descricao: "Dashboard de defesa institucional que consolida dados publicos para demonstrar a relevancia do Sebrae e do Sistema S. Consulta APIs da Receita Federal (Observatorio Sebrae OLAP), Banco Central (SGS) e IBGE (Agregados) em tempo real para apresentar forca empresarial (empresas por porte, UF e setor), credito MPE (saldo, inadimplencia, Selic) e nota tecnica automatica com rastreabilidade completa.",
+    features: ["Empresas por porte Sebrae (MEI, ME, EPP)", "Top UFs e setores economicos", "Credito MPE — serie 24 meses (BCB)", "Inadimplencia MPE vs PJ total", "Selic e cenario macroeconomico", "Nota tecnica auto-gerada", "Exportar PDF com fontes", "100% dados publicos rastreaveis", "Tabela de fontes e endpoints"],
+    destaque: "Demonstre a relevancia do Sebrae com dados. O painel consolida empresas ativas da Receita Federal, credito e inadimplencia do Banco Central e populacao do IBGE — tudo consultado em tempo real, com nota tecnica exportavel em PDF e tabela de rastreabilidade de cada indicador."
   }
 ];
 
@@ -679,7 +690,11 @@ const QUESTIONS = [
   { texto: "Preciso de analise regulatoria completa para MPEs", ferramentas: ["regulacaopet", "regulatorio", "legislativo"], macro: "legislativo" },
   { texto: "Quais projetos de lei tramitam nas Assembleias Legislativas estaduais?", ferramentas: ["alegs"], macro: "legislativo" },
   { texto: "Preciso monitorar proposicoes estaduais relevantes para MPEs", ferramentas: ["alegs"], macro: "legislativo" },
-  { texto: "Quero uma visao legislativa completa — federal e estadual", ferramentas: ["legislativo", "alegs"], macro: "legislativo" }
+  { texto: "Quero uma visao legislativa completa — federal e estadual", ferramentas: ["legislativo", "alegs"], macro: "legislativo" },
+  { texto: "Quantas MPEs existem no Brasil?", ferramentas: ["sebraenumeros"], macro: "estrategia" },
+  { texto: "Preciso de dados para defesa institucional do Sebrae", ferramentas: ["sebraenumeros"], macro: "estrategia" },
+  { texto: "Qual o cenario de credito e inadimplencia para MPEs?", ferramentas: ["sebraenumeros", "credito"], macro: "orcamento" },
+  { texto: "Quero uma nota tecnica com dados do Sebrae em Numeros", ferramentas: ["sebraenumeros"], macro: "estrategia" }
 ];
 
 const MACRO_TEMAS = [
