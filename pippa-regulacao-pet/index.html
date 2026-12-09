@@ -142,12 +142,33 @@ main{flex:1}
 .manual-item{background:var(--surface2);border-radius:var(--radius);padding:10px 12px;font-size:12px;display:flex;align-items:flex-start;gap:8px}
 .manual-num{font-family:var(--font-heading);font-weight:700;color:var(--accent);flex-shrink:0;width:24px}
 .species-scroll{max-height:420px;overflow-y:auto;border:1px solid var(--border);border-radius:var(--radius)}
+.filter-bar{display:flex;align-items:flex-end;gap:12px;padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.filter-group{display:flex;flex-direction:column;gap:2px}
+.filter-label{font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+.cnae-report-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px;transition:all .2s}
+.cnae-report-card:hover{border-color:var(--border-hover)}
+.cnae-report-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.cnae-report-header .cnae-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.cnae-report-header h5{font-family:var(--font-heading);font-size:14px;font-weight:700;margin:0}
+.cnae-report-header .cnae-code{font-size:11px;color:var(--text-muted);font-weight:400;margin-left:auto}
+.cnae-stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px}
+.cnae-stat{background:var(--surface2);border-radius:var(--radius);padding:10px;text-align:center}
+.cnae-stat .cnae-stat-val{font-family:var(--font-heading);font-size:18px;font-weight:700;color:var(--text-accent)}
+.cnae-stat .cnae-stat-lbl{font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px}
+.cnae-top5{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cnae-top5-col h6{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;font-weight:600}
+.cnae-top5-col ol{list-style:none;padding:0;margin:0;counter-reset:rank}
+.cnae-top5-col ol li{font-size:12px;padding:3px 0;display:flex;justify-content:space-between;border-bottom:1px solid var(--border);counter-increment:rank}
+.cnae-top5-col ol li::before{content:counter(rank) '.';color:var(--accent);font-weight:700;margin-right:6px;min-width:16px}
+.cnae-top5-col ol li span{font-weight:600}
 @media(max-width:768px){
   .header{flex-wrap:wrap}
   .kpi-bar{grid-template-columns:repeat(2,1fr)}
   .card-grid{grid-template-columns:1fr}
   .regulation-meta{grid-template-columns:repeat(2,1fr)}
   .portal-btn span{display:none}
+  .filter-bar{flex-direction:column;align-items:stretch}
+  .cnae-top5{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -198,9 +219,10 @@ main{flex:1}
       <li>1066-0/00 — Fabricacao de alimentos para animais</li>
       <li>4623-1/09 — Comercio atacadista de racoes e alimentos para animais</li>
       <li>0155-5/04 — Criacao de aves, exceto galinaceos</li>
+      <li>9103-1/00 — Atividades de jardins botanicos, zoologicos, parques nacionais, reservas ecologicas e areas de protecao ambiental</li>
     </ul>
     <h3>Nota Metodologica</h3>
-    <p>Os quantitativos apresentados representam o <strong>universo economico de referencia</strong> dos CNAEs selecionados, nao o numero de estabelecimentos diretamente sujeitos a regulamentacao. A IN IBAMA abrange exclusivamente a criacao comercial de especies silvestres nativas para fins de estimacao. Para dimensionar o impacto direto, seria necessario cruzar com a base SisFauna (Ibama) e filtrar por finalidade comercial de estimacao. A consulta publica encerra em 14/12/2026.</p>
+    <p>Os quantitativos apresentados representam o <strong>universo economico de referencia</strong> dos 8 CNAEs selecionados, nao o numero de estabelecimentos diretamente sujeitos a regulamentacao. A IN IBAMA abrange exclusivamente a criacao comercial de especies silvestres nativas para fins de estimacao. Para dimensionar o impacto direto, seria necessario cruzar com a base SisFauna (Ibama) e filtrar por finalidade comercial de estimacao. A consulta publica encerra em 14/12/2026.</p>
     <div class="info-footer">
       PIPPA — Plataforma de Inteligencia em Politicas Publicas Aplicadas<br>
       SEBRAE Nacional — Unidade de Politicas Publicas
@@ -215,17 +237,58 @@ main{flex:1}
   <button class="tab" onclick="switchTab('incidencia')">Janela de Incidencia</button>
 </nav>
 
+<div class="filter-bar" id="filterBar">
+  <div class="filter-group">
+    <div class="filter-label">Porte</div>
+    <select id="filtPorte" class="select-input" onchange="applyFilters()">
+      <option value="todos">Todos os portes</option>
+      <option value="mei">MEI</option>
+      <option value="me">ME</option>
+      <option value="epp">EPP</option>
+      <option value="outros_porte">Outros</option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <div class="filter-label">CNAE</div>
+    <select id="filtCnae" class="select-input" onchange="applyFilters()">
+      <option value="todos">Todos os CNAEs</option>
+      <option value="petshop">4789-0/04 — Pet Shops</option>
+      <option value="vet">7500-1/00 — Veterinarias</option>
+      <option value="criador">0159-8/02 — Criadores Estimacao</option>
+      <option value="outros">0159-8/99 — Outros Animais</option>
+      <option value="aves">0155-5/04 — Criacao Aves</option>
+      <option value="racao">1066-0/00 — Fab. Racao</option>
+      <option value="atacadista">4623-1/09 — Atacadista Racao</option>
+      <option value="zoo">9103-1/00 — Zoologicos/Reservas</option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <div class="filter-label">Setor</div>
+    <select id="filtSetor" class="select-input" onchange="applyFilters()">
+      <option value="todos">Todos os setores</option>
+      <option value="comercio">Comercio</option>
+      <option value="servicos">Servicos</option>
+      <option value="criacao">Criacao e Producao</option>
+    </select>
+  </div>
+  <button class="portal-btn" onclick="clearFilters()" style="margin-left:auto;align-self:flex-end">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    <span>Limpar filtros</span>
+  </button>
+</div>
+
 <main>
 
 <!-- TAB 1: PANORAMA -->
 <div id="tab-panorama" class="tab-content active">
   <div class="kpi-bar">
-    <div class="kpi-card"><div class="kpi-label">Universo Economico PET</div><div class="kpi-value kpi-accent">182.721</div><div class="kpi-detail">7 CNAEs — universo economico de referencia</div></div>
-    <div class="kpi-card"><div class="kpi-label">Empregos Formais (RAIS 2025)</div><div class="kpi-value kpi-cyan">238.287</div><div class="kpi-detail">Universo economico PET</div></div>
+    <div class="kpi-card"><div class="kpi-label">Universo Economico PET</div><div class="kpi-value kpi-accent">187.029</div><div class="kpi-detail">8 CNAEs — universo economico de referencia</div></div>
+    <div class="kpi-card"><div class="kpi-label">Empregos Formais (RAIS 2025)</div><div class="kpi-value kpi-cyan">272.406</div><div class="kpi-detail">Universo economico PET</div></div>
     <div class="kpi-card"><div class="kpi-label">Pet Shops</div><div class="kpi-value" style="color:var(--accent)">117.165</div><div class="kpi-detail">86.636 empregos | CNAE 4789-0/04</div></div>
     <div class="kpi-card"><div class="kpi-label">Clinicas Veterinarias</div><div class="kpi-value kpi-green">46.580</div><div class="kpi-detail">38.859 empregos | CNAE 7500-1/00</div></div>
     <div class="kpi-card"><div class="kpi-label">Criadores de Estimacao</div><div class="kpi-value kpi-purple">5.565</div><div class="kpi-detail">528 empregos | CNAE 0159-8/02</div></div>
-    <div class="kpi-card"><div class="kpi-label">MPEs (MEI+ME+EPP)</div><div class="kpi-value kpi-orange">96,5%</div><div class="kpi-detail">176.240 de 182.721</div></div>
+    <div class="kpi-card"><div class="kpi-label">Zoo/Parques/Reservas</div><div class="kpi-value" style="color:var(--green)">4.308</div><div class="kpi-detail">34.119 empregos | CNAE 9103-1/00</div></div>
+    <div class="kpi-card"><div class="kpi-label">MPEs (MEI+ME+EPP)</div><div class="kpi-value kpi-orange">94,4%</div><div class="kpi-detail">176.625 de 187.029</div></div>
   </div>
 
   <div class="card-grid">
@@ -255,7 +318,7 @@ main{flex:1}
       <h4>
         Mapa por UF
         <select id="selMapCnae" class="select-input" style="margin-left:auto" onchange="renderMapa()">
-          <option value="total">Total (7 CNAEs)</option>
+          <option value="total">Total (8 CNAEs)</option>
           <option value="petshop">Pet Shops</option>
           <option value="vet">Veterinarias</option>
           <option value="criador">Criadores de Estimacao</option>
@@ -263,6 +326,7 @@ main{flex:1}
           <option value="aves">Criacao de Aves</option>
           <option value="racao">Fabricacao de Racao</option>
           <option value="atacadista">Atacadista Racao</option>
+          <option value="zoo">Zoologicos/Reservas</option>
           <option value="emprego">Empregos Formais</option>
         </select>
       </h4>
@@ -273,6 +337,9 @@ main{flex:1}
       <div class="chart-container"><canvas id="chartTop10Emp"></canvas></div>
     </div>
   </div>
+
+  <div class="section-title" style="margin-top:16px">Relatorio por CNAE</div>
+  <div id="reportCnaeContainer"></div>
 </div>
 
 <!-- TAB 2: INSTRUCAO NORMATIVA -->
@@ -447,6 +514,20 @@ main{flex:1}
         <li>Certificacao de obito e atestados de saude como novos servicos recorrentes</li>
       </ul>
     </div>
+
+    <div class="impact-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+        <h5>Zoologicos, Parques e Reservas</h5>
+        <span class="impact-badge impact-medio">Impacto Medio</span>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px">4.308 estabelecimentos | 34.119 empregos (RAIS) | CNAE 9103-1/00</div>
+      <ul class="impact-list">
+        <li>Adequacao de recintos e protocolos de manejo para especies do Anexo I mantidas em cativeiro</li>
+        <li>Exigencias de rastreabilidade e marcacao podem impactar acervos de animais silvestres</li>
+        <li><strong style="color:var(--green)">Oportunidade:</strong> parques e reservas podem atuar como centros de reproducao em cativeiro para especies autorizadas</li>
+        <li><strong style="color:var(--green)">Oportunidade:</strong> programas de educacao ambiental e turismo de conservacao valorizados pela regulamentacao</li>
+      </ul>
+    </div>
   </div>
 
   <div class="card">
@@ -501,7 +582,7 @@ main{flex:1}
     <h4>Modelo de Posicionamento Institucional</h4>
     <div class="position-box">
       <h5>Posicionamento do SEBRAE sobre a IN IBAMA — Lista de Especies Silvestres para Estimacao</h5>
-      <p>O SEBRAE reconhece a importancia da regulamentacao do mercado de animais silvestres como instrumento de conservacao da biodiversidade e combate ao trafico. Contudo, manifesta preocupacao com os impactos da presente minuta sobre os <strong>182 mil estabelecimentos</strong> e <strong>238 mil empregos formais</strong> do universo economico PET no Brasil, dos quais <strong>96,5% sao micro e pequenas empresas</strong>.</p>
+      <p>O SEBRAE reconhece a importancia da regulamentacao do mercado de animais silvestres como instrumento de conservacao da biodiversidade e combate ao trafico. Contudo, manifesta preocupacao com os impactos da presente minuta sobre os <strong>187 mil estabelecimentos</strong> e <strong>272 mil empregos formais</strong> do universo economico PET no Brasil, dos quais <strong>94,4% sao micro e pequenas empresas</strong>.</p>
       <p style="margin-top:8px">Solicitamos que a versao final da IN considere: (i) a ampliacao dos prazos de transicao proporcionais ao porte do empreendimento; (ii) a simplificacao dos processos burocraticos para MEI e ME; (iii) a criacao de programa de capacitacao em parceria IBAMA-SEBRAE; e (iv) mecanismos de credito para adequacao de infraestrutura.</p>
       <p style="margin-top:8px">O SEBRAE coloca-se a disposicao para colaborar na construcao de solucoes que conciliem conservacao ambiental com a sustentabilidade economica dos pequenos negocios.</p>
     </div>
@@ -572,6 +653,111 @@ const EMP_RACAO={AC:105,AL:229,AP:8,AM:202,BA:1971,CE:2699,DF:701,ES:1779,GO:468
 const EMP_ATACADISTA={AC:38,AL:136,AP:25,AM:138,BA:1085,CE:284,DF:234,ES:413,GO:723,MA:306,MT:462,MS:206,MG:1864,PA:537,PB:247,PR:1536,PE:331,PI:235,RJ:1460,RN:336,RS:1162,RO:363,RR:35,SC:912,SP:6344,SE:359,TO:95};
 const DATA_AVES={AC:1,AL:11,AP:1,AM:0,BA:13,CE:22,DF:10,ES:10,GO:14,MA:4,MT:9,MS:3,MG:34,PA:6,PB:10,PR:11,PE:9,PI:5,RJ:16,RN:2,RS:25,RO:0,RR:0,SC:8,SP:439,SE:6,TO:0};
 const EMP_AVES={AC:0,AL:15,AP:0,AM:0,BA:237,CE:199,DF:61,ES:24,GO:334,MA:58,MT:152,MS:14,MG:617,PA:126,PB:247,PR:575,PE:377,PI:10,RJ:41,RN:15,RS:728,RO:64,RR:0,SC:168,SP:724,SE:11,TO:8};
+const DATA_ZOO={AC:13,AL:23,AP:14,AM:63,BA:204,CE:91,DF:109,ES:100,GO:127,MA:65,MT:78,MS:52,MG:655,PA:84,PB:59,PR:267,PE:159,PI:50,RJ:535,RN:39,RS:325,RO:44,RR:15,SC:266,SP:809,SE:41,TO:19};
+const EMP_ZOO={AC:2754,AL:8,AP:63,AM:32,BA:258,CE:233,DF:5948,ES:1046,GO:554,MA:14,MT:56,MS:124,MG:3609,PA:183,PB:39,PR:3045,PE:210,PI:202,RJ:2543,RN:245,RS:1882,RO:152,RR:70,SC:192,SP:10309,SE:242,TO:106};
+
+const CNAE_META={
+  petshop:{code:'4789-0/04',name:'Comercio varejista de animais vivos e artigos para animais de estimacao',setor:'comercio',data:DATA_PETSHOP,emp:EMP_PETSHOP,color:'#2a4fda'},
+  vet:{code:'7500-1/00',name:'Atividades veterinarias',setor:'servicos',data:DATA_VET,emp:EMP_VET,color:'#61b466'},
+  criador:{code:'0159-8/02',name:'Criacao de animais de estimacao',setor:'criacao',data:DATA_CRIADOR,emp:EMP_CRIADOR,color:'#be64e3'},
+  outros:{code:'0159-8/99',name:'Criacao de outros animais nao especificados anteriormente',setor:'criacao',data:DATA_OUTROS,emp:EMP_OUTROS,color:'#8b9dc3'},
+  aves:{code:'0155-5/04',name:'Criacao de aves, exceto galinaceos',setor:'criacao',data:DATA_AVES,emp:EMP_AVES,color:'#e0565d'},
+  zoo:{code:'9103-1/00',name:'Jardins botanicos, zoologicos, parques e reservas',setor:'servicos',data:DATA_ZOO,emp:EMP_ZOO,color:'#22c55e'},
+  racao:{code:'1066-0/00',name:'Fabricacao de alimentos para animais',setor:'criacao',data:DATA_RACAO,emp:EMP_RACAO,color:'#f39d72'},
+  atacadista:{code:'4623-1/09',name:'Comercio atacadista de racoes e alimentos para animais',setor:'comercio',data:DATA_ATACADISTA,emp:EMP_ATACADISTA,color:'#65b7fb'}
+};
+
+const SETOR_MAP={comercio:['petshop','atacadista'],servicos:['vet','zoo'],criacao:['criador','outros','aves','racao']};
+
+function sumUF(d){return Object.values(d).reduce((a,b)=>a+b,0)}
+function top5UF(d){return Object.entries(d).sort((a,b)=>b[1]-a[1]).slice(0,5)}
+
+function buildCnaeReport(){
+  const container=document.getElementById('reportCnaeContainer');
+  if(!container)return;
+  const totalUniverse=182721;
+  const totalEmp=238287;
+  let html='';
+  const keys=Object.keys(CNAE_META);
+  const filtCnae=document.getElementById('filtCnae').value;
+  const filtSetor=document.getElementById('filtSetor').value;
+  let visibleKeys=keys;
+  if(filtCnae!=='todos')visibleKeys=[filtCnae];
+  else if(filtSetor!=='todos')visibleKeys=SETOR_MAP[filtSetor]||keys;
+  visibleKeys.forEach(k=>{
+    const m=CNAE_META[k];if(!m)return;
+    const total=sumUF(m.data);
+    const emp=sumUF(m.emp);
+    const pctEst=((total/totalUniverse)*100).toFixed(1);
+    const pctEmp=((emp/totalEmp)*100).toFixed(1);
+    const t5est=top5UF(m.data);
+    const t5emp=top5UF(m.emp);
+    const dotColor=isDark()&&m.color==='#2a4fda'?'#65b7fb':m.color;
+    html+='<div class="cnae-report-card" id="cnae-card-'+k+'">';
+    html+='<div class="cnae-report-header"><span class="cnae-dot" style="background:'+dotColor+'"></span><h5>'+m.name+'</h5><span class="cnae-code">'+m.code+'</span></div>';
+    html+='<div class="cnae-stat-grid">';
+    html+='<div class="cnae-stat"><div class="cnae-stat-val">'+fmtNum(total)+'</div><div class="cnae-stat-lbl">Estabelecimentos</div></div>';
+    html+='<div class="cnae-stat"><div class="cnae-stat-val">'+fmtNum(emp)+'</div><div class="cnae-stat-lbl">Empregos (RAIS)</div></div>';
+    html+='<div class="cnae-stat"><div class="cnae-stat-val">'+pctEst+'%</div><div class="cnae-stat-lbl">do Universo PET</div></div>';
+    html+='<div class="cnae-stat"><div class="cnae-stat-val">'+pctEmp+'%</div><div class="cnae-stat-lbl">dos Empregos</div></div>';
+    html+='</div>';
+    html+='<div class="cnae-top5">';
+    html+='<div class="cnae-top5-col"><h6>Top 5 Estados — Estabelecimentos</h6><ol>';
+    t5est.forEach(([uf,v])=>{html+='<li>'+uf+' <span>'+fmtNum(v)+'</span></li>'});
+    html+='</ol></div>';
+    html+='<div class="cnae-top5-col"><h6>Top 5 Estados — Empregos</h6><ol>';
+    t5emp.forEach(([uf,v])=>{html+='<li>'+uf+' <span>'+fmtNum(v)+'</span></li>'});
+    html+='</ol></div>';
+    html+='</div></div>';
+  });
+  container.innerHTML=html;
+}
+
+function applyFilters(){
+  const filtCnae=document.getElementById('filtCnae').value;
+  const filtSetor=document.getElementById('filtSetor').value;
+  const filtPorte=document.getElementById('filtPorte').value;
+
+  let activeCnaes=Object.keys(CNAE_META);
+  if(filtCnae!=='todos')activeCnaes=[filtCnae];
+  else if(filtSetor!=='todos')activeCnaes=SETOR_MAP[filtSetor]||activeCnaes;
+
+  let filteredTotal=0,filteredEmp=0;
+  activeCnaes.forEach(k=>{const m=CNAE_META[k];if(m){filteredTotal+=sumUF(m.data);filteredEmp+=sumUF(m.emp)}});
+
+  const kpiBar=document.querySelector('#tab-panorama .kpi-bar');
+  if(kpiBar){
+    const cards=kpiBar.querySelectorAll('.kpi-card');
+    if(cards[0]){
+      const isFiltered=filtCnae!=='todos'||filtSetor!=='todos'||filtPorte!=='todos';
+      const lbl=isFiltered?'Filtro Ativo':'Universo Economico PET';
+      let detailParts=[];
+      if(filtCnae!=='todos'){const m=CNAE_META[filtCnae];if(m)detailParts.push(m.code)}
+      if(filtSetor!=='todos')detailParts.push('Setor: '+filtSetor);
+      if(filtPorte!=='todos')detailParts.push('Porte: '+filtPorte.toUpperCase().replace('OUTROS_PORTE','Outros'));
+      const detail=detailParts.length?detailParts.join(' | '):'7 CNAEs — universo economico de referencia';
+      cards[0].innerHTML='<div class="kpi-label">'+lbl+'</div><div class="kpi-value kpi-accent">'+fmtNum(filteredTotal)+'</div><div class="kpi-detail">'+detail+'</div>';
+    }
+    if(cards[1]){
+      cards[1].innerHTML='<div class="kpi-label">Empregos Formais (RAIS 2025)</div><div class="kpi-value kpi-cyan">'+fmtNum(filteredEmp)+'</div><div class="kpi-detail">Universo selecionado</div>';
+    }
+  }
+
+  buildCnaeReport();
+}
+
+function clearFilters(){
+  document.getElementById('filtPorte').value='todos';
+  document.getElementById('filtCnae').value='todos';
+  document.getElementById('filtSetor').value='todos';
+  const kpiBar=document.querySelector('#tab-panorama .kpi-bar');
+  if(kpiBar){
+    const cards=kpiBar.querySelectorAll('.kpi-card');
+    if(cards[0])cards[0].innerHTML='<div class="kpi-label">Universo Economico PET</div><div class="kpi-value kpi-accent">182.721</div><div class="kpi-detail">7 CNAEs — universo economico de referencia</div>';
+    if(cards[1])cards[1].innerHTML='<div class="kpi-label">Empregos Formais (RAIS 2025)</div><div class="kpi-value kpi-cyan">238.287</div><div class="kpi-detail">Universo economico PET</div>';
+  }
+  buildCnaeReport();
+}
 
 function fmtNum(n){return n.toLocaleString('pt-BR')}
 
@@ -616,7 +802,7 @@ function initCharts(){
   const gridColor=isDark()?'rgba(139,157,195,.12)':'rgba(0,0,0,.06)';
   const textColor=isDark()?'#8b9dc3':'#6b7280';
 
-  const ufTotals=Object.keys(DATA_PETSHOP).map(s=>({sigla:s,total:(DATA_PETSHOP[s]||0)+(DATA_VET[s]||0)+(DATA_CRIADOR[s]||0)+(DATA_OUTROS[s]||0)+(DATA_RACAO[s]||0)+(DATA_ATACADISTA[s]||0)+(DATA_AVES[s]||0)}));
+  const ufTotals=Object.keys(DATA_PETSHOP).map(s=>({sigla:s,total:(DATA_PETSHOP[s]||0)+(DATA_VET[s]||0)+(DATA_CRIADOR[s]||0)+(DATA_OUTROS[s]||0)+(DATA_RACAO[s]||0)+(DATA_ATACADISTA[s]||0)+(DATA_AVES[s]||0)+(DATA_ZOO[s]||0)}));
   ufTotals.sort((a,b)=>b.total-a.total);
   const top10=ufTotals.slice(0,10);
 
@@ -628,7 +814,8 @@ function initCharts(){
         {label:'Pet Shops',data:top10.map(u=>DATA_PETSHOP[u.sigla]||0),backgroundColor:isDark()?'#65b7fb':'#2a4fda',borderRadius:4},
         {label:'Veterinarias',data:top10.map(u=>DATA_VET[u.sigla]||0),backgroundColor:'#61b466',borderRadius:4},
         {label:'Criadores/Aves',data:top10.map(u=>(DATA_CRIADOR[u.sigla]||0)+(DATA_OUTROS[u.sigla]||0)+(DATA_AVES[u.sigla]||0)),backgroundColor:'#be64e3',borderRadius:4},
-        {label:'Racao/Atacado',data:top10.map(u=>(DATA_RACAO[u.sigla]||0)+(DATA_ATACADISTA[u.sigla]||0)),backgroundColor:'#f39d72',borderRadius:4}
+        {label:'Racao/Atacado',data:top10.map(u=>(DATA_RACAO[u.sigla]||0)+(DATA_ATACADISTA[u.sigla]||0)),backgroundColor:'#f39d72',borderRadius:4},
+        {label:'Zoo/Reservas',data:top10.map(u=>DATA_ZOO[u.sigla]||0),backgroundColor:'#22c55e',borderRadius:4}
       ]
     },
     options:{
@@ -644,8 +831,8 @@ function initCharts(){
   charts.segmento=new Chart(document.getElementById('chartSegmento'),{
     type:'doughnut',
     data:{
-      labels:['Pet Shops (64,1%)','Veterinarias (25,5%)','Criadores (3,4%)','Atacadista (3,9%)','Fab. Racao (2,7%)','Criacao Aves (0,4%)'],
-      datasets:[{data:[117165,46580,6230,7165,4912,669],backgroundColor:[isDark()?'#65b7fb':'#2a4fda','#61b466','#be64e3','#f39d72','#65b7fb','#e0565d'],borderWidth:0}]
+      labels:['Pet Shops (62,6%)','Veterinarias (24,9%)','Zoo/Reservas (2,3%)','Atacadista (3,8%)','Criadores (3,3%)','Fab. Racao (2,6%)','Criacao Aves (0,4%)'],
+      datasets:[{data:[117165,46580,4308,7165,6230,4912,669],backgroundColor:[isDark()?'#65b7fb':'#2a4fda','#61b466','#22c55e','#f39d72','#be64e3','#65b7fb','#e0565d'],borderWidth:0}]
     },
     options:{
       responsive:true,maintainAspectRatio:false,cutout:'60%',
@@ -656,8 +843,8 @@ function initCharts(){
   charts.porte=new Chart(document.getElementById('chartPorte'),{
     type:'doughnut',
     data:{
-      labels:['MEI (36,3%)','ME (52,7%)','EPP (7,5%)','Outros (3,5%)'],
-      datasets:[{data:[66249,96335,13656,6481],backgroundColor:[isDark()?'#65b7fb':'#2a4fda','#61b466','#f39d72','#8b9dc3'],borderWidth:0}]
+      labels:['MEI (35,4%)','ME (51,7%)','EPP (7,3%)','Outros (5,6%)'],
+      datasets:[{data:[66257,96662,13706,10404],backgroundColor:[isDark()?'#65b7fb':'#2a4fda','#61b466','#f39d72','#8b9dc3'],borderWidth:0}]
     },
     options:{
       responsive:true,maintainAspectRatio:false,cutout:'60%',
@@ -668,8 +855,8 @@ function initCharts(){
   charts.emprego=new Chart(document.getElementById('chartEmprego'),{
     type:'doughnut',
     data:{
-      labels:['Pet Shops (36,4%)','Fab. Racao (34,9%)','Veterinarias (16,3%)','Atacadista (8,3%)','Criacao Aves (2,0%)','Criacao (2,1%)'],
-      datasets:[{data:[86636,83184,38859,19866,4805,4937],backgroundColor:[isDark()?'#65b7fb':'#2a4fda','#f39d72','#61b466','#65b7fb','#e0565d','#be64e3'],borderWidth:0}]
+      labels:['Pet Shops (31,8%)','Fab. Racao (30,5%)','Zoo/Reservas (12,5%)','Veterinarias (14,3%)','Atacadista (7,3%)','Criacao Aves (1,8%)','Criacao (1,8%)'],
+      datasets:[{data:[86636,83184,34119,38859,19866,4805,4937],backgroundColor:[isDark()?'#65b7fb':'#2a4fda','#f39d72','#22c55e','#61b466','#65b7fb','#e0565d','#be64e3'],borderWidth:0}]
     },
     options:{
       responsive:true,maintainAspectRatio:false,cutout:'60%',
@@ -677,7 +864,7 @@ function initCharts(){
     }
   });
 
-  const empTotals=Object.keys(EMP_PETSHOP).map(s=>({sigla:s,total:(EMP_PETSHOP[s]||0)+(EMP_VET[s]||0)+(EMP_CRIADOR[s]||0)+(EMP_OUTROS[s]||0)+(EMP_RACAO[s]||0)+(EMP_ATACADISTA[s]||0)+(EMP_AVES[s]||0)}));
+  const empTotals=Object.keys(EMP_PETSHOP).map(s=>({sigla:s,total:(EMP_PETSHOP[s]||0)+(EMP_VET[s]||0)+(EMP_CRIADOR[s]||0)+(EMP_OUTROS[s]||0)+(EMP_RACAO[s]||0)+(EMP_ATACADISTA[s]||0)+(EMP_AVES[s]||0)+(EMP_ZOO[s]||0)}));
   empTotals.sort((a,b)=>b.total-a.total);
   const top10emp=empTotals.slice(0,10);
 
@@ -690,7 +877,8 @@ function initCharts(){
         {label:'Fab. Racao',data:top10emp.map(u=>EMP_RACAO[u.sigla]||0),backgroundColor:'#f39d72',borderRadius:4},
         {label:'Veterinarias',data:top10emp.map(u=>EMP_VET[u.sigla]||0),backgroundColor:'#61b466',borderRadius:4},
         {label:'Atacadista',data:top10emp.map(u=>EMP_ATACADISTA[u.sigla]||0),backgroundColor:'#65b7fb',borderRadius:4},
-        {label:'Criacao/Aves',data:top10emp.map(u=>(EMP_CRIADOR[u.sigla]||0)+(EMP_OUTROS[u.sigla]||0)+(EMP_AVES[u.sigla]||0)),backgroundColor:'#be64e3',borderRadius:4}
+        {label:'Criacao/Aves',data:top10emp.map(u=>(EMP_CRIADOR[u.sigla]||0)+(EMP_OUTROS[u.sigla]||0)+(EMP_AVES[u.sigla]||0)),backgroundColor:'#be64e3',borderRadius:4},
+        {label:'Zoo/Reservas',data:top10emp.map(u=>EMP_ZOO[u.sigla]||0),backgroundColor:'#22c55e',borderRadius:4}
       ]
     },
     options:{
@@ -706,11 +894,11 @@ function initCharts(){
   charts.impacto=new Chart(document.getElementById('chartImpacto'),{
     type:'bar',
     data:{
-      labels:['Pet Shops','Veterinarias','Criadores Estimacao','Atacadista Racao','Fab. Racao','Criacao Aves','Outros Animais'],
+      labels:['Pet Shops','Veterinarias','Criadores Estimacao','Atacadista Racao','Fab. Racao','Zoo/Reservas','Criacao Aves','Outros Animais'],
       datasets:[{
         label:'Estabelecimentos',
-        data:[117165,46580,5565,7165,4912,669,665],
-        backgroundColor:[isDark()?'#65b7fb':'#2a4fda','#61b466','#be64e3','#f39d72','#65b7fb','#e0565d','#8b9dc3'],
+        data:[117165,46580,5565,7165,4912,4308,669,665],
+        backgroundColor:[isDark()?'#65b7fb':'#2a4fda','#61b466','#be64e3','#f39d72','#65b7fb','#22c55e','#e0565d','#8b9dc3'],
         borderRadius:4
       }]
     },
@@ -759,8 +947,9 @@ function renderMapa(){
     else if(mode==='racao')v=DATA_RACAO[sigla]||0;
     else if(mode==='atacadista')v=DATA_ATACADISTA[sigla]||0;
     else if(mode==='aves')v=DATA_AVES[sigla]||0;
-    else if(mode==='emprego')v=(EMP_PETSHOP[sigla]||0)+(EMP_VET[sigla]||0)+(EMP_CRIADOR[sigla]||0)+(EMP_OUTROS[sigla]||0)+(EMP_RACAO[sigla]||0)+(EMP_ATACADISTA[sigla]||0)+(EMP_AVES[sigla]||0);
-    else v=(DATA_PETSHOP[sigla]||0)+(DATA_VET[sigla]||0)+(DATA_CRIADOR[sigla]||0)+(DATA_OUTROS[sigla]||0)+(DATA_RACAO[sigla]||0)+(DATA_ATACADISTA[sigla]||0)+(DATA_AVES[sigla]||0);
+    else if(mode==='zoo')v=DATA_ZOO[sigla]||0;
+    else if(mode==='emprego')v=(EMP_PETSHOP[sigla]||0)+(EMP_VET[sigla]||0)+(EMP_CRIADOR[sigla]||0)+(EMP_OUTROS[sigla]||0)+(EMP_RACAO[sigla]||0)+(EMP_ATACADISTA[sigla]||0)+(EMP_AVES[sigla]||0)+(EMP_ZOO[sigla]||0);
+    else v=(DATA_PETSHOP[sigla]||0)+(DATA_VET[sigla]||0)+(DATA_CRIADOR[sigla]||0)+(DATA_OUTROS[sigla]||0)+(DATA_RACAO[sigla]||0)+(DATA_ATACADISTA[sigla]||0)+(DATA_AVES[sigla]||0)+(DATA_ZOO[sigla]||0);
     valoresPorNome[nome]=v;
     if(v>maxVal)maxVal=v;
   });
@@ -796,9 +985,9 @@ function renderMapa(){
     if(target!==activePath){resetPath(activePath);activePath=target;target.setAttribute('stroke',dark?'#fff':'#1a1a1a');target.setAttribute('stroke-width','2.5');target.style.filter='brightness(1.25)';target.parentNode.appendChild(target)}
     const sigla=target.getAttribute('data-uf');
     const nome=target.getAttribute('data-nome');
-    const ps=DATA_PETSHOP[sigla]||0;const vt=DATA_VET[sigla]||0;const cr=DATA_CRIADOR[sigla]||0;const ot=DATA_OUTROS[sigla]||0;const rc=DATA_RACAO[sigla]||0;const at=DATA_ATACADISTA[sigla]||0;const av=DATA_AVES[sigla]||0;
-    const ep=(EMP_PETSHOP[sigla]||0)+(EMP_VET[sigla]||0)+(EMP_CRIADOR[sigla]||0)+(EMP_OUTROS[sigla]||0)+(EMP_RACAO[sigla]||0)+(EMP_ATACADISTA[sigla]||0)+(EMP_AVES[sigla]||0);
-    mapTooltipEl.innerHTML='<strong>'+nome+' ('+sigla+')</strong><br>Pet Shops: '+fmtNum(ps)+'<br>Veterinarias: '+fmtNum(vt)+'<br>Criadores: '+fmtNum(cr+ot)+'<br>Criacao Aves: '+fmtNum(av)+'<br>Fab. Racao: '+fmtNum(rc)+'<br>Atacadista: '+fmtNum(at)+'<br><strong>Total: '+fmtNum(ps+vt+cr+ot+rc+at+av)+'</strong><br><em>Empregos: '+fmtNum(ep)+'</em>';
+    const ps=DATA_PETSHOP[sigla]||0;const vt=DATA_VET[sigla]||0;const cr=DATA_CRIADOR[sigla]||0;const ot=DATA_OUTROS[sigla]||0;const rc=DATA_RACAO[sigla]||0;const at=DATA_ATACADISTA[sigla]||0;const av=DATA_AVES[sigla]||0;const zo=DATA_ZOO[sigla]||0;
+    const ep=(EMP_PETSHOP[sigla]||0)+(EMP_VET[sigla]||0)+(EMP_CRIADOR[sigla]||0)+(EMP_OUTROS[sigla]||0)+(EMP_RACAO[sigla]||0)+(EMP_ATACADISTA[sigla]||0)+(EMP_AVES[sigla]||0)+(EMP_ZOO[sigla]||0);
+    mapTooltipEl.innerHTML='<strong>'+nome+' ('+sigla+')</strong><br>Pet Shops: '+fmtNum(ps)+'<br>Veterinarias: '+fmtNum(vt)+'<br>Criadores: '+fmtNum(cr+ot)+'<br>Criacao Aves: '+fmtNum(av)+'<br>Fab. Racao: '+fmtNum(rc)+'<br>Atacadista: '+fmtNum(at)+'<br>Zoo/Reservas: '+fmtNum(zo)+'<br><strong>Total: '+fmtNum(ps+vt+cr+ot+rc+at+av+zo)+'</strong><br><em>Empregos: '+fmtNum(ep)+'</em>';
     mapTooltipEl.style.display='block';
     let tx=ev.clientX+14;let ty=ev.clientY-60;
     if(tx+240>window.innerWidth)tx=ev.clientX-250;
@@ -815,11 +1004,11 @@ function exportWhatsApp(){
   let txt='*PIPPA Regulacao PET — Analise de Impacto Regulatorio*\n';
   txt+='_Fauna Silvestre | SEBRAE Nacional — UPP_\n\n';
   txt+='*Universo Economico PET no Brasil*\n';
-  txt+='Total: 182.721 estabelecimentos (7 CNAEs)\n';
+  txt+='Total: 187.029 estabelecimentos (8 CNAEs)\n';
   txt+='Pet Shops: 117.165 | Veterinarias: 46.580\n';
-  txt+='Criadores: 6.230 | Criacao Aves: 669 | Fab. Racao: 4.912 | Atacadista: 7.165\n';
-  txt+='Empregos formais (RAIS 2025): 238.287\n';
-  txt+='96,5% sao MPEs (MEI + ME + EPP)\n\n';
+  txt+='Criadores: 6.230 | Criacao Aves: 669 | Fab. Racao: 4.912 | Atacadista: 7.165 | Zoo/Reservas: 4.308\n';
+  txt+='Empregos formais (RAIS 2025): 272.406\n';
+  txt+='94,4% sao MPEs (MEI + ME + EPP)\n\n';
   txt+='*IN IBAMA — Lista de Especies Silvestres*\n';
   txt+='52 especies propostas para autorizacao (51 aves + 1 reptil)\n';
   txt+='Prazos: 90 dias (cessar reproducao) | 180 dias (alienar especimes)\n\n';
@@ -833,7 +1022,7 @@ function exportWhatsApp(){
   window.open(url,'_blank');
 }
 
-document.addEventListener('DOMContentLoaded',function(){initCharts();renderMapa()});
+document.addEventListener('DOMContentLoaded',function(){initCharts();renderMapa();buildCnaeReport()});
 </script>
 </body>
 </html>
