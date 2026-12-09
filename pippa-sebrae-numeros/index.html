@@ -12,110 +12,146 @@
 :root{
   --azul:#2a4fda;--atlantico:#0b2574;--ceu:#65b7fb;--offwhite:#eff3ee;
   --font-heading:'Plus Jakarta Sans',sans-serif;--font-body:'Figtree',sans-serif;
-  --bg:#eff3ee;--surface:#ffffff;--surface2:#f5f7f4;
-  --border:rgba(0,0,0,.1);--border-hover:rgba(42,79,218,.35);
-  --text:#1a1a1a;--text2:#374151;--muted:#6b7280;--accent:#2a4fda;
-  --accent-hover:#1e3fb8;--accent-light:rgba(42,79,218,.08);
-  --green:#61b466;--purple:#be64e3;--red:#e0565d;--amber:#f39d72;--cyan:#65b7fb;
-  --shadow:0 1px 3px rgba(0,0,0,.06);--shadow-md:0 4px 12px rgba(0,0,0,.08);
-  --radius:12px;
-  --scrollbar-track:#eff3ee;--scrollbar-thumb:rgba(42,79,218,.2);
+  --bg:#f0f2f5;--surface:#ffffff;--surface2:#f7f8fa;
+  --border:rgba(0,0,0,.08);--border-hover:rgba(42,79,218,.30);
+  --text:#111827;--text2:#374151;--muted:#6b7280;--accent:#2a4fda;
+  --accent-hover:#1e3fb8;--accent-light:rgba(42,79,218,.06);
+  --green:#16a34a;--purple:#9333ea;--red:#dc2626;--amber:#ea580c;--cyan:#0891b2;--teal:#0d9488;
+  --shadow:0 1px 3px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.03);
+  --shadow-md:0 4px 16px rgba(0,0,0,.06),0 2px 6px rgba(0,0,0,.04);
+  --shadow-lg:0 8px 30px rgba(0,0,0,.08);
+  --radius:14px;--radius-sm:10px;
+  --scrollbar-track:#f0f2f5;--scrollbar-thumb:rgba(42,79,218,.18);
 }
 [data-theme="dark"]{
-  --bg:#080f1e;--surface:#0f1a2e;--surface2:#162038;
-  --border:rgba(255,255,255,.08);--border-hover:rgba(101,183,251,.35);
-  --text:#eff3ee;--text2:#c8d6e5;--muted:#8b9dc3;--accent:#65b7fb;
-  --accent-hover:#90ccfd;--accent-light:rgba(101,183,251,.08);
-  --shadow:0 1px 3px rgba(0,0,0,.3);--shadow-md:0 4px 12px rgba(0,0,0,.4);
-  --scrollbar-track:#080f1e;--scrollbar-thumb:rgba(42,79,218,.3);
+  --bg:#0a0f1a;--surface:#111827;--surface2:#1a2332;
+  --border:rgba(255,255,255,.07);--border-hover:rgba(101,183,251,.30);
+  --text:#f1f5f9;--text2:#cbd5e1;--muted:#8b9dc3;--accent:#65b7fb;
+  --accent-hover:#90ccfd;--accent-light:rgba(101,183,251,.06);
+  --green:#4ade80;--purple:#c084fc;--red:#f87171;--amber:#fb923c;--cyan:#22d3ee;--teal:#2dd4bf;
+  --shadow:0 1px 3px rgba(0,0,0,.3);--shadow-md:0 4px 16px rgba(0,0,0,.35);
+  --shadow-lg:0 8px 30px rgba(0,0,0,.4);
+  --scrollbar-track:#0a0f1a;--scrollbar-thumb:rgba(42,79,218,.25);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:var(--font-body);background:var(--bg);color:var(--text);min-height:100vh;transition:background .3s,color .3s}
 
-.header{background:var(--surface);border-bottom:1px solid var(--border);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)}
+.header{background:var(--surface);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;backdrop-filter:blur(16px);background:rgba(var(--surface),.85)}
+[data-theme="light"] .header{background:rgba(255,255,255,.88)}
+[data-theme="dark"] .header{background:rgba(17,24,39,.88)}
 .header-left{display:flex;align-items:center;gap:14px}
-.logo{font-family:var(--font-heading);font-size:20px;font-weight:800;color:var(--accent);letter-spacing:-.5px}
-.logo-sub{font-size:12px;color:var(--muted);font-weight:400;margin-left:4px}
+.logo{font-family:var(--font-heading);font-size:19px;font-weight:800;color:var(--accent);letter-spacing:-.5px}
+.logo-sub{font-size:11px;color:var(--muted);font-weight:400;margin-left:4px}
 .header-actions{display:flex;gap:8px;align-items:center}
 .btn-sm{padding:6px 14px;border-radius:8px;font-size:11px;font-weight:600;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-family:var(--font-body)}
 .btn-sm:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-light)}
-.info-btn{width:30px;height:30px;border-radius:50%;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
-.info-btn:hover{border-color:var(--accent);color:var(--accent)}
-.theme-toggle{width:30px;height:30px;border-radius:50%;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
-.theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
+.icon-btn{width:32px;height:32px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;font-size:14px;font-weight:700}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-light)}
 .icon-sun{display:none}[data-theme="dark"] .icon-sun{display:block}[data-theme="dark"] .icon-moon{display:none}
 
-.hero{background:linear-gradient(45deg,var(--atlantico),var(--azul));padding:48px 24px 36px;text-align:center;position:relative;overflow:hidden}
-.hero-label{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--ceu);margin-bottom:8px}
-.hero-title{font-family:var(--font-heading);font-size:42px;font-weight:800;color:#fff;letter-spacing:-2px;margin-bottom:4px}
-.hero-subtitle{font-size:14px;color:rgba(255,255,255,.7);max-width:620px;margin:0 auto;line-height:1.6}
+.hero{background:linear-gradient(135deg,var(--atlantico) 0%,var(--azul) 50%,#4f6df5 100%);padding:52px 24px 44px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,rgba(101,183,251,.15) 0%,transparent 60%);pointer-events:none}
+.hero-label{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--ceu);margin-bottom:10px}
+.hero-title{font-family:var(--font-heading);font-size:44px;font-weight:800;color:#fff;letter-spacing:-2px;margin-bottom:6px}
+.hero-subtitle{font-size:14px;color:rgba(255,255,255,.65);max-width:640px;margin:0 auto;line-height:1.7}
+.hero-stats{display:flex;justify-content:center;gap:32px;margin-top:24px;flex-wrap:wrap}
+.hero-stat{text-align:center}
+.hero-stat-value{font-family:var(--font-heading);font-size:28px;font-weight:800;color:#fff}
+.hero-stat-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,.55);margin-top:2px}
 
-.container{max-width:1320px;margin:0 auto;padding:24px}
-.source-bar{background:var(--accent-light);border:1px solid var(--border);border-radius:var(--radius);padding:10px 16px;font-size:11px;color:var(--muted);margin-bottom:20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.container{max-width:1400px;margin:0 auto;padding:24px}
+
+.source-bar{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 18px;font-size:11px;color:var(--muted);margin-bottom:20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;box-shadow:var(--shadow)}
 .source-bar strong{color:var(--text)}
 .source-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
 
-.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:24px}
-.kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;text-align:center;transition:border-color .2s}
-.kpi:hover{border-color:var(--border-hover)}
-.kpi-value{font-family:var(--font-heading);font-size:24px;font-weight:800;line-height:1.1}
-.kpi-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-top:6px}
-.kpi-detail{font-size:10px;color:var(--muted);margin-top:2px}
-.kpi-blue .kpi-value{color:var(--accent)}.kpi-green .kpi-value{color:var(--green)}.kpi-purple .kpi-value{color:var(--purple)}.kpi-red .kpi-value{color:var(--red)}.kpi-amber .kpi-value{color:var(--amber)}.kpi-cyan .kpi-value{color:var(--cyan)}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;transition:all .2s;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.kpi:hover{border-color:var(--border-hover);box-shadow:var(--shadow-md);transform:translateY(-1px)}
+.kpi-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:18px}
+.kpi-value{font-family:var(--font-heading);font-size:28px;font-weight:800;line-height:1.1;letter-spacing:-.5px}
+.kpi-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-top:6px}
+.kpi-detail{font-size:10px;color:var(--muted);margin-top:3px;opacity:.7}
+.kpi-blue .kpi-value{color:var(--accent)}.kpi-blue .kpi-icon{background:rgba(42,79,218,.08);color:var(--accent)}
+.kpi-green .kpi-value{color:var(--green)}.kpi-green .kpi-icon{background:rgba(22,163,74,.08);color:var(--green)}
+.kpi-purple .kpi-value{color:var(--purple)}.kpi-purple .kpi-icon{background:rgba(147,51,234,.08);color:var(--purple)}
+.kpi-red .kpi-value{color:var(--red)}.kpi-red .kpi-icon{background:rgba(220,38,38,.08);color:var(--red)}
+.kpi-amber .kpi-value{color:var(--amber)}.kpi-amber .kpi-icon{background:rgba(234,88,12,.08);color:var(--amber)}
+.kpi-cyan .kpi-value{color:var(--cyan)}.kpi-cyan .kpi-icon{background:rgba(8,145,178,.08);color:var(--cyan)}
+.kpi-teal .kpi-value{color:var(--teal)}.kpi-teal .kpi-icon{background:rgba(13,148,136,.08);color:var(--teal)}
+[data-theme="dark"] .kpi-blue .kpi-icon{background:rgba(101,183,251,.1)}
+[data-theme="dark"] .kpi-green .kpi-icon{background:rgba(74,222,128,.1)}
+[data-theme="dark"] .kpi-purple .kpi-icon{background:rgba(192,132,252,.1)}
+[data-theme="dark"] .kpi-red .kpi-icon{background:rgba(248,113,113,.1)}
+[data-theme="dark"] .kpi-amber .kpi-icon{background:rgba(251,146,60,.1)}
+[data-theme="dark"] .kpi-cyan .kpi-icon{background:rgba(34,211,238,.1)}
+[data-theme="dark"] .kpi-teal .kpi-icon{background:rgba(45,212,191,.1)}
 
-.tabs{display:flex;gap:4px;margin-bottom:16px;border-bottom:1px solid var(--border);padding-bottom:8px;flex-wrap:wrap}
-.tab{padding:8px 16px;border-radius:8px 8px 0 0;font-size:12px;font-weight:600;cursor:pointer;color:var(--muted);background:transparent;border:none;transition:all .2s;font-family:var(--font-body)}
-.tab.active{color:var(--accent);background:var(--accent-light);border-bottom:2px solid var(--accent)}
-.tab:hover{color:var(--text)}
+.tabs{display:flex;gap:2px;margin-bottom:20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:4px;box-shadow:var(--shadow)}
+.tab{padding:10px 20px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;color:var(--muted);background:transparent;border:none;transition:all .2s;font-family:var(--font-body);white-space:nowrap}
+.tab.active{color:var(--accent);background:var(--accent-light)}
+.tab:hover:not(.active){color:var(--text);background:var(--surface2)}
 .tab-content{display:none}.tab-content.active{display:block}
 
-.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px;margin-bottom:16px}
-.chart-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
-.chart-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:12px}
-.chart-full{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:16px}
+.section-title{font-family:var(--font-heading);font-size:15px;font-weight:700;color:var(--text);margin-bottom:14px;letter-spacing:-.3px;display:flex;align-items:center;gap:8px}
+.section-title .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
 
-.insight-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:16px}
-.insight-card{background:var(--accent-light);border:1px solid var(--border);border-radius:var(--radius);padding:14px;border-left:3px solid var(--accent)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.grid-3-1{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:16px}
+.grid-1-3{display:grid;grid-template-columns:1fr 2fr;gap:16px;margin-bottom:16px}
+
+.chart-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);transition:box-shadow .2s}
+.chart-card:hover{box-shadow:var(--shadow-md)}
+.chart-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.chart-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+.chart-badge{font-size:9px;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--accent-light);color:var(--accent);text-transform:uppercase;letter-spacing:.5px}
+.chart-wrap{position:relative;width:100%}
+.chart-full{margin-bottom:16px}
+
+.insight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:18px}
+.insight-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;border-left:3px solid var(--accent);box-shadow:var(--shadow)}
 .insight-card.warn{border-left-color:var(--red)}
 .insight-card.ok{border-left-color:var(--green)}
-.insight-value{font-family:var(--font-heading);font-size:22px;font-weight:800;color:var(--text)}
-.insight-label{font-size:11px;color:var(--muted);margin-top:2px}
+.insight-value{font-family:var(--font-heading);font-size:24px;font-weight:800;color:var(--text);letter-spacing:-.5px}
+.insight-label{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.4}
 
-.report-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;line-height:1.9;font-size:13px;color:var(--text2)}
-.report-box h3{font-family:var(--font-heading);font-size:16px;font-weight:700;color:var(--text);margin:20px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.report-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px 32px;line-height:1.9;font-size:13px;color:var(--text2);box-shadow:var(--shadow)}
+.report-box h3{font-family:var(--font-heading);font-size:16px;font-weight:700;color:var(--text);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--border)}
 .report-box h3:first-child{margin-top:0}
 .report-box .hl{color:var(--accent);font-weight:700}
 .report-box .pos{color:var(--green);font-weight:600}
 .report-box .neg{color:var(--red);font-weight:600}
-.report-actions{display:flex;gap:8px;margin-top:16px}
-.btn-primary{padding:10px 20px;border-radius:var(--radius);font-size:12px;font-weight:600;border:none;cursor:pointer;background:var(--accent);color:#fff;transition:all .2s;display:inline-flex;align-items:center;gap:6px;font-family:var(--font-body)}
-.btn-primary:hover{background:var(--accent-hover)}
+.report-actions{display:flex;gap:8px;margin-top:20px}
+.btn-primary{padding:10px 20px;border-radius:var(--radius-sm);font-size:12px;font-weight:600;border:none;cursor:pointer;background:var(--accent);color:#fff;transition:all .2s;display:inline-flex;align-items:center;gap:6px;font-family:var(--font-body);box-shadow:0 2px 8px rgba(42,79,218,.2)}
+.btn-primary:hover{background:var(--accent-hover);box-shadow:0 4px 12px rgba(42,79,218,.3)}
 
-.sources-table{width:100%;border-collapse:collapse;margin-top:16px;font-size:12px}
-.sources-table th{text-align:left;padding:8px;border-bottom:2px solid var(--border);font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted)}
-.sources-table td{padding:8px;border-bottom:1px solid var(--border);color:var(--text2)}
-.sources-table code{background:var(--accent-light);padding:2px 6px;border-radius:4px;font-size:10px;color:var(--accent)}
+.sources-table{width:100%;border-collapse:collapse;margin-top:20px;font-size:12px}
+.sources-table th{text-align:left;padding:10px 12px;border-bottom:2px solid var(--border);font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:700}
+.sources-table td{padding:10px 12px;border-bottom:1px solid var(--border);color:var(--text2)}
+.sources-table tr:hover td{background:var(--accent-light)}
+.sources-table code{background:var(--accent-light);padding:2px 7px;border-radius:5px;font-size:10px;color:var(--accent);font-weight:500}
 
-.loading{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px;color:var(--muted);font-size:13px;gap:12px}
-.spinner{width:28px;height:28px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .6s linear infinite}
+.loading{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:100px;color:var(--muted);font-size:13px;gap:14px}
+.spinner{width:32px;height:32px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .6s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.error-box{background:rgba(224,86,93,.08);border:1px solid rgba(224,86,93,.2);border-radius:var(--radius);padding:16px;color:var(--red);font-size:13px;margin:16px 0}
+.error-box{background:rgba(220,38,38,.06);border:1px solid rgba(220,38,38,.15);border-radius:var(--radius-sm);padding:16px;color:var(--red);font-size:13px;margin:16px 0}
 
-.meth-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:300;align-items:flex-start;justify-content:center;padding-top:40px;overflow-y:auto;backdrop-filter:blur(4px)}
+.meth-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:300;align-items:flex-start;justify-content:center;padding-top:40px;overflow-y:auto;backdrop-filter:blur(6px)}
 .meth-backdrop.active{display:flex}
-.meth-modal{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px;max-width:780px;width:92%;margin-bottom:40px}
+.meth-modal{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px;max-width:800px;width:92%;margin-bottom:40px;box-shadow:var(--shadow-lg)}
 .meth-modal h2{font-family:var(--font-heading);font-size:18px;font-weight:700;color:var(--accent);margin-bottom:16px}
-.meth-modal h3{font-size:14px;margin:16px 0 6px;color:var(--text);border-bottom:1px solid var(--border);padding-bottom:4px}
+.meth-modal h3{font-size:14px;margin:18px 0 6px;color:var(--text);border-bottom:1px solid var(--border);padding-bottom:4px}
 .meth-modal p,.meth-modal li{font-size:12px;line-height:1.7;color:var(--text2)}
 .meth-modal ul{padding-left:18px;margin-bottom:10px}
-.meth-close{float:right;width:28px;height:28px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-size:16px}
+.meth-close{float:right;width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center}
 
-footer{text-align:center;padding:24px;border-top:1px solid var(--border);font-size:10px;color:var(--muted);margin-top:16px}
+footer{text-align:center;padding:28px;border-top:1px solid var(--border);font-size:10px;color:var(--muted);margin-top:20px;line-height:1.6}
 
 ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--scrollbar-track)}::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:3px}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@media(max-width:768px){.hero-title{font-size:28px}.kpi-row{grid-template-columns:repeat(2,1fr)}.grid-2{grid-template-columns:1fr}.header{padding:10px 12px}.container{padding:12px}}
+@media(max-width:1100px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.grid-2,.grid-3-1,.grid-1-3{grid-template-columns:1fr}}
+@media(max-width:768px){.hero-title{font-size:28px}.kpi-grid{grid-template-columns:1fr 1fr}.hero-stats{gap:16px}.hero-stat-value{font-size:20px}.header{padding:10px 12px}.container{padding:14px}.tabs{overflow-x:auto}}
 </style>
 </head>
 <body>
@@ -126,10 +162,10 @@ footer{text-align:center;padding:24px;border-top:1px solid var(--border);font-si
     <span class="logo">PIPPA <span class="logo-sub">Sebrae em Números</span></span>
   </div>
   <div class="header-actions">
-    <button class="info-btn" onclick="openMeth()" title="Metodologia">i</button>
-    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Alternar tema">
-      <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    <button class="icon-btn" onclick="openMeth()" title="Metodologia">i</button>
+    <button class="icon-btn" onclick="toggleTheme()" aria-label="Alternar tema">
+      <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
     </button>
   </div>
 </nav>
@@ -137,85 +173,252 @@ footer{text-align:center;padding:24px;border-top:1px solid var(--border);font-si
 <section class="hero">
   <div class="hero-label">Defesa Institucional</div>
   <h1 class="hero-title">Sebrae em Números</h1>
-  <p class="hero-subtitle">Dados públicos, rastreáveis e atualizados em tempo real que demonstram a relevância do Sebrae para os pequenos negócios brasileiros.</p>
+  <p class="hero-subtitle">Dados públicos, rastreáveis e atualizados em tempo real que demonstram a relevância do ecossistema de pequenos negócios no Brasil.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-value" id="heroEmpresas">—</div><div class="hero-stat-label">Empresas Ativas</div></div>
+    <div class="hero-stat"><div class="hero-stat-value" id="heroMpe">—</div><div class="hero-stat-label">São MPE</div></div>
+    <div class="hero-stat"><div class="hero-stat-value" id="heroEmpregos">—</div><div class="hero-stat-label">Empregos Formais</div></div>
+    <div class="hero-stat"><div class="hero-stat-value" id="heroAtend">—</div><div class="hero-stat-label">Atendimentos Sebrae</div></div>
+  </div>
 </section>
 
 <div id="loadingArea" class="loading">
   <div class="spinner"></div>
-  Consultando APIs públicas — Receita Federal, Banco Central e IBGE...
+  Consultando 6 fontes — Receita Federal, RAIS, CAGED, Sebrae Atendimento, Banco Central e IBGE...
 </div>
 
 <main id="mainContent" style="display:none">
 <div class="container">
 
   <div class="source-bar">
-    <span class="source-dot" style="background:var(--accent)"></span> <strong>Fontes:</strong>
-    Receita Federal via Observatório Sebrae (OLAP) ·
-    Banco Central do Brasil (SGS) ·
+    <span class="source-dot" style="background:var(--accent)"></span> <strong>Fontes ao vivo:</strong>
+    Receita Federal (OLAP) ·
+    RAIS 2024 (OLAP) ·
+    CAGED (OLAP) ·
+    Sebrae Atendimento (OLAP) ·
+    Banco Central (SGS) ·
     IBGE (Agregados v3)
     <span style="margin-left:auto;font-weight:600">Atualizado em <span id="dataDate"></span></span>
   </div>
 
-  <div class="kpi-row">
-    <div class="kpi kpi-blue"><div class="kpi-value" id="kEmpresas">—</div><div class="kpi-label">Empresas Ativas</div><div class="kpi-detail">Receita Federal</div></div>
-    <div class="kpi kpi-cyan"><div class="kpi-value" id="kMei">—</div><div class="kpi-label">MEI</div><div class="kpi-detail">Microempreendedor</div></div>
-    <div class="kpi kpi-green"><div class="kpi-value" id="kMeEpp">—</div><div class="kpi-label">ME + EPP</div><div class="kpi-detail">Micro e Pequenas</div></div>
-    <div class="kpi kpi-purple"><div class="kpi-value" id="kPctMpe">—</div><div class="kpi-label">% MPE</div><div class="kpi-detail">do total de empresas</div></div>
-    <div class="kpi kpi-blue"><div class="kpi-value" id="kCredito">—</div><div class="kpi-label">Crédito MPE</div><div class="kpi-detail" id="kCreditoRef">BCB SGS 20543</div></div>
-    <div class="kpi kpi-red"><div class="kpi-value" id="kInad">—</div><div class="kpi-label">Inadimplência MPE</div><div class="kpi-detail" id="kInadRef">BCB SGS 21112</div></div>
-    <div class="kpi kpi-amber"><div class="kpi-value" id="kSelic">—</div><div class="kpi-label">Taxa Selic</div><div class="kpi-detail" id="kSelicRef">BCB SGS 432</div></div>
-    <div class="kpi kpi-cyan"><div class="kpi-value" id="kPop">—</div><div class="kpi-label">População</div><div class="kpi-detail">IBGE Estimativa</div></div>
+  <!-- KPI ROW 1 — Empresas -->
+  <div class="kpi-grid">
+    <div class="kpi kpi-blue">
+      <div class="kpi-icon">&#9881;</div>
+      <div class="kpi-value" id="kEmpresas">—</div>
+      <div class="kpi-label">Empresas Ativas</div>
+      <div class="kpi-detail">Receita Federal — todas as empresas comerciais</div>
+    </div>
+    <div class="kpi kpi-cyan">
+      <div class="kpi-icon">&#9733;</div>
+      <div class="kpi-value" id="kMei">—</div>
+      <div class="kpi-label">MEI</div>
+      <div class="kpi-detail">Microempreendedor Individual</div>
+    </div>
+    <div class="kpi kpi-green">
+      <div class="kpi-icon">&#9679;</div>
+      <div class="kpi-value" id="kMeEpp">—</div>
+      <div class="kpi-label">ME + EPP</div>
+      <div class="kpi-detail">Micro e Pequenas Empresas</div>
+    </div>
+    <div class="kpi kpi-purple">
+      <div class="kpi-icon">%</div>
+      <div class="kpi-value" id="kPctMpe">—</div>
+      <div class="kpi-label">% MPE do total</div>
+      <div class="kpi-detail">MEI + ME + EPP / total empresas</div>
+    </div>
   </div>
 
+  <!-- KPI ROW 2 — Emprego & Crédito -->
+  <div class="kpi-grid">
+    <div class="kpi kpi-teal">
+      <div class="kpi-icon">&#128188;</div>
+      <div class="kpi-value" id="kEmpregos">—</div>
+      <div class="kpi-label">Empregos Formais</div>
+      <div class="kpi-detail">RAIS 2024 — empresas comerciais ativas</div>
+    </div>
+    <div class="kpi kpi-green">
+      <div class="kpi-icon">&#10010;</div>
+      <div class="kpi-value" id="kCaged">—</div>
+      <div class="kpi-label">Saldo CAGED 2024</div>
+      <div class="kpi-detail">Empregos criados (admissões − desligamentos)</div>
+    </div>
+    <div class="kpi kpi-blue">
+      <div class="kpi-icon">$</div>
+      <div class="kpi-value" id="kCredito">—</div>
+      <div class="kpi-label">Crédito MPE</div>
+      <div class="kpi-detail" id="kCreditoRef">BCB SGS 20543</div>
+    </div>
+    <div class="kpi kpi-red">
+      <div class="kpi-icon">!</div>
+      <div class="kpi-value" id="kInad">—</div>
+      <div class="kpi-label">Inadimplência MPE</div>
+      <div class="kpi-detail" id="kInadRef">BCB SGS 21112</div>
+    </div>
+  </div>
+
+  <!-- KPI ROW 3 — Macro -->
+  <div class="kpi-grid" style="margin-bottom:24px">
+    <div class="kpi kpi-amber">
+      <div class="kpi-icon">&#8593;</div>
+      <div class="kpi-value" id="kSelic">—</div>
+      <div class="kpi-label">Taxa Selic</div>
+      <div class="kpi-detail" id="kSelicRef">BCB SGS 432</div>
+    </div>
+    <div class="kpi kpi-cyan">
+      <div class="kpi-icon">&#9775;</div>
+      <div class="kpi-value" id="kPop">—</div>
+      <div class="kpi-label">População</div>
+      <div class="kpi-detail">IBGE Estimativa</div>
+    </div>
+    <div class="kpi kpi-purple">
+      <div class="kpi-icon">&#9733;</div>
+      <div class="kpi-value" id="kAtend">—</div>
+      <div class="kpi-label">Atendimentos Sebrae</div>
+      <div class="kpi-detail">Último ano disponível — OLAP Sebrae</div>
+    </div>
+    <div class="kpi kpi-teal">
+      <div class="kpi-icon">&#8599;</div>
+      <div class="kpi-value" id="kAtendCres">—</div>
+      <div class="kpi-label">Crescimento Atendimentos</div>
+      <div class="kpi-detail">Variação vs. ano anterior</div>
+    </div>
+  </div>
+
+  <!-- TABS -->
   <div class="tabs">
     <button class="tab active" onclick="switchTab(0)">Força Empresarial</button>
-    <button class="tab" onclick="switchTab(1)">Crédito MPE</button>
-    <button class="tab" onclick="switchTab(2)">Nota Técnica</button>
+    <button class="tab" onclick="switchTab(1)">Emprego &amp; Renda</button>
+    <button class="tab" onclick="switchTab(2)">Atuação Sebrae</button>
+    <button class="tab" onclick="switchTab(3)">Crédito MPE</button>
+    <button class="tab" onclick="switchTab(4)">Nota Técnica</button>
   </div>
 
   <!-- TAB 0 — FORÇA EMPRESARIAL -->
   <div id="tab0" class="tab-content active">
-    <div class="grid-2">
-      <div class="chart-box">
-        <div class="chart-title">Empresas por Porte — Classificação Sebrae</div>
-        <canvas id="chartPorte" height="260"></canvas>
+    <div class="section-title"><span class="dot"></span> Universo Empresarial por Porte Sebrae</div>
+    <div class="grid-3-1">
+      <div class="chart-card">
+        <div class="chart-header">
+          <span class="chart-title">Empresas por Porte — Classificação Sebrae</span>
+          <span class="chart-badge">Receita Federal</span>
+        </div>
+        <div class="chart-wrap" style="height:320px"><canvas id="chartPorte"></canvas></div>
       </div>
-      <div class="chart-box">
-        <div class="chart-title">Distribuição Percentual por Porte</div>
-        <canvas id="chartDoughnut" height="260"></canvas>
+      <div class="chart-card">
+        <div class="chart-header">
+          <span class="chart-title">Distribuição %</span>
+          <span class="chart-badge">Porte</span>
+        </div>
+        <div class="chart-wrap" style="height:320px"><canvas id="chartDoughnut"></canvas></div>
       </div>
     </div>
-    <div class="chart-full">
-      <div class="chart-title">Top 10 UFs por Número de Empresas Ativas</div>
-      <canvas id="chartUFs" height="280"></canvas>
+
+    <div class="section-title"><span class="dot" style="background:var(--green)"></span> Distribuição Geográfica</div>
+    <div class="chart-card chart-full">
+      <div class="chart-header">
+        <span class="chart-title">Empresas Ativas por UF — Top 10</span>
+        <span class="chart-badge">27 UFs</span>
+      </div>
+      <div class="chart-wrap" style="height:380px"><canvas id="chartUFs"></canvas></div>
     </div>
-    <div class="chart-full">
-      <div class="chart-title">Empresas por Setor Econômico — Top 10</div>
-      <canvas id="chartSetores" height="280"></canvas>
+
+    <div class="section-title"><span class="dot" style="background:var(--purple)"></span> Setores Econômicos</div>
+    <div class="chart-card chart-full">
+      <div class="chart-header">
+        <span class="chart-title">Empresas por Grande Setor — Top 10</span>
+        <span class="chart-badge">CNAE</span>
+      </div>
+      <div class="chart-wrap" style="height:360px"><canvas id="chartSetores"></canvas></div>
     </div>
   </div>
 
-  <!-- TAB 1 — CRÉDITO MPE -->
+  <!-- TAB 1 — EMPREGO & RENDA -->
   <div id="tab1" class="tab-content">
-    <div class="insight-row" id="creditInsights"></div>
-    <div class="grid-2">
-      <div class="chart-box">
-        <div class="chart-title">Saldo de Crédito PJ — Série 24 meses (R$ milhões)</div>
-        <canvas id="chartCredito" height="280"></canvas>
+    <div class="section-title"><span class="dot" style="background:var(--teal)"></span> Emprego Formal — RAIS 2024</div>
+    <div class="insight-grid" id="empregoInsights"></div>
+
+    <div class="chart-card chart-full">
+      <div class="chart-header">
+        <span class="chart-title">Empregos Formais por UF — Top 15 (Empresas Comerciais)</span>
+        <span class="chart-badge">RAIS 2024</span>
       </div>
-      <div class="chart-box">
-        <div class="chart-title">Inadimplência PJ — Série 24 meses (%)</div>
-        <canvas id="chartInad" height="280"></canvas>
-      </div>
+      <div class="chart-wrap" style="height:440px"><canvas id="chartRaisUF"></canvas></div>
     </div>
-    <div class="chart-full">
-      <div class="chart-title">Selic — Série 24 meses (% a.a.)</div>
-      <canvas id="chartSelic" height="220"></canvas>
+
+    <div class="section-title"><span class="dot" style="background:var(--green)"></span> Criação de Empregos — CAGED 2024</div>
+    <div class="chart-card chart-full">
+      <div class="chart-header">
+        <span class="chart-title">Saldo Mensal de Emprego Formal (Admissões − Desligamentos)</span>
+        <span class="chart-badge">CAGED 2024</span>
+      </div>
+      <div class="chart-wrap" style="height:340px"><canvas id="chartCaged"></canvas></div>
     </div>
   </div>
 
-  <!-- TAB 2 — NOTA TÉCNICA -->
+  <!-- TAB 2 — ATUAÇÃO SEBRAE -->
   <div id="tab2" class="tab-content">
+    <div class="section-title"><span class="dot" style="background:var(--purple)"></span> Atendimentos Sebrae — Evolução Anual</div>
+    <div class="insight-grid" id="atendInsights"></div>
+
+    <div class="grid-2">
+      <div class="chart-card">
+        <div class="chart-header">
+          <span class="chart-title">Atendimentos por Ano</span>
+          <span class="chart-badge">Sebrae OLAP</span>
+        </div>
+        <div class="chart-wrap" style="height:320px"><canvas id="chartAtendAno"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header">
+          <span class="chart-title">Evolução Mensal — Último Ano</span>
+          <span class="chart-badge">Sebrae OLAP</span>
+        </div>
+        <div class="chart-wrap" style="height:320px"><canvas id="chartAtendMes"></canvas></div>
+      </div>
+    </div>
+
+    <div class="section-title"><span class="dot" style="background:var(--accent)"></span> Atendimentos por UF — Último Ano</div>
+    <div class="chart-card chart-full">
+      <div class="chart-header">
+        <span class="chart-title">Top 15 UFs por Volume de Atendimentos</span>
+        <span class="chart-badge">Sebrae OLAP</span>
+      </div>
+      <div class="chart-wrap" style="height:440px"><canvas id="chartAtendUF"></canvas></div>
+    </div>
+  </div>
+
+  <!-- TAB 3 — CRÉDITO MPE -->
+  <div id="tab3" class="tab-content">
+    <div class="section-title"><span class="dot"></span> Indicadores de Crédito</div>
+    <div class="insight-grid" id="creditInsights"></div>
+    <div class="grid-2">
+      <div class="chart-card">
+        <div class="chart-header">
+          <span class="chart-title">Saldo de Crédito PJ — 24 meses (R$ milhões)</span>
+          <span class="chart-badge">BCB SGS</span>
+        </div>
+        <div class="chart-wrap" style="height:320px"><canvas id="chartCredito"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header">
+          <span class="chart-title">Inadimplência PJ — 24 meses (%)</span>
+          <span class="chart-badge">BCB SGS</span>
+        </div>
+        <div class="chart-wrap" style="height:320px"><canvas id="chartInad"></canvas></div>
+      </div>
+    </div>
+    <div class="chart-card chart-full">
+      <div class="chart-header">
+        <span class="chart-title">Taxa Selic Meta — 24 meses (% a.a.)</span>
+        <span class="chart-badge">BCB SGS 432</span>
+      </div>
+      <div class="chart-wrap" style="height:280px"><canvas id="chartSelic"></canvas></div>
+    </div>
+  </div>
+
+  <!-- TAB 4 — NOTA TÉCNICA -->
+  <div id="tab4" class="tab-content">
     <div class="report-box" id="reportContent"></div>
     <div class="report-actions">
       <button class="btn-primary" onclick="exportPDF()">
@@ -232,50 +435,57 @@ footer{text-align:center;padding:24px;border-top:1px solid var(--border);font-si
 </div>
 </main>
 
-<!-- Modal Metodologia -->
 <div class="meth-backdrop" id="methModal" onclick="if(event.target===this)closeMeth()">
   <div class="meth-modal">
     <button class="meth-close" onclick="closeMeth()">&times;</button>
     <h2>Metodologia — Sebrae em Números</h2>
     <h3>Objetivo</h3>
-    <p>Dashboard de defesa institucional que consolida dados públicos para demonstrar a relevância do Sebrae e do Sistema S para os pequenos negócios brasileiros. Todos os dados são obtidos em tempo real via APIs públicas, sem nenhum dado sintético ou estimado.</p>
+    <p>Dashboard de defesa institucional que consolida dados de 5 fontes públicas para demonstrar a relevância do ecossistema de pequenos negócios no Brasil. Todos os dados são obtidos em tempo real via APIs públicas, sem nenhum dado sintético ou estimado.</p>
     <h3>Fontes de Dados</h3>
     <ul>
       <li><strong>Receita Federal (RF)</strong> — via Observatório Sebrae (API OLAP/Tesseract). Cubo RF com empresas ativas por porte (classificação Sebrae: MEI, ME, EPP), estado e setor econômico. Filtro: Registration Status = 2 (ativas), Sebrae Commercial Company Indicator = 1.</li>
-      <li><strong>Banco Central do Brasil (BCB)</strong> — API SGS (Sistema Gerenciador de Séries Temporais). Séries: 432 (Selic), 20539 (crédito PJ total), 20543 (crédito MPE), 21085 (inadimplência PJ), 21112 (inadimplência MPE). Unidade de crédito: R$ milhões.</li>
+      <li><strong>RAIS 2024</strong> — via Observatório Sebrae (API OLAP/Tesseract). Cubo RAIS_establishment (empregos formais por UF, estabelecimentos) com filtros Activity Indicator = 1, Commercial Companies Indicator = 1. Cubo RAIS_workers (massa salarial) sem filtro de empresa comercial (indisponível neste cubo).</li>
+      <li><strong>CAGED</strong> — via Observatório Sebrae (API OLAP/Tesseract). Cubo CAGED_movements (saldo mensal de admissões e desligamentos). Year = 2024.</li>
+      <li><strong>Sebrae Atendimento</strong> — via Observatório Sebrae (API OLAP/Tesseract). Cubo Sebrae_Atendimento (atendimentos realizados por ano, estado e mês). Medida: Attendances.</li>
+      <li><strong>Banco Central do Brasil (BCB)</strong> — API SGS. Séries: 432 (Selic), 20539 (crédito PJ total), 20543 (crédito MPE), 21085 (inadimplência PJ), 21112 (inadimplência MPE).</li>
       <li><strong>IBGE</strong> — API Agregados v3. Tabela 6579 (população estimada, variável 9324).</li>
     </ul>
-    <h3>Classificação de Porte</h3>
+    <h3>Classificação de Porte Sebrae</h3>
     <ul>
       <li><strong>MEI</strong> — Microempreendedor Individual (Company Size Sebrae ID = 5)</li>
-      <li><strong>ME</strong> — Microempresa, até 9 empregados no comércio/serviços ou 19 na indústria (ID = 4)</li>
+      <li><strong>ME</strong> — Microempresa (ID = 4)</li>
       <li><strong>EPP</strong> — Empresa de Pequeno Porte (ID = 3)</li>
       <li><strong>MPE</strong> = MEI + ME + EPP — universo de atuação do Sebrae</li>
     </ul>
     <h3>Rastreabilidade</h3>
-    <p>Cada indicador exibido inclui referência à API, série e período do dado. A tabela de fontes na aba "Nota Técnica" lista todos os endpoints consultados. Nenhum dado foi estimado, interpolado ou gerado sinteticamente.</p>
+    <p>Cada indicador inclui referência à API, série e período do dado. A tabela de fontes na aba "Nota Técnica" lista todos os endpoints consultados. Nenhum dado foi estimado, interpolado ou gerado sinteticamente.</p>
     <h3>Limitações</h3>
     <ul>
-      <li>Dados de atendimentos, projetos e indicadores internos do Sebrae (ALI, Sebraetec, FAMPE, NPS) não estão disponíveis via API pública e não são incluídos neste painel.</li>
-      <li>O crédito BCB refere-se ao Sistema Financeiro Nacional, não especificamente ao FAMPE ou programas Sebrae.</li>
-      <li>A defasagem dos dados varia por fonte: BCB atualiza mensalmente, RF trimestralmente, IBGE anualmente.</li>
+      <li>Dados de atendimentos (Attendances) são obtidos via OLAP público. Dados de atendidos (clientes únicos), projetos e indicadores internos do Sebrae (ALI, Sebraetec, FAMPE, NPS) dependem de VPN interna.</li>
+      <li>O crédito BCB refere-se ao Sistema Financeiro Nacional, não especificamente ao FAMPE.</li>
+      <li>Defasagem por fonte: BCB mensal, RF trimestral, RAIS anual (referência 2024), IBGE anual.</li>
     </ul>
   </div>
 </div>
 
 <footer>
-  PIPPA — Plataforma de Inteligência em Políticas Públicas Aplicadas | SEBRAE Nacional |
-  Dados: Receita Federal · Banco Central · IBGE | <span id="footerDate"></span>
+  PIPPA — Plataforma de Inteligência em Políticas Públicas Aplicadas | SEBRAE Nacional<br>
+  Dados: Receita Federal · RAIS · CAGED · Sebrae Atendimento · Banco Central · IBGE | <span id="footerDate"></span>
 </footer>
 
 <script>
-const OLAP='https://apiv2-observatorio.sebrae.com.br/tesseract/data.jsonrecords';
-const OLAP_TOKEN='f38eaf2bd57685d925db8db0a91979db';
-const BCB='https://api.bcb.gov.br/dados/serie/bcdata.sgs';
-const IBGE='https://servicodados.ibge.gov.br/api/v3/agregados';
-const RF_FILTERS='Registration%20Status=2&Sebrae%20Commercial%20Company%20Indicator=1';
+var OLAP='https://apiv2-observatorio.sebrae.com.br/tesseract/data.jsonrecords';
+var OLAP_TOKEN='f38eaf2bd57685d925db8db0a91979db';
+var BCB='https://api.bcb.gov.br/dados/serie/bcdata.sgs';
+var IBGE='https://servicodados.ibge.gov.br/api/v3/agregados';
+var RF_FILTERS='Registration%20Status=2&Sebrae%20Commercial%20Company%20Indicator=1';
 
-function olapUrl(drilldown){return`${OLAP}?token=${OLAP_TOKEN}&cube=RF&drilldowns=${encodeURIComponent(drilldown)}&measures=Establishments&${RF_FILTERS}`}
+function olapUrl(cube,drilldown,measures,extra){
+  var u=OLAP+'?token='+OLAP_TOKEN+'&cube='+encodeURIComponent(cube)+'&drilldowns='+encodeURIComponent(drilldown)+'&measures='+encodeURIComponent(measures);
+  if(extra)u+='&'+extra;
+  return u;
+}
+function rfUrl(drilldown){return olapUrl('RF',drilldown,'Establishments',RF_FILTERS)}
 
 function isDark(){return document.documentElement.getAttribute('data-theme')==='dark'}
 function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('pippa-theme',n);rebuildCharts()}
@@ -285,12 +495,15 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMeth()}
 
 function fN(v){if(v==null)return'N/D';var a=Math.abs(v);if(a>=1e12)return(v/1e12).toFixed(1).replace('.',',')+' tri';if(a>=1e9)return(v/1e9).toFixed(1).replace('.',',')+' bi';if(a>=1e6)return(v/1e6).toFixed(1).replace('.',',')+' mi';if(a>=1e3)return(v/1e3).toFixed(1).replace('.',',')+' mil';return v.toLocaleString('pt-BR')}
 function fMoney(v){if(v==null)return'N/D';var a=Math.abs(v);if(a>=1e6)return'R$ '+(v/1e6).toFixed(2).replace('.',',')+' tri';if(a>=1e3)return'R$ '+(v/1e3).toFixed(1).replace('.',',')+' bi';return'R$ '+v.toFixed(0)+' mi'}
+function fMoneyBi(v){if(v==null)return'N/D';return'R$ '+(v/1e9).toFixed(1).replace('.',',')+' bi'}
 function fPct(v){return v!=null?v.toFixed(1).replace('.',',')+'%':'N/D'}
-function fPctInt(v){return v!=null?v.toFixed(0)+'%':'N/D'}
 
-function txtColor(){return isDark()?'#8b9dc3':'#6b7280'}
-function gridColor(){return isDark()?'rgba(255,255,255,.06)':'rgba(0,0,0,.06)'}
+function txtColor(){return isDark()?'#94a3b8':'#64748b'}
+function gridColor(){return isDark()?'rgba(255,255,255,.05)':'rgba(0,0,0,.05)'}
 function accentColor(){return isDark()?'#65b7fb':'#2a4fda'}
+function greenColor(){return isDark()?'#4ade80':'#16a34a'}
+
+var MESES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
 
 async function safeFetch(url){
   try{
@@ -300,8 +513,8 @@ async function safeFetch(url){
   }catch(e){console.warn('Fetch:',url,e);return null}
 }
 
-let DATA={};
-let charts={};
+var DATA={};
+var charts={};
 
 function switchTab(n){
   document.querySelectorAll('.tab').forEach(function(t,i){t.classList.toggle('active',i===n)});
@@ -311,33 +524,45 @@ function switchTab(n){
 async function init(){
   try{
     var results=await Promise.all([
-      safeFetch(olapUrl('Company Size Sebrae')),
-      safeFetch(olapUrl('State')),
-      safeFetch(olapUrl('Sector')),
+      safeFetch(rfUrl('Company Size Sebrae')),
+      safeFetch(rfUrl('State')),
+      safeFetch(rfUrl('Sector')),
+      safeFetch(olapUrl('RAIS_establishment','State','Number workers','Year=2024&Activity+Indicator=1&Commercial+Companies+Indicator=1')),
+      safeFetch(olapUrl('RAIS_establishment','Year','Number workers,Establishments','Year=2024&Activity+Indicator=1&Commercial+Companies+Indicator=1')),
+      safeFetch(olapUrl('RAIS_workers','Year','Workers,Salary Mass','Year=2024')),
+      safeFetch(olapUrl('CAGED_movements','Year,Month','Movement Balance,Admissions,Resignations','Year=2024')),
       safeFetch(BCB+'.432/dados/ultimos/24?formato=json'),
       safeFetch(BCB+'.20539/dados/ultimos/24?formato=json'),
       safeFetch(BCB+'.20543/dados/ultimos/24?formato=json'),
       safeFetch(BCB+'.21085/dados/ultimos/24?formato=json'),
       safeFetch(BCB+'.21112/dados/ultimos/24?formato=json'),
-      safeFetch(IBGE+'/6579/periodos/last/variaveis/9324?localidades=N1[all]')
+      safeFetch(IBGE+'/6579/periodos/last/variaveis/9324?localidades=N1[all]'),
+      safeFetch(olapUrl('Sebrae_Atendimento','Year','Attendances','')),
+      safeFetch(olapUrl('Sebrae_Atendimento','State','Attendances','Year=2025')),
+      safeFetch(olapUrl('Sebrae_Atendimento','Year,Month','Attendances','Year=2025'))
     ]);
 
-    var rfPorte=results[0], rfState=results[1], rfSector=results[2];
-    var bcbSelic=results[3], bcbCredTotal=results[4], bcbCredMpe=results[5];
-    var bcbInadPj=results[6], bcbInadMpe=results[7], ibgePop=results[8];
-
-    DATA.porte=parsePorte(rfPorte);
-    DATA.states=parseStates(rfState);
-    DATA.sectors=parseSectors(rfSector);
-    DATA.selic=bcbSelic||[];
-    DATA.credTotal=bcbCredTotal||[];
-    DATA.credMpe=bcbCredMpe||[];
-    DATA.inadPj=bcbInadPj||[];
-    DATA.inadMpe=bcbInadMpe||[];
-    DATA.pop=parsePop(ibgePop);
+    DATA.porte=parsePorte(results[0]);
+    DATA.states=parseStates(results[1]);
+    DATA.sectors=parseSectors(results[2]);
+    DATA.raisUF=parseRaisUF(results[3]);
+    DATA.raisTotal=parseRaisTotal(results[4]);
+    DATA.raisWorkers=parseRaisWorkers(results[5]);
+    DATA.caged=parseCaged(results[6]);
+    DATA.selic=results[7]||[];
+    DATA.credTotal=results[8]||[];
+    DATA.credMpe=results[9]||[];
+    DATA.inadPj=results[10]||[];
+    DATA.inadMpe=results[11]||[];
+    DATA.pop=parsePop(results[12]);
+    DATA.atendAnos=parseAtendAnos(results[13]);
+    DATA.atendUF=parseAtendUF(results[14]);
+    DATA.atendMeses=parseAtendMeses(results[15]);
 
     renderKPIs();
     buildCharts();
+    buildEmpregoInsights();
+    buildAtendInsights();
     buildCreditInsights();
     buildReport();
     buildSourcesTable();
@@ -349,7 +574,7 @@ async function init(){
 
   }catch(e){
     console.error('Init error:',e);
-    document.getElementById('loadingArea').innerHTML='<div class="error-box">Erro ao consultar APIs. Verifique a conexão e recarregue a página.<br><small>'+e.message+'</small></div>';
+    document.getElementById('loadingArea').innerHTML='<div class="error-box">Erro ao consultar APIs. Verifique a conexão e recarregue.<br><small>'+e.message+'</small></div>';
   }
 }
 
@@ -357,44 +582,63 @@ function parsePorte(json){
   var out={total:0,mei:0,me:0,epp:0,outros:0};
   if(!json||!json.data)return out;
   json.data.forEach(function(r){
-    var n=r.Establishments||0;
-    out.total+=n;
+    var n=r.Establishments||0;out.total+=n;
     var id=r['Company Size Sebrae ID'];
-    if(id===5)out.mei=n;
-    else if(id===4)out.me=n;
-    else if(id===3)out.epp=n;
-    else out.outros+=n;
+    if(id===5)out.mei=n;else if(id===4)out.me=n;else if(id===3)out.epp=n;else out.outros+=n;
   });
   return out;
 }
-
 function parseStates(json){
   if(!json||!json.data)return[];
   return json.data.map(function(r){return{nome:r.State||'?',id:r['State ID'],qtd:r.Establishments||0}}).filter(function(r){return r.qtd>0}).sort(function(a,b){return b.qtd-a.qtd});
 }
-
 function parseSectors(json){
   if(!json||!json.data)return[];
   return json.data.map(function(r){
-    var nome=r.Sector||'?';
-    if(nome.length>35)nome=nome.substring(0,32)+'...';
+    var nome=r.Sector||'?';if(nome.length>40)nome=nome.substring(0,37)+'...';
     return{nome:nome,qtd:r.Establishments||0};
   }).filter(function(r){return r.qtd>0}).sort(function(a,b){return b.qtd-a.qtd});
 }
-
+function parseRaisUF(json){
+  if(!json||!json.data)return[];
+  return json.data.map(function(r){return{nome:r.State||'?',id:r['State ID'],workers:r['Number workers']||0}}).filter(function(r){return r.workers>0}).sort(function(a,b){return b.workers-a.workers});
+}
+function parseRaisTotal(json){
+  if(!json||!json.data||!json.data[0])return{workers:0,estab:0};
+  var r=json.data[0];return{workers:r['Number workers']||0,estab:r.Establishments||0};
+}
+function parseRaisWorkers(json){
+  if(!json||!json.data||!json.data[0])return{workers:0,massa:0};
+  var r=json.data[0];return{workers:r.Workers||0,massa:r['Salary Mass']||0};
+}
+function parseCaged(json){
+  if(!json||!json.data)return{meses:[],totalSaldo:0,totalAdm:0,totalDes:0};
+  var sorted=json.data.sort(function(a,b){return(a['Month ID']||a.Month)-(b['Month ID']||b.Month)});
+  var totalS=0,totalA=0,totalD=0;
+  var meses=sorted.map(function(r){
+    var s=r['Movement Balance']||0;var a=r.Admissions||0;var d=r.Resignations||0;
+    totalS+=s;totalA+=a;totalD+=d;
+    return{mes:r['Month ID']||r.Month,saldo:s,adm:a,des:d};
+  });
+  return{meses:meses,totalSaldo:totalS,totalAdm:totalA,totalDes:totalD};
+}
 function parsePop(json){
   if(!json||!json[0])return null;
-  try{
-    var series=json[0].resultados[0].series[0].serie;
-    var keys=Object.keys(series);
-    return parseInt(series[keys[keys.length-1]]);
-  }catch(e){return null}
+  try{var series=json[0].resultados[0].series[0].serie;var keys=Object.keys(series);return parseInt(series[keys[keys.length-1]])}catch(e){return null}
 }
-
-function lastBCB(arr){
-  if(!arr||!arr.length)return null;
-  return parseFloat(arr[arr.length-1].valor);
+function parseAtendAnos(json){
+  if(!json||!json.data)return[];
+  return json.data.map(function(r){return{ano:r.Year,atend:r.Attendances||0}}).sort(function(a,b){return a.ano-b.ano});
 }
+function parseAtendUF(json){
+  if(!json||!json.data)return[];
+  return json.data.filter(function(r){return r.State&&r.State!=='Não informado'}).map(function(r){return{nome:r.State||'?',atend:r.Attendances||0}}).sort(function(a,b){return b.atend-a.atend});
+}
+function parseAtendMeses(json){
+  if(!json||!json.data)return[];
+  return json.data.map(function(r){return{mes:r['Month ID']||1,nome:r.Month||'',atend:r.Attendances||0}}).sort(function(a,b){return a.mes-b.mes});
+}
+function lastBCB(arr){if(!arr||!arr.length)return null;return parseFloat(arr[arr.length-1].valor)}
 
 function renderKPIs(){
   var p=DATA.porte;
@@ -403,15 +647,31 @@ function renderKPIs(){
   var credMpe=lastBCB(DATA.credMpe);
   var inadMpe=lastBCB(DATA.inadMpe);
   var selic=lastBCB(DATA.selic);
+  var massaMensal=DATA.raisWorkers.massa>0?(DATA.raisWorkers.massa/12):0;
 
   document.getElementById('kEmpresas').textContent=fN(p.total);
   document.getElementById('kMei').textContent=fN(p.mei);
   document.getElementById('kMeEpp').textContent=fN(p.me+p.epp);
   document.getElementById('kPctMpe').textContent=fPct(pctMpe);
+  document.getElementById('kEmpregos').textContent=fN(DATA.raisTotal.workers);
+  document.getElementById('kCaged').textContent=DATA.caged.totalSaldo>0?'+'+fN(DATA.caged.totalSaldo):fN(DATA.caged.totalSaldo);
   document.getElementById('kCredito').textContent=credMpe!=null?fMoney(credMpe):'N/D';
   document.getElementById('kInad').textContent=inadMpe!=null?fPct(inadMpe):'N/D';
   document.getElementById('kSelic').textContent=selic!=null?fPct(selic):'N/D';
   document.getElementById('kPop').textContent=DATA.pop?fN(DATA.pop):'N/D';
+  var atendAnos=DATA.atendAnos;
+  var lastAtend=atendAnos.length?atendAnos[atendAnos.length-1]:null;
+  var prevAtend=atendAnos.length>1?atendAnos[atendAnos.length-2]:null;
+  var atendCres=(lastAtend&&prevAtend&&prevAtend.atend>0)?((lastAtend.atend/prevAtend.atend-1)*100):null;
+  document.getElementById('kAtend').textContent=lastAtend?fN(lastAtend.atend):'N/D';
+  if(lastAtend)document.getElementById('kAtend').parentElement.querySelector('.kpi-detail').textContent='Sebrae '+lastAtend.ano+' — OLAP Sebrae';
+  document.getElementById('kAtendCres').textContent=atendCres!=null?(atendCres>0?'+':'')+atendCres.toFixed(1).replace('.',',')+'%':'N/D';
+  if(prevAtend&&lastAtend)document.getElementById('kAtendCres').parentElement.querySelector('.kpi-detail').textContent=lastAtend.ano+' vs. '+prevAtend.ano;
+
+  document.getElementById('heroEmpresas').textContent=fN(p.total);
+  document.getElementById('heroMpe').textContent=fPct(pctMpe);
+  document.getElementById('heroEmpregos').textContent=fN(DATA.raisTotal.workers);
+  document.getElementById('heroAtend').textContent=lastAtend?fN(lastAtend.atend):'—';
 
   if(DATA.credMpe.length){var d=DATA.credMpe[DATA.credMpe.length-1].data;document.getElementById('kCreditoRef').textContent='BCB 20543 · '+d}
   if(DATA.inadMpe.length){var d2=DATA.inadMpe[DATA.inadMpe.length-1].data;document.getElementById('kInadRef').textContent='BCB 21112 · '+d2}
@@ -420,167 +680,288 @@ function renderKPIs(){
 
 function buildCharts(){
   var p=DATA.porte;
-  var dk=isDark();
-  var colors=[accentColor(),'#61b466','#be64e3','#8b9dc3'];
+  var accent=accentColor();
+  var green=greenColor();
+  var porteColors=[accent,'#16a34a','#9333ea','#94a3b8'];
+  if(isDark())porteColors=['#65b7fb','#4ade80','#c084fc','#64748b'];
   var labels=['MEI','ME','EPP','Outros'];
   var values=[p.mei,p.me,p.epp,p.outros];
 
   charts.porte=new Chart(document.getElementById('chartPorte'),{
     type:'bar',
-    data:{labels:labels,datasets:[{data:values,backgroundColor:colors,borderRadius:6,maxBarThickness:60}]},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return fN(c.raw)+' empresas'}}}},scales:{y:{grid:{color:gridColor()},ticks:{color:txtColor(),callback:function(v){return fN(v)}}},x:{grid:{display:false},ticks:{color:txtColor()}}}}
+    data:{labels:labels,datasets:[{data:values,backgroundColor:porteColors,borderRadius:8,maxBarThickness:72}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return fN(c.raw)+' empresas'}}}},scales:{y:{grid:{color:gridColor()},ticks:{color:txtColor(),callback:function(v){return fN(v)},font:{size:11}}},x:{grid:{display:false},ticks:{color:txtColor(),font:{size:12,weight:'600'}}}}}
   });
 
   charts.doughnut=new Chart(document.getElementById('chartDoughnut'),{
     type:'doughnut',
-    data:{labels:labels,datasets:[{data:values,backgroundColor:colors,borderWidth:0,hoverOffset:8}]},
-    options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{position:'right',labels:{color:txtColor(),font:{size:12},padding:12,usePointStyle:true,pointStyleWidth:10}},tooltip:{callbacks:{label:function(c){var pct=(c.raw/p.total*100).toFixed(1);return c.label+': '+fN(c.raw)+' ('+pct+'%)'}}}}}
+    data:{labels:labels,datasets:[{data:values,backgroundColor:porteColors,borderWidth:0,hoverOffset:10}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{position:'bottom',labels:{color:txtColor(),font:{size:11,weight:'500'},padding:14,usePointStyle:true,pointStyleWidth:10}},tooltip:{callbacks:{label:function(c){var pct=(c.raw/p.total*100).toFixed(1);return c.label+': '+fN(c.raw)+' ('+pct+'%)'}}}}}
   });
 
   var top10=DATA.states.slice(0,10);
   charts.ufs=new Chart(document.getElementById('chartUFs'),{
     type:'bar',
-    data:{labels:top10.map(function(s){return s.nome}),datasets:[{data:top10.map(function(s){return s.qtd}),backgroundColor:accentColor()+'99',borderColor:accentColor(),borderWidth:1,borderRadius:4,maxBarThickness:40}]},
-    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return fN(c.raw)+' empresas'}}}},scales:{x:{grid:{color:gridColor()},ticks:{color:txtColor(),callback:function(v){return fN(v)}}},y:{grid:{display:false},ticks:{color:txtColor(),font:{size:11}}}}}
+    data:{labels:top10.map(function(s){return s.nome}),datasets:[{data:top10.map(function(s){return s.qtd}),backgroundColor:accent+'88',borderColor:accent,borderWidth:1.5,borderRadius:5,maxBarThickness:36}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return fN(c.raw)+' empresas'}}}},scales:{x:{grid:{color:gridColor()},ticks:{color:txtColor(),callback:function(v){return fN(v)},font:{size:11}}},y:{grid:{display:false},ticks:{color:txtColor(),font:{size:12,weight:'500'}}}}}
   });
 
   var top10s=DATA.sectors.slice(0,10);
-  var sColors=['#2a4fda','#61b466','#be64e3','#f39d72','#65b7fb','#e0565d','#fbbf24','#22c55e','#8b9dc3','#ff80c8'];
-  if(dk)sColors=['#65b7fb','#61b466','#be64e3','#f39d72','#90ccfd','#e0565d','#fbbf24','#9ff0bd','#8b9dc3','#ff80c8'];
+  var sColors=isDark()?['#65b7fb','#4ade80','#c084fc','#fb923c','#22d3ee','#f87171','#fbbf24','#2dd4bf','#64748b','#f472b6']:['#2a4fda','#16a34a','#9333ea','#ea580c','#0891b2','#dc2626','#d97706','#0d9488','#64748b','#ec4899'];
   charts.setores=new Chart(document.getElementById('chartSetores'),{
     type:'bar',
-    data:{labels:top10s.map(function(s){return s.nome}),datasets:[{data:top10s.map(function(s){return s.qtd}),backgroundColor:sColors,borderRadius:4,maxBarThickness:50}]},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return fN(c.raw)+' empresas'}}}},scales:{y:{grid:{color:gridColor()},ticks:{color:txtColor(),callback:function(v){return fN(v)}}},x:{grid:{display:false},ticks:{color:txtColor(),font:{size:10},maxRotation:45}}}}
+    data:{labels:top10s.map(function(s){return s.nome}),datasets:[{data:top10s.map(function(s){return s.qtd}),backgroundColor:sColors,borderRadius:5,maxBarThickness:56}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return fN(c.raw)+' empresas'}}}},scales:{y:{grid:{color:gridColor()},ticks:{color:txtColor(),callback:function(v){return fN(v)},font:{size:11}}},x:{grid:{display:false},ticks:{color:txtColor(),font:{size:10},maxRotation:35}}}}
   });
 
+  // RAIS UF chart
+  var top15r=DATA.raisUF.slice(0,15);
+  var tealC=isDark()?'#2dd4bf':'#0d9488';
+  charts.raisUF=new Chart(document.getElementById('chartRaisUF'),{
+    type:'bar',
+    data:{labels:top15r.map(function(s){return s.nome}),datasets:[{data:top15r.map(function(s){return s.workers}),backgroundColor:tealC+'88',borderColor:tealC,borderWidth:1.5,borderRadius:5,maxBarThickness:32}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return fN(c.raw)+' empregos formais'}}}},scales:{x:{grid:{color:gridColor()},ticks:{color:txtColor(),callback:function(v){return fN(v)},font:{size:11}}},y:{grid:{display:false},ticks:{color:txtColor(),font:{size:11,weight:'500'}}}}}
+  });
+
+  // CAGED monthly chart
+  var cagedLabels=DATA.caged.meses.map(function(m){return MESES[(m.mes||1)-1]||m.mes});
+  var cagedVals=DATA.caged.meses.map(function(m){return m.saldo});
+  var cagedColors=cagedVals.map(function(v){return v>=0?(isDark()?'#4ade80':'#16a34a'):(isDark()?'#f87171':'#dc2626')});
+  charts.caged=new Chart(document.getElementById('chartCaged'),{
+    type:'bar',
+    data:{labels:cagedLabels,datasets:[{label:'Saldo',data:cagedVals,backgroundColor:cagedColors,borderRadius:5,maxBarThickness:48}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return(c.raw>=0?'+':'')+c.raw.toLocaleString('pt-BR')+' vagas'}}}},scales:{y:{grid:{color:gridColor()},ticks:{color:txtColor(),callback:function(v){return(v>=0?'+':'')+fN(v)},font:{size:11}}},x:{grid:{display:false},ticks:{color:txtColor(),font:{size:12,weight:'600'}}}}}
+  });
+
+  // Atendimentos charts
+  if(DATA.atendAnos.length){
+    var anoLabels=DATA.atendAnos.map(function(a){return String(a.ano)});
+    var anoVals=DATA.atendAnos.map(function(a){return a.atend});
+    var anoColors=anoVals.map(function(v,i){return i===anoVals.length-1?(isDark()?'#c084fc':'#9333ea'):(isDark()?'#65b7fb':'#2a4fda')});
+    charts.atendAno=new Chart(document.getElementById('chartAtendAno'),{
+      type:'bar',
+      data:{labels:anoLabels,datasets:[{data:anoVals,backgroundColor:anoColors,borderRadius:8,maxBarThickness:72}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return fN(c.raw)+' atendimentos'}}}},scales:{y:{grid:{color:gridColor()},ticks:{color:txtColor(),callback:function(v){return fN(v)},font:{size:11}}},x:{grid:{display:false},ticks:{color:txtColor(),font:{size:13,weight:'700'}}}}}
+    });
+  }
+
+  if(DATA.atendMeses.length){
+    var mesLabels=DATA.atendMeses.map(function(m){return MESES[(m.mes||1)-1]||m.nome});
+    var mesVals=DATA.atendMeses.map(function(m){return m.atend});
+    charts.atendMes=new Chart(document.getElementById('chartAtendMes'),{
+      type:'bar',
+      data:{labels:mesLabels,datasets:[{data:mesVals,backgroundColor:isDark()?'#c084fc88':'#9333ea88',borderColor:isDark()?'#c084fc':'#9333ea',borderWidth:1.5,borderRadius:5,maxBarThickness:40}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return fN(c.raw)+' atendimentos'}}}},scales:{y:{grid:{color:gridColor()},ticks:{color:txtColor(),callback:function(v){return fN(v)},font:{size:11}}},x:{grid:{display:false},ticks:{color:txtColor(),font:{size:11,weight:'600'}}}}}
+    });
+  }
+
+  if(DATA.atendUF.length){
+    var top15a=DATA.atendUF.slice(0,15);
+    var purpleC=isDark()?'#c084fc':'#9333ea';
+    charts.atendUF=new Chart(document.getElementById('chartAtendUF'),{
+      type:'bar',
+      data:{labels:top15a.map(function(s){return s.nome}),datasets:[{data:top15a.map(function(s){return s.atend}),backgroundColor:purpleC+'88',borderColor:purpleC,borderWidth:1.5,borderRadius:5,maxBarThickness:32}]},
+      options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return fN(c.raw)+' atendimentos'}}}},scales:{x:{grid:{color:gridColor()},ticks:{color:txtColor(),callback:function(v){return fN(v)},font:{size:11}}},y:{grid:{display:false},ticks:{color:txtColor(),font:{size:11,weight:'500'}}}}}
+    });
+  }
+
+  // BCB charts
   var selicLabels=DATA.selic.map(function(d){return d.data.substring(3)});
   var selicVals=DATA.selic.map(function(d){return parseFloat(d.valor)});
   charts.selic=new Chart(document.getElementById('chartSelic'),{
     type:'line',
-    data:{labels:selicLabels,datasets:[{label:'Selic (% a.a.)',data:selicVals,borderColor:'#f39d72',backgroundColor:'rgba(243,157,114,.1)',fill:true,tension:.3,pointRadius:2}]},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:txtColor()}}},scales:{y:{grid:{color:gridColor()},ticks:{color:txtColor(),callback:function(v){return v+'%'}}},x:{grid:{display:false},ticks:{color:txtColor(),maxTicksLimit:12}}}}
+    data:{labels:selicLabels,datasets:[{label:'Selic (% a.a.)',data:selicVals,borderColor:isDark()?'#fb923c':'#ea580c',backgroundColor:isDark()?'rgba(251,146,60,.08)':'rgba(234,88,12,.06)',fill:true,tension:.35,pointRadius:2,borderWidth:2.5}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:txtColor(),font:{size:11}}}},scales:{y:{grid:{color:gridColor()},ticks:{color:txtColor(),callback:function(v){return v+'%'},font:{size:11}}},x:{grid:{display:false},ticks:{color:txtColor(),maxTicksLimit:12,font:{size:10}}}}}
   });
 
   var credLabels=DATA.credTotal.map(function(d){return d.data.substring(3)});
   charts.credito=new Chart(document.getElementById('chartCredito'),{
     type:'line',
     data:{labels:credLabels,datasets:[
-      {label:'PJ Total',data:DATA.credTotal.map(function(d){return parseFloat(d.valor)}),borderColor:'#8b9dc3',backgroundColor:'rgba(139,157,195,.08)',fill:false,tension:.3,pointRadius:2,borderWidth:2},
-      {label:'MPE',data:DATA.credMpe.map(function(d){return parseFloat(d.valor)}),borderColor:accentColor(),backgroundColor:accentColor()+'15',fill:true,tension:.3,pointRadius:2,borderWidth:2}
+      {label:'PJ Total',data:DATA.credTotal.map(function(d){return parseFloat(d.valor)}),borderColor:isDark()?'#64748b':'#94a3b8',fill:false,tension:.35,pointRadius:2,borderWidth:2},
+      {label:'MPE',data:DATA.credMpe.map(function(d){return parseFloat(d.valor)}),borderColor:accent,backgroundColor:accent+'12',fill:true,tension:.35,pointRadius:2,borderWidth:2.5}
     ]},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:txtColor()}},tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+fMoney(c.raw)}}}},scales:{y:{grid:{color:gridColor()},ticks:{color:txtColor(),callback:function(v){return fMoney(v)}}},x:{grid:{display:false},ticks:{color:txtColor(),maxTicksLimit:12}}}}
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:txtColor(),font:{size:11}}},tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+fMoney(c.raw)}}}},scales:{y:{grid:{color:gridColor()},ticks:{color:txtColor(),callback:function(v){return fMoney(v)},font:{size:10}}},x:{grid:{display:false},ticks:{color:txtColor(),maxTicksLimit:12,font:{size:10}}}}}
   });
 
   var inadLabels=DATA.inadPj.map(function(d){return d.data.substring(3)});
   charts.inad=new Chart(document.getElementById('chartInad'),{
     type:'line',
     data:{labels:inadLabels,datasets:[
-      {label:'PJ Total',data:DATA.inadPj.map(function(d){return parseFloat(d.valor)}),borderColor:'#8b9dc3',fill:false,tension:.3,pointRadius:2,borderWidth:2},
-      {label:'MPE',data:DATA.inadMpe.map(function(d){return parseFloat(d.valor)}),borderColor:'#e0565d',backgroundColor:'rgba(224,86,93,.08)',fill:true,tension:.3,pointRadius:2,borderWidth:2}
+      {label:'PJ Total',data:DATA.inadPj.map(function(d){return parseFloat(d.valor)}),borderColor:isDark()?'#64748b':'#94a3b8',fill:false,tension:.35,pointRadius:2,borderWidth:2},
+      {label:'MPE',data:DATA.inadMpe.map(function(d){return parseFloat(d.valor)}),borderColor:isDark()?'#f87171':'#dc2626',backgroundColor:isDark()?'rgba(248,113,113,.06)':'rgba(220,38,38,.05)',fill:true,tension:.35,pointRadius:2,borderWidth:2.5}
     ]},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:txtColor()}},tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+c.raw.toFixed(2)+'%'}}}},scales:{y:{grid:{color:gridColor()},ticks:{color:txtColor(),callback:function(v){return v+'%'}}},x:{grid:{display:false},ticks:{color:txtColor(),maxTicksLimit:12}}}}
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:txtColor(),font:{size:11}}},tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+c.raw.toFixed(2)+'%'}}}},scales:{y:{grid:{color:gridColor()},ticks:{color:txtColor(),callback:function(v){return v+'%'},font:{size:11}}},x:{grid:{display:false},ticks:{color:txtColor(),maxTicksLimit:12,font:{size:10}}}}}
   });
+}
+
+function buildEmpregoInsights(){
+  var el=document.getElementById('empregoInsights');
+  var items=[];
+  if(DATA.raisTotal.workers>0){
+    items.push({value:fN(DATA.raisTotal.workers),label:'Empregos formais em empresas comerciais ativas (RAIS 2024)',cls:''});
+  }
+  if(DATA.raisTotal.estab>0){
+    items.push({value:fN(DATA.raisTotal.estab),label:'Estabelecimentos com vínculo ativo (RAIS 2024)',cls:''});
+  }
+  if(DATA.raisWorkers.massa>0){
+    items.push({value:fMoneyBi(DATA.raisWorkers.massa),label:'Massa salarial anual total (RAIS 2024)',cls:''});
+  }
+  if(DATA.caged.totalSaldo!==0){
+    items.push({value:(DATA.caged.totalSaldo>0?'+':'')+fN(DATA.caged.totalSaldo),label:'Saldo de empregos criados em 2024 (CAGED)',cls:DATA.caged.totalSaldo>0?'ok':'warn'});
+  }
+  if(DATA.caged.totalAdm>0){
+    items.push({value:fN(DATA.caged.totalAdm),label:'Admissões em 2024 (CAGED)',cls:''});
+  }
+  el.innerHTML=items.map(function(it){return'<div class="insight-card '+it.cls+'"><div class="insight-value">'+it.value+'</div><div class="insight-label">'+it.label+'</div></div>'}).join('');
+}
+
+function buildAtendInsights(){
+  var el=document.getElementById('atendInsights');
+  var items=[];
+  var anos=DATA.atendAnos;
+  if(anos.length){
+    var last=anos[anos.length-1];
+    items.push({value:fN(last.atend),label:'Atendimentos realizados pelo Sebrae em '+last.ano,cls:''});
+    if(anos.length>1){
+      var prev=anos[anos.length-2];
+      var cres=((last.atend/prev.atend-1)*100);
+      items.push({value:(cres>0?'+':'')+cres.toFixed(1).replace('.',',')+'%',label:'Crescimento '+prev.ano+' → '+last.ano,cls:cres>0?'ok':'warn'});
+    }
+  }
+  if(DATA.atendMeses.length){
+    var media=DATA.atendMeses.reduce(function(s,m){return s+m.atend},0)/DATA.atendMeses.length;
+    items.push({value:fN(Math.round(media)),label:'Média mensal de atendimentos',cls:''});
+  }
+  if(DATA.atendUF.length){
+    items.push({value:DATA.atendUF[0].nome,label:'Estado com mais atendimentos ('+fN(DATA.atendUF[0].atend)+')',cls:''});
+  }
+  el.innerHTML=items.map(function(it){return'<div class="insight-card '+it.cls+'"><div class="insight-value">'+it.value+'</div><div class="insight-label">'+it.label+'</div></div>'}).join('');
 }
 
 function buildCreditInsights(){
   var el=document.getElementById('creditInsights');
-  var credT=lastBCB(DATA.credTotal);
-  var credM=lastBCB(DATA.credMpe);
-  var inadP=lastBCB(DATA.inadPj);
-  var inadM=lastBCB(DATA.inadMpe);
+  var credT=lastBCB(DATA.credTotal);var credM=lastBCB(DATA.credMpe);
+  var inadP=lastBCB(DATA.inadPj);var inadM=lastBCB(DATA.inadMpe);
   var selic=lastBCB(DATA.selic);
-
   var items=[];
-  if(credT!=null&&credM!=null){
-    var share=(credM/credT*100);
-    items.push({value:fPct(share),label:'Participação MPE no Crédito PJ Total',cls:''});
-  }
-  if(inadP!=null&&inadM!=null){
-    var spread=inadM-inadP;
-    items.push({value:(spread>0?'+':'')+spread.toFixed(2).replace('.',',')+' p.p.',label:'Spread de Inadimplência MPE vs. PJ Total',cls:spread>2?'warn':'ok'});
-  }
+  if(credT!=null&&credM!=null){items.push({value:fPct(credM/credT*100),label:'Participação MPE no crédito PJ total',cls:''})}
+  if(inadP!=null&&inadM!=null){var spread=inadM-inadP;items.push({value:(spread>0?'+':'')+spread.toFixed(2).replace('.',',')+' p.p.',label:'Spread inadimplência MPE vs. PJ Total',cls:spread>2?'warn':'ok'})}
   if(selic!=null){items.push({value:fPct(selic),label:'Taxa Selic Meta (a.a.)',cls:''})}
-  if(credM!=null){items.push({value:fMoney(credM),label:'Saldo Crédito MPE (SFN)',cls:''})}
-
+  if(credM!=null){items.push({value:fMoney(credM),label:'Saldo crédito MPE (SFN)',cls:''})}
   el.innerHTML=items.map(function(it){return'<div class="insight-card '+it.cls+'"><div class="insight-value">'+it.value+'</div><div class="insight-label">'+it.label+'</div></div>'}).join('');
 }
 
 function buildReport(){
-  var p=DATA.porte;
-  var mpe=p.mei+p.me+p.epp;
+  var p=DATA.porte;var mpe=p.mei+p.me+p.epp;
   var pctMpe=p.total>0?(mpe/p.total*100):0;
-  var credT=lastBCB(DATA.credTotal);
-  var credM=lastBCB(DATA.credMpe);
-  var inadP=lastBCB(DATA.inadPj);
-  var inadM=lastBCB(DATA.inadMpe);
+  var credT=lastBCB(DATA.credTotal);var credM=lastBCB(DATA.credMpe);
+  var inadP=lastBCB(DATA.inadPj);var inadM=lastBCB(DATA.inadMpe);
   var selic=lastBCB(DATA.selic);
-  var top3=DATA.states.slice(0,3);
-  var top3s=DATA.sectors.slice(0,3);
+  var top3=DATA.states.slice(0,3);var top3s=DATA.sectors.slice(0,3);
 
   var html='<h3>1. Força dos Pequenos Negócios</h3>';
   html+='<p>O Brasil possui <span class="hl">'+fN(p.total)+'</span> empresas comerciais ativas registradas na Receita Federal. ';
-  html+='Desse total, <span class="hl">'+fN(mpe)+'</span> são micro e pequenas empresas (MPEs), o que representa <span class="hl">'+fPct(pctMpe)+'</span> do universo empresarial brasileiro.</p>';
-  html+='<p>A composição por porte mostra: <span class="hl">'+fN(p.mei)+'</span> Microempreendedores Individuais (MEI), ';
-  html+='<span class="hl">'+fN(p.me)+'</span> Microempresas (ME) e <span class="hl">'+fN(p.epp)+'</span> Empresas de Pequeno Porte (EPP). ';
-  html+='Apenas <span class="hl">'+fN(p.outros)+'</span> empresas se enquadram em outras categorias (médias e grandes).</p>';
+  html+='Desse total, <span class="hl">'+fN(mpe)+'</span> são micro e pequenas empresas (MPEs), representando <span class="hl">'+fPct(pctMpe)+'</span> do universo empresarial.</p>';
+  html+='<p>Composição: <span class="hl">'+fN(p.mei)+'</span> MEI, <span class="hl">'+fN(p.me)+'</span> ME e <span class="hl">'+fN(p.epp)+'</span> EPP. ';
+  html+='Apenas <span class="hl">'+fN(p.outros)+'</span> empresas são médias e grandes.</p>';
 
   if(top3.length>=3){
-    html+='<p>Os estados com maior concentração empresarial são: <strong>'+top3[0].nome+'</strong> ('+fN(top3[0].qtd)+'), ';
+    html+='<p>Maiores concentrações: <strong>'+top3[0].nome+'</strong> ('+fN(top3[0].qtd)+'), ';
     html+='<strong>'+top3[1].nome+'</strong> ('+fN(top3[1].qtd)+') e <strong>'+top3[2].nome+'</strong> ('+fN(top3[2].qtd)+').</p>';
   }
-  if(top3s.length>=3){
-    html+='<p>Os setores com maior número de empresas são: <strong>'+top3s[0].nome+'</strong> ('+fN(top3s[0].qtd)+'), ';
-    html+='<strong>'+top3s[1].nome+'</strong> ('+fN(top3s[1].qtd)+') e <strong>'+top3s[2].nome+'</strong> ('+fN(top3s[2].qtd)+').</p>';
+
+  html+='<h3>2. Emprego Formal e Renda</h3>';
+  if(DATA.raisTotal.workers>0){
+    html+='<p>As empresas comerciais ativas geram <span class="hl">'+fN(DATA.raisTotal.workers)+'</span> empregos formais em <span class="hl">'+fN(DATA.raisTotal.estab)+'</span> estabelecimentos (RAIS 2024).</p>';
+  }
+  if(DATA.raisWorkers.massa>0){
+    html+='<p>A massa salarial total alcança <span class="hl">'+fMoneyBi(DATA.raisWorkers.massa)+'</span> ao ano, equivalente a <span class="hl">'+fMoneyBi(DATA.raisWorkers.massa/12)+'</span> mensais, demonstrando o papel central das empresas na geração de renda.</p>';
+  }
+  if(DATA.caged.totalSaldo!==0){
+    html+='<p>Em 2024, o mercado formal registrou saldo de <span class="'+(DATA.caged.totalSaldo>0?'pos':'neg')+'">'+
+      (DATA.caged.totalSaldo>0?'+':'')+fN(DATA.caged.totalSaldo)+'</span> vagas (CAGED), com ';
+    html+='<span class="hl">'+fN(DATA.caged.totalAdm)+'</span> admissões e <span class="hl">'+fN(DATA.caged.totalDes)+'</span> desligamentos.</p>';
+  }
+  if(DATA.raisUF.length>=3){
+    html+='<p>Os estados que mais empregam formalmente: <strong>'+DATA.raisUF[0].nome+'</strong> ('+fN(DATA.raisUF[0].workers)+'), ';
+    html+='<strong>'+DATA.raisUF[1].nome+'</strong> ('+fN(DATA.raisUF[1].workers)+') e <strong>'+DATA.raisUF[2].nome+'</strong> ('+fN(DATA.raisUF[2].workers)+').</p>';
   }
 
-  html+='<h3>2. Crédito e Inclusão Financeira</h3>';
+  html+='<h3>3. Atuação do Sebrae</h3>';
+  if(DATA.atendAnos.length){
+    var lastA=DATA.atendAnos[DATA.atendAnos.length-1];
+    html+='<p>Em '+lastA.ano+', o Sebrae realizou <span class="hl">'+fN(lastA.atend)+'</span> atendimentos em todo o Brasil.</p>';
+    if(DATA.atendAnos.length>1){
+      var prevA=DATA.atendAnos[DATA.atendAnos.length-2];
+      var cresA=((lastA.atend/prevA.atend-1)*100);
+      html+='<p>Isso representa um crescimento de <span class="'+(cresA>0?'pos':'neg')+'">'+(cresA>0?'+':'')+cresA.toFixed(1).replace('.',',')+'%</span> em relação a '+prevA.ano+' ('+fN(prevA.atend)+' atendimentos).</p>';
+    }
+    if(DATA.atendAnos.length>=3){
+      var first=DATA.atendAnos[0];
+      var crescTotal=((lastA.atend/first.atend-1)*100);
+      html+='<p>Desde '+first.ano+', a atuação cresceu <span class="pos">'+crescTotal.toFixed(0).replace('.',',')+'%</span> — de '+fN(first.atend)+' para '+fN(lastA.atend)+' atendimentos anuais.</p>';
+    }
+  }
+  if(DATA.atendUF.length>=3){
+    html+='<p>Os estados com maior volume de atendimentos: <strong>'+DATA.atendUF[0].nome+'</strong> ('+fN(DATA.atendUF[0].atend)+'), ';
+    html+='<strong>'+DATA.atendUF[1].nome+'</strong> ('+fN(DATA.atendUF[1].atend)+') e <strong>'+DATA.atendUF[2].nome+'</strong> ('+fN(DATA.atendUF[2].atend)+').</p>';
+  }
+
+  html+='<h3>4. Crédito e Inclusão Financeira</h3>';
   if(credT!=null&&credM!=null){
     var share=(credM/credT*100);
-    html+='<p>O saldo de operações de crédito para pessoas jurídicas no Sistema Financeiro Nacional totaliza <span class="hl">'+fMoney(credT)+'</span>. ';
-    html+='Desse montante, <span class="hl">'+fMoney(credM)+'</span> são destinados a MPEs, correspondendo a <span class="hl">'+fPct(share)+'</span> do total.</p>';
+    html+='<p>O saldo de crédito PJ no SFN totaliza <span class="hl">'+fMoney(credT)+'</span>. ';
+    html+='Desse montante, <span class="hl">'+fMoney(credM)+'</span> destinam-se a MPEs (<span class="hl">'+fPct(share)+'</span>).</p>';
   }
   if(inadP!=null&&inadM!=null){
     var spread=inadM-inadP;
-    html+='<p>A taxa de inadimplência das MPEs é de <span class="'+(inadM>inadP?'neg':'pos')+'">'+fPct(inadM)+'</span>, ';
-    html+=spread>0?'<strong>acima</strong>':'<strong>abaixo</strong>';
-    html+=' da inadimplência geral PJ de <span class="hl">'+fPct(inadP)+'</span> ';
-    html+='(spread de '+(spread>0?'+':'')+spread.toFixed(2).replace('.',',')+' p.p.). ';
-    if(spread>0)html+='Isso indica maior vulnerabilidade financeira dos pequenos negócios, reforçando a necessidade de programas de apoio e capacitação como os oferecidos pelo Sebrae.</p>';
+    html+='<p>Inadimplência MPE: <span class="'+(inadM>inadP?'neg':'pos')+'">'+fPct(inadM)+'</span>, ';
+    html+=spread>0?'acima':'abaixo';
+    html+=' da PJ geral ('+fPct(inadP)+'), com spread de '+(spread>0?'+':'')+spread.toFixed(2).replace('.',',')+' p.p. ';
+    if(spread>0)html+='A maior vulnerabilidade dos pequenos negócios reforça a necessidade de programas de apoio e capacitação.</p>';
     else html+='</p>';
   }
   if(selic!=null){
-    html+='<p>A taxa Selic encontra-se em <span class="hl">'+fPct(selic)+'</span> a.a., impactando diretamente o custo de crédito para as MPEs, que frequentemente enfrentam taxas significativamente superiores à taxa básica.</p>';
+    html+='<p>A Selic está em <span class="hl">'+fPct(selic)+'</span> a.a., impactando o custo de crédito para MPEs.</p>';
   }
 
-  html+='<h3>3. Contexto e Relevância</h3>';
+  html+='<h3>5. Contexto Demográfico e Relevância</h3>';
   if(DATA.pop){
-    html+='<p>Com uma população estimada de <span class="hl">'+fN(DATA.pop)+'</span> habitantes (IBGE), ';
     var razao=p.total>0?(DATA.pop/p.total).toFixed(0):'N/D';
-    html+='o Brasil tem aproximadamente 1 empresa ativa para cada <span class="hl">'+razao+'</span> habitantes. ';
+    html+='<p>Com <span class="hl">'+fN(DATA.pop)+'</span> habitantes (IBGE), o Brasil tem 1 empresa para cada <span class="hl">'+razao+'</span> habitantes. ';
   }
   html+='A concentração de <span class="hl">'+fPct(pctMpe)+'</span> de empresas no segmento MPE demonstra que o ecossistema empresarial brasileiro é fundamentalmente composto por pequenos negócios.</p>';
-  html+='<p>Esses dados reforçam a relevância do Sistema S e, em particular, do Sebrae como principal instituição de apoio ao desenvolvimento dos pequenos negócios, com atuação em capacitação, acesso a crédito, inovação e simplificação do ambiente regulatório.</p>';
+  html+='<p>Esses dados reforçam a relevância do Sebrae como principal instituição de apoio ao desenvolvimento dos pequenos negócios, atuando em capacitação, acesso a crédito, inovação e simplificação do ambiente regulatório.</p>';
 
-  html+='<h3>4. Notas Metodológicas</h3>';
-  html+='<p><strong>Fonte empresarial:</strong> Receita Federal do Brasil, via API OLAP do Observatório Sebrae. Filtros aplicados: empresas com situação cadastral ativa (Registration Status = 2) e indicador Sebrae de empresa comercial = 1. Classificação de porte conforme critério Sebrae.</p>';
-  html+='<p><strong>Fonte financeira:</strong> Banco Central do Brasil, Sistema Gerenciador de Séries Temporais (SGS). Séries oficiais públicas, sem autenticação. Valores de crédito em R$ milhões (u.m.c.).</p>';
-  html+='<p><strong>Fonte demográfica:</strong> Instituto Brasileiro de Geografia e Estatística (IBGE), API Agregados v3. Estimativa de população residente.</p>';
-  html+='<p><strong>Data de consulta:</strong> '+new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})+'</p>';
+  html+='<h3>6. Notas Metodológicas</h3>';
+  html+='<p><strong>Empresas:</strong> Receita Federal, via API OLAP do Observatório Sebrae. Filtros: situação cadastral ativa + indicador Sebrae de empresa comercial. Classificação de porte Sebrae.</p>';
+  html+='<p><strong>Emprego:</strong> RAIS 2024 — empregos formais e estabelecimentos via cubo RAIS_establishment (filtros: Activity Indicator = 1, Commercial Companies Indicator = 1). Massa salarial via cubo RAIS_workers (filtro comercial indisponível neste cubo — total geral). CAGED 2024 via cubo CAGED_movements. Todos via API OLAP do Observatório Sebrae.</p>';
+  html+='<p><strong>Atendimentos:</strong> Cubo Sebrae_Atendimento via API OLAP do Observatório Sebrae. Medida: Attendances. Drilldowns: Year, State, Month.</p>';
+  html+='<p><strong>Crédito:</strong> BCB SGS — séries 432, 20539, 20543, 21085, 21112. Valores de crédito em R$ milhões.</p>';
+  html+='<p><strong>Demografia:</strong> IBGE Agregados v3, tabela 6579, variável 9324.</p>';
+  html+='<p><strong>Consulta:</strong> '+new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})+'</p>';
 
   document.getElementById('reportContent').innerHTML=html;
 }
 
 function buildSourcesTable(){
   var rows=[
-    ['Receita Federal (OLAP)','Observatório Sebrae — cube=RF, drilldowns=Company Size Sebrae','Empresas por porte','Trimestral (última atualização)'],
-    ['Receita Federal (OLAP)','Observatório Sebrae — cube=RF, drilldowns=State','Empresas por UF','Trimestral'],
-    ['Receita Federal (OLAP)','Observatório Sebrae — cube=RF, drilldowns=Sector','Empresas por setor','Trimestral'],
+    ['Receita Federal (OLAP)','cube=RF, drilldowns=Company Size Sebrae','Empresas por porte','Trimestral'],
+    ['Receita Federal (OLAP)','cube=RF, drilldowns=State','Empresas por UF','Trimestral'],
+    ['Receita Federal (OLAP)','cube=RF, drilldowns=Sector','Empresas por setor','Trimestral'],
+    ['RAIS (OLAP)','cube=RAIS_establishment, Year=2024','Empregos formais por UF','Anual (2024)'],
+    ['RAIS (OLAP)','cube=RAIS_workers, Year=2024','Massa salarial','Anual (2024)'],
+    ['CAGED (OLAP)','cube=CAGED_movements, Year=2024','Saldo mensal de emprego','Mensal (2024)'],
+    ['Sebrae (OLAP)','cube=Sebrae_Atendimento, drilldowns=Year','Atendimentos por ano','2022–2025'],
+    ['Sebrae (OLAP)','cube=Sebrae_Atendimento, drilldowns=State','Atendimentos por UF','Último ano'],
+    ['Sebrae (OLAP)','cube=Sebrae_Atendimento, drilldowns=Month','Atendimentos mensais','Último ano'],
     ['BCB SGS','Série 432','Taxa Selic Meta (% a.a.)',DATA.selic.length?DATA.selic[0].data+' a '+DATA.selic[DATA.selic.length-1].data:'—'],
     ['BCB SGS','Série 20539','Saldo crédito PJ total (R$ mi)',DATA.credTotal.length?DATA.credTotal[0].data+' a '+DATA.credTotal[DATA.credTotal.length-1].data:'—'],
     ['BCB SGS','Série 20543','Saldo crédito MPE (R$ mi)',DATA.credMpe.length?DATA.credMpe[0].data+' a '+DATA.credMpe[DATA.credMpe.length-1].data:'—'],
     ['BCB SGS','Série 21085','Inadimplência PJ total (%)',DATA.inadPj.length?DATA.inadPj[0].data+' a '+DATA.inadPj[DATA.inadPj.length-1].data:'—'],
     ['BCB SGS','Série 21112','Inadimplência MPE (%)',DATA.inadMpe.length?DATA.inadMpe[0].data+' a '+DATA.inadMpe[DATA.inadMpe.length-1].data:'—'],
-    ['IBGE Agregados v3','Tabela 6579, variável 9324','População residente estimada','Último período disponível']
+    ['IBGE Agregados v3','Tabela 6579, variável 9324','População estimada','Último período']
   ];
   document.getElementById('sourcesBody').innerHTML=rows.map(function(r){
     return'<tr><td><strong>'+r[0]+'</strong></td><td><code>'+r[1]+'</code></td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>';
@@ -595,22 +976,16 @@ function rebuildCharts(){
 async function exportPDF(){
   var jsPDF=window.jspdf.jsPDF;
   var doc=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
-  var w=doc.internal.pageSize.getWidth();
-  var m=15;
-  var y=15;
+  var w=doc.internal.pageSize.getWidth();var m=15;var y=15;
 
-  doc.setFont('helvetica','bold');doc.setFontSize(18);
-  doc.setTextColor(42,79,218);
+  doc.setFont('helvetica','bold');doc.setFontSize(18);doc.setTextColor(42,79,218);
   doc.text('Sebrae em Números — Nota Técnica',m,y);y+=8;
   doc.setFontSize(10);doc.setTextColor(107,114,128);
   doc.text('PIPPA — Plataforma de Inteligência em Políticas Públicas Aplicadas | '+new Date().toLocaleDateString('pt-BR'),m,y);y+=10;
-
   doc.setDrawColor(42,79,218);doc.setLineWidth(0.5);doc.line(m,y,w-m,y);y+=8;
 
-  var reportEl=document.getElementById('reportContent');
-  var text=reportEl.innerText;
+  var text=document.getElementById('reportContent').innerText;
   doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(55,65,81);
-
   var lines=doc.splitTextToSize(text,w-2*m);
   for(var i=0;i<lines.length;i++){
     if(y>doc.internal.pageSize.getHeight()-15){doc.addPage();y=15}
@@ -623,7 +998,7 @@ async function exportPDF(){
   y+=6;if(y>doc.internal.pageSize.getHeight()-30){doc.addPage();y=15}
   doc.setDrawColor(42,79,218);doc.line(m,y,w-m,y);y+=6;
   doc.setFont('helvetica','italic');doc.setFontSize(8);doc.setTextColor(107,114,128);
-  doc.text('Fontes: Receita Federal (Observatório Sebrae OLAP) · Banco Central (SGS séries 432, 20539, 20543, 21085, 21112) · IBGE (Agregados v3, tabela 6579)',m,y);y+=4;
+  doc.text('Fontes: Receita Federal · RAIS · CAGED · Sebrae Atendimento · BCB SGS · IBGE Agregados v3',m,y);y+=4;
   doc.text('Gerado por PIPPA — SEBRAE Nacional — '+new Date().toLocaleString('pt-BR'),m,y);
 
   doc.save('sebrae-em-numeros-nota-tecnica.pdf');
