@@ -147,6 +147,15 @@ body{font-family:var(--font-body);background:var(--bg);color:var(--text);min-hei
 
 footer{text-align:center;padding:28px;border-top:1px solid var(--border);font-size:10px;color:var(--muted);margin-top:20px;line-height:1.6}
 
+.internal-badge{display:inline-block;font-size:9px;font-weight:700;padding:3px 10px;border-radius:6px;background:rgba(22,163,74,.08);color:#16a34a;text-transform:uppercase;letter-spacing:.5px;margin-bottom:14px}
+[data-theme="dark"] .internal-badge{background:rgba(74,222,128,.1);color:#4ade80}
+.progress-row{margin-bottom:14px}
+.progress-info{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}
+.progress-name{font-size:12px;font-weight:600;color:var(--text)}
+.progress-pct{font-size:12px;font-weight:700}
+.progress-bar-bg{height:8px;background:var(--border);border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;border-radius:4px;transition:width .6s ease}
+
 ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--scrollbar-track)}::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:3px}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -184,7 +193,7 @@ footer{text-align:center;padding:28px;border-top:1px solid var(--border);font-si
 
 <div id="loadingArea" class="loading">
   <div class="spinner"></div>
-  Consultando 6 fontes — Receita Federal, RAIS, CAGED, Sebrae Atendimento, Banco Central e IBGE...
+  Consultando 7 fontes — Receita Federal, RAIS, CAGED, Sebrae Atendimento, Banco Central, IBGE e Crédito &amp; Fomento...
 </div>
 
 <main id="mainContent" style="display:none">
@@ -197,7 +206,9 @@ footer{text-align:center;padding:28px;border-top:1px solid var(--border);font-si
     CAGED (OLAP) ·
     Sebrae Atendimento (OLAP) ·
     Banco Central (SGS) ·
-    IBGE (Agregados v3)
+    IBGE (Agregados v3) ·
+    <span style="color:var(--green);font-weight:600">DataSebrae (Interno)</span> ·
+    <span style="color:var(--purple);font-weight:600">Crédito &amp; Fomento</span>
     <span style="margin-left:auto;font-weight:600">Atualizado em <span id="dataDate"></span></span>
   </div>
 
@@ -258,7 +269,7 @@ footer{text-align:center;padding:28px;border-top:1px solid var(--border);font-si
   </div>
 
   <!-- KPI ROW 3 — Macro -->
-  <div class="kpi-grid" style="margin-bottom:24px">
+  <div class="kpi-grid">
     <div class="kpi kpi-amber">
       <div class="kpi-icon">&#8593;</div>
       <div class="kpi-value" id="kSelic">—</div>
@@ -285,12 +296,44 @@ footer{text-align:center;padding:28px;border-top:1px solid var(--border);font-si
     </div>
   </div>
 
+  <!-- KPI ROW 4 — Dados Internos Sebrae 2026 -->
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+    <span class="internal-badge">Dados Internos — Jan–Out 2026</span>
+    <span style="font-size:10px;color:var(--muted)">Fonte: DataSebrae · Extração: 09/12/2026</span>
+  </div>
+  <div class="kpi-grid" style="margin-bottom:24px">
+    <div class="kpi kpi-purple">
+      <div class="kpi-icon">&#9733;</div>
+      <div class="kpi-value">62,9 mi</div>
+      <div class="kpi-label">Atendimentos 2026</div>
+      <div class="kpi-detail">62.934.847 atendimentos (Jan–Out)</div>
+    </div>
+    <div class="kpi kpi-teal">
+      <div class="kpi-icon">&#9823;</div>
+      <div class="kpi-value">18,1 mi</div>
+      <div class="kpi-label">Clientes Atendidos</div>
+      <div class="kpi-detail">18.117.105 clientes únicos</div>
+    </div>
+    <div class="kpi kpi-green">
+      <div class="kpi-icon">&#10003;</div>
+      <div class="kpi-value">78,7</div>
+      <div class="kpi-label">NPS 2026</div>
+      <div class="kpi-detail">84,8% promotores · 162.970 respostas</div>
+    </div>
+    <div class="kpi kpi-cyan">
+      <div class="kpi-icon">&#127891;</div>
+      <div class="kpi-value">10,4 mi</div>
+      <div class="kpi-label">Estudantes Alcançados</div>
+      <div class="kpi-detail">Ed. Empreendedora — 122,9% da meta</div>
+    </div>
+  </div>
+
   <!-- TABS -->
   <div class="tabs">
     <button class="tab active" onclick="switchTab(0)">Força Empresarial</button>
     <button class="tab" onclick="switchTab(1)">Emprego &amp; Renda</button>
     <button class="tab" onclick="switchTab(2)">Atuação Sebrae</button>
-    <button class="tab" onclick="switchTab(3)">Crédito MPE</button>
+    <button class="tab" onclick="switchTab(3)">Crédito &amp; Fomento</button>
     <button class="tab" onclick="switchTab(4)">Nota Técnica</button>
   </div>
 
@@ -299,36 +342,22 @@ footer{text-align:center;padding:28px;border-top:1px solid var(--border);font-si
     <div class="section-title"><span class="dot"></span> Universo Empresarial por Porte Sebrae</div>
     <div class="grid-3-1">
       <div class="chart-card">
-        <div class="chart-header">
-          <span class="chart-title">Empresas por Porte — Classificação Sebrae</span>
-          <span class="chart-badge">Receita Federal</span>
-        </div>
+        <div class="chart-header"><span class="chart-title">Empresas por Porte — Classificação Sebrae</span><span class="chart-badge">Receita Federal</span></div>
         <div class="chart-wrap" style="height:320px"><canvas id="chartPorte"></canvas></div>
       </div>
       <div class="chart-card">
-        <div class="chart-header">
-          <span class="chart-title">Distribuição %</span>
-          <span class="chart-badge">Porte</span>
-        </div>
+        <div class="chart-header"><span class="chart-title">Distribuição %</span><span class="chart-badge">Porte</span></div>
         <div class="chart-wrap" style="height:320px"><canvas id="chartDoughnut"></canvas></div>
       </div>
     </div>
-
     <div class="section-title"><span class="dot" style="background:var(--green)"></span> Distribuição Geográfica</div>
     <div class="chart-card chart-full">
-      <div class="chart-header">
-        <span class="chart-title">Empresas Ativas por UF — Top 10</span>
-        <span class="chart-badge">27 UFs</span>
-      </div>
+      <div class="chart-header"><span class="chart-title">Empresas Ativas por UF — Top 10</span><span class="chart-badge">27 UFs</span></div>
       <div class="chart-wrap" style="height:380px"><canvas id="chartUFs"></canvas></div>
     </div>
-
     <div class="section-title"><span class="dot" style="background:var(--purple)"></span> Setores Econômicos</div>
     <div class="chart-card chart-full">
-      <div class="chart-header">
-        <span class="chart-title">Empresas por Grande Setor — Top 10</span>
-        <span class="chart-badge">CNAE</span>
-      </div>
+      <div class="chart-header"><span class="chart-title">Empresas por Grande Setor — Top 10</span><span class="chart-badge">CNAE</span></div>
       <div class="chart-wrap" style="height:360px"><canvas id="chartSetores"></canvas></div>
     </div>
   </div>
@@ -337,83 +366,88 @@ footer{text-align:center;padding:28px;border-top:1px solid var(--border);font-si
   <div id="tab1" class="tab-content">
     <div class="section-title"><span class="dot" style="background:var(--teal)"></span> Emprego Formal — RAIS 2024</div>
     <div class="insight-grid" id="empregoInsights"></div>
-
     <div class="chart-card chart-full">
-      <div class="chart-header">
-        <span class="chart-title">Empregos Formais por UF — Top 15 (Empresas Comerciais)</span>
-        <span class="chart-badge">RAIS 2024</span>
-      </div>
+      <div class="chart-header"><span class="chart-title">Empregos Formais por UF — Top 15 (Empresas Comerciais)</span><span class="chart-badge">RAIS 2024</span></div>
       <div class="chart-wrap" style="height:440px"><canvas id="chartRaisUF"></canvas></div>
     </div>
-
     <div class="section-title"><span class="dot" style="background:var(--green)"></span> Criação de Empregos — CAGED 2024</div>
     <div class="chart-card chart-full">
-      <div class="chart-header">
-        <span class="chart-title">Saldo Mensal de Emprego Formal (Admissões − Desligamentos)</span>
-        <span class="chart-badge">CAGED 2024</span>
-      </div>
+      <div class="chart-header"><span class="chart-title">Saldo Mensal de Emprego Formal (Admissões − Desligamentos)</span><span class="chart-badge">CAGED 2024</span></div>
       <div class="chart-wrap" style="height:340px"><canvas id="chartCaged"></canvas></div>
     </div>
+    <div class="section-title" style="margin-top:18px"><span class="dot" style="background:var(--green)"></span> CAGED 2026 — Contribuição MPE</div>
+    <div class="source-bar" style="margin-bottom:14px"><span class="source-dot" style="background:var(--green)"></span><strong>Fonte:</strong> DataSebrae · Jan–Out 2026</div>
+    <div class="insight-grid" id="caged26Insights"></div>
   </div>
 
   <!-- TAB 2 — ATUAÇÃO SEBRAE -->
   <div id="tab2" class="tab-content">
     <div class="section-title"><span class="dot" style="background:var(--purple)"></span> Atendimentos Sebrae — Evolução Anual</div>
     <div class="insight-grid" id="atendInsights"></div>
-
     <div class="grid-2">
       <div class="chart-card">
-        <div class="chart-header">
-          <span class="chart-title">Atendimentos por Ano</span>
-          <span class="chart-badge">Sebrae OLAP</span>
-        </div>
+        <div class="chart-header"><span class="chart-title">Atendimentos por Ano</span><span class="chart-badge">Sebrae OLAP</span></div>
         <div class="chart-wrap" style="height:320px"><canvas id="chartAtendAno"></canvas></div>
       </div>
       <div class="chart-card">
-        <div class="chart-header">
-          <span class="chart-title">Evolução Mensal — Último Ano</span>
-          <span class="chart-badge">Sebrae OLAP</span>
-        </div>
+        <div class="chart-header"><span class="chart-title">Evolução Mensal — Último Ano</span><span class="chart-badge">Sebrae OLAP</span></div>
         <div class="chart-wrap" style="height:320px"><canvas id="chartAtendMes"></canvas></div>
       </div>
     </div>
-
     <div class="section-title"><span class="dot" style="background:var(--accent)"></span> Atendimentos por UF — Último Ano</div>
     <div class="chart-card chart-full">
-      <div class="chart-header">
-        <span class="chart-title">Top 15 UFs por Volume de Atendimentos</span>
-        <span class="chart-badge">Sebrae OLAP</span>
-      </div>
+      <div class="chart-header"><span class="chart-title">Top 15 UFs por Volume de Atendimentos</span><span class="chart-badge">Sebrae OLAP</span></div>
       <div class="chart-wrap" style="height:440px"><canvas id="chartAtendUF"></canvas></div>
+    </div>
+
+    <div style="margin-top:24px">
+      <div class="section-title"><span class="dot" style="background:var(--green)"></span> Dados Internos Sebrae — 2026 (Jan–Out)</div>
+      <div class="source-bar" style="margin-bottom:14px"><span class="source-dot" style="background:var(--green)"></span><strong>Fonte:</strong> DataSebrae — Dashboards de Gestão e Monitoramento · Extração: 09/12/2026</div>
+      <div class="insight-grid" id="internalInsights"></div>
+      <div class="grid-2">
+        <div class="chart-card">
+          <div class="chart-header"><span class="chart-title">Atendimentos por Público-Alvo</span><span class="chart-badge">DataSebrae 2026</span></div>
+          <div class="chart-wrap" style="height:320px"><canvas id="chartPublico"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header"><span class="chart-title">NPS Mensal — 2026</span><span class="chart-badge">DataSebrae 2026</span></div>
+          <div class="chart-wrap" style="height:320px"><canvas id="chartNps"></canvas></div>
+        </div>
+      </div>
+      <div class="section-title" style="margin-top:18px"><span class="dot" style="background:var(--amber)"></span> Indicadores Estratégicos — Execução 2026</div>
+      <div id="indicadoresGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px"></div>
     </div>
   </div>
 
-  <!-- TAB 3 — CRÉDITO MPE -->
+  <!-- TAB 3 — CRÉDITO & FOMENTO -->
   <div id="tab3" class="tab-content">
     <div class="section-title"><span class="dot"></span> Indicadores de Crédito</div>
     <div class="insight-grid" id="creditInsights"></div>
     <div class="grid-2">
       <div class="chart-card">
-        <div class="chart-header">
-          <span class="chart-title">Saldo de Crédito PJ — 24 meses (R$ milhões)</span>
-          <span class="chart-badge">BCB SGS</span>
-        </div>
+        <div class="chart-header"><span class="chart-title">Saldo de Crédito PJ — 24 meses (R$ milhões)</span><span class="chart-badge">BCB SGS</span></div>
         <div class="chart-wrap" style="height:320px"><canvas id="chartCredito"></canvas></div>
       </div>
       <div class="chart-card">
-        <div class="chart-header">
-          <span class="chart-title">Inadimplência PJ — 24 meses (%)</span>
-          <span class="chart-badge">BCB SGS</span>
-        </div>
+        <div class="chart-header"><span class="chart-title">Inadimplência PJ — 24 meses (%)</span><span class="chart-badge">BCB SGS</span></div>
         <div class="chart-wrap" style="height:320px"><canvas id="chartInad"></canvas></div>
       </div>
     </div>
     <div class="chart-card chart-full">
-      <div class="chart-header">
-        <span class="chart-title">Taxa Selic Meta — 24 meses (% a.a.)</span>
-        <span class="chart-badge">BCB SGS 432</span>
-      </div>
+      <div class="chart-header"><span class="chart-title">Taxa Selic Meta — 24 meses (% a.a.)</span><span class="chart-badge">BCB SGS 432</span></div>
       <div class="chart-wrap" style="height:280px"><canvas id="chartSelic"></canvas></div>
+    </div>
+    <div class="section-title" style="margin-top:18px"><span class="dot" style="background:var(--purple)"></span> Juros e Spread — Visão Ampliada</div>
+    <div class="insight-grid" id="creditExtInsights"></div>
+    <div class="grid-2">
+      <div class="chart-card">
+        <div class="chart-header"><span class="chart-title">Taxa Média de Juros PJ — 24 meses (% a.a.)</span><span class="chart-badge">Crédito &amp; Fomento</span></div>
+        <div class="chart-wrap" style="height:320px"><canvas id="chartJuros"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header"><span class="chart-title">Concessões de Crédito PJ — 24 meses (R$ mi)</span><span class="chart-badge">Crédito &amp; Fomento</span></div>
+        <div class="chart-wrap" style="height:320px"><canvas id="chartConcessoes"></canvas></div>
+      </div>
     </div>
   </div>
 
@@ -440,37 +474,28 @@ footer{text-align:center;padding:28px;border-top:1px solid var(--border);font-si
     <button class="meth-close" onclick="closeMeth()">&times;</button>
     <h2>Metodologia — Sebrae em Números</h2>
     <h3>Objetivo</h3>
-    <p>Dashboard de defesa institucional que consolida dados de 5 fontes públicas para demonstrar a relevância do ecossistema de pequenos negócios no Brasil. Todos os dados são obtidos em tempo real via APIs públicas, sem nenhum dado sintético ou estimado.</p>
+    <p>Dashboard de defesa institucional que consolida dados de 7 fontes públicas e internas para demonstrar a relevância do ecossistema de pequenos negócios no Brasil. Dados de APIs públicas são obtidos em tempo real; dados internos do Sebrae são extraídos do DataSebrae (Dashboards de Gestão).</p>
     <h3>Fontes de Dados</h3>
     <ul>
-      <li><strong>Receita Federal (RF)</strong> — via Observatório Sebrae (API OLAP/Tesseract). Cubo RF com empresas ativas por porte (classificação Sebrae: MEI, ME, EPP), estado e setor econômico. Filtro: Registration Status = 2 (ativas), Sebrae Commercial Company Indicator = 1.</li>
-      <li><strong>RAIS 2024</strong> — via Observatório Sebrae (API OLAP/Tesseract). Cubo RAIS_establishment (empregos formais por UF, estabelecimentos) com filtros Activity Indicator = 1, Commercial Companies Indicator = 1. Cubo RAIS_workers (massa salarial) sem filtro de empresa comercial (indisponível neste cubo).</li>
-      <li><strong>CAGED</strong> — via Observatório Sebrae (API OLAP/Tesseract). Cubo CAGED_movements (saldo mensal de admissões e desligamentos). Year = 2024.</li>
-      <li><strong>Sebrae Atendimento</strong> — via Observatório Sebrae (API OLAP/Tesseract). Cubo Sebrae_Atendimento (atendimentos realizados por ano, estado e mês). Medida: Attendances.</li>
-      <li><strong>Banco Central do Brasil (BCB)</strong> — API SGS. Séries: 432 (Selic), 20539 (crédito PJ total), 20543 (crédito MPE), 21085 (inadimplência PJ), 21112 (inadimplência MPE).</li>
-      <li><strong>IBGE</strong> — API Agregados v3. Tabela 6579 (população estimada, variável 9324).</li>
+      <li><strong>Receita Federal (RF)</strong> — via Observatório Sebrae (API OLAP/Tesseract). Cubo RF com empresas ativas por porte, estado e setor. Filtros: situação cadastral ativa + indicador Sebrae de empresa comercial.</li>
+      <li><strong>RAIS 2024</strong> — via Observatório Sebrae (API OLAP/Tesseract). Cubo RAIS_establishment com filtros Activity Indicator = 1, Commercial Companies Indicator = 1.</li>
+      <li><strong>CAGED</strong> — via Observatório Sebrae (API OLAP/Tesseract). Cubo CAGED_movements (saldo mensal). Year = 2024.</li>
+      <li><strong>Sebrae Atendimento</strong> — via Observatório Sebrae (API OLAP/Tesseract). Cubo Sebrae_Atendimento. Medida: Attendances.</li>
+      <li><strong>Banco Central (BCB)</strong> — API SGS. Séries: 432 (Selic), 20539 (crédito PJ total), 20543 (crédito MPE), 21085 (inadimplência PJ), 21112 (inadimplência MPE).</li>
+      <li><strong>IBGE</strong> — API Agregados v3. Tabela 6579 (população estimada).</li>
+      <li><strong>DataSebrae (Interno)</strong> — Dashboards de Gestão e Monitoramento. Atendimentos, clientes, NPS, indicadores estratégicos. Extração: 09/12/2026, período Jan–Out 2026.</li>
+      <li><strong>Crédito &amp; Fomento</strong> — data.json pré-obtido do PIPPA Crédito e Fomento. 14 séries BCB SGS incluindo juros, spread, concessões e IPCA.</li>
     </ul>
-    <h3>Classificação de Porte Sebrae</h3>
-    <ul>
-      <li><strong>MEI</strong> — Microempreendedor Individual (Company Size Sebrae ID = 5)</li>
-      <li><strong>ME</strong> — Microempresa (ID = 4)</li>
-      <li><strong>EPP</strong> — Empresa de Pequeno Porte (ID = 3)</li>
-      <li><strong>MPE</strong> = MEI + ME + EPP — universo de atuação do Sebrae</li>
-    </ul>
+    <h3>Dados Internos Sebrae</h3>
+    <p>Dados extraídos de PDFs oficiais do DataSebrae (09/12/2026). Incluem: 62,9 milhões de atendimentos, 18,1 milhões de clientes únicos, NPS 78,7, 10,4 milhões de estudantes alcançados pela educação empreendedora, e 10 indicadores estratégicos com execução vs. meta. CAGED 2026: saldo +972 mil vagas, MPE responsável por 60,9%.</p>
     <h3>Rastreabilidade</h3>
-    <p>Cada indicador inclui referência à API, série e período do dado. A tabela de fontes na aba "Nota Técnica" lista todos os endpoints consultados. Nenhum dado foi estimado, interpolado ou gerado sinteticamente.</p>
-    <h3>Limitações</h3>
-    <ul>
-      <li>Dados de atendimentos (Attendances) são obtidos via OLAP público. Dados de atendidos (clientes únicos), projetos e indicadores internos do Sebrae (ALI, Sebraetec, FAMPE, NPS) dependem de VPN interna.</li>
-      <li>O crédito BCB refere-se ao Sistema Financeiro Nacional, não especificamente ao FAMPE.</li>
-      <li>Defasagem por fonte: BCB mensal, RF trimestral, RAIS anual (referência 2024), IBGE anual.</li>
-    </ul>
+    <p>Cada indicador inclui referência à API, série e período. A tabela de fontes na aba "Nota Técnica" lista todos os endpoints. Nenhum dado foi estimado, interpolado ou gerado sinteticamente.</p>
   </div>
 </div>
 
 <footer>
   PIPPA — Plataforma de Inteligência em Políticas Públicas Aplicadas | SEBRAE Nacional<br>
-  Dados: Receita Federal · RAIS · CAGED · Sebrae Atendimento · Banco Central · IBGE | <span id="footerDate"></span>
+  Dados: Receita Federal · RAIS · CAGED · Sebrae Atendimento · Banco Central · IBGE · DataSebrae · Crédito &amp; Fomento | <span id="footerDate"></span>
 </footer>
 
 <script>
@@ -479,6 +504,31 @@ var OLAP_TOKEN='f38eaf2bd57685d925db8db0a91979db';
 var BCB='https://api.bcb.gov.br/dados/serie/bcdata.sgs';
 var IBGE='https://servicodados.ibge.gov.br/api/v3/agregados';
 var RF_FILTERS='Registration%20Status=2&Sebrae%20Commercial%20Company%20Indicator=1';
+
+var SEBRAE_2026={
+  fonte:'DataSebrae — Dashboards de Gestão e Monitoramento',
+  dataExtracao:'09/12/2026',
+  periodo:'Jan–Out 2026',
+  atend:62934847,
+  clientes:18117105,
+  atendPorPublico:[
+    {nome:'ME',qtd:25617172},{nome:'MEI',qtd:12955620},{nome:'Estudante',qtd:9756153},
+    {nome:'Pessoa Física',qtd:7767522},{nome:'EPP',qtd:6463716},{nome:'Professor',qtd:374664}
+  ],
+  nps:78.7,npsProm:84.8,npsNeut:9.1,npsDet:6.1,npsRespostas:162970,
+  npsMes:[{m:'Jan',v:83.2},{m:'Mar',v:77.2},{m:'Abr',v:76.6},{m:'Mai',v:79.4},{m:'Jun',v:79.0},{m:'Jul',v:77.2},{m:'Ago',v:77.9},{m:'Set',v:78.7},{m:'Out',v:81.3},{m:'Nov',v:79.0},{m:'Dez',v:78.0}],
+  estudantes:10434604,instituicoes:15774,
+  cagedSaldo:972203,cagedMPE:591658,cagedPctMPE:60.9,
+  cagedAdm:16257880,cagedDes:15285677,
+  cagedSetor:[{nome:'Serviço',qtd:524063},{nome:'Construção',qtd:180449},{nome:'Ind. Transformação',qtd:139243},{nome:'Agropecuária',qtd:54106}],
+  indicadores:[
+    {nome:'Faturamento',pct:153.26},{nome:'Produtividade',pct:145.28},{nome:'Engajamento',pct:140.37},
+    {nome:'Ed. Empreendedora (Estudantes)',pct:122.88},{nome:'FAMPE Pós-Crédito',pct:114.47},
+    {nome:'Ambiente de Negócios',pct:111.37},{nome:'Cobertura ME+EPP',pct:107.45},
+    {nome:'Instituições de Ensino',pct:102.40},{nome:'Cobertura MEI',pct:100.64},
+    {nome:'Grupos Sub-representados',pct:92.06}
+  ]
+};
 
 function olapUrl(cube,drilldown,measures,extra){
   var u=OLAP+'?token='+OLAP_TOKEN+'&cube='+encodeURIComponent(cube)+'&drilldowns='+encodeURIComponent(drilldown)+'&measures='+encodeURIComponent(measures);
@@ -539,7 +589,8 @@ async function init(){
       safeFetch(IBGE+'/6579/periodos/last/variaveis/9324?localidades=N1[all]'),
       safeFetch(olapUrl('Sebrae_Atendimento','Year','Attendances','')),
       safeFetch(olapUrl('Sebrae_Atendimento','State','Attendances','Year=2025')),
-      safeFetch(olapUrl('Sebrae_Atendimento','Year,Month','Attendances','Year=2025'))
+      safeFetch(olapUrl('Sebrae_Atendimento','Year,Month','Attendances','Year=2025')),
+      safeFetch('../pippa-credito-fomento/data.json')
     ]);
 
     DATA.porte=parsePorte(results[0]);
@@ -558,12 +609,15 @@ async function init(){
     DATA.atendAnos=parseAtendAnos(results[13]);
     DATA.atendUF=parseAtendUF(results[14]);
     DATA.atendMeses=parseAtendMeses(results[15]);
+    DATA.creditJson=results[16];
 
     renderKPIs();
     buildCharts();
     buildEmpregoInsights();
     buildAtendInsights();
     buildCreditInsights();
+    renderInternalData();
+    buildCreditEnhanced();
     buildReport();
     buildSourcesTable();
 
@@ -639,6 +693,10 @@ function parseAtendMeses(json){
   return json.data.map(function(r){return{mes:r['Month ID']||1,nome:r.Month||'',atend:r.Attendances||0}}).sort(function(a,b){return a.mes-b.mes});
 }
 function lastBCB(arr){if(!arr||!arr.length)return null;return parseFloat(arr[arr.length-1].valor)}
+function lastCJ(series,id){
+  if(!series||!series[id]||!series[id].length)return null;
+  var arr=series[id];return parseFloat(arr[arr.length-1].valor.replace(',','.'));
+}
 
 function renderKPIs(){
   var p=DATA.porte;
@@ -647,7 +705,6 @@ function renderKPIs(){
   var credMpe=lastBCB(DATA.credMpe);
   var inadMpe=lastBCB(DATA.inadMpe);
   var selic=lastBCB(DATA.selic);
-  var massaMensal=DATA.raisWorkers.massa>0?(DATA.raisWorkers.massa/12):0;
 
   document.getElementById('kEmpresas').textContent=fN(p.total);
   document.getElementById('kMei').textContent=fN(p.mei);
@@ -714,7 +771,6 @@ function buildCharts(){
     options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return fN(c.raw)+' empresas'}}}},scales:{y:{grid:{color:gridColor()},ticks:{color:txtColor(),callback:function(v){return fN(v)},font:{size:11}}},x:{grid:{display:false},ticks:{color:txtColor(),font:{size:10},maxRotation:35}}}}
   });
 
-  // RAIS UF chart
   var top15r=DATA.raisUF.slice(0,15);
   var tealC=isDark()?'#2dd4bf':'#0d9488';
   charts.raisUF=new Chart(document.getElementById('chartRaisUF'),{
@@ -723,7 +779,6 @@ function buildCharts(){
     options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return fN(c.raw)+' empregos formais'}}}},scales:{x:{grid:{color:gridColor()},ticks:{color:txtColor(),callback:function(v){return fN(v)},font:{size:11}}},y:{grid:{display:false},ticks:{color:txtColor(),font:{size:11,weight:'500'}}}}}
   });
 
-  // CAGED monthly chart
   var cagedLabels=DATA.caged.meses.map(function(m){return MESES[(m.mes||1)-1]||m.mes});
   var cagedVals=DATA.caged.meses.map(function(m){return m.saldo});
   var cagedColors=cagedVals.map(function(v){return v>=0?(isDark()?'#4ade80':'#16a34a'):(isDark()?'#f87171':'#dc2626')});
@@ -733,7 +788,6 @@ function buildCharts(){
     options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return(c.raw>=0?'+':'')+c.raw.toLocaleString('pt-BR')+' vagas'}}}},scales:{y:{grid:{color:gridColor()},ticks:{color:txtColor(),callback:function(v){return(v>=0?'+':'')+fN(v)},font:{size:11}}},x:{grid:{display:false},ticks:{color:txtColor(),font:{size:12,weight:'600'}}}}}
   });
 
-  // Atendimentos charts
   if(DATA.atendAnos.length){
     var anoLabels=DATA.atendAnos.map(function(a){return String(a.ano)});
     var anoVals=DATA.atendAnos.map(function(a){return a.atend});
@@ -765,7 +819,6 @@ function buildCharts(){
     });
   }
 
-  // BCB charts
   var selicLabels=DATA.selic.map(function(d){return d.data.substring(3)});
   var selicVals=DATA.selic.map(function(d){return parseFloat(d.valor)});
   charts.selic=new Chart(document.getElementById('chartSelic'),{
@@ -798,21 +851,11 @@ function buildCharts(){
 function buildEmpregoInsights(){
   var el=document.getElementById('empregoInsights');
   var items=[];
-  if(DATA.raisTotal.workers>0){
-    items.push({value:fN(DATA.raisTotal.workers),label:'Empregos formais em empresas comerciais ativas (RAIS 2024)',cls:''});
-  }
-  if(DATA.raisTotal.estab>0){
-    items.push({value:fN(DATA.raisTotal.estab),label:'Estabelecimentos com vínculo ativo (RAIS 2024)',cls:''});
-  }
-  if(DATA.raisWorkers.massa>0){
-    items.push({value:fMoneyBi(DATA.raisWorkers.massa),label:'Massa salarial anual total (RAIS 2024)',cls:''});
-  }
-  if(DATA.caged.totalSaldo!==0){
-    items.push({value:(DATA.caged.totalSaldo>0?'+':'')+fN(DATA.caged.totalSaldo),label:'Saldo de empregos criados em 2024 (CAGED)',cls:DATA.caged.totalSaldo>0?'ok':'warn'});
-  }
-  if(DATA.caged.totalAdm>0){
-    items.push({value:fN(DATA.caged.totalAdm),label:'Admissões em 2024 (CAGED)',cls:''});
-  }
+  if(DATA.raisTotal.workers>0){items.push({value:fN(DATA.raisTotal.workers),label:'Empregos formais em empresas comerciais ativas (RAIS 2024)',cls:''})}
+  if(DATA.raisTotal.estab>0){items.push({value:fN(DATA.raisTotal.estab),label:'Estabelecimentos com vínculo ativo (RAIS 2024)',cls:''})}
+  if(DATA.raisWorkers.massa>0){items.push({value:fMoneyBi(DATA.raisWorkers.massa),label:'Massa salarial anual total (RAIS 2024)',cls:''})}
+  if(DATA.caged.totalSaldo!==0){items.push({value:(DATA.caged.totalSaldo>0?'+':'')+fN(DATA.caged.totalSaldo),label:'Saldo de empregos criados em 2024 (CAGED)',cls:DATA.caged.totalSaldo>0?'ok':'warn'})}
+  if(DATA.caged.totalAdm>0){items.push({value:fN(DATA.caged.totalAdm),label:'Admissões em 2024 (CAGED)',cls:''})}
   el.innerHTML=items.map(function(it){return'<div class="insight-card '+it.cls+'"><div class="insight-value">'+it.value+'</div><div class="insight-label">'+it.label+'</div></div>'}).join('');
 }
 
@@ -833,9 +876,7 @@ function buildAtendInsights(){
     var media=DATA.atendMeses.reduce(function(s,m){return s+m.atend},0)/DATA.atendMeses.length;
     items.push({value:fN(Math.round(media)),label:'Média mensal de atendimentos',cls:''});
   }
-  if(DATA.atendUF.length){
-    items.push({value:DATA.atendUF[0].nome,label:'Estado com mais atendimentos ('+fN(DATA.atendUF[0].atend)+')',cls:''});
-  }
+  if(DATA.atendUF.length){items.push({value:DATA.atendUF[0].nome,label:'Estado com mais atendimentos ('+fN(DATA.atendUF[0].atend)+')',cls:''})}
   el.innerHTML=items.map(function(it){return'<div class="insight-card '+it.cls+'"><div class="insight-value">'+it.value+'</div><div class="insight-label">'+it.label+'</div></div>'}).join('');
 }
 
@@ -852,94 +893,183 @@ function buildCreditInsights(){
   el.innerHTML=items.map(function(it){return'<div class="insight-card '+it.cls+'"><div class="insight-value">'+it.value+'</div><div class="insight-label">'+it.label+'</div></div>'}).join('');
 }
 
+function renderInternalData(){
+  var S=SEBRAE_2026;
+  var el=document.getElementById('internalInsights');
+  if(el){
+    var items=[
+      {value:fN(S.atend),label:'Atendimentos realizados (Jan–Out 2026)',cls:''},
+      {value:fN(S.clientes),label:'Clientes únicos atendidos em 2026',cls:'ok'},
+      {value:S.nps.toFixed(1).replace('.',',')+' NPS',label:fPct(S.npsProm)+' promotores ('+S.npsRespostas.toLocaleString('pt-BR')+' respostas)',cls:'ok'},
+      {value:fN(S.estudantes),label:'Estudantes pela Ed. Empreendedora (122,9% da meta)',cls:'ok'}
+    ];
+    el.innerHTML=items.map(function(it){return'<div class="insight-card '+it.cls+'"><div class="insight-value">'+it.value+'</div><div class="insight-label">'+it.label+'</div></div>'}).join('');
+  }
+
+  var caged26=document.getElementById('caged26Insights');
+  if(caged26){
+    var items2=[
+      {value:'+'+fN(S.cagedSaldo),label:'Saldo de empregos CAGED 2026 (Jan–Out)',cls:'ok'},
+      {value:'+'+fN(S.cagedMPE),label:'Criados por MPEs ('+fPct(S.cagedPctMPE)+' do total)',cls:'ok'},
+      {value:fN(S.cagedAdm),label:'Admissões em 2026',cls:''},
+      {value:fN(S.cagedDes),label:'Desligamentos em 2026',cls:''}
+    ];
+    caged26.innerHTML=items2.map(function(it){return'<div class="insight-card '+it.cls+'"><div class="insight-value">'+it.value+'</div><div class="insight-label">'+it.label+'</div></div>'}).join('');
+  }
+
+  var pubCtx=document.getElementById('chartPublico');
+  if(pubCtx){
+    var pubColors=isDark()?['#65b7fb','#4ade80','#c084fc','#fb923c','#22d3ee','#f87171']:['#2a4fda','#16a34a','#9333ea','#ea580c','#0891b2','#dc2626'];
+    charts.publico=new Chart(pubCtx,{
+      type:'bar',
+      data:{labels:S.atendPorPublico.map(function(p){return p.nome}),datasets:[{data:S.atendPorPublico.map(function(p){return p.qtd}),backgroundColor:pubColors,borderRadius:8,maxBarThickness:56}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return fN(c.raw)+' atendimentos'}}}},scales:{y:{grid:{color:gridColor()},ticks:{color:txtColor(),callback:function(v){return fN(v)},font:{size:11}}},x:{grid:{display:false},ticks:{color:txtColor(),font:{size:11,weight:'600'}}}}}
+    });
+  }
+
+  var npsCtx=document.getElementById('chartNps');
+  if(npsCtx){
+    var npsColor=isDark()?'#4ade80':'#16a34a';
+    charts.nps=new Chart(npsCtx,{
+      type:'line',
+      data:{labels:S.npsMes.map(function(m){return m.m}),datasets:[{label:'NPS',data:S.npsMes.map(function(m){return m.v}),borderColor:npsColor,backgroundColor:npsColor+'15',fill:true,tension:.35,pointRadius:4,pointBackgroundColor:npsColor,borderWidth:2.5}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return'NPS: '+c.raw.toFixed(1)}}}},scales:{y:{min:70,max:90,grid:{color:gridColor()},ticks:{color:txtColor(),font:{size:11}}},x:{grid:{display:false},ticks:{color:txtColor(),font:{size:12,weight:'600'}}}}}
+    });
+  }
+
+  var indGrid=document.getElementById('indicadoresGrid');
+  if(indGrid){
+    indGrid.innerHTML=S.indicadores.map(function(ind){
+      var color=ind.pct>=100?'var(--green)':'var(--amber)';
+      var width=Math.min(ind.pct,100);
+      return'<div class="chart-card" style="padding:14px"><div class="progress-row">'+
+        '<div class="progress-info"><span class="progress-name">'+ind.nome+'</span>'+
+        '<span class="progress-pct" style="color:'+color+'">'+ind.pct.toFixed(1).replace('.',',')+'%</span></div>'+
+        '<div class="progress-bar-bg"><div class="progress-fill" style="width:'+width+'%;background:'+color+'"></div></div>'+
+        '</div></div>';
+    }).join('');
+  }
+}
+
+function buildCreditEnhanced(){
+  var cj=DATA.creditJson;
+  if(!cj||!cj.series)return;
+  var s=cj.series;
+  var el=document.getElementById('creditExtInsights');
+  if(!el)return;
+  var jT=lastCJ(s,'20714');
+  var jM=lastCJ(s,'20715');
+  var ipca=lastCJ(s,'13522');
+  var spread=lastCJ(s,'20631');
+  var items=[];
+  if(jT!=null){items.push({value:fPct(jT),label:'Juros médios PJ — Total',cls:''})}
+  if(jM!=null){items.push({value:fPct(jM),label:'Juros médios PJ — Recursos Livres (MPE)',cls:'warn'})}
+  if(ipca!=null){items.push({value:fPct(ipca),label:'IPCA acumulado 12 meses',cls:''})}
+  if(spread!=null){items.push({value:spread.toFixed(2).replace('.',',')+' p.p.',label:'Spread bancário PJ',cls:''})}
+  el.innerHTML=items.map(function(it){return'<div class="insight-card '+it.cls+'"><div class="insight-value">'+it.value+'</div><div class="insight-label">'+it.label+'</div></div>'}).join('');
+
+  if(s['20714']&&s['20715']){
+    var jLabels=s['20714'].map(function(d){return d.data.substring(3)});
+    var jTVals=s['20714'].map(function(d){return parseFloat(d.valor.replace(',','.'))});
+    var jMVals=s['20715'].map(function(d){return parseFloat(d.valor.replace(',','.'))});
+    charts.juros=new Chart(document.getElementById('chartJuros'),{
+      type:'line',
+      data:{labels:jLabels,datasets:[
+        {label:'PJ Total',data:jTVals,borderColor:isDark()?'#64748b':'#94a3b8',fill:false,tension:.35,pointRadius:2,borderWidth:2},
+        {label:'Recursos Livres',data:jMVals,borderColor:isDark()?'#c084fc':'#9333ea',backgroundColor:isDark()?'rgba(192,132,252,.06)':'rgba(147,51,234,.05)',fill:true,tension:.35,pointRadius:2,borderWidth:2.5}
+      ]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:txtColor(),font:{size:11}}},tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+c.raw.toFixed(2)+'% a.a.'}}}},scales:{y:{grid:{color:gridColor()},ticks:{color:txtColor(),callback:function(v){return v+'%'},font:{size:11}}},x:{grid:{display:false},ticks:{color:txtColor(),maxTicksLimit:12,font:{size:10}}}}}
+    });
+  }
+
+  if(s['25433']&&s['25434']){
+    var cLabels=s['25433'].map(function(d){return d.data.substring(3)});
+    var cTVals=s['25433'].map(function(d){return parseFloat(d.valor.replace(',','.'))});
+    var cLVals=s['25434'].map(function(d){return parseFloat(d.valor.replace(',','.'))});
+    charts.concessoes=new Chart(document.getElementById('chartConcessoes'),{
+      type:'bar',
+      data:{labels:cLabels,datasets:[
+        {label:'Total',data:cTVals,backgroundColor:isDark()?'#65b7fb88':'#2a4fda88',borderColor:isDark()?'#65b7fb':'#2a4fda',borderWidth:1,borderRadius:4,maxBarThickness:20},
+        {label:'Recursos Livres',data:cLVals,backgroundColor:isDark()?'#4ade8088':'#16a34a88',borderColor:isDark()?'#4ade80':'#16a34a',borderWidth:1,borderRadius:4,maxBarThickness:20}
+      ]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:txtColor(),font:{size:11}}},tooltip:{callbacks:{label:function(c){return c.dataset.label+': R$ '+fN(c.raw)+' mi'}}}},scales:{y:{grid:{color:gridColor()},ticks:{color:txtColor(),callback:function(v){return fN(v)},font:{size:10}}},x:{grid:{display:false},ticks:{color:txtColor(),maxTicksLimit:12,font:{size:10}}}}}
+    });
+  }
+}
+
 function buildReport(){
   var p=DATA.porte;var mpe=p.mei+p.me+p.epp;
   var pctMpe=p.total>0?(mpe/p.total*100):0;
   var credT=lastBCB(DATA.credTotal);var credM=lastBCB(DATA.credMpe);
   var inadP=lastBCB(DATA.inadPj);var inadM=lastBCB(DATA.inadMpe);
   var selic=lastBCB(DATA.selic);
-  var top3=DATA.states.slice(0,3);var top3s=DATA.sectors.slice(0,3);
+  var top3=DATA.states.slice(0,3);
 
   var html='<h3>1. Força dos Pequenos Negócios</h3>';
-  html+='<p>O Brasil possui <span class="hl">'+fN(p.total)+'</span> empresas comerciais ativas registradas na Receita Federal. ';
-  html+='Desse total, <span class="hl">'+fN(mpe)+'</span> são micro e pequenas empresas (MPEs), representando <span class="hl">'+fPct(pctMpe)+'</span> do universo empresarial.</p>';
-  html+='<p>Composição: <span class="hl">'+fN(p.mei)+'</span> MEI, <span class="hl">'+fN(p.me)+'</span> ME e <span class="hl">'+fN(p.epp)+'</span> EPP. ';
-  html+='Apenas <span class="hl">'+fN(p.outros)+'</span> empresas são médias e grandes.</p>';
-
+  html+='<p>O Brasil possui <span class="hl">'+fN(p.total)+'</span> empresas comerciais ativas. ';
+  html+='Desse total, <span class="hl">'+fN(mpe)+'</span> são MPEs, representando <span class="hl">'+fPct(pctMpe)+'</span> do universo empresarial.</p>';
+  html+='<p>Composição: <span class="hl">'+fN(p.mei)+'</span> MEI, <span class="hl">'+fN(p.me)+'</span> ME e <span class="hl">'+fN(p.epp)+'</span> EPP.</p>';
   if(top3.length>=3){
-    html+='<p>Maiores concentrações: <strong>'+top3[0].nome+'</strong> ('+fN(top3[0].qtd)+'), ';
-    html+='<strong>'+top3[1].nome+'</strong> ('+fN(top3[1].qtd)+') e <strong>'+top3[2].nome+'</strong> ('+fN(top3[2].qtd)+').</p>';
+    html+='<p>Maiores concentrações: <strong>'+top3[0].nome+'</strong> ('+fN(top3[0].qtd)+'), <strong>'+top3[1].nome+'</strong> ('+fN(top3[1].qtd)+') e <strong>'+top3[2].nome+'</strong> ('+fN(top3[2].qtd)+').</p>';
   }
 
   html+='<h3>2. Emprego Formal e Renda</h3>';
-  if(DATA.raisTotal.workers>0){
-    html+='<p>As empresas comerciais ativas geram <span class="hl">'+fN(DATA.raisTotal.workers)+'</span> empregos formais em <span class="hl">'+fN(DATA.raisTotal.estab)+'</span> estabelecimentos (RAIS 2024).</p>';
-  }
-  if(DATA.raisWorkers.massa>0){
-    html+='<p>A massa salarial total alcança <span class="hl">'+fMoneyBi(DATA.raisWorkers.massa)+'</span> ao ano, equivalente a <span class="hl">'+fMoneyBi(DATA.raisWorkers.massa/12)+'</span> mensais, demonstrando o papel central das empresas na geração de renda.</p>';
-  }
+  if(DATA.raisTotal.workers>0){html+='<p>As empresas comerciais geram <span class="hl">'+fN(DATA.raisTotal.workers)+'</span> empregos formais em <span class="hl">'+fN(DATA.raisTotal.estab)+'</span> estabelecimentos (RAIS 2024).</p>'}
+  if(DATA.raisWorkers.massa>0){html+='<p>Massa salarial: <span class="hl">'+fMoneyBi(DATA.raisWorkers.massa)+'</span> ao ano.</p>'}
   if(DATA.caged.totalSaldo!==0){
-    html+='<p>Em 2024, o mercado formal registrou saldo de <span class="'+(DATA.caged.totalSaldo>0?'pos':'neg')+'">'+
-      (DATA.caged.totalSaldo>0?'+':'')+fN(DATA.caged.totalSaldo)+'</span> vagas (CAGED), com ';
-    html+='<span class="hl">'+fN(DATA.caged.totalAdm)+'</span> admissões e <span class="hl">'+fN(DATA.caged.totalDes)+'</span> desligamentos.</p>';
-  }
-  if(DATA.raisUF.length>=3){
-    html+='<p>Os estados que mais empregam formalmente: <strong>'+DATA.raisUF[0].nome+'</strong> ('+fN(DATA.raisUF[0].workers)+'), ';
-    html+='<strong>'+DATA.raisUF[1].nome+'</strong> ('+fN(DATA.raisUF[1].workers)+') e <strong>'+DATA.raisUF[2].nome+'</strong> ('+fN(DATA.raisUF[2].workers)+').</p>';
+    html+='<p>CAGED 2024: saldo <span class="'+(DATA.caged.totalSaldo>0?'pos':'neg')+'">'+(DATA.caged.totalSaldo>0?'+':'')+fN(DATA.caged.totalSaldo)+'</span> vagas.</p>';
   }
 
-  html+='<h3>3. Atuação do Sebrae</h3>';
+  html+='<h3>3. Atuação do Sebrae (OLAP)</h3>';
   if(DATA.atendAnos.length){
     var lastA=DATA.atendAnos[DATA.atendAnos.length-1];
-    html+='<p>Em '+lastA.ano+', o Sebrae realizou <span class="hl">'+fN(lastA.atend)+'</span> atendimentos em todo o Brasil.</p>';
+    html+='<p>Em '+lastA.ano+', o Sebrae realizou <span class="hl">'+fN(lastA.atend)+'</span> atendimentos.</p>';
     if(DATA.atendAnos.length>1){
       var prevA=DATA.atendAnos[DATA.atendAnos.length-2];
       var cresA=((lastA.atend/prevA.atend-1)*100);
-      html+='<p>Isso representa um crescimento de <span class="'+(cresA>0?'pos':'neg')+'">'+(cresA>0?'+':'')+cresA.toFixed(1).replace('.',',')+'%</span> em relação a '+prevA.ano+' ('+fN(prevA.atend)+' atendimentos).</p>';
+      html+='<p>Crescimento de <span class="'+(cresA>0?'pos':'neg')+'">'+(cresA>0?'+':'')+cresA.toFixed(1).replace('.',',')+'%</span> em relação a '+prevA.ano+'.</p>';
     }
-    if(DATA.atendAnos.length>=3){
-      var first=DATA.atendAnos[0];
-      var crescTotal=((lastA.atend/first.atend-1)*100);
-      html+='<p>Desde '+first.ano+', a atuação cresceu <span class="pos">'+crescTotal.toFixed(0).replace('.',',')+'%</span> — de '+fN(first.atend)+' para '+fN(lastA.atend)+' atendimentos anuais.</p>';
-    }
-  }
-  if(DATA.atendUF.length>=3){
-    html+='<p>Os estados com maior volume de atendimentos: <strong>'+DATA.atendUF[0].nome+'</strong> ('+fN(DATA.atendUF[0].atend)+'), ';
-    html+='<strong>'+DATA.atendUF[1].nome+'</strong> ('+fN(DATA.atendUF[1].atend)+') e <strong>'+DATA.atendUF[2].nome+'</strong> ('+fN(DATA.atendUF[2].atend)+').</p>';
   }
 
-  html+='<h3>4. Crédito e Inclusão Financeira</h3>';
+  html+='<h3>4. Resultados Internos — 2026 (Jan–Out)</h3>';
+  html+='<p>Dados extraídos do DataSebrae em 09/12/2026.</p>';
+  html+='<p>O Sebrae realizou <span class="hl">'+fN(SEBRAE_2026.atend)+'</span> atendimentos, alcançando <span class="hl">'+fN(SEBRAE_2026.clientes)+'</span> clientes únicos. ';
+  html+='NPS: <span class="hl">'+SEBRAE_2026.nps.toFixed(1).replace('.',',')+'</span> ('+fPct(SEBRAE_2026.npsProm)+' promotores, '+SEBRAE_2026.npsRespostas.toLocaleString('pt-BR')+' respostas).</p>';
+  html+='<p>Atendimentos por público-alvo: ME ('+fN(SEBRAE_2026.atendPorPublico[0].qtd)+'), MEI ('+fN(SEBRAE_2026.atendPorPublico[1].qtd)+'), Estudante ('+fN(SEBRAE_2026.atendPorPublico[2].qtd)+'), Pessoa Física ('+fN(SEBRAE_2026.atendPorPublico[3].qtd)+'), EPP ('+fN(SEBRAE_2026.atendPorPublico[4].qtd)+').</p>';
+  html+='<p>Ed. Empreendedora: <span class="hl">'+fN(SEBRAE_2026.estudantes)+'</span> estudantes em <span class="hl">'+fN(SEBRAE_2026.instituicoes)+'</span> instituições.</p>';
+  html+='<p>Dos 10 indicadores estratégicos, <span class="pos">9 superaram 100% da meta</span>. Destaques: Faturamento (153,3%), Produtividade (145,3%), Engajamento (140,4%).</p>';
+  html+='<p>CAGED 2026 (Jan–Out): saldo <span class="pos">+'+fN(SEBRAE_2026.cagedSaldo)+'</span> vagas. MPEs: <span class="hl">'+fN(SEBRAE_2026.cagedMPE)+'</span> ('+fPct(SEBRAE_2026.cagedPctMPE)+').</p>';
+
+  html+='<h3>5. Crédito e Inclusão Financeira</h3>';
   if(credT!=null&&credM!=null){
-    var share=(credM/credT*100);
-    html+='<p>O saldo de crédito PJ no SFN totaliza <span class="hl">'+fMoney(credT)+'</span>. ';
-    html+='Desse montante, <span class="hl">'+fMoney(credM)+'</span> destinam-se a MPEs (<span class="hl">'+fPct(share)+'</span>).</p>';
+    html+='<p>Crédito PJ: <span class="hl">'+fMoney(credT)+'</span>. MPEs: <span class="hl">'+fMoney(credM)+'</span> ('+fPct(credM/credT*100)+').</p>';
   }
   if(inadP!=null&&inadM!=null){
     var spread=inadM-inadP;
-    html+='<p>Inadimplência MPE: <span class="'+(inadM>inadP?'neg':'pos')+'">'+fPct(inadM)+'</span>, ';
-    html+=spread>0?'acima':'abaixo';
-    html+=' da PJ geral ('+fPct(inadP)+'), com spread de '+(spread>0?'+':'')+spread.toFixed(2).replace('.',',')+' p.p. ';
-    if(spread>0)html+='A maior vulnerabilidade dos pequenos negócios reforça a necessidade de programas de apoio e capacitação.</p>';
-    else html+='</p>';
+    html+='<p>Inadimplência MPE: <span class="'+(inadM>inadP?'neg':'pos')+'">'+fPct(inadM)+'</span> (PJ geral: '+fPct(inadP)+', spread '+(spread>0?'+':'')+spread.toFixed(2).replace('.',',')+' p.p.).</p>';
   }
-  if(selic!=null){
-    html+='<p>A Selic está em <span class="hl">'+fPct(selic)+'</span> a.a., impactando o custo de crédito para MPEs.</p>';
+  var cj=DATA.creditJson;
+  if(cj&&cj.series){
+    var jM=lastCJ(cj.series,'20715');var ipca=lastCJ(cj.series,'13522');var spr=lastCJ(cj.series,'20631');
+    if(jM!=null){html+='<p>Juros médios PJ (Rec. Livres): <span class="hl">'+fPct(jM)+'</span> a.a.</p>'}
+    if(ipca!=null){html+='<p>IPCA acumulado 12 meses: <span class="hl">'+fPct(ipca)+'</span>.</p>'}
+    if(spr!=null){html+='<p>Spread bancário PJ: <span class="hl">'+spr.toFixed(2).replace('.',',')+' p.p.</span></p>'}
   }
 
-  html+='<h3>5. Contexto Demográfico e Relevância</h3>';
+  html+='<h3>6. Contexto Demográfico</h3>';
   if(DATA.pop){
     var razao=p.total>0?(DATA.pop/p.total).toFixed(0):'N/D';
-    html+='<p>Com <span class="hl">'+fN(DATA.pop)+'</span> habitantes (IBGE), o Brasil tem 1 empresa para cada <span class="hl">'+razao+'</span> habitantes. ';
+    html+='<p><span class="hl">'+fN(DATA.pop)+'</span> habitantes (IBGE). 1 empresa para cada <span class="hl">'+razao+'</span> habitantes. ';
+    html+='A concentração de <span class="hl">'+fPct(pctMpe)+'</span> de MPEs reforça a relevância do Sebrae.</p>';
   }
-  html+='A concentração de <span class="hl">'+fPct(pctMpe)+'</span> de empresas no segmento MPE demonstra que o ecossistema empresarial brasileiro é fundamentalmente composto por pequenos negócios.</p>';
-  html+='<p>Esses dados reforçam a relevância do Sebrae como principal instituição de apoio ao desenvolvimento dos pequenos negócios, atuando em capacitação, acesso a crédito, inovação e simplificação do ambiente regulatório.</p>';
 
-  html+='<h3>6. Notas Metodológicas</h3>';
-  html+='<p><strong>Empresas:</strong> Receita Federal, via API OLAP do Observatório Sebrae. Filtros: situação cadastral ativa + indicador Sebrae de empresa comercial. Classificação de porte Sebrae.</p>';
-  html+='<p><strong>Emprego:</strong> RAIS 2024 — empregos formais e estabelecimentos via cubo RAIS_establishment (filtros: Activity Indicator = 1, Commercial Companies Indicator = 1). Massa salarial via cubo RAIS_workers (filtro comercial indisponível neste cubo — total geral). CAGED 2024 via cubo CAGED_movements. Todos via API OLAP do Observatório Sebrae.</p>';
-  html+='<p><strong>Atendimentos:</strong> Cubo Sebrae_Atendimento via API OLAP do Observatório Sebrae. Medida: Attendances. Drilldowns: Year, State, Month.</p>';
-  html+='<p><strong>Crédito:</strong> BCB SGS — séries 432, 20539, 20543, 21085, 21112. Valores de crédito em R$ milhões.</p>';
-  html+='<p><strong>Demografia:</strong> IBGE Agregados v3, tabela 6579, variável 9324.</p>';
+  html+='<h3>7. Notas Metodológicas</h3>';
+  html+='<p><strong>Empresas:</strong> Receita Federal, via OLAP Observatório Sebrae. Filtros: ativa + empresa comercial.</p>';
+  html+='<p><strong>Emprego:</strong> RAIS 2024 (cubo RAIS_establishment, filtros Activity+Commercial). Massa salarial via RAIS_workers. CAGED 2024 via CAGED_movements.</p>';
+  html+='<p><strong>Atendimentos (OLAP):</strong> Cubo Sebrae_Atendimento. Medida: Attendances.</p>';
+  html+='<p><strong>Dados Internos:</strong> DataSebrae — Dashboards de Gestão e Monitoramento. Extração: 09/12/2026, período Jan–Out 2026.</p>';
+  html+='<p><strong>Crédito:</strong> BCB SGS + PIPPA Crédito &amp; Fomento (data.json com 14 séries).</p>';
+  html+='<p><strong>Demografia:</strong> IBGE Agregados v3, tabela 6579.</p>';
   html+='<p><strong>Consulta:</strong> '+new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})+'</p>';
 
   document.getElementById('reportContent').innerHTML=html;
@@ -961,7 +1091,10 @@ function buildSourcesTable(){
     ['BCB SGS','Série 20543','Saldo crédito MPE (R$ mi)',DATA.credMpe.length?DATA.credMpe[0].data+' a '+DATA.credMpe[DATA.credMpe.length-1].data:'—'],
     ['BCB SGS','Série 21085','Inadimplência PJ total (%)',DATA.inadPj.length?DATA.inadPj[0].data+' a '+DATA.inadPj[DATA.inadPj.length-1].data:'—'],
     ['BCB SGS','Série 21112','Inadimplência MPE (%)',DATA.inadMpe.length?DATA.inadMpe[0].data+' a '+DATA.inadMpe[DATA.inadMpe.length-1].data:'—'],
-    ['IBGE Agregados v3','Tabela 6579, variável 9324','População estimada','Último período']
+    ['IBGE Agregados v3','Tabela 6579, variável 9324','População estimada','Último período'],
+    ['DataSebrae (Interno)','Dashboards de Gestão','Atendimentos, clientes, NPS, indicadores','Jan–Out 2026'],
+    ['DataSebrae (Interno)','CAGED 2026','Saldo emprego MPE','Jan–Out 2026'],
+    ['Crédito &amp; Fomento','data.json (14 séries BCB SGS)','Juros, spread, concessões, IPCA',DATA.creditJson?DATA.creditJson.timestamp?DATA.creditJson.timestamp.substring(0,10):'—':'—']
   ];
   document.getElementById('sourcesBody').innerHTML=rows.map(function(r){
     return'<tr><td><strong>'+r[0]+'</strong></td><td><code>'+r[1]+'</code></td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>';
@@ -971,6 +1104,8 @@ function buildSourcesTable(){
 function rebuildCharts(){
   Object.keys(charts).forEach(function(k){if(charts[k]){charts[k].destroy();charts[k]=null}});
   buildCharts();
+  renderInternalData();
+  buildCreditEnhanced();
 }
 
 async function exportPDF(){
@@ -998,7 +1133,7 @@ async function exportPDF(){
   y+=6;if(y>doc.internal.pageSize.getHeight()-30){doc.addPage();y=15}
   doc.setDrawColor(42,79,218);doc.line(m,y,w-m,y);y+=6;
   doc.setFont('helvetica','italic');doc.setFontSize(8);doc.setTextColor(107,114,128);
-  doc.text('Fontes: Receita Federal · RAIS · CAGED · Sebrae Atendimento · BCB SGS · IBGE Agregados v3',m,y);y+=4;
+  doc.text('Fontes: Receita Federal · RAIS · CAGED · Sebrae Atendimento · BCB SGS · IBGE · DataSebrae · Crédito & Fomento',m,y);y+=4;
   doc.text('Gerado por PIPPA — SEBRAE Nacional — '+new Date().toLocaleString('pt-BR'),m,y);
 
   doc.save('sebrae-em-numeros-nota-tecnica.pdf');
