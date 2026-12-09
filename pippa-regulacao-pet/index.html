@@ -53,6 +53,17 @@ body{font-family:var(--font-body);background:var(--bg);color:var(--text);min-hei
 .info-modal .info-footer{margin-top:20px;padding-top:12px;border-top:1px solid var(--border);font-size:11px;color:var(--text-muted);text-align:center;line-height:1.6}
 .info-close{float:right;background:none;border:none;color:var(--text-muted);font-size:20px;cursor:pointer;padding:0 4px}
 .info-close:hover{color:var(--text)}
+.kpi-modal{max-width:720px}
+.kpi-modal .kpi-section{margin-bottom:18px}
+.kpi-modal .kpi-section:last-child{margin-bottom:0}
+.kpi-modal .kpi-item{display:flex;gap:10px;padding:6px 0;font-size:13px;line-height:1.5}
+.kpi-modal .kpi-item-dot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.kpi-modal .kpi-item-name{font-weight:600;color:var(--text);min-width:160px;flex-shrink:0}
+.kpi-modal .kpi-item-desc{color:var(--text-muted)}
+.kpi-modal .kpi-badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;text-transform:uppercase;letter-spacing:.3px;vertical-align:middle;margin-left:6px}
+.kpi-modal .badge-fonte{background:rgba(42,79,218,.12);color:var(--accent)}
+.kpi-modal .badge-calc{background:rgba(37,211,102,.12);color:#25d366}
+@media(max-width:600px){.kpi-modal .kpi-item{flex-direction:column;gap:2px}.kpi-modal .kpi-item-name{min-width:0}}
 .portal-btn{display:inline-flex;align-items:center;gap:6px;background:var(--highlight-bg);border:1px solid var(--border);color:var(--text-accent);padding:7px 14px;border-radius:var(--radius);font-size:11.5px;font-weight:600;font-family:inherit;cursor:pointer;text-decoration:none;transition:all .2s;white-space:nowrap}
 .portal-btn:hover{background:var(--accent-ring);border-color:var(--accent);color:var(--text-accent)}
 .portal-btn svg{width:14px;height:14px}
@@ -189,6 +200,9 @@ main{flex:1}
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
       <span>WhatsApp</span>
     </button>
+    <button class="info-btn" onclick="document.getElementById('kpiModal').classList.add('active')" title="Glossario de Indicadores" style="font-size:15px;font-weight:400">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="17" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/></svg>
+    </button>
     <button class="info-btn" onclick="document.getElementById('infoModal').classList.add('active')" title="Sobre">?</button>
     <button class="theme-toggle" onclick="toggleTheme()" title="Alternar tema">
       <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -226,6 +240,168 @@ main{flex:1}
     <div class="info-footer">
       PIPPA — Plataforma de Inteligencia em Politicas Publicas Aplicadas<br>
       SEBRAE Nacional — Unidade de Politicas Publicas
+    </div>
+  </div>
+</div>
+
+<div id="kpiModal" class="info-modal-backdrop" onclick="if(event.target===this)this.classList.remove('active')">
+  <div class="info-modal kpi-modal">
+    <button class="info-close" onclick="document.getElementById('kpiModal').classList.remove('active')">&times;</button>
+    <h2>Glossario de Indicadores</h2>
+    <p>Explicacao de todos os indicadores, KPIs e visualizacoes presentes neste dashboard.</p>
+
+    <h3>KPIs Principais</h3>
+    <div class="kpi-section">
+      <div class="kpi-item">
+        <span class="kpi-item-dot" style="background:var(--accent)"></span>
+        <span class="kpi-item-name">Universo Economico PET</span>
+        <span class="kpi-item-desc">Total de estabelecimentos ativos nos 8 CNAEs selecionados, conforme cadastro CNPJ da Receita Federal do Brasil. Representa o universo economico de referencia — nao o numero de empresas diretamente sujeitas a regulamentacao. <span class="kpi-badge badge-fonte">Fonte: RF/CNPJ</span></span>
+      </div>
+      <div class="kpi-item">
+        <span class="kpi-item-dot" style="background:var(--cyan)"></span>
+        <span class="kpi-item-name">Empregos Formais</span>
+        <span class="kpi-item-desc">Vinculos de emprego formal registrados na Relacao Anual de Informacoes Sociais (RAIS) do Ministerio do Trabalho, ano-base 2025, nos mesmos 8 CNAEs. Inclui todos os portes empresariais. <span class="kpi-badge badge-fonte">Fonte: RAIS/MTE</span></span>
+      </div>
+      <div class="kpi-item">
+        <span class="kpi-item-dot" style="background:var(--accent)"></span>
+        <span class="kpi-item-name">Pet Shops</span>
+        <span class="kpi-item-desc">Estabelecimentos classificados no CNAE 4789-0/04 — Comercio varejista de animais vivos e de artigos e alimentos para animais de estimacao. Maior segmento do universo PET.</span>
+      </div>
+      <div class="kpi-item">
+        <span class="kpi-item-dot" style="background:var(--green)"></span>
+        <span class="kpi-item-name">Clinicas Veterinarias</span>
+        <span class="kpi-item-desc">Estabelecimentos classificados no CNAE 7500-1/00 — Atividades veterinarias. Inclui clinicas, hospitais e consultorios veterinarios.</span>
+      </div>
+      <div class="kpi-item">
+        <span class="kpi-item-dot" style="background:#a855f7"></span>
+        <span class="kpi-item-name">Criadores de Estimacao</span>
+        <span class="kpi-item-desc">Estabelecimentos classificados no CNAE 0159-8/02 — Criacao de animais de estimacao. Inclui criadores comerciais de caes, gatos e outros animais domesticos e silvestres.</span>
+      </div>
+      <div class="kpi-item">
+        <span class="kpi-item-dot" style="background:var(--green)"></span>
+        <span class="kpi-item-name">Zoo/Parques/Reservas</span>
+        <span class="kpi-item-desc">Estabelecimentos classificados no CNAE 9103-1/00 — Atividades de jardins botanicos, zoologicos, parques nacionais, reservas ecologicas e areas de protecao ambiental.</span>
+      </div>
+      <div class="kpi-item">
+        <span class="kpi-item-dot" style="background:var(--orange)"></span>
+        <span class="kpi-item-name">MPEs (MEI+ME+EPP)</span>
+        <span class="kpi-item-desc">Percentual de Micro e Pequenas Empresas no universo: soma de Microempreendedores Individuais (MEI), Microempresas (ME) e Empresas de Pequeno Porte (EPP) em relacao ao total de estabelecimentos. <span class="kpi-badge badge-calc">Calculado</span></span>
+      </div>
+    </div>
+
+    <h3>Graficos — Panorama de Mercado</h3>
+    <div class="kpi-section">
+      <div class="kpi-item">
+        <span class="kpi-item-dot" style="background:var(--accent)"></span>
+        <span class="kpi-item-name">Top 10 Estados</span>
+        <span class="kpi-item-desc">Ranking dos 10 estados com maior numero de estabelecimentos no universo PET. Grafico de barras horizontais. Permite identificar a concentracao territorial da cadeia produtiva.</span>
+      </div>
+      <div class="kpi-item">
+        <span class="kpi-item-dot" style="background:var(--cyan)"></span>
+        <span class="kpi-item-name">Distribuicao por Segmento</span>
+        <span class="kpi-item-desc">Grafico de rosca (doughnut) mostrando a participacao proporcional de cada CNAE no total de estabelecimentos. Revela quais segmentos concentram mais negocios na cadeia PET.</span>
+      </div>
+      <div class="kpi-item">
+        <span class="kpi-item-dot" style="background:var(--green)"></span>
+        <span class="kpi-item-name">Perfil por Porte</span>
+        <span class="kpi-item-desc">Composicao do universo PET por porte empresarial: MEI, ME, EPP e Outros (Media, Grande, Nao Aplicavel). Grafico de rosca. Demonstra a predominancia dos pequenos negocios no setor.</span>
+      </div>
+      <div class="kpi-item">
+        <span class="kpi-item-dot" style="background:var(--orange)"></span>
+        <span class="kpi-item-name">Empregos por Segmento</span>
+        <span class="kpi-item-desc">Distribuicao dos empregos formais (RAIS 2025) entre os segmentos da cadeia PET. Grafico de rosca. Permite comparar a intensidade de mao de obra de cada segmento.</span>
+      </div>
+      <div class="kpi-item">
+        <span class="kpi-item-dot" style="background:var(--accent)"></span>
+        <span class="kpi-item-name">Mapa por UF</span>
+        <span class="kpi-item-desc">Mapa coropletico do Brasil com escala de cores proporcional ao numero de estabelecimentos (ou empregos) por Unidade Federativa. Filtravel por CNAE. Tooltip interativo com valores absolutos ao passar o mouse.</span>
+      </div>
+      <div class="kpi-item">
+        <span class="kpi-item-dot" style="background:var(--cyan)"></span>
+        <span class="kpi-item-name">Top 10 Empregos</span>
+        <span class="kpi-item-desc">Ranking dos 10 estados com maior numero de empregos formais (RAIS 2025) no universo PET. Grafico de barras horizontais.</span>
+      </div>
+    </div>
+
+    <h3>Relatorio por CNAE</h3>
+    <div class="kpi-section">
+      <div class="kpi-item">
+        <span class="kpi-item-dot" style="background:var(--accent)"></span>
+        <span class="kpi-item-name">Estabelecimentos</span>
+        <span class="kpi-item-desc">Total de estabelecimentos ativos naquele CNAE especifico, somando todas as UFs. <span class="kpi-badge badge-fonte">Fonte: RF/CNPJ</span></span>
+      </div>
+      <div class="kpi-item">
+        <span class="kpi-item-dot" style="background:var(--cyan)"></span>
+        <span class="kpi-item-name">Empregos</span>
+        <span class="kpi-item-desc">Total de vinculos de emprego formal naquele CNAE, somando todas as UFs. <span class="kpi-badge badge-fonte">Fonte: RAIS/MTE</span></span>
+      </div>
+      <div class="kpi-item">
+        <span class="kpi-item-dot" style="background:var(--green)"></span>
+        <span class="kpi-item-name">% Universo</span>
+        <span class="kpi-item-desc">Participacao percentual daquele CNAE no total de estabelecimentos do universo PET (187.029). <span class="kpi-badge badge-calc">Calculado</span></span>
+      </div>
+      <div class="kpi-item">
+        <span class="kpi-item-dot" style="background:var(--orange)"></span>
+        <span class="kpi-item-name">% Empregos</span>
+        <span class="kpi-item-desc">Participacao percentual daquele CNAE no total de empregos formais do universo PET (272.406). <span class="kpi-badge badge-calc">Calculado</span></span>
+      </div>
+      <div class="kpi-item">
+        <span class="kpi-item-dot" style="background:#a855f7"></span>
+        <span class="kpi-item-name">Top 5 Estados</span>
+        <span class="kpi-item-desc">Ranking dos 5 estados com maior numero de estabelecimentos naquele CNAE especifico, com valores absolutos.</span>
+      </div>
+    </div>
+
+    <h3>Classificacao de Impacto</h3>
+    <div class="kpi-section">
+      <div class="kpi-item">
+        <span class="kpi-item-dot" style="background:#e03131"></span>
+        <span class="kpi-item-name">Impacto Alto</span>
+        <span class="kpi-item-desc">Segmento diretamente afetado pela regulamentacao da IN IBAMA, com exigencias que implicam mudancas operacionais significativas, custos de compliance elevados ou risco de encerramento de atividade.</span>
+      </div>
+      <div class="kpi-item">
+        <span class="kpi-item-dot" style="background:var(--orange)"></span>
+        <span class="kpi-item-name">Impacto Medio</span>
+        <span class="kpi-item-desc">Segmento indiretamente afetado: impacto nas cadeias de fornecimento, adequacao de produtos ou recintos, sem exigencia direta de licenciamento pelo IBAMA.</span>
+      </div>
+      <div class="kpi-item">
+        <span class="kpi-item-dot" style="background:var(--green)"></span>
+        <span class="kpi-item-name">Impacto Positivo</span>
+        <span class="kpi-item-desc">Segmento que se beneficia da regulamentacao: novas demandas obrigatorias geram oportunidades de mercado (ex: acompanhamento veterinario anual obrigatorio).</span>
+      </div>
+    </div>
+
+    <h3>Filtros Interativos</h3>
+    <div class="kpi-section">
+      <div class="kpi-item">
+        <span class="kpi-item-dot" style="background:var(--accent)"></span>
+        <span class="kpi-item-name">Porte</span>
+        <span class="kpi-item-desc">Filtra os dados por porte empresarial: MEI (Microempreendedor Individual), ME (Microempresa), EPP (Empresa de Pequeno Porte) ou Outros. Afeta KPIs, graficos e relatorio por CNAE simultaneamente.</span>
+      </div>
+      <div class="kpi-item">
+        <span class="kpi-item-dot" style="background:var(--cyan)"></span>
+        <span class="kpi-item-name">CNAE</span>
+        <span class="kpi-item-desc">Filtra os dados por atividade economica especifica. Selecionar um CNAE isola os indicadores daquele segmento.</span>
+      </div>
+      <div class="kpi-item">
+        <span class="kpi-item-dot" style="background:var(--green)"></span>
+        <span class="kpi-item-name">Setor</span>
+        <span class="kpi-item-desc">Agrupa os CNAEs por setor economico: Comercio (pet shops + atacadistas), Agropecuaria (criadores + aves), Industria (fabricacao de racao) e Servicos (veterinarias + zoologicos).</span>
+      </div>
+    </div>
+
+    <h3>Grafico de Impacto</h3>
+    <div class="kpi-section">
+      <div class="kpi-item">
+        <span class="kpi-item-dot" style="background:var(--accent)"></span>
+        <span class="kpi-item-name">Estabelecimentos Afetados por Segmento</span>
+        <span class="kpi-item-desc">Grafico de barras horizontais comparando o numero absoluto de estabelecimentos em cada segmento da cadeia PET. Permite dimensionar visualmente o alcance da regulamentacao por CNAE.</span>
+      </div>
+    </div>
+
+    <div class="info-footer">
+      Dados extraidos via API do Observatorio Sebrae (cubos RF e RAIS Tesseract).<br>
+      PIPPA — Plataforma de Inteligencia em Politicas Publicas Aplicadas | SEBRAE Nacional
     </div>
   </div>
 </div>
