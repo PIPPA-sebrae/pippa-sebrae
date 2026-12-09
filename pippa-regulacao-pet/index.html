@@ -7,7 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
 <script>(function(){var t=localStorage.getItem('pippa-theme');if(!t)t=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
 <style>
@@ -1237,18 +1236,8 @@ function exportPanoramaPDF(){
     // --- Charts via toBase64Image ---
     const origTheme=document.documentElement.getAttribute('data-theme');
     document.documentElement.setAttribute('data-theme','light');
-    const dlPlugin=ChartDataLabels;
     const pdfCharts=['top10','segmento','porte','emprego','top10emp'];
-    pdfCharts.forEach(k=>{
-      const ch=charts[k];
-      if(!ch.config.plugins)ch.config.plugins=[];
-      if(ch.config.plugins.indexOf(dlPlugin)<0)ch.config.plugins.push(dlPlugin);
-      const isD=ch.config.type==='doughnut';
-      ch.options.plugins.datalabels={display:true,color:isD?'#fff':'#1a1a1a',font:{size:isD?10:9,weight:'bold'},anchor:isD?'center':'end',align:isD?'center':'top',
-        formatter:function(v){if(!v)return '';return v>=1000?Math.round(v/1000)+'k':v}};
-      if(isD)ch.options.plugins.datalabels.display=function(ctx){return ctx.dataset.data[ctx.dataIndex]>3000};
-      updateChartTheme(ch);ch.update();
-    });
+    pdfCharts.forEach(k=>{updateChartTheme(charts[k]);charts[k].update()});
 
     const imgTop10=charts.top10.toBase64Image();
     const imgSeg=charts.segmento.toBase64Image();
@@ -1257,13 +1246,7 @@ function exportPanoramaPDF(){
     const imgTop10E=charts.top10emp.toBase64Image();
 
     document.documentElement.setAttribute('data-theme',origTheme);
-    pdfCharts.forEach(k=>{
-      const ch=charts[k];
-      ch.options.plugins.datalabels={display:false};
-      const idx=ch.config.plugins.indexOf(dlPlugin);
-      if(idx>=0)ch.config.plugins.splice(idx,1);
-      updateChartTheme(ch);ch.update();
-    });
+    pdfCharts.forEach(k=>{updateChartTheme(charts[k]);charts[k].update()});
 
     // Row 1: Top 10 UF + Distribuicao Segmento
     const chH=68;const halfW=cW/2-2;
@@ -1389,7 +1372,7 @@ function exportPanoramaPDF(){
 
   }catch(e){
     console.error('Erro ao gerar PDF:',e);
-    alert('Erro ao gerar PDF. Verifique o console.');
+    alert('Erro ao gerar PDF: '+e.message);
   }finally{
     btn.disabled=false;
     btn.innerHTML=origLabel;
