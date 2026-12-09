@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
 <script>(function(){var t=localStorage.getItem('pippa-theme');if(!t)t=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
@@ -1198,16 +1199,97 @@ async function exportPanoramaPDF(){
   const origFilterDisplay=filterBar.style.display;
   filterBar.style.display='none';
 
-  await new Promise(r=>setTimeout(r,300));
+  const dlPlugin=ChartDataLabels;
+  const dlConfigs={};
+  Object.keys(charts).forEach(k=>{
+    const ch=charts[k];
+    dlConfigs[k]={had:ch.config.plugins&&ch.config.plugins.indexOf(dlPlugin)>=0};
+    if(!dlConfigs[k].had){
+      if(!ch.config.plugins)ch.config.plugins=[];
+      ch.config.plugins.push(dlPlugin);
+    }
+    const isDoughnut=ch.config.type==='doughnut';
+    ch.options.plugins.datalabels={
+      display:true,
+      color:isDoughnut?'#ffffff':'#1a1a1a',
+      font:{size:isDoughnut?10:9,weight:'bold'},
+      anchor:isDoughnut?'center':'end',
+      align:isDoughnut?'center':'top',
+      formatter:function(value){
+        if(value===0)return '';
+        if(isDoughnut)return value>=1000?Math.round(value/1000)+'k':value;
+        return value>=1000?(value/1000).toFixed(1).replace('.0','')+'k':value;
+      }
+    };
+    if(isDoughnut){
+      ch.options.plugins.datalabels.display=function(ctx){return ctx.dataset.data[ctx.dataIndex]>3000};
+    }
+    updateChartTheme(ch);
+    ch.update();
+  });
+
+  const ufNames={AC:'Acre',AL:'Alagoas',AP:'Amapa',AM:'Amazonas',BA:'Bahia',CE:'Ceara',DF:'Distrito Federal',ES:'Espirito Santo',GO:'Goias',MA:'Maranhao',MT:'Mato Grosso',MS:'Mato Grosso do Sul',MG:'Minas Gerais',PA:'Para',PB:'Paraiba',PR:'Parana',PE:'Pernambuco',PI:'Piaui',RJ:'Rio de Janeiro',RN:'Rio Grande do Norte',RS:'Rio Grande do Sul',RO:'Rondonia',RR:'Roraima',SC:'Santa Catarina',SP:'Sao Paulo',SE:'Sergipe',TO:'Tocantins'};
+  const allUFs=Object.keys(DATA_PETSHOP).map(s=>{
+    const est=(DATA_PETSHOP[s]||0)+(DATA_VET[s]||0)+(DATA_CRIADOR[s]||0)+(DATA_OUTROS[s]||0)+(DATA_RACAO[s]||0)+(DATA_ATACADISTA[s]||0)+(DATA_AVES[s]||0)+(DATA_ZOO[s]||0);
+    const emp=(EMP_PETSHOP[s]||0)+(EMP_VET[s]||0)+(EMP_CRIADOR[s]||0)+(EMP_OUTROS[s]||0)+(EMP_RACAO[s]||0)+(EMP_ATACADISTA[s]||0)+(EMP_AVES[s]||0)+(EMP_ZOO[s]||0);
+    return {sigla:s,nome:ufNames[s]||s,est,emp};
+  }).sort((a,b)=>b.est-a.est);
+
+  const ufTable=document.createElement('div');
+  ufTable.style.cssText='background:#fff;padding:16px;border-radius:8px;border:1px solid #e5e7eb;width:1160px;font-family:Figtree,sans-serif';
+  ufTable.innerHTML='<h4 style="font-family:Plus Jakarta Sans,sans-serif;font-size:15px;font-weight:700;color:#1a1a1a;margin-bottom:12px">Dados por Unidade Federativa — Universo Economico PET</h4>'+
+    '<table style="width:100%;border-collapse:collapse;font-size:11px;color:#1a1a1a">'+
+    '<thead><tr style="background:#f0f2f5;font-weight:600;text-align:left">'+
+    '<th style="padding:6px 8px;border-bottom:2px solid #2a4fda;width:4%">#</th>'+
+    '<th style="padding:6px 8px;border-bottom:2px solid #2a4fda;width:4%">UF</th>'+
+    '<th style="padding:6px 8px;border-bottom:2px solid #2a4fda;width:16%">Estado</th>'+
+    '<th style="padding:6px 8px;border-bottom:2px solid #2a4fda;text-align:right;width:10%">Estabelec.</th>'+
+    '<th style="padding:6px 8px;border-bottom:2px solid #2a4fda;text-align:right;width:10%">Empregos</th>'+
+    '<th style="padding:6px 8px;border-bottom:2px solid #2a4fda;width:4%">#</th>'+
+    '<th style="padding:6px 8px;border-bottom:2px solid #2a4fda;width:4%">UF</th>'+
+    '<th style="padding:6px 8px;border-bottom:2px solid #2a4fda;width:16%">Estado</th>'+
+    '<th style="padding:6px 8px;border-bottom:2px solid #2a4fda;text-align:right;width:10%">Estabelec.</th>'+
+    '<th style="padding:6px 8px;border-bottom:2px solid #2a4fda;text-align:right;width:10%">Empregos</th>'+
+    '</tr></thead><tbody>'+
+    (function(){
+      const half=Math.ceil(allUFs.length/2);
+      let rows='';
+      for(let i=0;i<half;i++){
+        const left=allUFs[i];
+        const right=allUFs[i+half];
+        const bg=i%2===0?'#ffffff':'#f9fafb';
+        rows+='<tr style="background:'+bg+'">';
+        rows+='<td style="padding:5px 8px;border-bottom:1px solid #e5e7eb;color:#6b7280;font-weight:600">'+(i+1)+'</td>';
+        rows+='<td style="padding:5px 8px;border-bottom:1px solid #e5e7eb;font-weight:700;color:#2a4fda">'+left.sigla+'</td>';
+        rows+='<td style="padding:5px 8px;border-bottom:1px solid #e5e7eb">'+left.nome+'</td>';
+        rows+='<td style="padding:5px 8px;border-bottom:1px solid #e5e7eb;text-align:right;font-weight:600">'+fmtNum(left.est)+'</td>';
+        rows+='<td style="padding:5px 8px;border-bottom:1px solid #e5e7eb;text-align:right">'+fmtNum(left.emp)+'</td>';
+        if(right){
+          rows+='<td style="padding:5px 8px;border-bottom:1px solid #e5e7eb;color:#6b7280;font-weight:600;border-left:2px solid #e5e7eb">'+(i+half+1)+'</td>';
+          rows+='<td style="padding:5px 8px;border-bottom:1px solid #e5e7eb;font-weight:700;color:#2a4fda">'+right.sigla+'</td>';
+          rows+='<td style="padding:5px 8px;border-bottom:1px solid #e5e7eb">'+right.nome+'</td>';
+          rows+='<td style="padding:5px 8px;border-bottom:1px solid #e5e7eb;text-align:right;font-weight:600">'+fmtNum(right.est)+'</td>';
+          rows+='<td style="padding:5px 8px;border-bottom:1px solid #e5e7eb;text-align:right">'+fmtNum(right.emp)+'</td>';
+        }else{
+          rows+='<td colspan="5" style="padding:5px 8px;border-bottom:1px solid #e5e7eb;border-left:2px solid #e5e7eb"></td>';
+        }
+        rows+='</tr>';
+      }
+      return rows;
+    })()+
+    '</tbody></table>';
+  document.body.appendChild(ufTable);
+
+  await new Promise(r=>setTimeout(r,400));
 
   try{
     const {jsPDF}=window.jspdf;
-    const pdf=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
-    const pageW=210;
-    const pageH=297;
+    const pdf=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+    const pageW=297;
+    const pageH=210;
     const margin=12;
     const contentW=pageW-margin*2;
-    const headerH=22;
+    const headerH=20;
     const footerH=10;
     const usableH=pageH-headerH-footerH-margin;
 
@@ -1216,14 +1298,14 @@ async function exportPanoramaPDF(){
       pdf.setFillColor(42,79,218);
       pdf.rect(0,0,pageW,headerH,'F');
       pdf.setFont('helvetica','bold');
-      pdf.setFontSize(13);
+      pdf.setFontSize(14);
       pdf.setTextColor(255,255,255);
-      pdf.text('PIPPA Regulacao PET',margin,10);
+      pdf.text('PIPPA Regulacao PET — Panorama do Mercado',margin,10);
       pdf.setFont('helvetica','normal');
+      pdf.setFontSize(9);
+      pdf.text('Universo Economico de Referencia | Cadeia Produtiva PET no Brasil',margin,16);
       pdf.setFontSize(8);
-      pdf.text('Panorama do Mercado — Analise de Impacto Regulatorio | Fauna Silvestre',margin,16);
-      pdf.setFontSize(7);
-      pdf.text('SEBRAE Nacional — UPP',pageW-margin,16,{align:'right'});
+      pdf.text('PIPPA — UPP Nacional',pageW-margin,13,{align:'right'});
     }
 
     function drawFooter(p,pageNum,totalPages){
@@ -1233,29 +1315,32 @@ async function exportPanoramaPDF(){
       pdf.setFont('helvetica','normal');
       pdf.setFontSize(7);
       pdf.setTextColor(130,130,130);
-      pdf.text('Fonte: Receita Federal (RF/CNPJ) + RAIS 2025 (MTE) via Observatorio Sebrae | IBAMA 2026',margin,pageH-footerH+5);
+      pdf.text('Fonte: Receita Federal (RF/CNPJ) + RAIS 2025 (MTE) via Observatorio Sebrae',margin,pageH-footerH+5);
       pdf.text('Pagina '+pageNum+' de '+totalPages,pageW-margin,pageH-footerH+5,{align:'right'});
     }
 
     const sections=[];
     const kpiBar=panorama.querySelector('.kpi-bar');
-    if(kpiBar)sections.push(kpiBar);
+    if(kpiBar)sections.push({el:kpiBar,tag:'kpi'});
     const cardGrids=panorama.querySelectorAll('.card-grid');
-    cardGrids.forEach(g=>sections.push(g));
+    cardGrids.forEach(g=>sections.push({el:g,tag:'grid'}));
+    sections.push({el:ufTable,tag:'uftable'});
+
     const reportTitle=panorama.querySelector('.section-title');
     const reportContainer=document.getElementById('reportCnaeContainer');
+    let reportWrapper=null;
     if(reportTitle&&reportContainer){
-      const wrapper=document.createElement('div');
-      wrapper.appendChild(reportTitle.cloneNode(true));
-      wrapper.appendChild(reportContainer.cloneNode(true));
-      wrapper.style.padding='0';
-      panorama.appendChild(wrapper);
-      sections.push(wrapper);
+      reportWrapper=document.createElement('div');
+      reportWrapper.appendChild(reportTitle.cloneNode(true));
+      reportWrapper.appendChild(reportContainer.cloneNode(true));
+      reportWrapper.style.padding='0';
+      panorama.appendChild(reportWrapper);
+      sections.push({el:reportWrapper,tag:'report'});
     }
 
     const canvases=[];
     for(const sec of sections){
-      const c=await html2canvas(sec,{
+      const c=await html2canvas(sec.el,{
         scale:2,
         useCORS:true,
         backgroundColor:'#ffffff',
@@ -1265,12 +1350,9 @@ async function exportPanoramaPDF(){
       canvases.push(c);
     }
 
-    if(reportTitle&&reportContainer){
-      const wrapper=sections[sections.length-1];
-      if(wrapper.parentNode===panorama)panorama.removeChild(wrapper);
-    }
+    if(reportWrapper&&reportWrapper.parentNode===panorama)panorama.removeChild(reportWrapper);
 
-    let currentY=headerH+4;
+    let currentY=headerH+3;
     let pageCount=1;
     drawHeader(1);
 
@@ -1281,51 +1363,34 @@ async function exportPanoramaPDF(){
       const imgData=c.toDataURL('image/png');
 
       if(imgH>usableH){
-        const sliceH=usableH;
         let srcY=0;
         const totalSrcH=c.height;
         const pxPerMm=c.width/contentW;
         while(srcY<totalSrcH){
           if(currentY+10>headerH+usableH){
-            pdf.addPage();
-            pageCount++;
-            drawHeader(pageCount);
-            currentY=headerH+4;
+            pdf.addPage();pageCount++;drawHeader(pageCount);currentY=headerH+3;
           }
           const remainMm=headerH+usableH-currentY;
           const slicePx=Math.min(remainMm*pxPerMm,totalSrcH-srcY);
           const sliceMm=slicePx/pxPerMm;
-
           const tmpCanvas=document.createElement('canvas');
-          tmpCanvas.width=c.width;
-          tmpCanvas.height=Math.ceil(slicePx);
+          tmpCanvas.width=c.width;tmpCanvas.height=Math.ceil(slicePx);
           const ctx=tmpCanvas.getContext('2d');
           ctx.drawImage(c,0,srcY,c.width,Math.ceil(slicePx),0,0,c.width,Math.ceil(slicePx));
-
           pdf.addImage(tmpCanvas.toDataURL('image/png'),'PNG',margin,currentY,contentW,sliceMm);
-          currentY+=sliceMm+2;
-          srcY+=slicePx;
-          if(srcY<totalSrcH){
-            pdf.addPage();
-            pageCount++;
-            drawHeader(pageCount);
-            currentY=headerH+4;
-          }
+          currentY+=sliceMm+2;srcY+=slicePx;
+          if(srcY<totalSrcH){pdf.addPage();pageCount++;drawHeader(pageCount);currentY=headerH+3}
         }
       }else{
         if(currentY+imgH>headerH+usableH){
-          pdf.addPage();
-          pageCount++;
-          drawHeader(pageCount);
-          currentY=headerH+4;
+          pdf.addPage();pageCount++;drawHeader(pageCount);currentY=headerH+3;
         }
         pdf.addImage(imgData,'PNG',margin,currentY,imgW,imgH);
-        currentY+=imgH+4;
+        currentY+=imgH+3;
       }
     }
 
     for(let p=1;p<=pageCount;p++){drawFooter(p,p,pageCount)}
-
     const today=new Date().toISOString().slice(0,10);
     pdf.save('PIPPA_Regulacao_PET_Panorama_'+today+'.pdf');
 
@@ -1336,6 +1401,19 @@ async function exportPanoramaPDF(){
     document.documentElement.setAttribute('data-theme',origTheme);
     filterBar.style.display=origFilterDisplay;
     if(!wasActive){panorama.style.display='';panorama.style.position='';panorama.style.left=''}
+    if(ufTable.parentNode)ufTable.parentNode.removeChild(ufTable);
+
+    Object.keys(charts).forEach(k=>{
+      const ch=charts[k];
+      ch.options.plugins.datalabels={display:false};
+      if(!dlConfigs[k].had){
+        const idx=ch.config.plugins.indexOf(dlPlugin);
+        if(idx>=0)ch.config.plugins.splice(idx,1);
+      }
+      updateChartTheme(ch);
+      ch.update();
+    });
+
     btn.disabled=false;
     btn.innerHTML=origLabel;
   }
