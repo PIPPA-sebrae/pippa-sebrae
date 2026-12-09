@@ -193,7 +193,7 @@ footer{text-align:center;padding:28px;border-top:1px solid var(--border);font-si
 
 <div id="loadingArea" class="loading">
   <div class="spinner"></div>
-  Consultando 7 fontes — Receita Federal, RAIS, CAGED, Sebrae Atendimento, Banco Central, IBGE e Crédito &amp; Fomento...
+  Consultando 6 fontes — Receita Federal, RAIS, CAGED, Sebrae Atendimento, IBGE e Crédito &amp; Fomento...
 </div>
 
 <main id="mainContent" style="display:none">
@@ -205,10 +205,9 @@ footer{text-align:center;padding:28px;border-top:1px solid var(--border);font-si
     RAIS 2024 (OLAP) ·
     CAGED (OLAP) ·
     Sebrae Atendimento (OLAP) ·
-    Banco Central (SGS) ·
     IBGE (Agregados v3) ·
     <span style="color:var(--green);font-weight:600">DataSebrae (Interno)</span> ·
-    <span style="color:var(--purple);font-weight:600">Crédito &amp; Fomento</span>
+    <span style="color:var(--purple);font-weight:600">Crédito &amp; Fomento (14 séries BCB)</span>
     <span style="margin-left:auto;font-weight:600">Atualizado em <span id="dataDate"></span></span>
   </div>
 
@@ -501,7 +500,6 @@ footer{text-align:center;padding:28px;border-top:1px solid var(--border);font-si
 <script>
 var OLAP='https://apiv2-observatorio.sebrae.com.br/tesseract/data.jsonrecords';
 var OLAP_TOKEN='f38eaf2bd57685d925db8db0a91979db';
-var BCB='https://api.bcb.gov.br/dados/serie/bcdata.sgs';
 var IBGE='https://servicodados.ibge.gov.br/api/v3/agregados';
 var RF_FILTERS='Registration%20Status=2&Sebrae%20Commercial%20Company%20Indicator=1';
 
@@ -581,11 +579,6 @@ async function init(){
       safeFetch(olapUrl('RAIS_establishment','Year','Number workers,Establishments','Year=2024&Activity+Indicator=1&Commercial+Companies+Indicator=1')),
       safeFetch(olapUrl('RAIS_workers','Year','Workers,Salary Mass','Year=2024')),
       safeFetch(olapUrl('CAGED_movements','Year,Month','Movement Balance,Admissions,Resignations','Year=2024')),
-      safeFetch(BCB+'.432/dados/ultimos/24?formato=json'),
-      safeFetch(BCB+'.20539/dados/ultimos/24?formato=json'),
-      safeFetch(BCB+'.20543/dados/ultimos/24?formato=json'),
-      safeFetch(BCB+'.21085/dados/ultimos/24?formato=json'),
-      safeFetch(BCB+'.21112/dados/ultimos/24?formato=json'),
       safeFetch(IBGE+'/6579/periodos/last/variaveis/9324?localidades=N1[all]'),
       safeFetch(olapUrl('Sebrae_Atendimento','Year','Attendances','')),
       safeFetch(olapUrl('Sebrae_Atendimento','State','Attendances','Year=2025')),
@@ -600,16 +593,12 @@ async function init(){
     DATA.raisTotal=parseRaisTotal(results[4]);
     DATA.raisWorkers=parseRaisWorkers(results[5]);
     DATA.caged=parseCaged(results[6]);
-    DATA.selic=results[7]||[];
-    DATA.credTotal=results[8]||[];
-    DATA.credMpe=results[9]||[];
-    DATA.inadPj=results[10]||[];
-    DATA.inadMpe=results[11]||[];
-    DATA.pop=parsePop(results[12]);
-    DATA.atendAnos=parseAtendAnos(results[13]);
-    DATA.atendUF=parseAtendUF(results[14]);
-    DATA.atendMeses=parseAtendMeses(results[15]);
-    DATA.creditJson=results[16];
+    DATA.pop=parsePop(results[7]);
+    DATA.atendAnos=parseAtendAnos(results[8]);
+    DATA.atendUF=parseAtendUF(results[9]);
+    DATA.atendMeses=parseAtendMeses(results[10]);
+    DATA.creditJson=results[11];
+    parseCreditFromJson(DATA.creditJson);
 
     renderKPIs();
     buildCharts();
@@ -692,7 +681,22 @@ function parseAtendMeses(json){
   if(!json||!json.data)return[];
   return json.data.map(function(r){return{mes:r['Month ID']||1,nome:r.Month||'',atend:r.Attendances||0}}).sort(function(a,b){return a.mes-b.mes});
 }
-function lastBCB(arr){if(!arr||!arr.length)return null;return parseFloat(arr[arr.length-1].valor)}
+function lastBCB(arr){if(!arr||!arr.length)return null;var v=arr[arr.length-1].valor;return parseFloat(String(v).replace(',','.'))}
+
+function parseCreditFromJson(json){
+  DATA.selic=[];DATA.credTotal=[];DATA.credMpe=[];DATA.inadPj=[];DATA.inadMpe=[];
+  if(!json||!json.series)return;
+  var s=json.series;
+  if(s['432']){
+    var byMonth={};
+    s['432'].forEach(function(d){var k=d.data.substring(3);byMonth[k]=d});
+    DATA.selic=Object.keys(byMonth).map(function(k){return byMonth[k]});
+  }
+  DATA.credTotal=s['20542']||[];
+  DATA.credMpe=s['20543']||[];
+  DATA.inadPj=s['21082']||[];
+  DATA.inadMpe=s['21083']||[];
+}
 function lastCJ(series,id){
   if(!series||!series[id]||!series[id].length)return null;
   var arr=series[id];return parseFloat(arr[arr.length-1].valor.replace(',','.'));
@@ -730,9 +734,9 @@ function renderKPIs(){
   document.getElementById('heroEmpregos').textContent=fN(DATA.raisTotal.workers);
   document.getElementById('heroAtend').textContent=lastAtend?fN(lastAtend.atend):'—';
 
-  if(DATA.credMpe.length){var d=DATA.credMpe[DATA.credMpe.length-1].data;document.getElementById('kCreditoRef').textContent='BCB 20543 · '+d}
-  if(DATA.inadMpe.length){var d2=DATA.inadMpe[DATA.inadMpe.length-1].data;document.getElementById('kInadRef').textContent='BCB 21112 · '+d2}
-  if(DATA.selic.length){var d3=DATA.selic[DATA.selic.length-1].data;document.getElementById('kSelicRef').textContent='BCB 432 · '+d3}
+  if(DATA.credMpe.length){var d=DATA.credMpe[DATA.credMpe.length-1].data;document.getElementById('kCreditoRef').textContent='Crédito & Fomento · '+d}
+  if(DATA.inadMpe.length){var d2=DATA.inadMpe[DATA.inadMpe.length-1].data;document.getElementById('kInadRef').textContent='Crédito & Fomento · '+d2}
+  if(DATA.selic.length){var d3=DATA.selic[DATA.selic.length-1].data;document.getElementById('kSelicRef').textContent='Crédito & Fomento · '+d3}
 }
 
 function buildCharts(){
@@ -820,7 +824,7 @@ function buildCharts(){
   }
 
   var selicLabels=DATA.selic.map(function(d){return d.data.substring(3)});
-  var selicVals=DATA.selic.map(function(d){return parseFloat(d.valor)});
+  var selicVals=DATA.selic.map(function(d){return parseFloat(String(d.valor).replace(',','.'))});
   charts.selic=new Chart(document.getElementById('chartSelic'),{
     type:'line',
     data:{labels:selicLabels,datasets:[{label:'Selic (% a.a.)',data:selicVals,borderColor:isDark()?'#fb923c':'#ea580c',backgroundColor:isDark()?'rgba(251,146,60,.08)':'rgba(234,88,12,.06)',fill:true,tension:.35,pointRadius:2,borderWidth:2.5}]},
@@ -831,8 +835,8 @@ function buildCharts(){
   charts.credito=new Chart(document.getElementById('chartCredito'),{
     type:'line',
     data:{labels:credLabels,datasets:[
-      {label:'PJ Total',data:DATA.credTotal.map(function(d){return parseFloat(d.valor)}),borderColor:isDark()?'#64748b':'#94a3b8',fill:false,tension:.35,pointRadius:2,borderWidth:2},
-      {label:'MPE',data:DATA.credMpe.map(function(d){return parseFloat(d.valor)}),borderColor:accent,backgroundColor:accent+'12',fill:true,tension:.35,pointRadius:2,borderWidth:2.5}
+      {label:'PJ Total',data:DATA.credTotal.map(function(d){return parseFloat(String(d.valor).replace(',','.'))}),borderColor:isDark()?'#64748b':'#94a3b8',fill:false,tension:.35,pointRadius:2,borderWidth:2},
+      {label:'MPE',data:DATA.credMpe.map(function(d){return parseFloat(String(d.valor).replace(',','.'))}),borderColor:accent,backgroundColor:accent+'12',fill:true,tension:.35,pointRadius:2,borderWidth:2.5}
     ]},
     options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:txtColor(),font:{size:11}}},tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+fMoney(c.raw)}}}},scales:{y:{grid:{color:gridColor()},ticks:{color:txtColor(),callback:function(v){return fMoney(v)},font:{size:10}}},x:{grid:{display:false},ticks:{color:txtColor(),maxTicksLimit:12,font:{size:10}}}}}
   });
@@ -841,8 +845,8 @@ function buildCharts(){
   charts.inad=new Chart(document.getElementById('chartInad'),{
     type:'line',
     data:{labels:inadLabels,datasets:[
-      {label:'PJ Total',data:DATA.inadPj.map(function(d){return parseFloat(d.valor)}),borderColor:isDark()?'#64748b':'#94a3b8',fill:false,tension:.35,pointRadius:2,borderWidth:2},
-      {label:'MPE',data:DATA.inadMpe.map(function(d){return parseFloat(d.valor)}),borderColor:isDark()?'#f87171':'#dc2626',backgroundColor:isDark()?'rgba(248,113,113,.06)':'rgba(220,38,38,.05)',fill:true,tension:.35,pointRadius:2,borderWidth:2.5}
+      {label:'PJ Total',data:DATA.inadPj.map(function(d){return parseFloat(String(d.valor).replace(',','.'))}),borderColor:isDark()?'#64748b':'#94a3b8',fill:false,tension:.35,pointRadius:2,borderWidth:2},
+      {label:'MPE',data:DATA.inadMpe.map(function(d){return parseFloat(String(d.valor).replace(',','.'))}),borderColor:isDark()?'#f87171':'#dc2626',backgroundColor:isDark()?'rgba(248,113,113,.06)':'rgba(220,38,38,.05)',fill:true,tension:.35,pointRadius:2,borderWidth:2.5}
     ]},
     options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:txtColor(),font:{size:11}}},tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+c.raw.toFixed(2)+'%'}}}},scales:{y:{grid:{color:gridColor()},ticks:{color:txtColor(),callback:function(v){return v+'%'},font:{size:11}}},x:{grid:{display:false},ticks:{color:txtColor(),maxTicksLimit:12,font:{size:10}}}}}
   });
