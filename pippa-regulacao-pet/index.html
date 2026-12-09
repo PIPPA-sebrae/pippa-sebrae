@@ -988,7 +988,7 @@ function toggleTheme(){
   html.setAttribute('data-theme',t);
   localStorage.setItem('pippa-theme',t);
   Object.values(charts).forEach(c=>{if(c&&c.options){updateChartTheme(c);c.update()}});
-  renderMapa();
+  applyFilters();
 }
 
 function updateChartTheme(chart){
