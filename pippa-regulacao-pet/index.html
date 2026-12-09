@@ -7,6 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
 <script>(function(){var t=localStorage.getItem('pippa-theme');if(!t)t=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -139,6 +141,7 @@ main{flex:1}
 .status-banner p{font-size:13px;opacity:.85}
 .status-dot{width:12px;height:12px;border-radius:50%;background:#22c55e;animation:pulse 2s infinite;flex-shrink:0}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 .position-box{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-top:16px;font-size:13px;line-height:1.8;color:var(--text-muted)}
 .position-box h5{font-family:var(--font-heading);font-size:13px;font-weight:700;color:var(--text);margin-bottom:8px}
 .select-input{background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:var(--radius);font-size:13px;outline:none;cursor:pointer;font-family:inherit;min-width:140px;transition:all .2s}
@@ -196,6 +199,10 @@ main{flex:1}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
       <span>PIPPA Portal</span>
     </a>
+    <button class="portal-btn" onclick="exportPanoramaPDF()" title="Exportar Panorama em PDF" id="btnPdf">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      <span>PDF</span>
+    </button>
     <button class="portal-btn wa-btn" onclick="exportWhatsApp()" title="Compartilhar via WhatsApp">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
       <span>WhatsApp</span>
@@ -1172,6 +1179,166 @@ function renderMapa(){
   });
 
   svgEl.addEventListener('mouseleave',function(){resetPath(activePath);activePath=null;mapTooltipEl.style.display='none'});
+}
+
+async function exportPanoramaPDF(){
+  const btn=document.getElementById('btnPdf');
+  const origLabel=btn.innerHTML;
+  btn.disabled=true;
+  btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;animation:spin 1s linear infinite"><circle cx="12" cy="12" r="10" stroke-dasharray="32" stroke-dashoffset="12"/></svg><span>Gerando...</span>';
+
+  const panorama=document.getElementById('tab-panorama');
+  const wasActive=panorama.classList.contains('active');
+  if(!wasActive){panorama.style.display='block';panorama.style.position='absolute';panorama.style.left='-9999px'}
+
+  const origTheme=document.documentElement.getAttribute('data-theme');
+  document.documentElement.setAttribute('data-theme','light');
+
+  const filterBar=document.getElementById('filterBar');
+  const origFilterDisplay=filterBar.style.display;
+  filterBar.style.display='none';
+
+  await new Promise(r=>setTimeout(r,300));
+
+  try{
+    const {jsPDF}=window.jspdf;
+    const pdf=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+    const pageW=210;
+    const pageH=297;
+    const margin=12;
+    const contentW=pageW-margin*2;
+    const headerH=22;
+    const footerH=10;
+    const usableH=pageH-headerH-footerH-margin;
+
+    function drawHeader(p){
+      pdf.setPage(p);
+      pdf.setFillColor(42,79,218);
+      pdf.rect(0,0,pageW,headerH,'F');
+      pdf.setFont('helvetica','bold');
+      pdf.setFontSize(13);
+      pdf.setTextColor(255,255,255);
+      pdf.text('PIPPA Regulacao PET',margin,10);
+      pdf.setFont('helvetica','normal');
+      pdf.setFontSize(8);
+      pdf.text('Panorama do Mercado — Analise de Impacto Regulatorio | Fauna Silvestre',margin,16);
+      pdf.setFontSize(7);
+      pdf.text('SEBRAE Nacional — UPP',pageW-margin,16,{align:'right'});
+    }
+
+    function drawFooter(p,pageNum,totalPages){
+      pdf.setPage(p);
+      pdf.setDrawColor(200,200,200);
+      pdf.line(margin,pageH-footerH,pageW-margin,pageH-footerH);
+      pdf.setFont('helvetica','normal');
+      pdf.setFontSize(7);
+      pdf.setTextColor(130,130,130);
+      pdf.text('Fonte: Receita Federal (RF/CNPJ) + RAIS 2025 (MTE) via Observatorio Sebrae | IBAMA 2026',margin,pageH-footerH+5);
+      pdf.text('Pagina '+pageNum+' de '+totalPages,pageW-margin,pageH-footerH+5,{align:'right'});
+    }
+
+    const sections=[];
+    const kpiBar=panorama.querySelector('.kpi-bar');
+    if(kpiBar)sections.push(kpiBar);
+    const cardGrids=panorama.querySelectorAll('.card-grid');
+    cardGrids.forEach(g=>sections.push(g));
+    const reportTitle=panorama.querySelector('.section-title');
+    const reportContainer=document.getElementById('reportCnaeContainer');
+    if(reportTitle&&reportContainer){
+      const wrapper=document.createElement('div');
+      wrapper.appendChild(reportTitle.cloneNode(true));
+      wrapper.appendChild(reportContainer.cloneNode(true));
+      wrapper.style.padding='0';
+      panorama.appendChild(wrapper);
+      sections.push(wrapper);
+    }
+
+    const canvases=[];
+    for(const sec of sections){
+      const c=await html2canvas(sec,{
+        scale:2,
+        useCORS:true,
+        backgroundColor:'#ffffff',
+        logging:false,
+        windowWidth:1200
+      });
+      canvases.push(c);
+    }
+
+    if(reportTitle&&reportContainer){
+      const wrapper=sections[sections.length-1];
+      if(wrapper.parentNode===panorama)panorama.removeChild(wrapper);
+    }
+
+    let currentY=headerH+4;
+    let pageCount=1;
+    drawHeader(1);
+
+    for(let i=0;i<canvases.length;i++){
+      const c=canvases[i];
+      const imgW=contentW;
+      const imgH=(c.height/c.width)*contentW;
+      const imgData=c.toDataURL('image/png');
+
+      if(imgH>usableH){
+        const sliceH=usableH;
+        let srcY=0;
+        const totalSrcH=c.height;
+        const pxPerMm=c.width/contentW;
+        while(srcY<totalSrcH){
+          if(currentY+10>headerH+usableH){
+            pdf.addPage();
+            pageCount++;
+            drawHeader(pageCount);
+            currentY=headerH+4;
+          }
+          const remainMm=headerH+usableH-currentY;
+          const slicePx=Math.min(remainMm*pxPerMm,totalSrcH-srcY);
+          const sliceMm=slicePx/pxPerMm;
+
+          const tmpCanvas=document.createElement('canvas');
+          tmpCanvas.width=c.width;
+          tmpCanvas.height=Math.ceil(slicePx);
+          const ctx=tmpCanvas.getContext('2d');
+          ctx.drawImage(c,0,srcY,c.width,Math.ceil(slicePx),0,0,c.width,Math.ceil(slicePx));
+
+          pdf.addImage(tmpCanvas.toDataURL('image/png'),'PNG',margin,currentY,contentW,sliceMm);
+          currentY+=sliceMm+2;
+          srcY+=slicePx;
+          if(srcY<totalSrcH){
+            pdf.addPage();
+            pageCount++;
+            drawHeader(pageCount);
+            currentY=headerH+4;
+          }
+        }
+      }else{
+        if(currentY+imgH>headerH+usableH){
+          pdf.addPage();
+          pageCount++;
+          drawHeader(pageCount);
+          currentY=headerH+4;
+        }
+        pdf.addImage(imgData,'PNG',margin,currentY,imgW,imgH);
+        currentY+=imgH+4;
+      }
+    }
+
+    for(let p=1;p<=pageCount;p++){drawFooter(p,p,pageCount)}
+
+    const today=new Date().toISOString().slice(0,10);
+    pdf.save('PIPPA_Regulacao_PET_Panorama_'+today+'.pdf');
+
+  }catch(e){
+    console.error('Erro ao gerar PDF:',e);
+    alert('Erro ao gerar PDF. Verifique o console para detalhes.');
+  }finally{
+    document.documentElement.setAttribute('data-theme',origTheme);
+    filterBar.style.display=origFilterDisplay;
+    if(!wasActive){panorama.style.display='';panorama.style.position='';panorama.style.left=''}
+    btn.disabled=false;
+    btn.innerHTML=origLabel;
+  }
 }
 
 function exportWhatsApp(){
