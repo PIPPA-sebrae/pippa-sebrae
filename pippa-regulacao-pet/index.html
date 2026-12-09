@@ -850,6 +850,9 @@ const CNAE_META={
 };
 
 const SETOR_MAP={comercio:['petshop','atacadista'],servicos:['vet','zoo'],criacao:['criador','outros','aves','racao']};
+const CNAE_SHORT={petshop:'Pet Shops',vet:'Veterinarias',criador:'Criadores Estimacao',outros:'Outros Animais',racao:'Fab. Racao',atacadista:'Atacadista Racao',aves:'Criacao Aves',zoo:'Zoo/Reservas'};
+function getCnaeColor(k){var dk=isDark();return{petshop:dk?'#65b7fb':'#2a4fda',vet:'#61b466',criador:'#be64e3',outros:'#8b9dc3',racao:'#f39d72',atacadista:'#fbbf24',aves:'#e0565d',zoo:'#22c55e'}[k]||'#8b9dc3'}
+function getActiveCnaes(){var c=document.getElementById('filtCnae').value,s=document.getElementById('filtSetor').value,a=Object.keys(CNAE_META);if(c!=='todos')return[c];if(s!=='todos')return SETOR_MAP[s]||a;return a}
 
 function sumUF(d){return Object.values(d).reduce((a,b)=>a+b,0)}
 function top5UF(d){return Object.entries(d).sort((a,b)=>b[1]-a[1]).slice(0,5)}
@@ -857,8 +860,9 @@ function top5UF(d){return Object.entries(d).sort((a,b)=>b[1]-a[1]).slice(0,5)}
 function buildCnaeReport(){
   const container=document.getElementById('reportCnaeContainer');
   if(!container)return;
-  const totalUniverse=182721;
-  const totalEmp=238287;
+  const allK=Object.keys(CNAE_META);
+  const totalUniverse=allK.reduce((s,k)=>s+sumUF(CNAE_META[k].data),0);
+  const totalEmp=allK.reduce((s,k)=>s+sumUF(CNAE_META[k].emp),0);
   let html='';
   const keys=Object.keys(CNAE_META);
   const filtCnae=document.getElementById('filtCnae').value;
@@ -899,10 +903,9 @@ function applyFilters(){
   const filtCnae=document.getElementById('filtCnae').value;
   const filtSetor=document.getElementById('filtSetor').value;
   const filtPorte=document.getElementById('filtPorte').value;
-
-  let activeCnaes=Object.keys(CNAE_META);
-  if(filtCnae!=='todos')activeCnaes=[filtCnae];
-  else if(filtSetor!=='todos')activeCnaes=SETOR_MAP[filtSetor]||activeCnaes;
+  const activeCnaes=getActiveCnaes();
+  const ufs=Object.keys(DATA_PETSHOP);
+  const isFiltered=filtCnae!=='todos'||filtSetor!=='todos'||filtPorte!=='todos';
 
   let filteredTotal=0,filteredEmp=0;
   activeCnaes.forEach(k=>{const m=CNAE_META[k];if(m){filteredTotal+=sumUF(m.data);filteredEmp+=sumUF(m.emp)}});
@@ -911,20 +914,62 @@ function applyFilters(){
   if(kpiBar){
     const cards=kpiBar.querySelectorAll('.kpi-card');
     if(cards[0]){
-      const isFiltered=filtCnae!=='todos'||filtSetor!=='todos'||filtPorte!=='todos';
       const lbl=isFiltered?'Filtro Ativo':'Universo Economico PET';
-      let detailParts=[];
-      if(filtCnae!=='todos'){const m=CNAE_META[filtCnae];if(m)detailParts.push(m.code)}
-      if(filtSetor!=='todos')detailParts.push('Setor: '+filtSetor);
-      if(filtPorte!=='todos')detailParts.push('Porte: '+filtPorte.toUpperCase().replace('OUTROS_PORTE','Outros'));
-      const detail=detailParts.length?detailParts.join(' | '):'7 CNAEs — universo economico de referencia';
-      cards[0].innerHTML='<div class="kpi-label">'+lbl+'</div><div class="kpi-value kpi-accent">'+fmtNum(filteredTotal)+'</div><div class="kpi-detail">'+detail+'</div>';
+      let dp=[];
+      if(filtCnae!=='todos'){const m=CNAE_META[filtCnae];if(m)dp.push(m.code)}
+      if(filtSetor!=='todos')dp.push('Setor: '+filtSetor);
+      if(filtPorte!=='todos')dp.push('Porte: '+filtPorte.toUpperCase().replace('OUTROS_PORTE','Outros'));
+      cards[0].innerHTML='<div class="kpi-label">'+lbl+'</div><div class="kpi-value kpi-accent">'+fmtNum(filteredTotal)+'</div><div class="kpi-detail">'+(dp.length?dp.join(' | '):'8 CNAEs — universo economico de referencia')+'</div>';
     }
-    if(cards[1]){
-      cards[1].innerHTML='<div class="kpi-label">Empregos Formais (RAIS 2025)</div><div class="kpi-value kpi-cyan">'+fmtNum(filteredEmp)+'</div><div class="kpi-detail">Universo selecionado</div>';
+    if(cards[1])cards[1].innerHTML='<div class="kpi-label">Empregos Formais (RAIS 2025)</div><div class="kpi-value kpi-cyan">'+fmtNum(filteredEmp)+'</div><div class="kpi-detail">'+(isFiltered?'Universo selecionado':'Universo economico PET')+'</div>';
+    const sorted=activeCnaes.map(k=>({key:k,total:sumUF(CNAE_META[k].data),emp:sumUF(CNAE_META[k].emp)})).sort((a,b)=>b.total-a.total);
+    for(let i=0;i<4;i++){
+      if(cards[i+2]){
+        if(sorted[i]){
+          cards[i+2].style.display='';
+          const c=sorted[i],m=CNAE_META[c.key];
+          cards[i+2].innerHTML='<div class="kpi-label">'+CNAE_SHORT[c.key]+'</div><div class="kpi-value" style="color:'+getCnaeColor(c.key)+'">'+fmtNum(c.total)+'</div><div class="kpi-detail">'+fmtNum(c.emp)+' empregos | '+m.code+'</div>';
+        }else{cards[i+2].style.display='none'}
+      }
+    }
+    if(cards[6]){
+      const uniT=Object.keys(CNAE_META).reduce((s,k)=>s+sumUF(CNAE_META[k].data),0);
+      cards[6].innerHTML='<div class="kpi-label">MPEs (MEI+ME+EPP)</div><div class="kpi-value kpi-orange">94,4%</div><div class="kpi-detail">'+fmtNum(Math.round(uniT*0.944))+' de '+fmtNum(uniT)+'</div>';
     }
   }
 
+  const ufTotals=ufs.map(s=>{let t=0;activeCnaes.forEach(k=>{t+=(CNAE_META[k].data[s]||0)});return{sigla:s,total:t}}).sort((a,b)=>b.total-a.total).slice(0,10);
+  charts.top10.data.labels=ufTotals.map(u=>u.sigla);
+  charts.top10.data.datasets=activeCnaes.map(k=>({label:CNAE_SHORT[k],data:ufTotals.map(u=>CNAE_META[k].data[u.sigla]||0),backgroundColor:getCnaeColor(k),borderRadius:4}));
+  charts.top10.update();
+
+  charts.segmento.data.labels=activeCnaes.map(k=>{const t=sumUF(CNAE_META[k].data);return CNAE_SHORT[k]+' ('+(filteredTotal?((t/filteredTotal)*100).toFixed(1):'0')+'%)'});
+  charts.segmento.data.datasets[0].data=activeCnaes.map(k=>sumUF(CNAE_META[k].data));
+  charts.segmento.data.datasets[0].backgroundColor=activeCnaes.map(k=>getCnaeColor(k));
+  charts.segmento.update();
+
+  const dk=isDark();
+  const porteBase=[dk?'#65b7fb':'#2a4fda','#61b466','#f39d72','#8b9dc3'];
+  if(filtPorte!=='todos'){
+    const pi={mei:0,me:1,epp:2,outros_porte:3}[filtPorte];
+    charts.porte.data.datasets[0].backgroundColor=porteBase.map((c,i)=>i===pi?c:(c+'40'));
+  }else{
+    charts.porte.data.datasets[0].backgroundColor=porteBase;
+  }
+  charts.porte.update();
+
+  charts.emprego.data.labels=activeCnaes.map(k=>{const e=sumUF(CNAE_META[k].emp);return CNAE_SHORT[k]+' ('+(filteredEmp?((e/filteredEmp)*100).toFixed(1):'0')+'%)'});
+  charts.emprego.data.datasets[0].data=activeCnaes.map(k=>sumUF(CNAE_META[k].emp));
+  charts.emprego.data.datasets[0].backgroundColor=activeCnaes.map(k=>getCnaeColor(k));
+  charts.emprego.update();
+
+  const empUfs=ufs.map(s=>{let t=0;activeCnaes.forEach(k=>{t+=(CNAE_META[k].emp[s]||0)});return{sigla:s,total:t}}).sort((a,b)=>b.total-a.total).slice(0,10);
+  charts.top10emp.data.labels=empUfs.map(u=>u.sigla);
+  charts.top10emp.data.datasets=activeCnaes.map(k=>({label:CNAE_SHORT[k],data:empUfs.map(u=>CNAE_META[k].emp[u.sigla]||0),backgroundColor:getCnaeColor(k),borderRadius:4}));
+  charts.top10emp.update();
+
+  updateMapSelector(activeCnaes);
+  renderMapa();
   buildCnaeReport();
 }
 
@@ -932,13 +977,7 @@ function clearFilters(){
   document.getElementById('filtPorte').value='todos';
   document.getElementById('filtCnae').value='todos';
   document.getElementById('filtSetor').value='todos';
-  const kpiBar=document.querySelector('#tab-panorama .kpi-bar');
-  if(kpiBar){
-    const cards=kpiBar.querySelectorAll('.kpi-card');
-    if(cards[0])cards[0].innerHTML='<div class="kpi-label">Universo Economico PET</div><div class="kpi-value kpi-accent">182.721</div><div class="kpi-detail">7 CNAEs — universo economico de referencia</div>';
-    if(cards[1])cards[1].innerHTML='<div class="kpi-label">Empregos Formais (RAIS 2025)</div><div class="kpi-value kpi-cyan">238.287</div><div class="kpi-detail">Universo economico PET</div>';
-  }
-  buildCnaeReport();
+  applyFilters();
 }
 
 function fmtNum(n){return n.toLocaleString('pt-BR')}
@@ -1113,8 +1152,21 @@ function getMapColor(val,maxVal){
   }
 }
 
+function updateMapSelector(activeCnaes){
+  const sel=document.getElementById('selMapCnae');
+  const activeSet=new Set(activeCnaes);
+  const isAll=activeCnaes.length===Object.keys(CNAE_META).length;
+  for(let i=0;i<sel.options.length;i++){
+    const opt=sel.options[i];
+    if(opt.value==='total'||opt.value==='emprego')opt.style.display='';
+    else opt.style.display=(isAll||activeSet.has(opt.value))?'':'none';
+  }
+  if(sel.value!=='total'&&sel.value!=='emprego'&&!activeSet.has(sel.value))sel.value='total';
+}
+
 function renderMapa(){
   const mode=document.getElementById('selMapCnae').value;
+  const activeCnaes=getActiveCnaes();
   const container=document.getElementById('mapaContainer');
   const dark=isDark();
 
@@ -1122,16 +1174,13 @@ function renderMapa(){
   Object.keys(UF_PATHS).forEach(nome=>{
     const sigla=NAME_TO_SIGLA[nome];if(!sigla)return;
     let v=0;
-    if(mode==='petshop')v=DATA_PETSHOP[sigla]||0;
-    else if(mode==='vet')v=DATA_VET[sigla]||0;
-    else if(mode==='criador')v=DATA_CRIADOR[sigla]||0;
-    else if(mode==='outros')v=DATA_OUTROS[sigla]||0;
-    else if(mode==='racao')v=DATA_RACAO[sigla]||0;
-    else if(mode==='atacadista')v=DATA_ATACADISTA[sigla]||0;
-    else if(mode==='aves')v=DATA_AVES[sigla]||0;
-    else if(mode==='zoo')v=DATA_ZOO[sigla]||0;
-    else if(mode==='emprego')v=(EMP_PETSHOP[sigla]||0)+(EMP_VET[sigla]||0)+(EMP_CRIADOR[sigla]||0)+(EMP_OUTROS[sigla]||0)+(EMP_RACAO[sigla]||0)+(EMP_ATACADISTA[sigla]||0)+(EMP_AVES[sigla]||0)+(EMP_ZOO[sigla]||0);
-    else v=(DATA_PETSHOP[sigla]||0)+(DATA_VET[sigla]||0)+(DATA_CRIADOR[sigla]||0)+(DATA_OUTROS[sigla]||0)+(DATA_RACAO[sigla]||0)+(DATA_ATACADISTA[sigla]||0)+(DATA_AVES[sigla]||0)+(DATA_ZOO[sigla]||0);
+    if(mode==='emprego'){
+      activeCnaes.forEach(k=>{const m=CNAE_META[k];if(m)v+=(m.emp[sigla]||0)});
+    }else if(mode!=='total'&&CNAE_META[mode]){
+      v=CNAE_META[mode].data[sigla]||0;
+    }else{
+      activeCnaes.forEach(k=>{const m=CNAE_META[k];if(m)v+=(m.data[sigla]||0)});
+    }
     valoresPorNome[nome]=v;
     if(v>maxVal)maxVal=v;
   });
@@ -1167,9 +1216,11 @@ function renderMapa(){
     if(target!==activePath){resetPath(activePath);activePath=target;target.setAttribute('stroke',dark?'#fff':'#1a1a1a');target.setAttribute('stroke-width','2.5');target.style.filter='brightness(1.25)';target.parentNode.appendChild(target)}
     const sigla=target.getAttribute('data-uf');
     const nome=target.getAttribute('data-nome');
-    const ps=DATA_PETSHOP[sigla]||0;const vt=DATA_VET[sigla]||0;const cr=DATA_CRIADOR[sigla]||0;const ot=DATA_OUTROS[sigla]||0;const rc=DATA_RACAO[sigla]||0;const at=DATA_ATACADISTA[sigla]||0;const av=DATA_AVES[sigla]||0;const zo=DATA_ZOO[sigla]||0;
-    const ep=(EMP_PETSHOP[sigla]||0)+(EMP_VET[sigla]||0)+(EMP_CRIADOR[sigla]||0)+(EMP_OUTROS[sigla]||0)+(EMP_RACAO[sigla]||0)+(EMP_ATACADISTA[sigla]||0)+(EMP_AVES[sigla]||0)+(EMP_ZOO[sigla]||0);
-    mapTooltipEl.innerHTML='<strong>'+nome+' ('+sigla+')</strong><br>Pet Shops: '+fmtNum(ps)+'<br>Veterinarias: '+fmtNum(vt)+'<br>Criadores: '+fmtNum(cr+ot)+'<br>Criacao Aves: '+fmtNum(av)+'<br>Fab. Racao: '+fmtNum(rc)+'<br>Atacadista: '+fmtNum(at)+'<br>Zoo/Reservas: '+fmtNum(zo)+'<br><strong>Total: '+fmtNum(ps+vt+cr+ot+rc+at+av+zo)+'</strong><br><em>Empregos: '+fmtNum(ep)+'</em>';
+    let tipHtml='<strong>'+nome+' ('+sigla+')</strong>';
+    let ufTotal=0,empTotal=0;
+    activeCnaes.forEach(k=>{const m=CNAE_META[k];const v=m.data[sigla]||0;ufTotal+=v;empTotal+=(m.emp[sigla]||0);tipHtml+='<br>'+CNAE_SHORT[k]+': '+fmtNum(v)});
+    tipHtml+='<br><strong>Total: '+fmtNum(ufTotal)+'</strong><br><em>Empregos: '+fmtNum(empTotal)+'</em>';
+    mapTooltipEl.innerHTML=tipHtml;
     mapTooltipEl.style.display='block';
     let tx=ev.clientX+14;let ty=ev.clientY-60;
     if(tx+240>window.innerWidth)tx=ev.clientX-250;
