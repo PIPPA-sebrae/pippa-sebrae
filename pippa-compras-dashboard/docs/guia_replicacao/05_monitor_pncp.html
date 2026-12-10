@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIPPA Compras Publicas | Guia de Replicacao — Monitor PNCP 5 Anos</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script>(function(){var t=localStorage.getItem('pippa-theme');if(!t)t=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --azul-sebrae:#2a4fda;--atlantico:#0b2574;--ceu:#65b7fb;--offwhite:#eff3ee;
+  --font-heading:'Plus Jakarta Sans',sans-serif;--font-body:'Figtree',sans-serif;
+  --bg:#eff3ee;--surface:#ffffff;--surface2:#f5f7f4;
+  --border:rgba(0,0,0,.1);--border-hover:rgba(42,79,218,.35);
+  --text:#1a1a1a;--text-muted:#6b7280;--text-accent:#2a4fda;
+  --accent:#2a4fda;--accent-hover:#1e3fb8;--accent-light:rgba(42,79,218,.08);
+  --emerald:#61b466;--purple:#be64e3;--blue:#2a4fda;--amber:#f39d72;--cyan:#65b7fb;--red:#e0565d;--pink:#ff80c8;--teal:#61b466;
+  --secondary:#6b7280;--muted:#6b7280;
+  --highlight-bg:rgba(42,79,218,.06);--accent-ring:rgba(42,79,218,.12);
+  --shadow:0 1px 3px rgba(0,0,0,.06);--shadow-md:0 4px 12px rgba(0,0,0,.08);
+  --scrollbar-track:#eff3ee;--scrollbar-thumb:rgba(42,79,218,.2);
+  --radius:12px;
+}
+[data-theme="dark"]{
+  --bg:#080f1e;--surface:#0f1a2e;--surface2:#162038;
+  --border:rgba(255,255,255,.08);--border-hover:rgba(101,183,251,.35);
+  --text:#eff3ee;--text-muted:#8b9dc3;--text-accent:#65b7fb;
+  --accent:#65b7fb;--accent-hover:#90ccfd;--accent-light:rgba(101,183,251,.08);
+  --secondary:#8b9dc3;--muted:#8b9dc3;
+  --highlight-bg:rgba(101,183,251,.08);--accent-ring:rgba(101,183,251,.12);
+  --shadow:0 1px 3px rgba(0,0,0,.3);--shadow-md:0 4px 12px rgba(0,0,0,.4);
+  --scrollbar-track:#080f1e;--scrollbar-thumb:rgba(42,79,218,.3);
+}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);transition:background .3s,color .3s;line-height:1.6;min-height:100vh}
+
+.header{background:var(--surface);padding:12px 24px;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.header-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:1rem}
+.header-brand{display:flex;align-items:center;gap:.8rem}
+.header-logo{width:40px;height:40px;background:var(--accent);border:none;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:#fff;font-weight:800}
+.header h1{font-size:1.2rem;font-weight:700;letter-spacing:-.5px;color:var(--text-accent);font-family:var(--font-heading)}
+.header-sub{font-size:.72rem;color:var(--text-muted);margin-top:.1rem}
+.nav-btns{display:flex;gap:.5rem;align-items:center}
+.nav-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem 1rem;border-radius:8px;font-size:.75rem;font-weight:600;text-decoration:none;border:1px solid var(--border);color:var(--text-muted);transition:all .2s;cursor:pointer;background:none}
+.nav-btn:hover{background:var(--surface2);border-color:var(--accent);color:var(--accent)}
+
+.main{max-width:1100px;margin:0 auto;padding:2rem 1.5rem}
+
+.toc{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:2rem}
+.toc h2{font-size:.85rem;font-weight:700;margin-bottom:.8rem;color:var(--text-accent);font-family:var(--font-heading)}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.5rem}
+.toc a{display:block;padding:.4rem .8rem;border-radius:6px;font-size:.78rem;color:var(--secondary);text-decoration:none;transition:all .2s}
+.toc a:hover{background:var(--accent-light);color:var(--accent)}
+.toc a .num{color:var(--accent);font-weight:700;margin-right:.4rem}
+
+.section{margin-bottom:2.5rem}
+.section-title{font-size:1rem;font-weight:700;margin-bottom:1rem;padding-bottom:.5rem;border-bottom:2px solid var(--accent);color:var(--text);font-family:var(--font-heading);display:flex;align-items:center;gap:8px}
+.section-title .icon{font-size:1.1rem}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:1rem;transition:border-color .2s}
+.card:hover{border-color:var(--border-hover)}
+.card h3{font-size:.85rem;font-weight:700;margin-bottom:.6rem;color:var(--text);font-family:var(--font-heading)}
+.card h4{font-size:.8rem;font-weight:600;margin:.8rem 0 .4rem;color:var(--text-accent)}
+.card p,.card li{font-size:.8rem;color:var(--secondary);line-height:1.7}
+.card ul,.card ol{margin:.4rem 0 0 1.2rem}
+.card li{margin-bottom:.3rem}
+
+code{background:var(--accent-light);padding:1px 6px;border-radius:4px;font-size:.75rem;font-family:'Consolas','Monaco','Courier New',monospace;color:var(--text-accent)}
+
+pre{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:1rem;overflow-x:auto;margin:.8rem 0;font-size:.73rem;line-height:1.6;font-family:'Consolas','Monaco','Courier New',monospace;color:var(--text)}
+
+.api-table{width:100%;border-collapse:collapse;margin:.8rem 0;font-size:.75rem}
+.api-table th{text-align:left;padding:8px 10px;background:var(--surface2);border:1px solid var(--border);color:var(--text);font-weight:600;font-size:.68rem;text-transform:uppercase;letter-spacing:.5px}
+.api-table td{padding:8px 10px;border:1px solid var(--border);color:var(--secondary);vertical-align:top}
+.api-table td code{background:var(--accent-light);padding:1px 4px;border-radius:3px;font-size:.7rem;color:var(--text-accent)}
+.api-table tr:hover td{background:var(--highlight-bg)}
+
+.diagram{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:1.2rem;overflow-x:auto;margin:.8rem 0;font-family:'Consolas','Monaco','Courier New',monospace;font-size:.72rem;line-height:1.5;color:var(--text);white-space:pre}
+
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:4px;font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.badge-api{background:rgba(79,140,255,.15);color:var(--blue)}
+.badge-pipeline{background:rgba(245,158,11,.15);color:var(--amber)}
+.badge-frontend{background:rgba(168,85,247,.15);color:var(--purple)}
+.badge-backend{background:rgba(97,180,102,.15);color:var(--emerald)}
+.badge-design{background:rgba(224,86,93,.15);color:var(--red)}
+.badge-data{background:rgba(101,183,251,.15);color:var(--cyan)}
+
+.warn-box{background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.15);border-radius:8px;padding:.8rem 1rem;font-size:.78rem;color:var(--amber);margin:.8rem 0;line-height:1.5}
+.info-box{background:var(--highlight-bg);border:1px solid var(--accent-ring);border-radius:8px;padding:.8rem 1rem;font-size:.78rem;color:var(--secondary);margin:.8rem 0;line-height:1.5}
+.info-box strong{color:var(--text)}
+.success-box{background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.15);border-radius:8px;padding:.8rem 1rem;font-size:.78rem;color:var(--emerald);margin:.8rem 0;line-height:1.5}
+
+.file-tree{margin:.5rem 0;font-size:.75rem;line-height:1.8}
+.file-tree .dir{color:var(--text-accent);font-weight:600}
+.file-tree .file{color:var(--secondary)}
+.file-tree .desc{color:var(--muted);font-style:italic}
+
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.8rem;margin:.8rem 0}
+.stat-box{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:1rem;text-align:center}
+.stat-box .val{font-size:1.3rem;font-weight:800;color:var(--text);font-family:var(--font-heading)}
+.stat-box .lbl{font-size:.62rem;font-weight:500;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:.5px}
+
+.step-list{counter-reset:steps;list-style:none;margin:.5rem 0;padding:0}
+.step-list li{counter-increment:steps;position:relative;padding-left:2.2rem;margin-bottom:.8rem;font-size:.8rem;color:var(--secondary);line-height:1.6}
+.step-list li::before{content:counter(steps);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--accent-light);color:var(--accent);font-size:.65rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+
+.footer{text-align:center;padding:1.5rem;border-top:1px solid var(--border);color:var(--text-muted);font-size:.68rem;margin-top:2rem}
+
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--scrollbar-track)}
+::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:3px}
+@media(max-width:700px){
+  .header{padding:12px 16px}
+  .main{padding:1rem}
+  .toc-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+}
+.icon-sun{display:none}
+[data-theme="dark"] .icon-sun{display:inline}
+[data-theme="dark"] .icon-moon{display:none}
+@media print{
+  .header{position:relative}
+  .nav-btns{display:none}
+  body{background:#fff;color:#000}
+  .card,.toc,.diagram,pre{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<!-- ====== HEADER ====== -->
+<div class="header">
+  <div class="header-top">
+    <div class="header-brand">
+      <div class="header-logo">MP</div>
+      <div>
+        <h1>Monitor PNCP &mdash; 5 Anos</h1>
+        <div class="header-sub">Guia de Replica&ccedil;&atilde;o Completa &mdash; Ferramenta 5 de 6 | Dezembro 2026</div>
+      </div>
+    </div>
+    <div class="nav-btns">
+      <a class="nav-btn" href="../../../pippa-portal/index.html"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Portal</a>
+      <a class="nav-btn" href="index.html">Guias</a>
+      <a class="nav-btn" href="../../index.html">Dashboard</a>
+      <button class="nav-btn" onclick="window.print()">Imprimir</button>
+      <button class="nav-btn" onclick="toggleTheme()" aria-label="Alternar tema" title="Alternar tema" style="padding:.5rem .6rem"><svg class="icon-moon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<!-- ====== MAIN ====== -->
+<div class="main">
+
+<!-- Intro -->
+<div class="info-box" style="margin-bottom:2rem">
+  <strong>Finalidade deste documento:</strong> fornecer toda a informa&ccedil;&atilde;o necess&aacute;ria &mdash; contextual, funcional, t&eacute;cnica e metodol&oacute;gica &mdash; para que qualquer pessoa ou LLM possa <strong>replicar integralmente</strong> o Monitor PNCP &mdash; 5 Anos (Ferramenta 5 do PIPPA Compras P&uacute;blicas) a partir do zero, sem acesso ao c&oacute;digo-fonte original.
+</div>
+
+<!-- TOC -->
+<div class="toc" id="toc">
+  <h2>Indice</h2>
+  <div class="toc-grid">
+    <a href="#contexto"><span class="num">1</span> Contexto Institucional</a>
+    <a href="#especificacao"><span class="num">2</span> Especificacao Funcional</a>
+    <a href="#arquitetura"><span class="num">3</span> Arquitetura e Fluxo</a>
+    <a href="#api"><span class="num">4</span> API do PNCP</a>
+    <a href="#coleta-detalhada"><span class="num">5</span> Script: Coleta Detalhada</a>
+    <a href="#coleta-rapida"><span class="num">6</span> Script: Coleta Rapida</a>
+    <a href="#coleta-integrada"><span class="num">7</span> Script: Coleta Integrada</a>
+    <a href="#modelo"><span class="num">8</span> Modelo de Dados</a>
+    <a href="#frontend"><span class="num">9</span> Frontend e Visualizacoes</a>
+    <a href="#navegacao"><span class="num">10</span> Navegacao e Filtros</a>
+    <a href="#logica"><span class="num">11</span> Logica de Negocio</a>
+    <a href="#design"><span class="num">12</span> Design System</a>
+    <a href="#replicacao"><span class="num">13</span> Guia Passo a Passo</a>
+    <a href="#adaptacao"><span class="num">14</span> Adaptacao e Extensao</a>
+  </div>
+</div>
+
+
+<!-- ====== 1. CONTEXTO INSTITUCIONAL ====== -->
+<div class="section" id="contexto">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 1. Contexto Institucional</h2>
+
+  <div class="card">
+    <h3>O que e o Monitor PNCP</h3>
+    <p>O Monitor PNCP &eacute; a ferramenta 5 do PIPPA Compras P&uacute;blicas. Oferece uma vis&atilde;o hist&oacute;rica de 5 anos das contrata&ccedil;&otilde;es p&uacute;blicas registradas no Portal Nacional de Contrata&ccedil;&otilde;es P&uacute;blicas (PNCP), agregando dados por <strong>UF</strong>, <strong>regi&atilde;o</strong>, <strong>ano</strong> e <strong>munic&iacute;pio</strong>.</p>
+    <p>Responde &agrave; pergunta estrat&eacute;gica: <em>&ldquo;Quanto o governo contratou nos &uacute;ltimos 5 anos, e quanta economia o processo competitivo gerou?&rdquo;</em></p>
+
+    <div class="stats-grid">
+      <div class="stat-box"><div class="val">5</div><div class="lbl">Anos Hist&oacute;rico</div></div>
+      <div class="stat-box"><div class="val">27</div><div class="lbl">UFs Cobertas</div></div>
+      <div class="stat-box"><div class="val">5</div><div class="lbl">Modalidades</div></div>
+      <div class="stat-box"><div class="val">~135</div><div class="lbl">Registros UF/Ano</div></div>
+      <div class="stat-box"><div class="val">7</div><div class="lbl">Visualiza&ccedil;&otilde;es</div></div>
+      <div class="stat-box"><div class="val">4</div><div class="lbl">N&iacute;veis Hierarquia</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Posicionamento PIPPA</h3>
+    <p>PIPPA &mdash; Plataforma de Intelig&ecirc;ncia em Pol&iacute;ticas P&uacute;blicas Aplicadas. 25 ferramentas, 44 dashboards. Ciclo: <strong>Observar &rarr; Compreender &rarr; Aplicar &rarr; Transformar</strong>.</p>
+    <p>O Monitor PNCP opera no eixo <strong>Observar</strong> (monitoramento cont&iacute;nuo do mercado de compras p&uacute;blicas) e <strong>Compreender</strong> (an&aacute;lise de tend&ecirc;ncias e economia gerada pelo processo competitivo).</p>
+    <p>Metodologia: Vigil&acirc;ncia Estrat&eacute;gica em Intelig&ecirc;ncia Organizacional (Albuquerque, 2024) &mdash; 5 eixos aplicados a Observat&oacute;rios de Intelig&ecirc;ncia.</p>
+  </div>
+
+  <div class="card">
+    <h3>Base Legal</h3>
+    <ul>
+      <li><strong>Lei 14.133/2021</strong> &mdash; Nova Lei de Licita&ccedil;&otilde;es. Instituiu o PNCP como portal &uacute;nico e obrigat&oacute;rio para publica&ccedil;&atilde;o de contrata&ccedil;&otilde;es p&uacute;blicas em todas as esferas.</li>
+      <li><strong>PNCP</strong> &mdash; Portal Nacional de Contrata&ccedil;&otilde;es P&uacute;blicas (pncp.gov.br). API p&uacute;blica REST sem autentica&ccedil;&atilde;o.</li>
+      <li><strong>LC 123/2006</strong> &mdash; Estatuto da MPE. Licit&ccedil;&otilde;es at&eacute; R$ 80.000 exclusivas; cota de 25% obrigat&oacute;ria.</li>
+    </ul>
+  </div>
+</div>
+
+
+<!-- ====== 2. ESPECIFICACAO FUNCIONAL ====== -->
+<div class="section" id="especificacao">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 2. Especificacao Funcional</h2>
+
+  <div class="card">
+    <h3>O que a ferramenta faz</h3>
+    <ul>
+      <li>Exibe s&eacute;rie hist&oacute;rica de 5 anos de contrata&ccedil;&otilde;es p&uacute;blicas do PNCP</li>
+      <li>Agrega por UF/ano: <strong>valor estimado</strong>, <strong>valor homologado</strong> e <strong>quantidade</strong></li>
+      <li>Calcula automaticamente a <strong>economia</strong> (estimado &minus; homologado) e a <strong>taxa de economia</strong></li>
+      <li>Permite navega&ccedil;&atilde;o hier&aacute;rquica: Brasil &rarr; Regi&atilde;o &rarr; Estado &rarr; Munic&iacute;pio</li>
+      <li>Filtro por ano espec&iacute;fico ou vis&atilde;o acumulada</li>
+      <li>Exporta&ccedil;&atilde;o WhatsApp com resumo formatado</li>
+      <li>7 visualiza&ccedil;&otilde;es interativas via Chart.js</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Fonte de Dados</h3>
+    <table class="api-table">
+      <tr><th>Fonte</th><th>Tipo</th><th>Descri&ccedil;&atilde;o</th></tr>
+      <tr><td>PNCP &mdash; Portal Nacional de Contrata&ccedil;&otilde;es P&uacute;blicas</td><td><span class="badge badge-data">EMBEDDED</span></td><td>Dados coletados via API e embarcados no HTML como constante JavaScript</td></tr>
+      <tr><td>IBGE Localidades</td><td><span class="badge badge-api">LIVE API</span></td><td>Lista de munic&iacute;pios por UF para o filtro municipal (fallback quando n&atilde;o h&aacute; dados municipais)</td></tr>
+    </table>
+    <div class="info-box">
+      <strong>Modelo h&iacute;brido:</strong> os dados s&atilde;o coletados <em>offline</em> via scripts Python que consultam a API do PNCP, e ent&atilde;o embarcados diretamente no HTML. Isso garante carregamento instant&acirc;neo sem depend&ecirc;ncia de rede. A lista de munic&iacute;pios usa a API IBGE em tempo real como fallback.
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>KPIs Exibidos</h3>
+    <table class="api-table">
+      <tr><th>KPI</th><th>F&oacute;rmula</th><th>Cor</th></tr>
+      <tr><td>Estimado</td><td>Soma de <code>estimado</code> dos registros filtrados (ano mais recente)</td><td><code>var(--accent)</code> &mdash; azul</td></tr>
+      <tr><td>Homologado</td><td>Soma de <code>homologado</code> dos registros filtrados (ano mais recente)</td><td><code>var(--green)</code> &mdash; verde</td></tr>
+      <tr><td>Economia</td><td><code>estimado - homologado</code></td><td><code>var(--cyan)</code> &mdash; ciano</td></tr>
+      <tr><td>Contrata&ccedil;&otilde;es</td><td>Soma de <code>qtd</code> dos registros filtrados (ano mais recente)</td><td><code>var(--purple)</code> &mdash; roxo</td></tr>
+    </table>
+  </div>
+</div>
+
+
+<!-- ====== 3. ARQUITETURA E FLUXO ====== -->
+<div class="section" id="arquitetura">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 3. Arquitetura e Fluxo de Dados</h2>
+
+  <div class="card">
+    <h3>Diagrama Geral</h3>
+    <div class="diagram">
++----------------------------------------------------------------------+
+|  COLETA (Offline, Python)                                             |
+|                                                                       |
+|  coletar_pncp_monitor.py          collect_semester.py                 |
+|  (mensal, ~2h, paginacao          (semestral, ~30min, 1 pagina        |
+|   completa, dados municipais)      + extrapolacao, sem municipios)    |
+|         |                                   |                         |
+|         v                                   v                         |
+|  pncp_monitor_cache.js            pncp_monitor_data.json              |
+|  (const JS para colar no HTML)    (JSON intermediario)                |
+|                                                                       |
+|  update_compras.py (integrado)                                        |
+|  - collect_pncp_monitor() -> regex replace no index.html              |
+|         |                                                             |
++---------|-------------------------------------------------------------+
+          v
++----------------------------------------------------------------------+
+|  DASHBOARD (Browser, HTML unico)                                      |
+|                                                                       |
+|  const PNCP_MONITOR_CACHE = [...];     // 27 UFs x 5 anos = ~135 reg |
+|  const PNCP_MONITOR_MUN_CACHE = [...]; // dados municipais (opcional) |
+|  const PNCP_MONITOR_CACHE_DATE = '...';// data da coleta              |
+|                                                                       |
+|  loadPncpMonitorData()                                                |
+|       |                                                               |
+|       v                                                               |
+|  getPncpMonFiltered() --> pncpMonAggByYear() --> renderPncpMonDash()  |
+|       |                   pncpMonAggByGroup()                         |
+|       v                                                               |
+|  Chart.js 4.4.4 --> 7 graficos + tabela + KPIs + termometro          |
++----------------------------------------------------------------------+</div>
+  </div>
+
+  <div class="card">
+    <h3>Fluxo de Coleta</h3>
+    <div class="diagram">
+API PNCP
+  https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao
+  |
+  +-- Parametros: dataInicial, dataFinal, uf, codigoModalidadeContratacao
+  |
+  +-- Para cada UF (27) x Ano (5) x Modalidade (5):
+  |     GET ?dataInicial={YYYYMMDD}&dataFinal={YYYYMMDD}&uf={XX}
+  |         &codigoModalidadeContratacao={id}&pagina=1&tamanhoPagina=50
+  |
+  |     Resposta: {totalRegistros, data: [{valorTotalEstimado, valorTotalHomologado, ...}]}
+  |
+  +-- Agrega por UF/ano:
+  |     estimado += soma(valorTotalEstimado)
+  |     homologado += soma(valorTotalHomologado)
+  |     qtd += totalRegistros
+  |
+  +-- Rate limiting: 3s entre requests, 60s em 429, 3 retries
+  |
+  +-- Output: JSON [{uf, ano, nome, regiao, estimado, homologado, qtd}, ...]</div>
+  </div>
+</div>
+
+
+<!-- ====== 4. API DO PNCP ====== -->
+<div class="section" id="api">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 4. API do PNCP</h2>
+
+  <div class="card">
+    <h3>Endpoint de Contratacoes</h3>
+    <p><strong>Base URL:</strong> <code>https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao</code></p>
+    <p><strong>Metodo:</strong> GET</p>
+    <p><strong>Autenticacao:</strong> Nenhuma (API publica)</p>
+    <p><strong>CORS:</strong> N&atilde;o disponivel para browser. No backend Python funciona diretamente.</p>
+
+    <h4>Parametros de Query</h4>
+    <table class="api-table">
+      <tr><th>Parametro</th><th>Tipo</th><th>Obrigatorio</th><th>Descricao</th></tr>
+      <tr><td><code>dataInicial</code></td><td>String</td><td>Sim</td><td>Data inicial no formato <code>YYYYMMDD</code>. Ex: <code>20220101</code></td></tr>
+      <tr><td><code>dataFinal</code></td><td>String</td><td>Sim</td><td>Data final no formato <code>YYYYMMDD</code>. Ex: <code>20220630</code></td></tr>
+      <tr><td><code>uf</code></td><td>String</td><td>Sim</td><td>Sigla da UF (2 letras). Ex: <code>SP</code>, <code>RJ</code></td></tr>
+      <tr><td><code>codigoModalidadeContratacao</code></td><td>Integer</td><td>Sim</td><td>Codigo da modalidade (ver tabela abaixo)</td></tr>
+      <tr><td><code>pagina</code></td><td>Integer</td><td>N&atilde;o</td><td>Numero da pagina (1-based). Default: 1</td></tr>
+      <tr><td><code>tamanhoPagina</code></td><td>Integer</td><td>N&atilde;o</td><td>Itens por pagina. Default/max: 50</td></tr>
+    </table>
+
+    <h4>Modalidades Coletadas</h4>
+    <table class="api-table">
+      <tr><th>Codigo</th><th>Nome</th></tr>
+      <tr><td><code>6</code></td><td>Preg&atilde;o &mdash; Eletr&ocirc;nico</td></tr>
+      <tr><td><code>8</code></td><td>Dispensa de Licita&ccedil;&atilde;o</td></tr>
+      <tr><td><code>5</code></td><td>Concorr&ecirc;ncia &mdash; Eletr&ocirc;nica</td></tr>
+      <tr><td><code>9</code></td><td>Inexigibilidade de Licita&ccedil;&atilde;o</td></tr>
+      <tr><td><code>12</code></td><td>Credenciamento</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Resposta da API</h3>
+    <p>A resposta pode ser um <strong>objeto</strong> (<code>{totalRegistros, data: [...]}</code>) ou um <strong>array</strong> direto. O c&oacute;digo deve tratar ambos os formatos.</p>
+    <h4>Campos Relevantes de Cada Item</h4>
+    <table class="api-table">
+      <tr><th>Campo</th><th>Tipo</th><th>Descricao</th></tr>
+      <tr><td><code>valorTotalEstimado</code></td><td>Number</td><td>Valor total estimado da contrata&ccedil;&atilde;o (R$). Pode ser <code>null</code>.</td></tr>
+      <tr><td><code>valorTotalHomologado</code></td><td>Number</td><td>Valor total homologado/adjudicado (R$). Pode ser <code>null</code>.</td></tr>
+      <tr><td><code>unidadeOrgao.municipioNome</code></td><td>String</td><td>Nome do munic&iacute;pio do &oacute;rg&atilde;o contratante</td></tr>
+      <tr><td><code>unidadeOrgao.codigoIbge</code></td><td>String</td><td>C&oacute;digo IBGE do munic&iacute;pio</td></tr>
+    </table>
+
+    <h4>Tratamento de totalRegistros</h4>
+    <div class="info-box">
+      <strong>Extrapolacao:</strong> quando <code>totalRegistros &gt; tamanhoPagina</code> e apenas a primeira p&aacute;gina &eacute; buscada (modo r&aacute;pido), os valores da p&aacute;gina s&atilde;o multiplicados por <code>totalRegistros / itensRetornados</code> para estimar o total. Isso introduz erro amostral, aceit&aacute;vel para a vis&atilde;o macro.
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Rate Limiting e Resiliencia</h3>
+    <ul>
+      <li><strong>Delay padr&atilde;o:</strong> 3 segundos entre cada request</li>
+      <li><strong>HTTP 429 (Rate Limit):</strong> aguardar 60 segundos e tentar novamente</li>
+      <li><strong>Retries:</strong> at&eacute; 3 tentativas por request (com delay de 5s entre retries)</li>
+      <li><strong>Timeout:</strong> 30 segundos por request</li>
+      <li><strong>Erros silenciosos:</strong> contados em vari&aacute;vel global <code>errors</code> e exibidos no progresso</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>API IBGE Localidades (Fallback Municipal)</h3>
+    <p><strong>URL:</strong> <code>https://servicodados.ibge.gov.br/api/v1/localidades/estados/{uf}/municipios?orderBy=nome</code></p>
+    <p>Usada quando o filtro hierarquico chega no nivel municipal e <code>PNCP_MONITOR_MUN_CACHE</code> esta vazio. Retorna lista de municipios para popular o select.</p>
+  </div>
+</div>
+
+
+<!-- ====== 5. SCRIPT: COLETA DETALHADA ====== -->
+<div class="section" id="coleta-detalhada">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 5. Script: Coleta Detalhada (coletar_pncp_monitor.py)</h2>
+
+  <div class="card">
+    <h3>Visao Geral</h3>
+    <p>Script de coleta completa, mensal, com pagina&ccedil;&atilde;o integral. Tempo estimado: <strong>~2 horas</strong>. Produz dados mais precisos e inclui n&iacute;vel municipal.</p>
+    <ul>
+      <li><strong>Granularidade:</strong> m&ecirc;s a m&ecirc;s (janeiro a dezembro ou m&ecirc;s atual)</li>
+      <li><strong>Pagina&ccedil;&atilde;o:</strong> at&eacute; 100 p&aacute;ginas &times; 50 itens por request</li>
+      <li><strong>Progresso incremental:</strong> salva em <code>pncp_progress.json</code> (pode interromper e retomar)</li>
+      <li><strong>Output:</strong> <code>pncp_monitor_cache.js</code> (const JS para colar no index.html)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Pseudocodigo Completo</h3>
+    <pre>
+# coletar_pncp_monitor.py
+
+PNCP_BASE = "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao"
+MODALIDADES = [6, 8, 5, 9, 12]
+UFS = ["AC", "AL", ..., "TO"]  # 27 UFs
+DELAY = 3  # segundos entre requests
+MAX_PAGES = 100
+PAGE_SIZE = 50
+
+progress = load_progress("pncp_progress.json")  # retomar se existir
+current_year = datetime.now().year
+years = range(current_year - 4, current_year + 1)  # 5 anos
+
+results = progress.get("results", {})
+mun_results = progress.get("mun_results", {})
+
+for year in years:
+    max_month = current_month if year == current_year else 12
+    for month in range(1, max_month + 1):
+        for uf in UFS:
+            for modalidade in MODALIDADES:
+                key = f"{uf}_{year}_{month:02d}_m{modalidade}"
+                if key in results:  # ja coletado
+                    continue
+
+                # Calcula intervalo do mes
+                di = f"{year}{month:02d}01"
+                df = f"{year}{month:02d}{ultimo_dia_mes}"
+
+                # Paginacao completa
+                page = 1
+                total_est, total_hom, total_qtd = 0, 0, 0
+                municipios = {}
+
+                while page <= MAX_PAGES:
+                    response = GET(PNCP_BASE, params={
+                        dataInicial: di, dataFinal: df,
+                        uf: uf, codigoModalidadeContratacao: modalidade,
+                        pagina: page, tamanhoPagina: PAGE_SIZE
+                    })
+
+                    if response.status == 429:
+                        sleep(60)
+                        continue
+
+                    items = response.json().data or response.json()
+                    if not items: break
+
+                    for item in items:
+                        est = item.valorTotalEstimado or 0
+                        hom = item.valorTotalHomologado or 0
+                        total_est += est
+                        total_hom += hom
+                        total_qtd += 1
+
+                        # Dados municipais
+                        mun_nome = item.unidadeOrgao.municipioNome
+                        mun_cod = item.unidadeOrgao.codigoIbge
+                        if mun_nome and mun_cod:
+                            agregar em mun_results[f"{uf}_{year}_{mun_cod}"]
+
+                    if len(items) < PAGE_SIZE: break
+                    page += 1
+                    sleep(DELAY)
+
+                results[key] = {est: total_est, hom: total_hom, qtd: total_qtd}
+                save_progress(progress)  # salva apos cada UF/mes
+
+# Agregacao UF/ano
+uf_year = {}
+for key, mods in results.items():
+    uf, year = key.split("_")[:2]
+    agregar em uf_year[f"{uf}_{year}"]
+
+# Output: pncp_monitor_cache.js
+write_file("const PNCP_MONITOR_CACHE = " + json(sorted_cache) + ";")
+write_file("const PNCP_MONITOR_MUN_CACHE = " + json(sorted_mun_cache) + ";")</pre>
+  </div>
+
+  <div class="card">
+    <h3>Dados Municipais</h3>
+    <p>O script detalhado extrai dados municipais de cada item da API:</p>
+    <ul>
+      <li><code>unidadeOrgao.municipioNome</code> &rarr; nome do munic&iacute;pio</li>
+      <li><code>unidadeOrgao.codigoIbge</code> &rarr; c&oacute;digo IBGE</li>
+    </ul>
+    <p>Estes dados alimentam <code>PNCP_MONITOR_MUN_CACHE</code>, permitindo drill-down at&eacute; n&iacute;vel municipal no dashboard.</p>
+  </div>
+</div>
+
+
+<!-- ====== 6. SCRIPT: COLETA RAPIDA ====== -->
+<div class="section" id="coleta-rapida">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 6. Script: Coleta Rapida (collect_semester.py)</h2>
+
+  <div class="card">
+    <h3>Visao Geral</h3>
+    <p>Script r&aacute;pido que coleta dados por semestre. Tempo estimado: <strong>~30 minutos</strong>. Menos preciso (extrapola&ccedil;&atilde;o), sem dados municipais.</p>
+    <ul>
+      <li><strong>Granularidade:</strong> semestral (H1: Jan-Jun, H2: Jul-Dez)</li>
+      <li><strong>Pagina&ccedil;&atilde;o:</strong> apenas primeira p&aacute;gina (50 itens) + extrapola&ccedil;&atilde;o</li>
+      <li><strong>Output:</strong> <code>pncp_monitor_data.json</code></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Logica de Extrapolacao</h3>
+    <pre>
+# Para cada UF x Ano x Semestre x Modalidade:
+
+response = GET(PNCP_BASE, params={...pagina=1, tamanhoPagina=50})
+items = response.data
+n = len(items)
+total_reg = response.totalRegistros
+
+# Extrapolar se ha mais registros que os retornados
+if total_reg > n:
+    factor = total_reg / n
+    page_est = sum(item.valorTotalEstimado for item in items)
+    page_hom = sum(item.valorTotalHomologado for item in items)
+    est_total += page_est * factor
+    hom_total += page_hom * factor
+    qtd_total += total_reg
+else:
+    # Sem extrapolacao, soma direta
+    est_total += sum(item.valorTotalEstimado for item in items)
+    hom_total += sum(item.valorTotalHomologado for item in items)
+    qtd_total += total_reg</pre>
+
+    <div class="warn-box">
+      <strong>Tradeoff precisao vs tempo:</strong> a extrapola&ccedil;&atilde;o assume que os 50 primeiros registros s&atilde;o representativos do total. Isso &eacute; aceit&aacute;vel para vis&otilde;es macro (regi&atilde;o/UF), mas pode distorcer an&aacute;lises granulares. Para dados municipais e an&aacute;lises detalhadas, use o script completo (<code>coletar_pncp_monitor.py</code>).
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Calculo dos Semestres</h3>
+    <pre>
+# Semestre 1 (H1): 1 de janeiro a 30 de junho
+di = f"{year}0101"
+df = f"{year}0630"
+
+# Semestre 2 (H2): 1 de julho a 31 de dezembro (ou data atual)
+di = f"{year}0701"
+if year < current_year:
+    df = f"{year}1231"
+else:
+    df = date.today().strftime("%Y%m%d")  # ate hoje se ano corrente</pre>
+  </div>
+</div>
+
+
+<!-- ====== 7. SCRIPT: COLETA INTEGRADA ====== -->
+<div class="section" id="coleta-integrada">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 7. Script: Coleta Integrada (update_compras.py)</h2>
+
+  <div class="card">
+    <h3>Visao Geral</h3>
+    <p>Script integrado que coleta dados PNCP + SICONFI + PDDE/PNAE e injeta diretamente no <code>index.html</code> via regex.</p>
+    <pre>
+python scripts/update_compras.py              # PNCP Monitor + SICONFI
+python scripts/update_compras.py --skip-pncp  # so SICONFI (rapido)
+python scripts/update_compras.py --skip-siconfi  # so PNCP</pre>
+  </div>
+
+  <div class="card">
+    <h3>Funcao collect_pncp_monitor()</h3>
+    <p>Usa a mesma l&oacute;gica semestral de <code>collect_semester.py</code>, mas integrada. A fun&ccedil;&atilde;o <code>fetch_semester(uf, year, half)</code> retorna <code>(est, hom, qtd)</code>.</p>
+    <p>Ap&oacute;s a coleta, a fun&ccedil;&atilde;o <code>replace_js_var(html, varname, value)</code> substitui as constantes JavaScript no HTML:</p>
+    <pre>
+# Regex para substituir constantes no HTML
+pattern = r"(const\s+PNCP_MONITOR_CACHE\s*=\s*)\[.*?\];"
+replacement = r"\g<1>" + json.dumps(data) + ";"
+
+# Para strings (data de atualizacao)
+pattern = r"(const\s+PNCP_MONITOR_CACHE_DATE\s*=\s*)'[^']*';"
+replacement = r"\g<1>'" + date_str + "';"</pre>
+  </div>
+
+  <div class="card">
+    <h3>Comparacao dos 3 Scripts</h3>
+    <table class="api-table">
+      <tr><th>Caracteristica</th><th>coletar_pncp_monitor.py</th><th>collect_semester.py</th><th>update_compras.py</th></tr>
+      <tr><td>Granularidade</td><td>Mensal</td><td>Semestral</td><td>Semestral</td></tr>
+      <tr><td>Paginacao</td><td>Completa (100 pags)</td><td>1 pagina + extrapol.</td><td>1 pagina + extrapol.</td></tr>
+      <tr><td>Dados municipais</td><td>Sim</td><td>Nao</td><td>Nao</td></tr>
+      <tr><td>Tempo estimado</td><td>~2 horas</td><td>~30 min</td><td>~30 min (+ SICONFI)</td></tr>
+      <tr><td>Progresso incremental</td><td>Sim (pncp_progress.json)</td><td>Nao</td><td>Nao</td></tr>
+      <tr><td>Output</td><td>.js (colar no HTML)</td><td>.json</td><td>Direto no HTML</td></tr>
+      <tr><td>Precisao</td><td>Alta</td><td>Aproximada</td><td>Aproximada</td></tr>
+      <tr><td>Uso recomendado</td><td>Coleta inicial / dados municipais</td><td>Atualizacao rapida</td><td>CI/CD e automacao</td></tr>
+    </table>
+  </div>
+</div>
+
+
+<!-- ====== 8. MODELO DE DADOS ====== -->
+<div class="section" id="modelo">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 8. Modelo de Dados</h2>
+
+  <div class="card">
+    <h3>PNCP_MONITOR_CACHE (Principal)</h3>
+    <p>Array de objetos, um por UF/ano. ~135 registros (27 UFs &times; 5 anos).</p>
+    <table class="api-table">
+      <tr><th>Campo</th><th>Tipo</th><th>Descricao</th><th>Exemplo</th></tr>
+      <tr><td><code>uf</code></td><td>String</td><td>Sigla da UF (2 letras)</td><td><code>"SP"</code></td></tr>
+      <tr><td><code>ano</code></td><td>Number</td><td>Ano de refer&ecirc;ncia</td><td><code>2024</code></td></tr>
+      <tr><td><code>nome</code></td><td>String</td><td>Nome completo do estado (sem acentos)</td><td><code>"Sao Paulo"</code></td></tr>
+      <tr><td><code>regiao</code></td><td>String</td><td>C&oacute;digo da regi&atilde;o (2 letras)</td><td><code>"SE"</code></td></tr>
+      <tr><td><code>estimado</code></td><td>Number</td><td>Valor total estimado (R$), arredondado a 2 decimais</td><td><code>103700112118.75</code></td></tr>
+      <tr><td><code>homologado</code></td><td>Number</td><td>Valor total homologado (R$), arredondado a 2 decimais</td><td><code>78892267468.42</code></td></tr>
+      <tr><td><code>qtd</code></td><td>Number</td><td>Quantidade de contrata&ccedil;&otilde;es</td><td><code>258966</code></td></tr>
+    </table>
+    <pre>
+// Exemplo de registro
+{"uf":"SP","ano":2024,"nome":"Sao Paulo","regiao":"SE",
+ "estimado":103700112118.75,"homologado":78892267468.42,"qtd":258966}</pre>
+  </div>
+
+  <div class="card">
+    <h3>PNCP_MONITOR_MUN_CACHE (Municipal, Opcional)</h3>
+    <p>Array de objetos, um por municipio/ano. Milhares de registros. Gerado apenas pelo script detalhado.</p>
+    <table class="api-table">
+      <tr><th>Campo</th><th>Tipo</th><th>Descricao</th><th>Exemplo</th></tr>
+      <tr><td><code>uf</code></td><td>String</td><td>Sigla da UF</td><td><code>"SP"</code></td></tr>
+      <tr><td><code>ano</code></td><td>Number</td><td>Ano</td><td><code>2024</code></td></tr>
+      <tr><td><code>cod</code></td><td>String</td><td>C&oacute;digo IBGE do munic&iacute;pio</td><td><code>"3550308"</code></td></tr>
+      <tr><td><code>nome</code></td><td>String</td><td>Nome do munic&iacute;pio</td><td><code>"Sao Paulo"</code></td></tr>
+      <tr><td><code>estimado</code></td><td>Number</td><td>Valor estimado (R$)</td><td><code>50000000.00</code></td></tr>
+      <tr><td><code>homologado</code></td><td>Number</td><td>Valor homologado (R$)</td><td><code>42000000.00</code></td></tr>
+      <tr><td><code>qtd</code></td><td>Number</td><td>Quantidade</td><td><code>15000</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Dados de Referencia</h3>
+    <h4>UF_NOMES (27 entradas)</h4>
+    <pre>
+{AC:"Acre", AL:"Alagoas", AM:"Amazonas", AP:"Amapa", BA:"Bahia",
+ CE:"Ceara", DF:"Distrito Federal", ES:"Espirito Santo", GO:"Goias",
+ MA:"Maranhao", MG:"Minas Gerais", MS:"Mato Grosso do Sul",
+ MT:"Mato Grosso", PA:"Para", PB:"Paraiba", PE:"Pernambuco",
+ PI:"Piaui", PR:"Parana", RJ:"Rio de Janeiro",
+ RN:"Rio Grande do Norte", RO:"Rondonia", RR:"Roraima",
+ RS:"Rio Grande do Sul", SC:"Santa Catarina", SE:"Sergipe",
+ SP:"Sao Paulo", TO:"Tocantins"}</pre>
+
+    <h4>UF_REGIAO (mapeamento UF &rarr; regiao)</h4>
+    <pre>
+{AC:"NO", AL:"NE", AM:"NO", AP:"NO", BA:"NE", CE:"NE", DF:"CO",
+ ES:"SE", GO:"CO", MA:"NE", MG:"SE", MS:"CO", MT:"CO", PA:"NO",
+ PB:"NE", PE:"NE", PI:"NE", PR:"SU", RJ:"SE", RN:"NE", RO:"NO",
+ RR:"NO", RS:"SU", SC:"SU", SE:"NE", SP:"SE", TO:"NO"}</pre>
+
+    <h4>Regioes</h4>
+    <pre>
+PNCP_MON_REGIAO_NAMES = {NO:"Norte", NE:"Nordeste", SE:"Sudeste", CO:"Centro-Oeste", SU:"Sul"}
+PNCP_MON_REGIAO_COLORS = {NO:"#65b7fb", NE:"#61b466", SE:"#f39d72", CO:"#be64e3", SU:"#e0565d"}</pre>
+  </div>
+</div>
+
+
+<!-- ====== 9. FRONTEND E VISUALIZACOES ====== -->
+<div class="section" id="frontend">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 9. Frontend e Visualizacoes</h2>
+
+  <div class="card">
+    <h3>Tecnologias</h3>
+    <ul>
+      <li><strong>HTML unico (SPA):</strong> o Monitor PNCP e uma das 7 views dentro de <code>index.html</code></li>
+      <li><strong>Chart.js 4.4.4:</strong> CDN <code>https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js</code></li>
+      <li><strong>Sem framework:</strong> JavaScript vanilla, manipulacao direta do DOM</li>
+      <li><strong>Tema light/dark:</strong> via atributo <code>data-theme</code> no <code>&lt;html&gt;</code>, persistido em localStorage</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>7 Visualizacoes</h3>
+    <table class="api-table">
+      <tr><th>#</th><th>Titulo</th><th>Tipo Chart.js</th><th>Dados</th><th>Notas</th></tr>
+      <tr><td>1</td><td>Evolu&ccedil;&atilde;o Anual &mdash; Estimado vs Homologado</td><td><code>bar</code> (agrupado)</td><td><code>pncpMonAggByYear()</code></td><td>Azul=Estimado, Verde=Homologado. Tooltip: <code>formatCurrency()</code></td></tr>
+      <tr><td>2</td><td>Taxa de Economia por Ano (%)</td><td><code>line</code> (area)</td><td><code>taxas[]</code></td><td>Roxo com fill. F&oacute;rmula: <code>(est-hom)/est*100</code></td></tr>
+      <tr><td>3</td><td>Ranking Estimado (ano mais recente)</td><td><code>bar</code> horizontal</td><td><code>pncpMonAggByGroup()</code></td><td>Top 20. S&oacute; aparece em nivel Regi&atilde;o ou Estado</td></tr>
+      <tr><td>4</td><td>Ranking Taxa de Economia</td><td><code>bar</code> horizontal</td><td><code>pncpMonAggByGroup()</code></td><td>Top 20. Cor: verde(&ge;20%), amarelo(&ge;10%), vermelho(&lt;10%)</td></tr>
+      <tr><td>5</td><td>Quantidade de Contrata&ccedil;&otilde;es por Ano</td><td><code>bar</code></td><td><code>qtds[]</code></td><td>Roxo. Tooltip: <code>toLocaleString('pt-BR')</code></td></tr>
+      <tr><td>6</td><td>Economia Absoluta por Ano</td><td><code>bar</code></td><td><code>ecos[]</code></td><td>Verde (positivo) ou Vermelho (negativo)</td></tr>
+      <tr><td>7</td><td>Tabela de Detalhamento</td><td>HTML <code>&lt;table&gt;</code></td><td><code>pncpMonAggByYear()</code></td><td>Colunas: Ano, Estimado, Homologado, Economia, Taxa, Contrata&ccedil;&otilde;es</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Termometro de Status</h3>
+    <p>Indicador visual no header que mostra a saude do escopo filtrado:</p>
+    <table class="api-table">
+      <tr><th>Condicao</th><th>Classe CSS</th><th>Cor</th><th>Significado</th></tr>
+      <tr><td>Taxa economia &ge; 15%</td><td><code>thermo-green</code></td><td>Verde</td><td>Boa economia no processo competitivo</td></tr>
+      <tr><td>Taxa economia &ge; 5%</td><td><code>thermo-yellow</code></td><td>Amarelo</td><td>Economia moderada</td></tr>
+      <tr><td>Taxa economia &lt; 5%</td><td><code>thermo-red</code></td><td>Vermelho</td><td>Pouca economia &mdash; verificar dados</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Barra de Composicao</h3>
+    <p>Barra horizontal segmentada (CSS flexbox) mostrando proporcao Homologado vs Economia:</p>
+    <pre>
+&lt;div class="pdde-exec-bar" id="pncpMonExecBar"&gt;
+  &lt;div class="pdde-exec-seg" style="width:{pctHom}%;background:#61b466;"&gt;{valor}&lt;/div&gt;
+  &lt;div class="pdde-exec-seg" style="width:{pctEco}%;background:#be64e3;"&gt;{valor}&lt;/div&gt;
+&lt;/div&gt;
+
+// Legenda:
+// Verde (#61b466) = Homologado (valor efetivamente contratado)
+// Roxo (#be64e3)  = Economia (diferenca entre estimado e homologado)</pre>
+  </div>
+</div>
+
+
+<!-- ====== 10. NAVEGACAO E FILTROS ====== -->
+<div class="section" id="navegacao">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 10. Navegacao e Filtros</h2>
+
+  <div class="card">
+    <h3>Hierarquia de Navegacao</h3>
+    <div class="diagram">
+Brasil (default)
+  |
+  +-- Por Regiao ---------> select Regiao (NO/NE/SE/CO/SU)
+  |                             Rankings mostram regioes
+  |
+  +-- Por Estado ----------> select Regiao + select UF
+  |                             Rankings mostram UFs
+  |
+  +-- Por Municipio -------> select Regiao + select UF + select Municipio
+                                Dados de PNCP_MONITOR_MUN_CACHE
+                                Fallback: IBGE API para lista de municipios</div>
+  </div>
+
+  <div class="card">
+    <h3>Funcao getPncpMonFiltered()</h3>
+    <p>Funcao central que aplica todos os filtros e retorna os dados filtrados:</p>
+    <pre>
+function getPncpMonFiltered() {
+  const nivel = pncpMonNivel.value;    // 'brasil'|'regiao'|'estado'|'municipio'
+  const regiao = pncpMonRegiao.value;  // ''|'NO'|'NE'|'SE'|'CO'|'SU'
+  const uf = pncpMonUf.value;          // ''|'SP'|'RJ'|...
+  const mun = pncpMonMun.value;        // ''|'3550308'|...
+  const ano = pncpMonAno.value;        // ''|'2024'|...
+
+  // Se nivel=municipio e ha dados municipais, usa PNCP_MONITOR_MUN_CACHE
+  // Senao, usa PNCP_MONITOR_CACHE com filtros de regiao/uf/ano
+
+  return { filtered, nivel, regiao, uf, mun, useMun };
+}</pre>
+  </div>
+
+  <div class="card">
+    <h3>Visibilidade dos Selects</h3>
+    <table class="api-table">
+      <tr><th>Nivel</th><th>Regiao</th><th>UF</th><th>Municipio</th></tr>
+      <tr><td>Brasil</td><td>Oculto</td><td>Oculto</td><td>Oculto</td></tr>
+      <tr><td>Regiao</td><td>Visivel</td><td>Oculto</td><td>Oculto</td></tr>
+      <tr><td>Estado</td><td>Visivel</td><td>Visivel</td><td>Oculto</td></tr>
+      <tr><td>Municipio</td><td>Visivel</td><td>Visivel</td><td>Visivel</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Exportacao WhatsApp</h3>
+    <p>Fun&ccedil;&atilde;o <code>generatePncpMonExportText()</code> gera texto formatado com emojis para compartilhamento via WhatsApp. Inclui:</p>
+    <ul>
+      <li>Titulo com data</li>
+      <li>Filtros aplicados</li>
+      <li>Panorama geral (Estimado, Homologado, Economia, Taxa, Contrata&ccedil;&otilde;es)</li>
+      <li>Evolu&ccedil;&atilde;o por ano</li>
+      <li>Distribui&ccedil;&atilde;o por regi&atilde;o (quando dispon&iacute;vel)</li>
+      <li>Fonte e cr&eacute;ditos PIPPA</li>
+    </ul>
+    <p>Abre <code>https://wa.me/?text={texto_encodado}</code></p>
+  </div>
+</div>
+
+
+<!-- ====== 11. LOGICA DE NEGOCIO ====== -->
+<div class="section" id="logica">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 11. Logica de Negocio</h2>
+
+  <div class="card">
+    <h3>Calculo de Economia</h3>
+    <p>A <strong>economia</strong> representa a redu&ccedil;&atilde;o de custo obtida pelo processo competitivo de licita&ccedil;&atilde;o:</p>
+    <pre>
+economia = estimado - homologado
+
+// Taxa de economia (%)
+taxa_economia = estimado > 0 ? ((estimado - homologado) / estimado * 100) : 0
+
+// Economia pode ser negativa (homologado > estimado)
+// Isso ocorre quando o valor final supera a estimativa inicial</pre>
+
+    <div class="warn-box">
+      <strong>Economia negativa:</strong> quando <code>homologado &gt; estimado</code>, indica que o valor contratado superou a estimativa. Isso pode ocorrer por estimativas subdimensionadas, aditivos contratuais, ou erros nos dados da API. O gr&aacute;fico &ldquo;Economia Absoluta&rdquo; mostra barras vermelhas nestes casos.
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Funcoes de Agregacao</h3>
+    <h4>pncpMonAggByYear(data)</h4>
+    <pre>
+// Agrega array de registros por ano
+// Input: [{uf, ano, estimado, homologado, qtd}, ...]
+// Output: [{ano, estimado, homologado, qtd}, ...] ordenado por ano
+
+function pncpMonAggByYear(data) {
+  const map = {};
+  data.forEach(d => {
+    if (!map[d.ano]) map[d.ano] = {ano: d.ano, estimado: 0, homologado: 0, qtd: 0};
+    map[d.ano].estimado += d.estimado;
+    map[d.ano].homologado += d.homologado;
+    map[d.ano].qtd += d.qtd;
+  });
+  return Object.values(map).sort((a, b) => a.ano - b.ano);
+}</pre>
+
+    <h4>pncpMonAggByGroup(data, key, year)</h4>
+    <pre>
+// Agrega dados de um ano especifico por grupo (regiao, uf ou municipio)
+// Usado para rankings
+// Output: [{label, key, estimado, homologado, qtd}, ...] ordenado por estimado desc
+
+function pncpMonAggByGroup(data, key, year) {
+  const yr = data.filter(d => d.ano === year);
+  const map = {};
+  yr.forEach(d => {
+    const k = key === 'nome' ? d.nome : d[key];
+    if (!map[k]) map[k] = {label: ..., key: k, estimado: 0, homologado: 0, qtd: 0};
+    map[k].estimado += d.estimado;
+    map[k].homologado += d.homologado;
+    map[k].qtd += d.qtd;
+  });
+  return Object.values(map).sort((a, b) => b.estimado - a.estimado);
+}</pre>
+  </div>
+
+  <div class="card">
+    <h3>Formatacao de Valores</h3>
+    <pre>
+// formatCurrency(valor) - funcao compartilhada entre as 7 views
+// Formata valores monetarios grandes para leitura humana
+
+function formatCurrency(v) {
+  if (v >= 1e12) return 'R$ ' + (v / 1e12).toFixed(1) + ' tri';
+  if (v >= 1e9) return 'R$ ' + (v / 1e9).toFixed(1) + ' bi';
+  if (v >= 1e6) return 'R$ ' + (v / 1e6).toFixed(1) + ' mi';
+  if (v >= 1e3) return 'R$ ' + (v / 1e3).toFixed(1) + ' mil';
+  return 'R$ ' + v.toFixed(2);
+}</pre>
+  </div>
+
+  <div class="card">
+    <h3>Logica dos Rankings</h3>
+    <p>Rankings s&oacute; aparecem quando h&aacute; agrupamento significativo:</p>
+    <ul>
+      <li><strong>N&iacute;vel Brasil:</strong> sem ranking (exibe mensagem &ldquo;Selecione Por Regi&atilde;o ou Por Estado&rdquo;)</li>
+      <li><strong>N&iacute;vel Regi&atilde;o:</strong> ranking das 5 regi&otilde;es, com cores: NO=#65b7fb, NE=#61b466, SE=#f39d72, CO=#be64e3, SU=#e0565d</li>
+      <li><strong>N&iacute;vel Estado:</strong> ranking das 27 UFs (top 20), cor roxa (#be64e3)</li>
+      <li><strong>N&iacute;vel Munic&iacute;pio:</strong> ranking dos munic&iacute;pios da UF selecionada (top 20)</li>
+    </ul>
+    <p>O ranking de Taxa de Economia usa cores condicionais: verde (&ge;20%), amarelo (&ge;10%), vermelho (&lt;10%).</p>
+  </div>
+</div>
+
+
+<!-- ====== 12. DESIGN SYSTEM ====== -->
+<div class="section" id="design">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 12. Design System</h2>
+
+  <div class="card">
+    <h3>Brandbook Sebrae (Aplicado)</h3>
+    <table class="api-table">
+      <tr><th>Elemento</th><th>Valor</th></tr>
+      <tr><td>Cor prim&aacute;ria</td><td><code>#2a4fda</code> (Azul Sebrae)</td></tr>
+      <tr><td>Cor prim&aacute;ria dark</td><td><code>#65b7fb</code> (C&eacute;u)</td></tr>
+      <tr><td>Fonte heading</td><td>Plus Jakarta Sans (600-800)</td></tr>
+      <tr><td>Fonte body</td><td>Figtree (300-700)</td></tr>
+      <tr><td>Background light</td><td><code>#eff3ee</code></td></tr>
+      <tr><td>Background dark</td><td><code>#080f1e</code></td></tr>
+      <tr><td>Surface light</td><td><code>#ffffff</code></td></tr>
+      <tr><td>Surface dark</td><td><code>#0f1a2e</code></td></tr>
+      <tr><td>Border radius</td><td>8px</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Paleta de Cores (Graficos)</h3>
+    <table class="api-table">
+      <tr><th>Uso</th><th>Cor</th><th>Variavel</th></tr>
+      <tr><td>Estimado</td><td style="color:#3b82f6">#3b82f6 (azul, 70% opacidade)</td><td><code>rgba(59,130,246,.7)</code></td></tr>
+      <tr><td>Homologado</td><td style="color:#22c55e">#22c55e (verde, 70% opacidade)</td><td><code>rgba(34,197,94,.7)</code></td></tr>
+      <tr><td>Economia / Taxa</td><td style="color:#be64e3">#be64e3 (roxo)</td><td><code>var(--purple)</code></td></tr>
+      <tr><td>Contrata&ccedil;&otilde;es</td><td style="color:#a855f7">#a855f7 (roxo, 70% opacidade)</td><td><code>rgba(168,85,247,.7)</code></td></tr>
+      <tr><td>Economia positiva</td><td style="color:#61b466">#61b466</td><td><code>var(--green)</code></td></tr>
+      <tr><td>Economia negativa</td><td style="color:#ef4444">#ef4444</td><td><code>--</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Tema Light / Dark</h3>
+    <p>Alternado via atributo <code>data-theme="dark"</code> no <code>&lt;html&gt;</code>. Persistido em <code>localStorage.getItem('pippa-theme')</code>. As vari&aacute;veis CSS s&atilde;o redefinidas no seletor <code>[data-theme="dark"]</code>.</p>
+    <p>Os gr&aacute;ficos usam fun&ccedil;&otilde;es din&acirc;micas para cores:</p>
+    <pre>
+function chartTextColor()  { return getComputedStyle(root).getPropertyValue('--chart-text'); }
+function chartLabelColor() { return getComputedStyle(root).getPropertyValue('--chart-label'); }
+function chartGridColor()  { return getComputedStyle(root).getPropertyValue('--chart-grid'); }</pre>
+  </div>
+</div>
+
+
+<!-- ====== 13. GUIA PASSO A PASSO ====== -->
+<div class="section" id="replicacao">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 13. Guia de Replicacao Passo a Passo</h2>
+
+  <div class="card">
+    <h3>Pre-Requisitos</h3>
+    <ul>
+      <li><strong>Python 3.8+</strong> com <code>requests</code> (<code>pip install requests</code>)</li>
+      <li><strong>Navegador moderno</strong> (Chrome, Firefox, Edge)</li>
+      <li>Nenhuma infra de servidor necess&aacute;ria (HTML est&aacute;tico)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Passo 1 &mdash; Criar Script de Coleta</h3>
+    <ol class="step-list">
+      <li>Criar <code>coletar_pncp_monitor.py</code> conforme pseudoc&oacute;digo da se&ccedil;&atilde;o 5</li>
+      <li>Definir constantes: <code>PNCP_BASE</code>, <code>MODALIDADES</code>, <code>UFS</code>, <code>UF_NOMES</code>, <code>UF_REGIAO</code></li>
+      <li>Implementar <code>fetch_month(uf, year, month, modalidade)</code> com pagina&ccedil;&atilde;o completa</li>
+      <li>Implementar progress&atilde;o incremental (salvar/carregar JSON)</li>
+      <li>Implementar agrega&ccedil;&atilde;o UF/ano e gera&ccedil;&atilde;o de const JavaScript</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Passo 2 &mdash; Executar Coleta</h3>
+    <pre>
+# Coleta completa (recomendado na primeira vez)
+python scripts/coletar_pncp_monitor.py
+
+# Resultado: scripts/pncp_monitor_cache.js
+# Conteudo: const PNCP_MONITOR_CACHE = [...];
+#           const PNCP_MONITOR_CACHE_DATE = '10/12/2026';
+#           const PNCP_MONITOR_MUN_CACHE = [...];</pre>
+  </div>
+
+  <div class="card">
+    <h3>Passo 3 &mdash; Criar Estrutura HTML</h3>
+    <ol class="step-list">
+      <li>Criar arquivo <code>index.html</code></li>
+      <li>Incluir fonts (Figtree + Plus Jakarta Sans via Google Fonts)</li>
+      <li>Incluir Chart.js 4.4.4 via CDN</li>
+      <li>Implementar tema light/dark com script FOUC-prevention no <code>&lt;head&gt;</code></li>
+      <li>Criar CSS com vari&aacute;veis <code>:root</code> e <code>[data-theme="dark"]</code></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Passo 4 &mdash; Criar View do Monitor</h3>
+    <ol class="step-list">
+      <li>Criar <code>&lt;div id="viewPncpMonitor" class="view"&gt;</code></li>
+      <li>Header com: bot&atilde;o Voltar, logo, term&ocirc;metro, selects (ano, n&iacute;vel, regi&atilde;o, UF, munic&iacute;pio), bot&otilde;es (Carregar, WhatsApp, Tema)</li>
+      <li>Summary box com descri&ccedil;&atilde;o e fonte</li>
+      <li>4 KPI cards (Estimado, Homologado, Economia, Contrata&ccedil;&otilde;es)</li>
+      <li>Barra de composi&ccedil;&atilde;o (Homologado vs Economia)</li>
+      <li>6 canvas para Chart.js + 1 tabela HTML</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Passo 5 &mdash; Implementar JavaScript</h3>
+    <ol class="step-list">
+      <li>Colar dados coletados: <code>const PNCP_MONITOR_CACHE = [...];</code></li>
+      <li>Definir refer&ecirc;ncias: <code>PNCP_MON_REGIAO_NAMES</code>, <code>PNCP_MON_REGIAO_COLORS</code></li>
+      <li>Implementar <code>loadPncpMonitorData()</code> &mdash; popula selects, mostra elementos, chama render</li>
+      <li>Implementar <code>getPncpMonFiltered()</code> &mdash; aplica filtros hier&aacute;rquicos</li>
+      <li>Implementar <code>pncpMonAggByYear()</code> e <code>pncpMonAggByGroup()</code></li>
+      <li>Implementar <code>renderPncpMonDashboard()</code> &mdash; KPIs + barra + 6 gr&aacute;ficos + tabela</li>
+      <li>Implementar handlers: <code>onPncpMonNivelChange()</code>, <code>onPncpMonUfChange()</code></li>
+      <li>Implementar <code>generatePncpMonExportText()</code> para WhatsApp</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Passo 6 &mdash; Testar</h3>
+    <ol class="step-list">
+      <li>Abrir <code>index.html</code> no navegador</li>
+      <li>Verificar KPIs e gr&aacute;ficos carregam automaticamente</li>
+      <li>Testar navega&ccedil;&atilde;o: Brasil &rarr; Regi&atilde;o &rarr; Estado &rarr; Munic&iacute;pio</li>
+      <li>Testar filtro por ano espec&iacute;fico</li>
+      <li>Verificar tema dark/light</li>
+      <li>Testar exporta&ccedil;&atilde;o WhatsApp</li>
+      <li>Verificar term&ocirc;metro muda de cor conforme taxa de economia</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Passo 7 &mdash; Deploy</h3>
+    <pre>
+# GitHub Pages (recomendado)
+git add index.html
+git commit -m "Monitor PNCP: dados atualizados ate {data}"
+git push origin main
+# Configurar Pages no repositorio (Settings > Pages > Branch: main)
+
+# GitLab Pages
+# .gitlab-ci.yml:
+pages:
+  stage: deploy
+  script:
+    - mkdir -p public
+    - cp index.html public/
+  artifacts:
+    paths:
+      - public
+  only:
+    - main</pre>
+  </div>
+</div>
+
+
+<!-- ====== 14. ADAPTACAO E EXTENSAO ====== -->
+<div class="section" id="adaptacao">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 14. Adaptacao e Extensao</h2>
+
+  <div class="card">
+    <h3>Ampliar Periodo Historico</h3>
+    <p>Para cobrir mais de 5 anos, altere a constante nos scripts de coleta:</p>
+    <pre>
+# De: years = range(current_year - 4, current_year + 1)  # 5 anos
+# Para: years = range(current_year - 9, current_year + 1)  # 10 anos
+
+# Impacto: dobra o tempo de coleta e tamanho dos dados (~270 registros)</pre>
+  </div>
+
+  <div class="card">
+    <h3>Adicionar Mais Modalidades</h3>
+    <p>Consulte a API do PNCP para descobrir outras modalidades e adicione ao array:</p>
+    <pre>
+# Modalidades atuais: [6, 8, 5, 9, 12]
+# Para adicionar (ex: Dialogo Competitivo, Leilao):
+MODALIDADES = [6, 8, 5, 9, 12, 7, 10]  # verificar codigos na API</pre>
+  </div>
+
+  <div class="card">
+    <h3>Dados Municipais Completos</h3>
+    <p>Para habilitar drill-down municipal completo:</p>
+    <ol class="step-list">
+      <li>Use <code>coletar_pncp_monitor.py</code> (coleta detalhada) em vez do script r&aacute;pido</li>
+      <li>O script gera <code>PNCP_MONITOR_MUN_CACHE</code> com dados por munic&iacute;pio/ano</li>
+      <li>Cole no HTML: <code>const PNCP_MONITOR_MUN_CACHE = [...];</code></li>
+      <li>O dashboard automaticamente usa estes dados quando o n&iacute;vel Munic&iacute;pio &eacute; selecionado</li>
+    </ol>
+    <div class="warn-box">
+      <strong>Tamanho:</strong> dados municipais podem adicionar centenas de KB ao HTML. Considere compacta&ccedil;&atilde;o (remover decimais, abreviar nomes) para manter o carregamento r&aacute;pido.
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Automacao (CI/CD)</h3>
+    <pre>
+# GitHub Actions - atualizacao semanal
+name: Atualizar Monitor PNCP
+on:
+  schedule:
+    - cron: '0 11 * * 1'  # segunda-feira 08:00 BRT
+  workflow_dispatch:
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - run: python scripts/update_compras.py --skip-siconfi
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git diff --staged --quiet || git commit -m "dados: atualizar Monitor PNCP $(date +%Y-%m-%d)"
+          git push</pre>
+  </div>
+
+  <div class="card">
+    <h3>Separar em Ferramenta Standalone</h3>
+    <p>Para extrair o Monitor PNCP como um HTML independente:</p>
+    <ol class="step-list">
+      <li>Criar novo HTML com CSS b&aacute;sico (reutilizar vari&aacute;veis CSS deste guia)</li>
+      <li>Copiar constantes: <code>PNCP_MONITOR_CACHE</code>, <code>PNCP_MON_REGIAO_NAMES/COLORS</code>, <code>UF_NOMES/REGIAO</code></li>
+      <li>Copiar fun&ccedil;&otilde;es: <code>formatCurrency</code>, <code>loadPncpMonitorData</code>, <code>getPncpMonFiltered</code>, <code>pncpMonAggByYear</code>, <code>pncpMonAggByGroup</code>, <code>renderPncpMonDashboard</code>, <code>onPncpMonNivelChange</code>, <code>onPncpMonUfChange</code></li>
+      <li>Copiar fun&ccedil;&otilde;es de chart: <code>chartTextColor</code>, <code>chartLabelColor</code>, <code>chartGridColor</code>, <code>toggleTheme</code></li>
+      <li>Copiar fun&ccedil;&atilde;o <code>generatePncpMonExportText</code> e <code>exportWhatsApp</code></li>
+      <li>Adaptar navega&ccedil;&atilde;o (remover bot&atilde;o Voltar, adicionar PIPPA Portal)</li>
+    </ol>
+  </div>
+</div>
+
+
+</div><!-- /.main -->
+
+<!-- ====== FOOTER ====== -->
+<div class="footer">
+  PIPPA &mdash; Plataforma de Intelig&ecirc;ncia em Pol&iacute;ticas P&uacute;blicas Aplicadas<br>
+  Sebrae Nacional &mdash; Observat&oacute;rio Setorial Territorial<br>
+  Metodologia: Vigil&acirc;ncia Estrat&eacute;gica em Intelig&ecirc;ncia Organizacional (Albuquerque, 2024)<br>
+  Fonte: PNCP &mdash; Portal Nacional de Contrata&ccedil;&otilde;es P&uacute;blicas (pncp.gov.br)
+</div>
+
+<script>
+function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('pippa-theme',n)}
+</script>
+</body>
+</html>

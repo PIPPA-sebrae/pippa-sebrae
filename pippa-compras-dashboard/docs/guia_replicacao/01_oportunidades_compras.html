@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIPPA Compras Publicas | Guia de Replicacao — Oportunidades em Compras Publicas</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script>(function(){var t=localStorage.getItem('pippa-theme');if(!t)t=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --azul-sebrae:#2a4fda;--atlantico:#0b2574;--ceu:#65b7fb;--offwhite:#eff3ee;
+  --font-heading:'Plus Jakarta Sans',sans-serif;--font-body:'Figtree',sans-serif;
+  --bg:#eff3ee;--surface:#ffffff;--surface2:#f5f7f4;
+  --border:rgba(0,0,0,.1);--border-hover:rgba(42,79,218,.35);
+  --text:#1a1a1a;--text-muted:#6b7280;--text-accent:#2a4fda;
+  --accent:#2a4fda;--accent-hover:#1e3fb8;--accent-light:rgba(42,79,218,.08);
+  --emerald:#61b466;--purple:#be64e3;--blue:#2a4fda;--amber:#f39d72;--cyan:#65b7fb;--red:#e0565d;--pink:#ff80c8;--teal:#61b466;
+  --secondary:#6b7280;--muted:#6b7280;
+  --highlight-bg:rgba(42,79,218,.06);--accent-ring:rgba(42,79,218,.12);
+  --shadow:0 1px 3px rgba(0,0,0,.06);--shadow-md:0 4px 12px rgba(0,0,0,.08);
+  --scrollbar-track:#eff3ee;--scrollbar-thumb:rgba(42,79,218,.2);
+  --radius:12px;
+}
+[data-theme="dark"]{
+  --bg:#080f1e;--surface:#0f1a2e;--surface2:#162038;
+  --border:rgba(255,255,255,.08);--border-hover:rgba(101,183,251,.35);
+  --text:#eff3ee;--text-muted:#8b9dc3;--text-accent:#65b7fb;
+  --accent:#65b7fb;--accent-hover:#90ccfd;--accent-light:rgba(101,183,251,.08);
+  --secondary:#8b9dc3;--muted:#8b9dc3;
+  --highlight-bg:rgba(101,183,251,.08);--accent-ring:rgba(101,183,251,.12);
+  --shadow:0 1px 3px rgba(0,0,0,.3);--shadow-md:0 4px 12px rgba(0,0,0,.4);
+  --scrollbar-track:#080f1e;--scrollbar-thumb:rgba(42,79,218,.3);
+}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);transition:background .3s,color .3s;line-height:1.6;min-height:100vh}
+
+.header{background:var(--surface);padding:12px 24px;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.header-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:1rem}
+.header-brand{display:flex;align-items:center;gap:.8rem}
+.header-logo{width:40px;height:40px;background:var(--accent);border:none;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:#fff;font-weight:800}
+.header h1{font-size:1.2rem;font-weight:700;letter-spacing:-.5px;color:var(--text-accent);font-family:var(--font-heading)}
+.header-sub{font-size:.72rem;color:var(--text-muted);margin-top:.1rem}
+.nav-btns{display:flex;gap:.5rem;align-items:center}
+.nav-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem 1rem;border-radius:8px;font-size:.75rem;font-weight:600;text-decoration:none;border:1px solid var(--border);color:var(--text-muted);transition:all .2s;cursor:pointer;background:none}
+.nav-btn:hover{background:var(--surface2);border-color:var(--accent);color:var(--accent)}
+
+.main{max-width:1100px;margin:0 auto;padding:2rem 1.5rem}
+
+.toc{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:2rem}
+.toc h2{font-size:.85rem;font-weight:700;margin-bottom:.8rem;color:var(--text-accent);font-family:var(--font-heading)}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.5rem}
+.toc a{display:block;padding:.4rem .8rem;border-radius:6px;font-size:.78rem;color:var(--secondary);text-decoration:none;transition:all .2s}
+.toc a:hover{background:var(--accent-light);color:var(--accent)}
+.toc a .num{color:var(--accent);font-weight:700;margin-right:.4rem}
+
+.section{margin-bottom:2.5rem}
+.section-title{font-size:1rem;font-weight:700;margin-bottom:1rem;padding-bottom:.5rem;border-bottom:2px solid var(--accent);color:var(--text);font-family:var(--font-heading);display:flex;align-items:center;gap:8px}
+.section-title .icon{font-size:1.1rem}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:1rem;transition:border-color .2s}
+.card:hover{border-color:var(--border-hover)}
+.card h3{font-size:.85rem;font-weight:700;margin-bottom:.6rem;color:var(--text);font-family:var(--font-heading)}
+.card h4{font-size:.8rem;font-weight:600;margin:.8rem 0 .4rem;color:var(--text-accent)}
+.card p,.card li{font-size:.8rem;color:var(--secondary);line-height:1.7}
+.card ul,.card ol{margin:.4rem 0 0 1.2rem}
+.card li{margin-bottom:.3rem}
+
+code{background:var(--accent-light);padding:1px 6px;border-radius:4px;font-size:.75rem;font-family:'Consolas','Monaco','Courier New',monospace;color:var(--text-accent)}
+
+pre{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:1rem;overflow-x:auto;margin:.8rem 0;font-size:.73rem;line-height:1.6;font-family:'Consolas','Monaco','Courier New',monospace;color:var(--text)}
+
+.api-table{width:100%;border-collapse:collapse;margin:.8rem 0;font-size:.75rem}
+.api-table th{text-align:left;padding:8px 10px;background:var(--surface2);border:1px solid var(--border);color:var(--text);font-weight:600;font-size:.68rem;text-transform:uppercase;letter-spacing:.5px}
+.api-table td{padding:8px 10px;border:1px solid var(--border);color:var(--secondary);vertical-align:top}
+.api-table td code{background:var(--accent-light);padding:1px 4px;border-radius:3px;font-size:.7rem;color:var(--text-accent)}
+.api-table tr:hover td{background:var(--highlight-bg)}
+
+.diagram{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:1.2rem;overflow-x:auto;margin:.8rem 0;font-family:'Consolas','Monaco','Courier New',monospace;font-size:.72rem;line-height:1.5;color:var(--text);white-space:pre}
+
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:4px;font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.badge-api{background:rgba(79,140,255,.15);color:var(--blue)}
+.badge-frontend{background:rgba(168,85,247,.15);color:var(--purple)}
+.badge-design{background:rgba(224,86,93,.15);color:var(--red)}
+.badge-data{background:rgba(101,183,251,.15);color:var(--cyan)}
+.badge-legal{background:rgba(97,180,102,.15);color:var(--emerald)}
+.badge-live{background:rgba(97,180,102,.15);color:var(--emerald)}
+
+.warn-box{background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.15);border-radius:8px;padding:.8rem 1rem;font-size:.78rem;color:var(--amber);margin:.8rem 0;line-height:1.5}
+.info-box{background:var(--highlight-bg);border:1px solid var(--accent-ring);border-radius:8px;padding:.8rem 1rem;font-size:.78rem;color:var(--secondary);margin:.8rem 0;line-height:1.5}
+.info-box strong{color:var(--text)}
+.success-box{background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.15);border-radius:8px;padding:.8rem 1rem;font-size:.78rem;color:var(--emerald);margin:.8rem 0;line-height:1.5}
+
+.file-tree{margin:.5rem 0;font-size:.75rem;line-height:1.8}
+.file-tree .dir{color:var(--text-accent);font-weight:600}
+.file-tree .file{color:var(--secondary)}
+.file-tree .desc{color:var(--muted);font-style:italic}
+
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.8rem;margin:.8rem 0}
+.stat-box{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:1rem;text-align:center}
+.stat-box .val{font-size:1.3rem;font-weight:800;color:var(--text);font-family:var(--font-heading)}
+.stat-box .lbl{font-size:.62rem;font-weight:500;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:.5px}
+
+.step-list{counter-reset:steps;list-style:none;margin:.5rem 0;padding:0}
+.step-list li{counter-increment:steps;position:relative;padding-left:2.2rem;margin-bottom:.8rem;font-size:.8rem;color:var(--secondary);line-height:1.6}
+.step-list li::before{content:counter(steps);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--accent-light);color:var(--accent);font-size:.65rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+
+.footer{text-align:center;padding:1.5rem;border-top:1px solid var(--border);color:var(--text-muted);font-size:.68rem;margin-top:2rem}
+
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--scrollbar-track)}
+::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:3px}
+@media(max-width:700px){
+  .header{padding:12px 16px}
+  .main{padding:1rem}
+  .toc-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+}
+.icon-sun{display:none}
+[data-theme="dark"] .icon-sun{display:inline}
+[data-theme="dark"] .icon-moon{display:none}
+@media print{
+  .header{position:relative}
+  .nav-btns{display:none}
+  body{background:#fff;color:#000}
+  .card,.toc,.diagram,pre{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<!-- ====== HEADER ====== -->
+<div class="header">
+  <div class="header-top">
+    <div class="header-brand">
+      <div class="header-logo">CP</div>
+      <div>
+        <h1>Oportunidades em Compras Publicas</h1>
+        <div class="header-sub">Guia de Replicacao Completa &mdash; Ferramenta 1 de 6 | Dezembro 2026</div>
+      </div>
+    </div>
+    <div class="nav-btns">
+      <a class="nav-btn" href="../../../pippa-portal/index.html"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Portal</a>
+      <a class="nav-btn" href="../../index.html">Dashboard</a>
+      <a class="nav-btn" href="index.html">Guias</a>
+      <button class="nav-btn" onclick="window.print()">Imprimir</button>
+      <button class="nav-btn" onclick="toggleTheme()" aria-label="Alternar tema" title="Alternar tema" style="padding:.5rem .6rem"><svg class="icon-moon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<!-- ====== MAIN ====== -->
+<div class="main">
+
+<!-- Intro -->
+<div class="info-box" style="margin-bottom:2rem">
+  <strong>Finalidade deste documento:</strong> fornecer toda a informacao necessaria &mdash; contextual, funcional, tecnica e metodologica &mdash; para que qualquer pessoa ou LLM possa <strong>replicar integralmente</strong> a ferramenta &ldquo;Oportunidades em Compras Publicas&rdquo; (Radar PNCP) a partir do zero, sem acesso ao codigo-fonte original. Este guia faz parte da documentacao de replicacao do PIPPA Compras Publicas.
+</div>
+
+<!-- TOC -->
+<div class="toc" id="toc">
+  <h2>Indice</h2>
+  <div class="toc-grid">
+    <a href="#contexto"><span class="num">1</span> Contexto Institucional</a>
+    <a href="#especificacao"><span class="num">2</span> Especificacao Funcional</a>
+    <a href="#apis"><span class="num">3</span> Mapeamento de APIs</a>
+    <a href="#modelo"><span class="num">4</span> Modelo de Dados</a>
+    <a href="#classificacao"><span class="num">5</span> Motor de Classificacao</a>
+    <a href="#enriquecimento"><span class="num">6</span> Enriquecimento de Dados</a>
+    <a href="#filtros"><span class="num">7</span> Sistema de Filtros</a>
+    <a href="#visualizacoes"><span class="num">8</span> Visualizacoes e Graficos</a>
+    <a href="#cards"><span class="num">9</span> Cards de Licitacao</a>
+    <a href="#exportacao"><span class="num">10</span> Exportacao WhatsApp</a>
+    <a href="#design"><span class="num">11</span> Design System</a>
+    <a href="#legal"><span class="num">12</span> Marco Legal</a>
+    <a href="#replicacao"><span class="num">13</span> Guia de Replicacao Passo a Passo</a>
+    <a href="#adaptacao"><span class="num">14</span> Guia de Adaptacao e Extensao</a>
+    <a href="#metodologia"><span class="num">15</span> Referencia Metodologica</a>
+  </div>
+</div>
+
+
+<!-- ====== 1. CONTEXTO INSTITUCIONAL ====== -->
+<div class="section" id="contexto">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 1. Contexto Institucional</h2>
+
+  <div class="card">
+    <h3>O que e o PIPPA Compras Publicas</h3>
+    <p>O PIPPA (Plataforma de Inteligencia em Politicas Publicas Aplicadas) e um sistema de inteligencia do <strong>Sebrae Nacional &mdash; Observatorio Setorial Territorial</strong>, composto por 25 ferramentas e 44 dashboards. O PIPPA Compras Publicas e um hub de 6 ferramentas integradas em um unico arquivo HTML. Este guia cobre especificamente a <strong>Ferramenta 1: Oportunidades em Compras Publicas</strong>.</p>
+    <p>A ferramenta funciona como um <strong>radar em tempo real</strong> de licitacoes publicas abertas no Portal Nacional de Contratacoes Publicas (PNCP), classificando automaticamente as oportunidades para Micro e Pequenas Empresas (MPE) e Microempreendedores Individuais (MEI).</p>
+  </div>
+
+  <div class="card">
+    <h3>Ciclo PIPPA</h3>
+    <p>Toda ferramenta PIPPA segue o ciclo de quatro fases:</p>
+    <ul>
+      <li><strong>Observar:</strong> Captura de licitacoes abertas via API PNCP em tempo real</li>
+      <li><strong>Compreender:</strong> Classificacao automatica por porte (MPE/MEI), setor, urgencia e valor</li>
+      <li><strong>Aplicar:</strong> Filtros interativos, KPIs, graficos e exportacao WhatsApp para disseminacao</li>
+      <li><strong>Transformar:</strong> Ampliacao do acesso de pequenos negocios a oportunidades no mercado publico</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Numeros da Ferramenta</h3>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="val">5</div><div class="lbl">Modalidades</div></div>
+      <div class="stat-box"><div class="val">14</div><div class="lbl">Setores Classificados</div></div>
+      <div class="stat-box"><div class="val">27</div><div class="lbl">UFs Cobertas</div></div>
+      <div class="stat-box"><div class="val">11</div><div class="lbl">KPIs</div></div>
+      <div class="stat-box"><div class="val">10</div><div class="lbl">Graficos</div></div>
+      <div class="stat-box"><div class="val">7</div><div class="lbl">Filtros Simultaneos</div></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ====== 2. ESPECIFICACAO FUNCIONAL ====== -->
+<div class="section" id="especificacao">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 2. Especificacao Funcional</h2>
+
+  <div class="card">
+    <h3>Fluxo Principal</h3>
+    <div class="diagram">
+Usuario seleciona datas (obrigatorio) + UF/municipio (opcional)
+     |
+     v
+"Buscar Licitacoes" --> para cada uma das 5 modalidades:
+     |                     fetch paginas 1..5 (50 itens/pagina)
+     |                     via CORS proxy --> PNCP API
+     v
+Coleta ate 1.250 itens (5 mod x 5 pag x 50)
+     |
+     v
+Enriquecimento (enrichItem):
+  - Classificacao MPE (Exclusiva / Cota / Ampla)
+  - Classificacao MEI (Portal / Dispensa / Setor)
+  - Deteccao de setores (14 categorias)
+  - Urgencia (Urgente / Atencao / Tranquilo / Encerrada)
+  - Faixa de valor (4 faixas)
+  - Sanitizacao de valor (outlier detection)
+     |
+     v
+Deduplicacao por numeroControlePNCP
+     |
+     v
+Filtro: remove itens com urgencia = "Encerrada"
+     |
+     v
+Ordenacao: por diasRestantes (mais urgentes primeiro)
+     |
+     v
+Renderizacao: KPIs + 10 graficos + cards expansiveis</div>
+  </div>
+
+  <div class="card">
+    <h3>Requisitos Funcionais</h3>
+    <ul>
+      <li>Busca de licitacoes abertas por periodo (data inicial e final obrigatorias)</li>
+      <li>Filtro opcional por UF e municipio (dropdown carregado via API IBGE)</li>
+      <li>Classificacao automatica de oportunidades para MPE conforme LC 123/2006</li>
+      <li>Classificacao de acessibilidade para MEI (3 categorias)</li>
+      <li>Deteccao automatica de setor/atividade por keywords no objeto</li>
+      <li>7 filtros simultaneos na sidebar (setor, modalidade, MPE, MEI, valor, urgencia, UF)</li>
+      <li>Busca textual no objeto da licitacao</li>
+      <li>11 KPIs em tempo real na area de dashboard</li>
+      <li>10 graficos interativos (Chart.js 4.4.4)</li>
+      <li>Cards expansiveis com detalhes completos e link direto ao PNCP</li>
+      <li>Paginacao progressiva (50 cards por vez, "Carregar mais")</li>
+      <li>Exportacao formatada para WhatsApp com emojis</li>
+      <li>Termometro de qualidade dos dados (verde/amarelo/vermelho)</li>
+      <li>Theme toggle (claro/escuro) com persistencia em localStorage</li>
+    </ul>
+  </div>
+</div>
+
+
+<!-- ====== 3. MAPEAMENTO DE APIs ====== -->
+<div class="section" id="apis">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 3. Mapeamento de APIs</h2>
+
+  <div class="card">
+    <h3>API Principal: PNCP &mdash; Contratacoes Publicas <span class="badge badge-live">LIVE API</span></h3>
+    <p>Portal Nacional de Contratacoes Publicas, mandatorio pela Lei 14.133/2021 (Nova Lei de Licitacoes). API REST publica, sem autenticacao.</p>
+
+    <h4>Endpoint de Consulta</h4>
+    <table class="api-table">
+      <tr><th>Campo</th><th>Valor</th></tr>
+      <tr><td>Base URL</td><td><code>https://pncp.gov.br/api/consulta/v1</code></td></tr>
+      <tr><td>Path</td><td><code>/contratacoes/publicacao</code></td></tr>
+      <tr><td>Metodo</td><td><code>GET</code></td></tr>
+      <tr><td>Autenticacao</td><td>Nenhuma (API publica)</td></tr>
+      <tr><td>Rate Limit</td><td>Nao documentado. Status 429 pode ocorrer sob carga alta.</td></tr>
+      <tr><td>CORS</td><td><strong>Nao habilitado</strong> &mdash; requer proxy para acesso via browser</td></tr>
+    </table>
+
+    <h4>Parametros de Query</h4>
+    <table class="api-table">
+      <tr><th>Parametro</th><th>Tipo</th><th>Obrigatorio</th><th>Descricao</th></tr>
+      <tr><td><code>dataInicial</code></td><td>String</td><td>Sim</td><td>Data inicial no formato <code>YYYYMMDD</code> (ex: <code>20261101</code>)</td></tr>
+      <tr><td><code>dataFinal</code></td><td>String</td><td>Sim</td><td>Data final no formato <code>YYYYMMDD</code></td></tr>
+      <tr><td><code>codigoModalidadeContratacao</code></td><td>Integer</td><td>Sim</td><td>Codigo da modalidade (ver tabela abaixo)</td></tr>
+      <tr><td><code>pagina</code></td><td>Integer</td><td>Sim</td><td>Numero da pagina (1-based)</td></tr>
+      <tr><td><code>tamanhoPagina</code></td><td>Integer</td><td>Sim</td><td>Itens por pagina. Usar <code>50</code> (maximo util)</td></tr>
+      <tr><td><code>uf</code></td><td>String</td><td>Nao</td><td>Sigla da UF (ex: <code>SP</code>, <code>RJ</code>)</td></tr>
+      <tr><td><code>codigoMunicipioIbge</code></td><td>String</td><td>Nao</td><td>Codigo IBGE do municipio (7 digitos)</td></tr>
+    </table>
+
+    <h4>Codigos de Modalidade</h4>
+    <table class="api-table">
+      <tr><th>Codigo</th><th>Modalidade</th><th>Descricao</th></tr>
+      <tr><td><code>6</code></td><td>Pregao &mdash; Eletronico</td><td>Modalidade mais comum para MPEs. Disputa eletronica em tempo real.</td></tr>
+      <tr><td><code>8</code></td><td>Dispensa de Licitacao</td><td>Contratacao direta. Ate R$ 50 mil (servicos) ou R$ 100 mil (obras).</td></tr>
+      <tr><td><code>5</code></td><td>Concorrencia &mdash; Eletronica</td><td>Modalidade de maior valor. Disputa aberta a todos.</td></tr>
+      <tr><td><code>9</code></td><td>Inexigibilidade de Licitacao</td><td>Contratacao direta por inviabilidade de competicao.</td></tr>
+      <tr><td><code>12</code></td><td>Credenciamento</td><td>Cadastro de interessados que atendem criterios. Sem disputa de preco.</td></tr>
+    </table>
+
+    <h4>Campos da Resposta (por item)</h4>
+    <table class="api-table">
+      <tr><th>Campo</th><th>Tipo</th><th>Descricao</th></tr>
+      <tr><td><code>objetoCompra</code></td><td>String</td><td>Descricao do objeto da contratacao</td></tr>
+      <tr><td><code>valorTotalEstimado</code></td><td>Number</td><td>Valor total estimado (pode ser 0 ou muito alto por erro)</td></tr>
+      <tr><td><code>valorTotalHomologado</code></td><td>Number</td><td>Valor adjudicado (preenchido apos homologacao)</td></tr>
+      <tr><td><code>modalidadeNome</code></td><td>String</td><td>Nome da modalidade (ex: "Pregao - Eletronico")</td></tr>
+      <tr><td><code>dataEncerramentoProposta</code></td><td>DateTime</td><td>Data limite para envio de propostas</td></tr>
+      <tr><td><code>dataAberturaProposta</code></td><td>DateTime</td><td>Data de abertura do certame</td></tr>
+      <tr><td><code>srp</code></td><td>Boolean</td><td>Sistema de Registro de Precos (cota obrigatoria de 25% para MPE)</td></tr>
+      <tr><td><code>numeroControlePNCP</code></td><td>String</td><td>Identificador unico no PNCP</td></tr>
+      <tr><td><code>anoCompra</code></td><td>Integer</td><td>Ano da contratacao</td></tr>
+      <tr><td><code>sequencialCompra</code></td><td>Integer</td><td>Sequencial dentro do ano/orgao</td></tr>
+      <tr><td><code>processo</code></td><td>String</td><td>Numero do processo administrativo</td></tr>
+      <tr><td><code>modoDisputaNome</code></td><td>String</td><td>Modo de disputa (aberto, fechado, etc.)</td></tr>
+      <tr><td><code>amparoLegal.nome</code></td><td>String</td><td>Base legal da contratacao</td></tr>
+      <tr><td><code>linkSistemaOrigem</code></td><td>String</td><td>URL do sistema de compras do orgao</td></tr>
+      <tr><td><code>usuarioNome</code></td><td>String</td><td>Sistema que publicou (ex: "Contrata+Brasil")</td></tr>
+      <tr><td><code>orgaoEntidade.razaoSocial</code></td><td>String</td><td>Nome do orgao contratante</td></tr>
+      <tr><td><code>orgaoEntidade.cnpj</code></td><td>String</td><td>CNPJ do orgao (usado para montar link PNCP)</td></tr>
+      <tr><td><code>unidadeOrgao.ufSigla</code></td><td>String</td><td>UF do orgao</td></tr>
+      <tr><td><code>unidadeOrgao.municipioNome</code></td><td>String</td><td>Municipio do orgao</td></tr>
+    </table>
+
+    <h4>Formato da Resposta</h4>
+    <p>A API pode retornar dois formatos. O parser deve lidar com ambos:</p>
+    <pre>// Formato 1: objeto com array "data"
+{ "totalRegistros": 150, "data": [ {...item1}, {...item2} ] }
+
+// Formato 2: array direto
+[ {...item1}, {...item2} ]
+
+// Parser universal:
+function parseResponse(data) {
+  return Array.isArray(data) ? data : (data.data || data.content || []);
+}</pre>
+
+    <h4>Link Direto ao Edital</h4>
+    <p>O link para acessar o edital no PNCP e construido assim:</p>
+    <pre>https://pncp.gov.br/app/editais/{cnpj}/{anoCompra}/{sequencialCompra}</pre>
+  </div>
+
+  <div class="card">
+    <h3>CORS Proxies <span class="badge badge-api">PROXY</span></h3>
+    <p>A API do PNCP <strong>nao habilita CORS</strong>, impedindo acesso direto via browser. A ferramenta usa proxies publicos como fallback em cascata:</p>
+    <table class="api-table">
+      <tr><th>Ordem</th><th>Proxy</th><th>Formato</th></tr>
+      <tr><td>1</td><td><code>api.allorigins.win</code></td><td><code>https://api.allorigins.win/raw?url={URL_ENCODED}</code></td></tr>
+      <tr><td>2</td><td><code>corsproxy.io</code></td><td><code>https://corsproxy.io/?url={URL_ENCODED}</code></td></tr>
+      <tr><td>3</td><td><code>api.codetabs.com</code></td><td><code>https://api.codetabs.com/v1/proxy?quest={URL_ENCODED}</code></td></tr>
+      <tr><td>4</td><td>Direto</td><td>Fallback final sem proxy (funciona se CORS estiver habilitado)</td></tr>
+    </table>
+    <div class="warn-box">
+      <strong>Risco:</strong> Proxies publicos sao instáveis e podem sair do ar. Para producao institucional, recomenda-se implementar um proxy proprio (ex: Cloudflare Worker, AWS Lambda, ou endpoint no proprio backend).
+    </div>
+
+    <h4>Pseudocodigo do Fallback</h4>
+    <pre>async function fetchPNCP(modalidadeId, pagina) {
+  const url = construirURL(modalidadeId, pagina)
+
+  for (const proxy of PROXIES) {
+    try {
+      const resp = await fetch(proxy + encodeURIComponent(url))
+      if (resp.ok) return parseResponse(await resp.json())
+    } catch (_) { /* tenta proximo */ }
+  }
+
+  // Fallback direto (sem proxy)
+  try {
+    const resp = await fetch(url)
+    if (resp.ok) return parseResponse(await resp.json())
+  } catch (e) {
+    mostrarErro("Falha ao buscar. Verifique sua conexao.")
+  }
+  return []
+}</pre>
+  </div>
+
+  <div class="card">
+    <h3>API Secundaria: IBGE Localidades <span class="badge badge-live">LIVE API</span></h3>
+    <p>Usada para popular o dropdown de municipios quando o usuario seleciona uma UF.</p>
+    <table class="api-table">
+      <tr><th>Campo</th><th>Valor</th></tr>
+      <tr><td>Endpoint</td><td><code>https://servicodados.ibge.gov.br/api/v1/localidades/estados/{uf}/municipios?orderBy=nome</code></td></tr>
+      <tr><td>Metodo</td><td><code>GET</code></td></tr>
+      <tr><td>CORS</td><td><strong>Habilitado</strong> (acesso direto)</td></tr>
+      <tr><td>Autenticacao</td><td>Nenhuma</td></tr>
+    </table>
+    <p>Resposta: array de objetos com <code>id</code> (codigo IBGE) e <code>nome</code> do municipio.</p>
+
+    <h4>Fallback Local</h4>
+    <p>Se a API IBGE falhar, o sistema usa dicionarios locais embarcados:</p>
+    <ul>
+      <li><strong>CAPITAIS:</strong> 27 capitais com codigo IBGE (ex: <code>{"Rio Branco": "1200401"}</code>)</li>
+      <li><strong>CIDADES_COMUNS:</strong> ~20 cidades grandes adicionais (ex: Campinas, Guarulhos, Uberlandia)</li>
+    </ul>
+    <p>O fallback filtra pelo prefixo do codigo IBGE correspondente a UF (ex: SP = "35").</p>
+  </div>
+</div>
+
+
+<!-- ====== 4. MODELO DE DADOS ====== -->
+<div class="section" id="modelo">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 4. Modelo de Dados</h2>
+
+  <div class="card">
+    <h3>Objeto Enriquecido (item apos enrichItem)</h3>
+    <p>Cada item da API e enriquecido com campos prefixados por <code>_</code> (campos calculados). Estes sao os campos usados pelo frontend:</p>
+    <table class="api-table">
+      <tr><th>Campo</th><th>Tipo</th><th>Origem</th><th>Descricao</th></tr>
+      <tr><td><code>_modalidade</code></td><td>String</td><td>modalidadeNome</td><td>"Pregao - Eletronico", "Dispensa de Licitacao", etc.</td></tr>
+      <tr><td><code>_orgao</code></td><td>String</td><td>orgaoEntidade.razaoSocial</td><td>Nome do orgao. Default: "N/I"</td></tr>
+      <tr><td><code>_uf</code></td><td>String</td><td>unidadeOrgao.ufSigla</td><td>Sigla da UF. Default: "N/I"</td></tr>
+      <tr><td><code>_municipio</code></td><td>String</td><td>unidadeOrgao.municipioNome</td><td>Nome do municipio. Default: "N/I"</td></tr>
+      <tr><td><code>_objeto</code></td><td>String</td><td>objetoCompra</td><td>Descricao do objeto. Default: "Sem descricao"</td></tr>
+      <tr><td><code>_valor</code></td><td>Number</td><td>sanitizeValor()</td><td>Valor sanitizado (estimado ou homologado)</td></tr>
+      <tr><td><code>_outlier</code></td><td>Boolean</td><td>sanitizeValor()</td><td>true se valor possivelmente incorreto</td></tr>
+      <tr><td><code>_oportunidadeMPE</code></td><td>String</td><td>classifyMPE()</td><td>"Exclusiva MPE", "Cota MPE" ou "Ampla"</td></tr>
+      <tr><td><code>_faixaValor</code></td><td>String</td><td>classifyFaixaValor()</td><td>"Ate R$ 80 mil", "R$ 80 mil a R$ 500 mil", etc.</td></tr>
+      <tr><td><code>_urgencia</code></td><td>String</td><td>classifyUrgencia()</td><td>"Urgente", "Atencao", "Tranquilo", "Encerrada"</td></tr>
+      <tr><td><code>_diasRestantes</code></td><td>Number|null</td><td>diasRestantes()</td><td>Dias ate encerramento. null se sem data.</td></tr>
+      <tr><td><code>_setores</code></td><td>Array&lt;String&gt;</td><td>detectSetores()</td><td>Setores detectados (ex: ["ti","saude"])</td></tr>
+      <tr><td><code>_acessivelMEI</code></td><td>String|null</td><td>classifyMEI()</td><td>"Portal MEI", "Dispensa MEI" ou null</td></tr>
+      <tr><td><code>_setorMEI</code></td><td>Boolean</td><td>calculado</td><td>true se setor compativel com MEI</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Arrays Globais de Estado</h3>
+    <table class="api-table">
+      <tr><th>Variavel</th><th>Tipo</th><th>Descricao</th></tr>
+      <tr><td><code>allItems</code></td><td>Array</td><td>Todos os itens enriquecidos (apos deduplicacao e filtro de encerrados)</td></tr>
+      <tr><td><code>filteredItems</code></td><td>Array</td><td>Subconjunto de allItems apos aplicacao dos filtros da sidebar</td></tr>
+      <tr><td><code>activeFilters</code></td><td>Object</td><td>Estado dos filtros: <code>{setor:[], modalidade:[], oportunidadeMPE:[], mei:[], faixaValor:[], urgencia:[], uf:[]}</code></td></tr>
+      <tr><td><code>charts</code></td><td>Object</td><td>Instancias Chart.js ativas (destruidas e recriadas a cada render)</td></tr>
+      <tr><td><code>maxCardsVisible</code></td><td>Number</td><td>Contador de paginacao progressiva. Incrementado por CARDS_PER_PAGE (50).</td></tr>
+    </table>
+  </div>
+</div>
+
+
+<!-- ====== 5. MOTOR DE CLASSIFICACAO ====== -->
+<div class="section" id="classificacao">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 5. Motor de Classificacao</h2>
+
+  <div class="card">
+    <h3>classifyMPE &mdash; Classificacao de Oportunidade para MPE <span class="badge badge-legal">LC 123/2006</span></h3>
+    <p>Classifica cada licitacao em 3 categorias, conforme a Lei Complementar 123/2006 e a Lei 14.133/2021:</p>
+    <pre>function classifyMPE(item):
+  objeto = item.objetoCompra.toLowerCase()
+  valor  = item._valor ou item.valorTotalEstimado ou 0
+
+  // Regra 1: Exclusiva MPE (Art. 47, LC 123/2006)
+  SE objeto contem "exclusiv" E (contem "me/epp" OU "mpe" OU "micro" OU "pequen"):
+    retorna "Exclusiva MPE"
+
+  // Regra 2: Valor ate R$ 80.000 = exclusiva por lei
+  SE valor > 0 E valor <= 80.000:
+    retorna "Exclusiva MPE"
+
+  // Regra 3: Cota MPE (Art. 48, LC 123/2006)
+  SE objeto contem "cota" E (contem "me/epp" OU "mpe" OU "micro" OU "pequen"):
+    retorna "Cota MPE"
+
+  // Regra 4: SRP = cota obrigatoria de 25%
+  SE item.srp == true:
+    retorna "Cota MPE"
+
+  retorna "Ampla"</pre>
+  </div>
+
+  <div class="card">
+    <h3>classifyMEI &mdash; Classificacao de Acessibilidade para MEI</h3>
+    <p>O MEI so pode participar de contratacoes especificas, conforme o portal Contrata+Brasil:</p>
+    <pre>function classifyMEI(item):
+  usuario = item.usuarioNome.toLowerCase()
+
+  // Portal MEI: publicado no Contrata+Brasil
+  SE usuario contem "contrata+brasil" OU "compras.gov.br":
+    retorna "Portal MEI"
+
+  // Dispensa MEI: dispensas de ate R$ 50.000 (Art. 75, II)
+  SE modalidade e "Dispensa" E valor > 0 E valor <= 50.000:
+    retorna "Dispensa MEI"
+
+  retorna null  // nao classificado como MEI
+
+// Nota: classifyMEI so e chamado se _oportunidadeMPE == "Exclusiva MPE"</pre>
+
+    <h4>Setores Compativeis com MEI</h4>
+    <p>Setores onde MEI pode fornecer servicos ou alimentos:</p>
+    <pre>SETORES_MEI = ["alimentacao", "limpeza", "grafica", "construcao", "eletrico", "agro"]
+
+// _setorMEI = true SE _oportunidadeMPE == "Exclusiva MPE"
+//             E algum setor detectado esta em SETORES_MEI</pre>
+  </div>
+
+  <div class="card">
+    <h3>detectSetores &mdash; Classificacao por Setor de Atividade (14 setores)</h3>
+    <p>Cada licitacao e classificada em um ou mais setores baseado em keywords no campo <code>objetoCompra</code>:</p>
+    <table class="api-table">
+      <tr><th>Setor</th><th>Algumas Keywords</th></tr>
+      <tr><td><code>alimentacao</code></td><td>aliment, refeicao, merenda, cozinha, nutricao, generos alimenticios, cafe, agua mineral, lanch</td></tr>
+      <tr><td><code>construcao</code></td><td>construcao, engenharia, obra, reforma, pavimenta, concreto, cimento, areia, brita, tijolo, pintura</td></tr>
+      <tr><td><code>ti</code></td><td>software, computador, notebook, informatica, servidor, cloud, nuvem, impressora, switch, firewall</td></tr>
+      <tr><td><code>saude</code></td><td>medicament, farmac, hospitalar, odontolog, laboratori, cirurgi, ambulanc, vacina, anestesi</td></tr>
+      <tr><td><code>limpeza</code></td><td>limpeza, higien, desinfetant, detergent, conservacao predial, jardinagem, zeladoria, dedetiz</td></tr>
+      <tr><td><code>mobiliario</code></td><td>mobiliario, movel, cadeira, mesa, armario, estante, arquivo</td></tr>
+      <tr><td><code>veiculos</code></td><td>veiculo, automotiv, caminhao, onibus, van, ambulancia, motocicleta, pneu, combustivel</td></tr>
+      <tr><td><code>grafica</code></td><td>grafica, impressao, banner, placa, sinalizacao, adesivo, folder, cartilha, panfleto</td></tr>
+      <tr><td><code>textil</code></td><td>textil, uniforme, fardamento, camiseta, vestimenta, EPI, luva, bota</td></tr>
+      <tr><td><code>combustivel</code></td><td>combustivel, gasolina, diesel, etanol, alcool, posto de combustivel, abasteciment</td></tr>
+      <tr><td><code>eletrico</code></td><td>eletrico, luminaria, lampada, iluminacao, cabo eletrico, disjuntor, gerador, nobreak, energia</td></tr>
+      <tr><td><code>seguranca</code></td><td>seguranca, vigilancia, monitoramento, camera, alarme, portaria, controle de acesso, CFTV</td></tr>
+      <tr><td><code>educacao</code></td><td>educacao, escolar, didatico, livro, capacitacao, treinamento, curso, apostila, pedagogic</td></tr>
+      <tr><td><code>agro</code></td><td>agropecuar, agricola, semente, adubo, fertilizante, irrigacao, trator, implemento, pecuari, racao</td></tr>
+    </table>
+    <p>Se nenhuma keyword e detectada, o item recebe <code>["outros"]</code>.</p>
+  </div>
+
+  <div class="card">
+    <h3>classifyUrgencia &mdash; Urgencia por Dias Restantes</h3>
+    <pre>function classifyUrgencia(item):
+  enc = item.dataEncerramentoProposta
+  SE nao enc: retorna "Indefinido"
+
+  diff = diasEntre(enc, hoje)   // Math.ceil((Date(enc) - Date.now()) / 86400000)
+
+  SE diff <= 0:  retorna "Encerrada"   // filtrado na fase de pos-coleta
+  SE diff <= 3:  retorna "Urgente"
+  SE diff <= 7:  retorna "Atencao"
+  retorna "Tranquilo"</pre>
+  </div>
+
+  <div class="card">
+    <h3>classifyFaixaValor &mdash; Faixa de Valor</h3>
+    <pre>function classifyFaixaValor(item):
+  v = item.valorTotalEstimado ou 0
+
+  SE v <= 0:        retorna "Nao informado"
+  SE v <= 80.000:   retorna "Ate R$ 80 mil"      // Exclusiva MPE por lei
+  SE v <= 500.000:  retorna "R$ 80 mil a R$ 500 mil"
+  SE v <= 2.000.000: retorna "R$ 500 mil a R$ 2 mi"
+  retorna "Acima de R$ 2 mi"</pre>
+  </div>
+
+  <div class="card">
+    <h3>sanitizeValor &mdash; Deteccao de Outliers</h3>
+    <p>Valores no PNCP podem conter erros (virgula como ponto, bilhoes em dispensas). Esta funcao detecta e sinaliza:</p>
+    <pre>function sanitizeValor(item):
+  est = item.valorTotalEstimado ou 0
+  hom = item.valorTotalHomologado ou 0
+
+  // Regra 1: Se ambos existem e a razao est/hom > 1000, usa homologado
+  SE hom > 0 E est > 0:
+    SE est / hom > 1000:
+      retorna { valor: hom, outlier: true }
+    retorna { valor: est, outlier: false }
+
+  // Regra 2: Dispensa com valor > 1 bilhao = provavel erro
+  SE est > 1e9 E modalidade inclui "Dispensa":
+    retorna { valor: est, outlier: true }
+
+  // Regra 3: Qualquer valor > 10 bilhoes = provavel erro
+  SE est > 1e10:
+    retorna { valor: est, outlier: true }
+
+  retorna { valor: (est > 0 ? est : hom), outlier: false }</pre>
+  </div>
+</div>
+
+
+<!-- ====== 6. ENRIQUECIMENTO DE DADOS ====== -->
+<div class="section" id="enriquecimento">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 6. Enriquecimento de Dados</h2>
+
+  <div class="card">
+    <h3>Funcao enrichItem</h3>
+    <p>Recebe um item cru da API e adiciona todos os campos calculados:</p>
+    <pre>function enrichItem(item):
+  uo = item.unidadeOrgao ou {}
+
+  item._modalidade        = item.modalidadeNome ou "Outra"
+  item._orgao             = (item.orgaoEntidade ou {}).razaoSocial ou "N/I"
+  item._uf                = uo.ufSigla ou "N/I"
+  item._municipio         = uo.municipioNome ou "N/I"
+  item._objeto            = item.objetoCompra ou "Sem descricao"
+
+  { valor, outlier }      = sanitizeValor(item)
+  item._valor             = valor
+  item._outlier           = outlier
+
+  item._oportunidadeMPE   = classifyMPE(item)
+  item._faixaValor        = classifyFaixaValor(item)
+  item._urgencia          = classifyUrgencia(item)
+  item._diasRestantes     = diasRestantes(item)
+  item._setores           = detectSetores(item)
+
+  // MEI so e classificado para oportunidades exclusivas MPE
+  item._acessivelMEI = SE _oportunidadeMPE == "Exclusiva MPE":
+                          classifyMEI(item)
+                        SENAO: null
+
+  item._setorMEI = _oportunidadeMPE == "Exclusiva MPE" E
+                   algum setor de _setores esta em SETORES_MEI
+
+  retorna item</pre>
+  </div>
+
+  <div class="card">
+    <h3>Pos-coleta: Deduplicacao e Limpeza</h3>
+    <pre>// 1. Enriquecer todos os itens
+allItems = allItems.map(enrichItem)
+
+// 2. Deduplicar por numeroControlePNCP
+seen = Set()
+allItems = allItems.filter(item => {
+  key = item.numeroControlePNCP ou "{_orgao}-{sequencialCompra}"
+  se seen.has(key): retorna false
+  seen.add(key)
+  retorna true
+})
+
+// 3. Remover encerrados
+allItems = allItems.filter(item => item._urgencia != "Encerrada")
+
+// 4. Ordenar por urgencia (mais urgentes primeiro)
+allItems.sort((a, b) => (a._diasRestantes ou 999) - (b._diasRestantes ou 999))</pre>
+  </div>
+</div>
+
+
+<!-- ====== 7. SISTEMA DE FILTROS ====== -->
+<div class="section" id="filtros">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 7. Sistema de Filtros</h2>
+
+  <div class="card">
+    <h3>Arquitetura dos Filtros</h3>
+    <p>A ferramenta usa um sistema de <strong>chip filters</strong> na sidebar esquerda, com 7 dimensoes que se aplicam simultaneamente (AND logico entre dimensoes, OR dentro de cada dimensao):</p>
+    <table class="api-table">
+      <tr><th>Filtro</th><th>Opcoes</th><th>Comportamento</th></tr>
+      <tr><td>Setor / Atividade</td><td>14 setores + "Outros"</td><td>Busca nas keywords do objeto</td></tr>
+      <tr><td>Modalidade</td><td>5 modalidades</td><td>Comparacao direta com _modalidade</td></tr>
+      <tr><td>Oportunidade MPE</td><td>Exclusiva MPE, Cota 25%, Ampla</td><td>Comparacao com _oportunidadeMPE</td></tr>
+      <tr><td>Oportunidade MEI</td><td>Portal MEI, Dispensa MEI, Setor MEI</td><td>Checa _acessivelMEI e _setorMEI</td></tr>
+      <tr><td>Faixa de Valor</td><td>4 faixas</td><td>Comparacao com _faixaValor</td></tr>
+      <tr><td>Urgencia</td><td>Urgente, Atencao, Tranquilo</td><td>Comparacao com _urgencia</td></tr>
+      <tr><td>UF</td><td>Dinamico (UFs presentes nos dados)</td><td>Comparacao com _uf</td></tr>
+    </table>
+    <p>Adicionalmente, ha uma <strong>busca textual</strong> livre no campo objeto da licitacao.</p>
+  </div>
+
+  <div class="card">
+    <h3>Logica de Aplicacao</h3>
+    <pre>function applyFilters():
+  search = inputBuscaTexto.toLowerCase()
+
+  filteredItems = allItems.filter(item =>
+    // Busca textual
+    (nao search OU item._objeto.toLowerCase().inclui(search))
+
+    // Modalidade (OR dentro do grupo)
+    E (nao filtros.modalidade.length OU item._modalidade em filtros.modalidade)
+
+    // Oportunidade MPE (OR)
+    E (nao filtros.oportunidadeMPE.length OU item._oportunidadeMPE em filtros.oportunidadeMPE)
+
+    // Faixa de Valor (OR)
+    E (nao filtros.faixaValor.length OU item._faixaValor em filtros.faixaValor)
+
+    // MEI (OR, com logica especial)
+    E (nao filtros.mei.length OU algum filtro MEI satisfeito)
+
+    // Urgencia (OR)
+    E (nao filtros.urgencia.length OU item._urgencia em filtros.urgencia)
+
+    // UF (OR)
+    E (nao filtros.uf.length OU item._uf em filtros.uf)
+
+    // Setor (OR, busca em keywords do objeto)
+    E (nao filtros.setor.length OU algum setor ativo tem keyword no objeto)
+  )
+
+  renderKPIs()
+  renderCharts()
+  renderCards()</pre>
+  </div>
+
+  <div class="card">
+    <h3>Componentes Visuais dos Filtros</h3>
+    <ul>
+      <li><strong>Secoes colapsaveis:</strong> cada grupo de filtros tem header clicavel com seta (&#9660;) que expande/colapsa via toggle CSS <code>.filter-section.open</code></li>
+      <li><strong>Chips:</strong> botoes com classe <code>.filter-chip</code>. Toggle via <code>.active</code>.</li>
+      <li><strong>Badge de contagem:</strong> circulo azul no header mostrando quantos filtros ativos naquele grupo</li>
+      <li><strong>"Limpar":</strong> link no rodape de cada secao que reseta os filtros daquele grupo</li>
+      <li><strong>Chips de UF:</strong> gerados dinamicamente apos a primeira busca, com base nas UFs presentes nos dados</li>
+    </ul>
+  </div>
+</div>
+
+
+<!-- ====== 8. VISUALIZACOES E GRAFICOS ====== -->
+<div class="section" id="visualizacoes">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 8. Visualizacoes e Graficos</h2>
+
+  <div class="card">
+    <h3>Dependencia: Chart.js 4.4.4</h3>
+    <p>Carregado via CDN: <code>https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js</code></p>
+    <p>Todos os graficos sao destruidos e recriados a cada mudanca de filtro para evitar sobreposicao.</p>
+  </div>
+
+  <div class="card">
+    <h3>10 Graficos Interativos</h3>
+    <table class="api-table">
+      <tr><th>#</th><th>Grafico</th><th>Tipo</th><th>Dados</th><th>Paleta</th></tr>
+      <tr><td>1</td><td>Distribuicao por Modalidade</td><td>Doughnut (cutout 65%)</td><td>countBy(_modalidade)</td><td>Pregao=#2a4fda, Dispensa=#f59e0b, Concorrencia=#be64e3, Inexig.=#ef4444, Credenc.=#ff80c8</td></tr>
+      <tr><td>2</td><td>Oportunidade MPE</td><td>Doughnut (cutout 65%)</td><td>countBy(_oportunidadeMPE)</td><td>Exclusiva=#61b466, Cota=#f39d72, Ampla=#be64e3</td></tr>
+      <tr><td>3</td><td>Top 10 UFs (qtd)</td><td>Bar horizontal</td><td>countBy(_uf), top 10</td><td>#2a4fda monocromatico</td></tr>
+      <tr><td>4</td><td>Setores/Atividades</td><td>Bar horizontal</td><td>contagem por setor, top 10</td><td>Paleta rotativa de 15 cores</td></tr>
+      <tr><td>5</td><td>Faixa de Valor</td><td>Doughnut (cutout 65%)</td><td>countBy(_faixaValor)</td><td>Ate80k=#61b466, 80-500k=#2a4fda, 500k-2mi=#be64e3, 2mi+=#f39d72</td></tr>
+      <tr><td>6</td><td>Urgencia</td><td>Doughnut (cutout 65%)</td><td>countBy(_urgencia)</td><td>Urgente=#ef4444, Atencao=#f59e0b, Tranquilo=#61b466</td></tr>
+      <tr><td>7</td><td>Classificacao MEI</td><td>Doughnut (cutout 65%)</td><td>Portal/Dispensa/Nao classificado</td><td>Portal=#65b7fb, Dispensa=#9ff0bd, N/C=#8b9dc3</td></tr>
+      <tr><td>8</td><td>Valor por Modalidade</td><td>Bar horizontal</td><td>soma _valor por _modalidade</td><td>Cores por modalidade</td></tr>
+      <tr><td>9</td><td>Valor por UF (top 10)</td><td>Bar horizontal</td><td>soma _valor por _uf, top 10</td><td>#be64e3 monocromatico</td></tr>
+      <tr><td>10</td><td>Calendario de Encerramento</td><td>Bar vertical</td><td>contagem por data de encerramento</td><td>Vermelho (<=3d), amarelo (4-7d), verde (8+d)</td></tr>
+    </table>
+    <p>Graficos adicionais: Top 10 Orgaos (bar horizontal, #2a4fda) e Setores MEI (bar horizontal, #65b7fb).</p>
+  </div>
+
+  <div class="card">
+    <h3>KPIs (11 indicadores)</h3>
+    <table class="api-table">
+      <tr><th>KPI</th><th>Calculo</th></tr>
+      <tr><td>Total Licitacoes</td><td><code>filteredItems.length</code></td></tr>
+      <tr><td>Exclusiva MPE</td><td>Contagem onde _oportunidadeMPE == "Exclusiva MPE"</td></tr>
+      <tr><td>Pregoes</td><td>Contagem onde _modalidade inclui "Pregao"</td></tr>
+      <tr><td>Dispensas</td><td>Contagem onde _modalidade inclui "Dispensa"</td></tr>
+      <tr><td>Valor Total</td><td>Soma de _valor (formatado como moeda abreviada)</td></tr>
+      <tr><td>Ate R$ 80k</td><td>Contagem onde _faixaValor == "Ate R$ 80 mil"</td></tr>
+      <tr><td>SRP</td><td>Contagem onde srp == true</td></tr>
+      <tr><td>Orgaos</td><td>Set unico de _orgao</td></tr>
+      <tr><td>UFs</td><td>Set unico de _uf (excluindo "N/I")</td></tr>
+      <tr><td>Urgentes</td><td>Contagem onde _urgencia == "Urgente"</td></tr>
+      <tr><td>MEI</td><td>Contagem onde _acessivelMEI != null</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Termometro de Dados</h3>
+    <p>Indicador visual no header que sinaliza a qualidade dos dados carregados:</p>
+    <ul>
+      <li><strong>Verde (thermo-green):</strong> Dados carregados sem problemas aparentes</li>
+      <li><strong>Amarelo (thermo-yellow):</strong> Poucos itens carregados ou muitos outliers</li>
+      <li><strong>Vermelho (thermo-red):</strong> Erro na coleta ou API fora do ar</li>
+    </ul>
+  </div>
+</div>
+
+
+<!-- ====== 9. CARDS DE LICITACAO ====== -->
+<div class="section" id="cards">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 9. Cards de Licitacao</h2>
+
+  <div class="card">
+    <h3>Estrutura do Card</h3>
+    <p>Cada licitacao e renderizada como um card expansivel com as seguintes informacoes:</p>
+
+    <h4>Header do Card (sempre visivel)</h4>
+    <ul>
+      <li><strong>Icone de modalidade:</strong> emoji contextual (Pregao=&#9889;, Dispensa=&#128203;, Concorrencia=&#127963;, Inexig.=&#128274;, Credenc.=&#128221;)</li>
+      <li><strong>Titulo:</strong> Objeto da compra (truncado em 150 caracteres)</li>
+      <li><strong>Meta:</strong> Orgao | UF &mdash; Municipio | Encerramento</li>
+      <li><strong>Tags:</strong> Modalidade, classificacao MPE, MEI, valor, urgencia, SRP, UF</li>
+    </ul>
+
+    <h4>Detalhes (expansivel via click)</h4>
+    <ul>
+      <li>Objeto completo, orgao, municipio/UF</li>
+      <li>Valor estimado (com sinal de alerta se outlier)</li>
+      <li>Modalidade, modo de disputa</li>
+      <li>Classificacao MEI detalhada</li>
+      <li>Datas de abertura e encerramento</li>
+      <li>Amparo legal, numero do processo</li>
+      <li>Links: sistema de origem e link direto ao edital no PNCP</li>
+    </ul>
+
+    <h4>Agrupamento</h4>
+    <p>Os cards sao agrupados em secoes, nesta ordem de exibicao:</p>
+    <ol>
+      <li>"Oportunidades MPEs" (itens com _acessivelMEI)</li>
+      <li>"Exclusiva MPE"</li>
+      <li>"Cota MPE"</li>
+      <li>"Ampla"</li>
+    </ol>
+
+    <h4>Paginacao Progressiva</h4>
+    <p>50 cards por vez (<code>CARDS_PER_PAGE = 50</code>). Botao "Carregar mais" incrementa <code>maxCardsVisible</code>.</p>
+  </div>
+
+  <div class="card">
+    <h3>Destaque Visual por Tipo</h3>
+    <table class="api-table">
+      <tr><th>Tipo</th><th>Classe CSS</th><th>Efeito Visual</th></tr>
+      <tr><td>MEI acessivel</td><td><code>.mei-card</code></td><td>Borda lateral colorida</td></tr>
+      <tr><td>Exclusiva MPE</td><td><code>.exclusiva-mpe</code></td><td>Borda lateral verde</td></tr>
+      <tr><td>Urgente</td><td><code>.urgente</code></td><td>Borda lateral vermelha</td></tr>
+    </table>
+  </div>
+</div>
+
+
+<!-- ====== 10. EXPORTACAO WHATSAPP ====== -->
+<div class="section" id="exportacao">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 10. Exportacao WhatsApp</h2>
+
+  <div class="card">
+    <h3>Formato de Exportacao</h3>
+    <p>O botao "WhatsApp" gera um texto formatado com emojis e abre <code>https://wa.me/?text={texto_encodado}</code>. O formato segue o padrao PIPPA:</p>
+    <pre>&#128202; *PIPPA &mdash; Radar de Oportunidades em Compras Publicas*
+&#128197; Relatorio gerado em DD/MM/YYYY
+&#128269; Filtros: UF: XX | Modalidade: Pregao
+
+&#128200; *PANORAMA GERAL*
+&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;
+
+&#128178; *Total de Oportunidades:* 150
+&#127808; *Exclusivas MPE:* 85 (56.7%)
+&#9889; *Pregoes Eletronicos:* 92
+&#128203; *Dispensas:* 38
+&#128176; *Valor Total Estimado:* R$ 45.2 mi
+
+&#128640; *MAIS URGENTES*
+
+&#9654; *[OBJETO]* &mdash; R$ [VALOR]
+  [ORGAO] | [UF] | Encerra: [DATA]
+  &#127808; Exclusiva MPE | &#9889; [MODALIDADE]
+
+&#128279; Fonte: PNCP (pncp.gov.br)
+&#128225; PIPPA | Sebrae Nacional</pre>
+  </div>
+</div>
+
+
+<!-- ====== 11. DESIGN SYSTEM ====== -->
+<div class="section" id="design">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 11. Design System</h2>
+
+  <div class="card">
+    <h3>Paleta de Cores (Sebrae Brandbook)</h3>
+    <table class="api-table">
+      <tr><th>Variavel</th><th>Valor (Light)</th><th>Valor (Dark)</th><th>Uso</th></tr>
+      <tr><td><code>--azul-sebrae</code></td><td>#2a4fda</td><td>#2a4fda</td><td>Cor primaria Sebrae</td></tr>
+      <tr><td><code>--accent</code></td><td>#2a4fda</td><td>#65b7fb</td><td>Accent/links/destaques</td></tr>
+      <tr><td><code>--bg</code></td><td>#eff3ee</td><td>#080f1e</td><td>Fundo da pagina</td></tr>
+      <tr><td><code>--surface</code></td><td>#ffffff</td><td>#0f1a2e</td><td>Cards e header</td></tr>
+      <tr><td><code>--text</code></td><td>#1a1a1a</td><td>#eff3ee</td><td>Texto principal</td></tr>
+      <tr><td><code>--text-muted</code></td><td>#6b7280</td><td>#8b9dc3</td><td>Texto secundario</td></tr>
+      <tr><td><code>--green</code></td><td>#61b466</td><td>#61b466</td><td>Exclusiva MPE, Tranquilo</td></tr>
+      <tr><td><code>--orange</code></td><td>#f39d72</td><td>#f39d72</td><td>Cota MPE, Dispensa</td></tr>
+      <tr><td><code>--purple</code></td><td>#be64e3</td><td>#be64e3</td><td>Ampla, Concorrencia</td></tr>
+      <tr><td><code>--rose</code></td><td>#e0565d</td><td>#e0565d</td><td>Urgente</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Tipografia</h3>
+    <ul>
+      <li><strong>Headings:</strong> <code>Plus Jakarta Sans</code> (600-800 weight)</li>
+      <li><strong>Body:</strong> <code>Figtree</code> (300-700 weight)</li>
+      <li><strong>Codigo:</strong> <code>Consolas, Monaco, Courier New</code></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Layout da Ferramenta</h3>
+    <div class="diagram">
++------------------------------------------------------------------+
+| HEADER                                                            |
+| [Voltar] [Logo + Subtitulo] [i]  [Termom.] [Datas] [UF] [Mun]   |
+|                                  [Buscar] [WhatsApp] [Tema]      |
++------------------------------------------------------------------+
+|          |                                                        |
+| SIDEBAR  |  MAIN CONTENT                                          |
+| (280px)  |                                                        |
+|          |  +--KPI BAR (10 cards)------------------------------+  |
+| [Busca]  |  | Total | MPE | Pregao | Dispensa | Valor | ...   |  |
+|          |  +--------------------------------------------------+  |
+| FILTROS  |                                                        |
+| [Setor]  |  +--GRAFICOS (grid 2x2 + 2x2 + full-width)--------+  |
+| [Modali] |  | Modalidade(doughnut) | MPE(doughnut)             |  |
+| [MPE]    |  | UFs(bar)             | Setores(bar)              |  |
+| [MEI]    |  | Valor(doughnut)      | Urgencia(doughnut)        |  |
+| [Valor]  |  | MEI(doughnut)        | Valor/Mod(bar)            |  |
+| [Urgenc] |  | Valor/UF(bar)        | Calendario(bar)           |  |
+| [UF]     |  | Orgaos(bar)          | Setores MEI(bar)          |  |
+|          |  +--------------------------------------------------+  |
+|          |                                                        |
+|          |  +--CARDS (paginacao progressiva)--------------------+  |
+|          |  | [Secao: Oportunidades MPEs]                      |  |
+|          |  | [Card 1] [Card 2] ...                            |  |
+|          |  | [Secao: Exclusiva MPE]                           |  |
+|          |  | [Card N] ...                                     |  |
+|          |  | [Carregar Mais]                                  |  |
+|          |  +--------------------------------------------------+  |
++----------+--------------------------------------------------------+</div>
+  </div>
+</div>
+
+
+<!-- ====== 12. MARCO LEGAL ====== -->
+<div class="section" id="legal">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 12. Marco Legal</h2>
+
+  <div class="card">
+    <h3>Legislacao Aplicavel</h3>
+    <table class="api-table">
+      <tr><th>Legislacao</th><th>Dispositivo</th><th>Impacto na Ferramenta</th></tr>
+      <tr><td>LC 123/2006</td><td>Art. 47</td><td>Licitacoes ate R$ 80.000 sao <strong>exclusivas para MPE</strong>. Usado na classifyMPE().</td></tr>
+      <tr><td>LC 123/2006</td><td>Art. 48</td><td>Cota de <strong>25% obrigatoria</strong> para MPE em bens divisiveis. SRP implica cota.</td></tr>
+      <tr><td>LC 123/2006</td><td>Art. 44</td><td>Empate ficto: proposta de MPE ate 5% acima da melhor e considerada empatada.</td></tr>
+      <tr><td>Lei 14.133/2021</td><td>Art. 75, II</td><td>Dispensa de licitacao ate R$ 50.000 para servicos. Usado na classifyMEI().</td></tr>
+      <tr><td>Lei 14.133/2021</td><td>Geral</td><td>Nova Lei de Licitacoes. Torna o PNCP mandatorio para publicacao.</td></tr>
+      <tr><td>Portal Contrata+Brasil</td><td>&mdash;</td><td>Portal federal exclusivo para MEI. Detectado via campo <code>usuarioNome</code>.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Oportunidades MEI &mdash; Regra de Negocio</h3>
+    <p>Conforme o portal <strong>Contrata+Brasil</strong> (contratamaisbrasil.sistema.gov.br), as oportunidades para MEI sao exclusivamente em <strong>prestacao de servicos</strong> e <strong>fornecimento de alimentos</strong>. A ferramenta classifica MEI em 3 categorias:</p>
+    <ul>
+      <li><strong>Portal MEI:</strong> contratacoes publicadas via Contrata+Brasil (detectado por <code>usuarioNome</code>)</li>
+      <li><strong>Dispensa MEI:</strong> dispensas ate R$ 50.000 restritas a servicos e alimentos</li>
+      <li><strong>Setor MEI:</strong> licitacoes em setores compativeis (alimentacao, limpeza, construcao, eletrico, grafica, agro)</li>
+    </ul>
+  </div>
+</div>
+
+
+<!-- ====== 13. GUIA DE REPLICACAO PASSO A PASSO ====== -->
+<div class="section" id="replicacao">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 13. Guia de Replicacao Passo a Passo</h2>
+
+  <div class="card">
+    <h3>Pre-requisitos</h3>
+    <ul>
+      <li>Nenhum servidor necessario &mdash; a ferramenta roda 100% no browser</li>
+      <li>Conhecimento basico de HTML, CSS e JavaScript (vanilla)</li>
+      <li>Acesso a internet (para Chart.js via CDN, fontes Google e APIs)</li>
+      <li>Editor de texto (VS Code recomendado)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Passo a Passo</h3>
+    <ol class="step-list">
+      <li><strong>Criar o arquivo HTML:</strong> Um unico arquivo HTML com CSS inline no &lt;head&gt; e JavaScript no final do &lt;body&gt;. Declarar variavel de tema com IIFE antes do &lt;style&gt;. Carregar Chart.js 4.4.4 e fontes Google no &lt;head&gt;.</li>
+      <li><strong>Implementar o Design System:</strong> Declarar todas as CSS custom properties em <code>:root</code> e <code>[data-theme="dark"]</code>. Seguir a paleta Sebrae documentada na secao 11.</li>
+      <li><strong>Montar o Layout:</strong> Header fixo com controles, sidebar de 280px com filtros, e area principal com conteudo. Grid CSS <code>grid-template-columns: 280px 1fr</code>.</li>
+      <li><strong>Implementar os Dicionarios Locais:</strong> CAPITAIS (27 capitais com codigo IBGE), CIDADES_COMUNS (~20 cidades), MODALIDADES (5 itens com id e nome), SETOR_KEYWORDS (14 setores com arrays de keywords), UF_PREFIXES (27 UFs com prefixo IBGE).</li>
+      <li><strong>Implementar a funcao onUfChange():</strong> Ao selecionar UF, busca municipios via API IBGE. Fallback para dicionarios locais se a API falhar.</li>
+      <li><strong>Implementar fetchPNCP():</strong> Monta a URL da API PNCP, tenta cada proxy em cascata, parseia a resposta. Retorna array de itens.</li>
+      <li><strong>Implementar fetchData():</strong> Loop pelas 5 modalidades, ate 5 paginas cada. Chama enrichItem em todos, deduplica, filtra encerrados, ordena por urgencia.</li>
+      <li><strong>Implementar o Motor de Classificacao:</strong> classifyMPE, classifyMEI, classifyFaixaValor, classifyUrgencia, detectSetores, sanitizeValor, diasRestantes. Seguir exatamente o pseudocodigo documentado na secao 5.</li>
+      <li><strong>Implementar enrichItem():</strong> Extrai campos da API, aplica todas as classificacoes, retorna item enriquecido com campos prefixados por underscore.</li>
+      <li><strong>Implementar o Sistema de Filtros:</strong> Estado em <code>activeFilters</code>, chips com toggle, badges de contagem, funcao applyFilters() que filtra e re-renderiza tudo.</li>
+      <li><strong>Implementar os KPIs:</strong> 11 indicadores calculados sobre filteredItems, renderizados em cards na barra superior.</li>
+      <li><strong>Implementar os Graficos:</strong> 10+ graficos Chart.js, todos destruidos e recriados a cada render. Usar cores da paleta Sebrae. Escala de cores adapta ao tema (chartTextColor, chartGridColor, chartLabelColor).</li>
+      <li><strong>Implementar os Cards:</strong> Cards expansiveis agrupados por categoria (MPEs > Exclusiva > Cota > Ampla). Paginacao progressiva de 50 em 50. Link direto ao PNCP: <code>https://pncp.gov.br/app/editais/{cnpj}/{ano}/{seq}</code>.</li>
+      <li><strong>Implementar Exportacao WhatsApp:</strong> Gera texto formatado com emojis, abre <code>https://wa.me/?text={texto}</code>.</li>
+      <li><strong>Implementar Theme Toggle:</strong> Alterna atributo <code>data-theme</code> no <code>&lt;html&gt;</code>, persiste em <code>localStorage('pippa-theme')</code>.</li>
+      <li><strong>Testar:</strong> Buscar licitacoes com datas recentes, verificar classificacoes, testar todos os filtros, exportar para WhatsApp, alternar tema.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Funcao Auxiliar: formatCurrency</h3>
+    <pre>function formatCurrency(v):
+  se v nulo ou <= 0: retorna "N/I"
+  se v >= 1 bilhao:  retorna "R$ " + (v/1e9).toFixed(2) + " bi"
+  se v >= 1 milhao:  retorna "R$ " + (v/1e6).toFixed(1) + " mi"
+  se v >= 1 mil:     retorna "R$ " + (v/1e3).toFixed(0) + " mil"
+  retorna "R$ " + v.toFixed(0)</pre>
+  </div>
+</div>
+
+
+<!-- ====== 14. GUIA DE ADAPTACAO E EXTENSAO ====== -->
+<div class="section" id="adaptacao">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 14. Guia de Adaptacao e Extensao</h2>
+
+  <div class="card">
+    <h3>Adicionar Novas Modalidades</h3>
+    <p>Consultar a documentacao do PNCP para novos codigos de modalidade e adicionar ao array <code>MODALIDADES</code>:</p>
+    <pre>const MODALIDADES = [
+  { id: 6, nome: 'Pregao - Eletronico' },
+  { id: 8, nome: 'Dispensa de Licitacao' },
+  // Adicionar novas:
+  { id: XX, nome: 'Nova Modalidade' },
+];</pre>
+  </div>
+
+  <div class="card">
+    <h3>Adicionar Novos Setores</h3>
+    <p>Adicionar uma nova chave ao dicionario <code>SETOR_KEYWORDS</code> com as keywords relevantes. Adicionar tambem o chip correspondente no HTML da sidebar e a label em <code>SETOR_LABELS</code>.</p>
+  </div>
+
+  <div class="card">
+    <h3>Substituir CORS Proxy</h3>
+    <p>Para producao institucional, substituir os proxies publicos por:</p>
+    <ul>
+      <li><strong>Cloudflare Worker:</strong> Gratuito ate 100.000 requests/dia. Proxy transparente que adiciona headers CORS.</li>
+      <li><strong>AWS Lambda + API Gateway:</strong> Custo minimo para volume moderado.</li>
+      <li><strong>Backend proprio:</strong> Se ja existir um servidor, adicionar endpoint <code>/api/proxy-pncp</code> que repasse as requisicoes.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Integrar com Backend (FastAPI)</h3>
+    <p>O PIPPA Compras Publicas pode opcionalmente ter um backend FastAPI (nao implementado nesta ferramenta especifica, mas disponivel como padrao PIPPA). Endpoints sugeridos:</p>
+    <ul>
+      <li><code>GET /api/licitacoes?dataInicial=X&amp;dataFinal=Y</code> &mdash; proxy para o PNCP sem CORS</li>
+      <li><code>GET /api/municipios/{uf}</code> &mdash; cache de municipios</li>
+      <li><code>GET /api/cache/status</code> &mdash; verificar disponibilidade</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Ajustar Limiares de Classificacao</h3>
+    <p>Se a legislacao mudar, ajustar diretamente nas funcoes de classificacao:</p>
+    <ul>
+      <li><strong>Limite MPE exclusiva:</strong> Atualmente R$ 80.000 (LC 123/2006, Art. 47)</li>
+      <li><strong>Limite MEI dispensa:</strong> Atualmente R$ 50.000 (Lei 14.133/2021, Art. 75)</li>
+      <li><strong>Limiares de urgencia:</strong> Atualmente 3/7 dias</li>
+      <li><strong>Limiares de outlier:</strong> Atualmente razao > 1000, > R$ 1 bi para dispensas, > R$ 10 bi geral</li>
+    </ul>
+  </div>
+</div>
+
+
+<!-- ====== 15. REFERENCIA METODOLOGICA ====== -->
+<div class="section" id="metodologia">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 15. Referencia Metodologica</h2>
+
+  <div class="card">
+    <h3>Vigilancia Estrategica em Inteligencia Organizacional</h3>
+    <p>Esta ferramenta segue a metodologia descrita em:</p>
+    <p><strong>ALBUQUERQUE, J. E. R.</strong> <em>Vigilancia Estrategica em Inteligencia Organizacional: Modelo conceitual de cinco eixos para observatorios</em>. Editora Dialetica, 2024.</p>
+
+    <h4>5 Eixos do Modelo</h4>
+    <ul>
+      <li><strong>Infraestrutura:</strong> HTML single-file, sem servidor, Chart.js via CDN</li>
+      <li><strong>Governanca:</strong> Classificacao automatica conforme legislacao vigente (LC 123/2006, Lei 14.133/2021)</li>
+      <li><strong>Inteligencia:</strong> Motor de classificacao MPE/MEI com 14 setores, 5 urgencias, 4 faixas de valor</li>
+      <li><strong>Comunidade:</strong> Exportacao WhatsApp para disseminacao, link direto ao edital no PNCP</li>
+      <li><strong>Dados:</strong> API publica PNCP em tempo real, API IBGE para municipios, proxies CORS como fallback</li>
+    </ul>
+
+    <h4>Principios de Design (Shneiderman)</h4>
+    <ul>
+      <li><strong>Overview first:</strong> KPIs e graficos como entrada (panorama geral antes do detalhe)</li>
+      <li><strong>Zoom and filter:</strong> 7 filtros simultaneos refinam a visualizacao progressivamente</li>
+      <li><strong>Details on demand:</strong> Cards expansiveis revelam detalhes completos sob demanda</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>6 Dimensoes PIPPA</h3>
+    <table class="api-table">
+      <tr><th>Dimensao</th><th>Implementacao nesta Ferramenta</th></tr>
+      <tr><td>Infraestrutura</td><td>HTML standalone, Chart.js CDN, sem backend obrigatorio</td></tr>
+      <tr><td>Governanca</td><td>Classificacao automatica por legislacao, padrao de marca Sebrae</td></tr>
+      <tr><td>Inteligencia</td><td>Motor de classificacao multi-criterio, deteccao de outliers</td></tr>
+      <tr><td>Comunidade</td><td>WhatsApp export, links diretos, interface acessivel</td></tr>
+      <tr><td>Dados</td><td>PNCP API, IBGE API, CORS fallback, deduplicacao automatica</td></tr>
+      <tr><td>Metodologia</td><td>5 eixos de VI em OI, Shneiderman, storytelling com dados</td></tr>
+    </table>
+  </div>
+</div>
+
+
+</div><!-- .main -->
+
+<!-- ====== FOOTER ====== -->
+<div class="footer">
+  PIPPA &mdash; Plataforma de Inteligencia em Politicas Publicas Aplicadas<br>
+  Sebrae Nacional &mdash; Observatorio Setorial Territorial<br>
+  Metodologia: Vigilancia Estrategica em Inteligencia Organizacional (Albuquerque, 2024)<br>
+  Fonte: PNCP &mdash; Portal Nacional de Contratacoes Publicas (pncp.gov.br) | IBGE
+</div>
+
+<script>
+function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('pippa-theme',n)}
+</script>
+</body>
+</html>

@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIPPA Compras Publicas | Guia de Replicacao — Fornecedores PNCP</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script>(function(){var t=localStorage.getItem('pippa-theme');if(!t)t=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --azul-sebrae:#2a4fda;--atlantico:#0b2574;--ceu:#65b7fb;--offwhite:#eff3ee;
+  --font-heading:'Plus Jakarta Sans',sans-serif;--font-body:'Figtree',sans-serif;
+  --bg:#eff3ee;--surface:#ffffff;--surface2:#f5f7f4;
+  --border:rgba(0,0,0,.1);--border-hover:rgba(42,79,218,.35);
+  --text:#1a1a1a;--text-muted:#6b7280;--text-accent:#2a4fda;
+  --accent:#2a4fda;--accent-hover:#1e3fb8;--accent-light:rgba(42,79,218,.08);
+  --emerald:#61b466;--purple:#be64e3;--blue:#2a4fda;--amber:#f39d72;--cyan:#65b7fb;--red:#e0565d;--pink:#ff80c8;--teal:#61b466;
+  --secondary:#6b7280;--muted:#6b7280;
+  --highlight-bg:rgba(42,79,218,.06);--accent-ring:rgba(42,79,218,.12);
+  --shadow:0 1px 3px rgba(0,0,0,.06);--shadow-md:0 4px 12px rgba(0,0,0,.08);
+  --scrollbar-track:#eff3ee;--scrollbar-thumb:rgba(42,79,218,.2);
+  --radius:12px;
+}
+[data-theme="dark"]{
+  --bg:#080f1e;--surface:#0f1a2e;--surface2:#162038;
+  --border:rgba(255,255,255,.08);--border-hover:rgba(101,183,251,.35);
+  --text:#eff3ee;--text-muted:#8b9dc3;--text-accent:#65b7fb;
+  --accent:#65b7fb;--accent-hover:#90ccfd;--accent-light:rgba(101,183,251,.08);
+  --secondary:#8b9dc3;--muted:#8b9dc3;
+  --highlight-bg:rgba(101,183,251,.08);--accent-ring:rgba(101,183,251,.12);
+  --shadow:0 1px 3px rgba(0,0,0,.3);--shadow-md:0 4px 12px rgba(0,0,0,.4);
+  --scrollbar-track:#080f1e;--scrollbar-thumb:rgba(42,79,218,.3);
+}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);transition:background .3s,color .3s;line-height:1.6;min-height:100vh}
+
+.header{background:var(--surface);padding:12px 24px;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.header-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:1rem}
+.header-brand{display:flex;align-items:center;gap:.8rem}
+.header-logo{width:40px;height:40px;background:var(--red);border:none;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:#fff;font-weight:800}
+.header h1{font-size:1.2rem;font-weight:700;letter-spacing:-.5px;color:var(--text-accent);font-family:var(--font-heading)}
+.header-sub{font-size:.72rem;color:var(--text-muted);margin-top:.1rem}
+.nav-btns{display:flex;gap:.5rem;align-items:center}
+.nav-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem 1rem;border-radius:8px;font-size:.75rem;font-weight:600;text-decoration:none;border:1px solid var(--border);color:var(--text-muted);transition:all .2s;cursor:pointer;background:none}
+.nav-btn:hover{background:var(--surface2);border-color:var(--accent);color:var(--accent)}
+.pippa-home-btn{display:inline-flex;align-items:center;gap:6px;background:var(--highlight-bg);border:1px solid var(--border);color:var(--text-accent);padding:7px 14px;border-radius:8px;font-size:12px;font-weight:600;text-decoration:none;transition:all .2s;white-space:nowrap}
+.pippa-home-btn:hover{background:var(--accent-ring);border-color:var(--accent);color:var(--text-accent)}
+.pippa-home-btn svg{width:16px;height:16px;flex-shrink:0}
+
+.main{max-width:1100px;margin:0 auto;padding:2rem 1.5rem}
+
+.toc{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:2rem}
+.toc h2{font-size:.85rem;font-weight:700;margin-bottom:.8rem;color:var(--text-accent);font-family:var(--font-heading)}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.5rem}
+.toc a{display:block;padding:.4rem .8rem;border-radius:6px;font-size:.78rem;color:var(--secondary);text-decoration:none;transition:all .2s}
+.toc a:hover{background:var(--accent-light);color:var(--accent)}
+.toc a .num{color:var(--accent);font-weight:700;margin-right:.4rem}
+
+.section{margin-bottom:2.5rem}
+.section-title{font-size:1rem;font-weight:700;margin-bottom:1rem;padding-bottom:.5rem;border-bottom:2px solid var(--accent);color:var(--text);font-family:var(--font-heading);display:flex;align-items:center;gap:8px}
+.section-title .icon{font-size:1.1rem}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:1rem;transition:border-color .2s}
+.card:hover{border-color:var(--border-hover)}
+.card h3{font-size:.85rem;font-weight:700;margin-bottom:.6rem;color:var(--text);font-family:var(--font-heading)}
+.card h4{font-size:.8rem;font-weight:600;margin:.8rem 0 .4rem;color:var(--text-accent)}
+.card p,.card li{font-size:.8rem;color:var(--secondary);line-height:1.7}
+.card ul,.card ol{margin:.4rem 0 0 1.2rem}
+.card li{margin-bottom:.3rem}
+
+code{background:var(--accent-light);padding:1px 6px;border-radius:4px;font-size:.75rem;font-family:'Consolas','Monaco','Courier New',monospace;color:var(--text-accent)}
+
+pre{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:1rem;overflow-x:auto;margin:.8rem 0;font-size:.73rem;line-height:1.6;font-family:'Consolas','Monaco','Courier New',monospace;color:var(--text)}
+
+.api-table{width:100%;border-collapse:collapse;margin:.8rem 0;font-size:.75rem}
+.api-table th{text-align:left;padding:8px 10px;background:var(--surface2);border:1px solid var(--border);color:var(--text);font-weight:600;font-size:.68rem;text-transform:uppercase;letter-spacing:.5px}
+.api-table td{padding:8px 10px;border:1px solid var(--border);color:var(--secondary);vertical-align:top}
+.api-table td code{background:var(--accent-light);padding:1px 4px;border-radius:3px;font-size:.7rem;color:var(--text-accent)}
+.api-table tr:hover td{background:var(--highlight-bg)}
+
+.diagram{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:1.2rem;overflow-x:auto;margin:.8rem 0;font-family:'Consolas','Monaco','Courier New',monospace;font-size:.72rem;line-height:1.5;color:var(--text);white-space:pre}
+
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:4px;font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.badge-api{background:rgba(79,140,255,.15);color:var(--blue)}
+.badge-pipeline{background:rgba(245,158,11,.15);color:var(--amber)}
+.badge-frontend{background:rgba(168,85,247,.15);color:var(--purple)}
+.badge-backend{background:rgba(97,180,102,.15);color:var(--emerald)}
+.badge-design{background:rgba(224,86,93,.15);color:var(--red)}
+.badge-data{background:rgba(101,183,251,.15);color:var(--cyan)}
+
+.warn-box{background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.15);border-radius:8px;padding:.8rem 1rem;font-size:.78rem;color:var(--amber);margin:.8rem 0;line-height:1.5}
+.info-box{background:var(--highlight-bg);border:1px solid var(--accent-ring);border-radius:8px;padding:.8rem 1rem;font-size:.78rem;color:var(--secondary);margin:.8rem 0;line-height:1.5}
+.info-box strong{color:var(--text)}
+.success-box{background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.15);border-radius:8px;padding:.8rem 1rem;font-size:.78rem;color:var(--emerald);margin:.8rem 0;line-height:1.5}
+
+.file-tree{margin:.5rem 0;font-size:.75rem;line-height:1.8}
+.file-tree .dir{color:var(--text-accent);font-weight:600}
+.file-tree .file{color:var(--secondary)}
+.file-tree .desc{color:var(--muted);font-style:italic}
+
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.8rem;margin:.8rem 0}
+.stat-box{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:1rem;text-align:center}
+.stat-box .val{font-size:1.3rem;font-weight:800;color:var(--text);font-family:var(--font-heading)}
+.stat-box .lbl{font-size:.62rem;font-weight:500;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:.5px}
+
+.step-list{counter-reset:steps;list-style:none;margin:.5rem 0;padding:0}
+.step-list li{counter-increment:steps;position:relative;padding-left:2.2rem;margin-bottom:.8rem;font-size:.8rem;color:var(--secondary);line-height:1.6}
+.step-list li::before{content:counter(steps);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--accent-light);color:var(--accent);font-size:.65rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+
+.footer{text-align:center;padding:1.5rem;border-top:1px solid var(--border);color:var(--text-muted);font-size:.68rem;margin-top:2rem}
+
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--scrollbar-track)}
+::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:3px}
+@media(max-width:700px){
+  .header{padding:12px 16px}
+  .main{padding:1rem}
+  .toc-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+}
+.icon-sun{display:none}
+[data-theme="dark"] .icon-sun{display:inline}
+[data-theme="dark"] .icon-moon{display:none}
+@media print{
+  .header{position:relative}
+  .nav-btns{display:none}
+  body{background:#fff;color:#000}
+  .card,.toc,.diagram,pre{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<!-- ====== HEADER ====== -->
+<div class="header">
+  <div class="header-top">
+    <div class="header-brand">
+      <div class="header-logo">F6</div>
+      <div>
+        <h1>Fornecedores PNCP</h1>
+        <div class="header-sub">Guia de Replicacao Completa &mdash; Ferramenta 6 do PIPPA Compras Publicas</div>
+      </div>
+    </div>
+    <div class="nav-btns">
+      <a class="pippa-home-btn" href="../../../pippa-portal/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Portal</a>
+      <a class="nav-btn" href="../../index.html">Dashboard</a>
+      <a class="nav-btn" href="index.html">Guias</a>
+      <button class="nav-btn" onclick="window.print()">Imprimir</button>
+      <button class="nav-btn" onclick="toggleTheme()"><svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<!-- ====== MAIN ====== -->
+<div class="main">
+
+<div class="info-box" style="margin-bottom:2rem">
+  <strong>Objetivo:</strong> Permitir que qualquer pessoa ou LLM reconstrua integralmente a ferramenta "Fornecedores PNCP" a partir do zero, sem acesso ao codigo-fonte original. Este documento contem toda a especificacao funcional, mapeamento de APIs, logica de classificacao de porte empresarial, modelos de dados, componentes visuais e passo a passo de implementacao.
+</div>
+
+<!-- TOC -->
+<div class="toc">
+  <h2>Indice</h2>
+  <div class="toc-grid">
+    <a href="#contexto"><span class="num">1</span> Contexto Institucional</a>
+    <a href="#especificacao"><span class="num">2</span> Especificacao Funcional</a>
+    <a href="#arquitetura"><span class="num">3</span> Arquitetura e Fluxo de Dados</a>
+    <a href="#api-pncp"><span class="num">4</span> API do PNCP — Endpoints</a>
+    <a href="#api-ibge"><span class="num">5</span> API IBGE — Municipios</a>
+    <a href="#cors"><span class="num">6</span> Estrategia de CORS Proxy</a>
+    <a href="#classificacao"><span class="num">7</span> Classificacao de Porte Empresarial</a>
+    <a href="#controles"><span class="num">8</span> Controles de Entrada</a>
+    <a href="#fluxo-consulta"><span class="num">9</span> Fluxo de Consulta (Pseudocodigo)</a>
+    <a href="#visualizacoes"><span class="num">10</span> Visualizacoes e KPIs</a>
+    <a href="#tabela"><span class="num">11</span> Tabela de Resultados</a>
+    <a href="#whatsapp"><span class="num">12</span> Exportacao WhatsApp</a>
+    <a href="#design"><span class="num">13</span> Design System</a>
+    <a href="#replicacao"><span class="num">14</span> Passo a Passo de Replicacao</a>
+    <a href="#adaptacao"><span class="num">15</span> Guia de Adaptacao e Extensao</a>
+  </div>
+</div>
+
+<!-- ====== 1. CONTEXTO ====== -->
+<div class="section" id="contexto">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 1. Contexto Institucional</h2>
+
+  <div class="card">
+    <h3>PIPPA — Plataforma de Inteligencia em Politicas Publicas Aplicadas</h3>
+    <p>O PIPPA e a plataforma de inteligencia do Sebrae Nacional que transforma dados publicos em conhecimento acionavel. Opera em 4 fases ciclicas: <strong>Observar</strong> (coletar dados brutos) &rarr; <strong>Compreender</strong> (processar e classificar) &rarr; <strong>Aplicar</strong> (visualizar e interagir) &rarr; <strong>Transformar</strong> (gerar acao e impacto).</p>
+    <p>A ferramenta <strong>Fornecedores PNCP</strong> e a sexta view integrada ao hub PIPPA Compras Publicas. Sua missao e <strong>identificar fornecedores vencedores de licitacoes publicas</strong>, classificando automaticamente o porte da empresa (MPE, MEI, EPP) e revelando a distribuicao de contratos entre pequenos e grandes negocios.</p>
+  </div>
+
+  <div class="card">
+    <h3>Relevancia para o Sebrae</h3>
+    <ul>
+      <li><strong>Diagnostico de participacao MPE:</strong> Permite verificar se micro e pequenas empresas estao efetivamente vencendo licitacoes em cada UF e municipio.</li>
+      <li><strong>Monitoramento de economia publica:</strong> Compara valores estimados vs. homologados para medir economia gerada pelo processo competitivo.</li>
+      <li><strong>Inteligencia de mercado:</strong> Identifica quais fornecedores dominam contratacoes em cada regiao, por porte, natureza juridica e modalidade.</li>
+      <li><strong>Base legal — LC 123/2006:</strong> Art. 47 (exclusividade ate R$ 80 mil), Art. 48 (cota 25%), Art. 44 (empate ficto). Esta ferramenta audita o cumprimento dessas vantagens.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Numeros-Chave</h3>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="val">3</div><div class="lbl">APIs PNCP Live</div></div>
+      <div class="stat-box"><div class="val">1</div><div class="lbl">API IBGE</div></div>
+      <div class="stat-box"><div class="val">6</div><div class="lbl">Graficos Chart.js</div></div>
+      <div class="stat-box"><div class="val">6</div><div class="lbl">KPIs</div></div>
+      <div class="stat-box"><div class="val">4</div><div class="lbl">Portes Classificados</div></div>
+      <div class="stat-box"><div class="val">0</div><div class="lbl">Backend</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== 2. ESPECIFICACAO FUNCIONAL ====== -->
+<div class="section" id="especificacao">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 2. Especificacao Funcional</h2>
+
+  <div class="card">
+    <h3>O que a ferramenta faz</h3>
+    <p>O Fornecedores PNCP e uma ferramenta de <strong>consulta sob demanda</strong> que, dado um recorte geografico (UF + municipio opcional) e temporal (meses selecionados), busca na API do PNCP todas as contratacoes publicadas naquele periodo, identifica os fornecedores vencedores de cada licitacao, classifica automaticamente o porte empresarial e apresenta os resultados em 6 graficos, 6 KPIs, barra de distribuicao e tabela detalhada.</p>
+  </div>
+
+  <div class="card">
+    <h3>Funcionalidades</h3>
+    <ul>
+      <li><strong>Busca parametrizada:</strong> UF (obrigatorio), municipio (opcional via IBGE), meses (multi-select), modalidade (filtro opcional)</li>
+      <li><strong>Paginacao inteligente:</strong> Com municipio selecionado, busca ate 5 paginas (250 contratacoes) por combinacao mes/modalidade. Sem municipio, apenas 1 pagina (50 contratacoes) para evitar sobrecarga</li>
+      <li><strong>Deduplicacao:</strong> Identifica contratacoes duplicadas por <code>numeroControlePNCP</code> ou composicao <code>cnpj-ano-seq</code></li>
+      <li><strong>Busca de resultados:</strong> Para cada contratacao, busca os itens e identifica o primeiro com resultado (fornecedor vencedor)</li>
+      <li><strong>Classificacao de porte:</strong> Normaliza porte do fornecedor entre ME, EPP, MEI e Demais usando nome e ID retornados pela API</li>
+      <li><strong>Visualizacao multi-dimensional:</strong> 6 graficos + tabela + KPIs + barra de distribuicao</li>
+      <li><strong>Exportacao WhatsApp:</strong> Gera relatorio formatado com panorama, valores por porte e top 5 fornecedores</li>
+      <li><strong>Barra de progresso:</strong> Exibe percentual, tempo decorrido e etapa atual durante a consulta</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ====== 3. ARQUITETURA ====== -->
+<div class="section" id="arquitetura">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 3. Arquitetura e Fluxo de Dados</h2>
+
+  <div class="card">
+    <h3>Diagrama de Fluxo</h3>
+    <div class="diagram">
+Usuario
+  |
+  |  1. Seleciona UF, Municipio (IBGE API), Meses, Modalidade
+  v
++-------------------------------------------------------------------+
+|  FASE 1 — BUSCAR CONTRATACOES                                     |
+|                                                                    |
+|  Para cada combinacao (mes x modalidade):                          |
+|    GET /contratacoes/publicacao?uf=XX&dataInicial=...&dataFinal=.. |
+|    Via CORS Proxy (3 fallbacks)                                    |
+|                                                                    |
+|  Se municipio selecionado: ate 5 paginas (250 contratacoes)        |
+|  Se estado inteiro: 1 pagina (50 contratacoes)                     |
+|  Deduplicar por numeroControlePNCP ou cnpj-ano-seq                 |
++-------------------------------------------------------------------+
+  |
+  v
++-------------------------------------------------------------------+
+|  FASE 2 — BUSCAR FORNECEDORES VENCEDORES                          |
+|                                                                    |
+|  Para cada contratacao (em lotes de 5 paralelos):                  |
+|    2a. GET /orgaos/{cnpj}/compras/{ano}/{seq}/itens                |
+|         Encontrar primeiro item com temResultado=true              |
+|                                                                    |
+|    2b. GET /orgaos/{cnpj}/compras/{ano}/{seq}/itens/{n}/resultados |
+|         Extrair: nomeRazaoSocial, niFornecedor, porte, natureza    |
++-------------------------------------------------------------------+
+  |
+  v
++-------------------------------------------------------------------+
+|  FASE 3 — CLASSIFICAR E RENDERIZAR                                 |
+|                                                                    |
+|  normalizePorte(nome, id) => ME | EPP | MEI | Demais              |
+|  Agregar por porte, natureza juridica, modalidade                  |
+|  Calcular economia = (estimado - homologado) / estimado * 100     |
+|  Renderizar 6 graficos + KPIs + barra + tabela                    |
++-------------------------------------------------------------------+</div>
+  </div>
+
+  <div class="card">
+    <h3>Dependencias Externas</h3>
+    <table class="api-table">
+      <tr><th>Dependencia</th><th>Tipo</th><th>Finalidade</th></tr>
+      <tr><td>PNCP API</td><td><span class="badge badge-api">REST API</span></td><td>Buscar contratacoes, itens e fornecedores vencedores</td></tr>
+      <tr><td>IBGE API</td><td><span class="badge badge-api">REST API</span></td><td>Listar municipios por UF (para o select de municipio)</td></tr>
+      <tr><td>CORS Proxies</td><td><span class="badge badge-pipeline">PROXY</span></td><td>Contornar bloqueio CORS do PNCP em frontend puro</td></tr>
+      <tr><td>Chart.js 4.4.4</td><td><span class="badge badge-frontend">CDN</span></td><td>Renderizar os 6 graficos (doughnut + bar)</td></tr>
+      <tr><td>Google Fonts</td><td><span class="badge badge-design">CDN</span></td><td>Figtree (corpo) + Plus Jakarta Sans (titulos)</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ====== 4. API PNCP ====== -->
+<div class="section" id="api-pncp">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 4. API do PNCP — Endpoints</h2>
+
+  <div class="card">
+    <h3>4.1 Buscar Contratacoes Publicadas</h3>
+    <p><span class="badge badge-api">GET</span> <code>https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao</code></p>
+
+    <h4>Parametros de Query</h4>
+    <table class="api-table">
+      <tr><th>Parametro</th><th>Tipo</th><th>Obrigatorio</th><th>Descricao</th></tr>
+      <tr><td><code>dataInicial</code></td><td>string</td><td>Sim</td><td>Data inicio no formato <code>YYYYMMDD</code> (ex: <code>20260101</code>)</td></tr>
+      <tr><td><code>dataFinal</code></td><td>string</td><td>Sim</td><td>Data fim no formato <code>YYYYMMDD</code> (ex: <code>20260131</code>)</td></tr>
+      <tr><td><code>uf</code></td><td>string</td><td>Sim</td><td>Sigla da UF (ex: <code>SP</code>, <code>RJ</code>)</td></tr>
+      <tr><td><code>codigoMunicipio</code></td><td>string</td><td>Nao</td><td>Codigo IBGE do municipio (ex: <code>3550308</code> para Sao Paulo)</td></tr>
+      <tr><td><code>codigoModalidadeContratacao</code></td><td>integer</td><td>Nao</td><td>Codigo da modalidade (ver tabela abaixo)</td></tr>
+      <tr><td><code>pagina</code></td><td>integer</td><td>Sim</td><td>Numero da pagina (1-based)</td></tr>
+      <tr><td><code>tamanhoPagina</code></td><td>integer</td><td>Sim</td><td>Itens por pagina (usar <code>50</code>)</td></tr>
+    </table>
+
+    <h4>Codigos de Modalidade</h4>
+    <table class="api-table">
+      <tr><th>Codigo</th><th>Modalidade</th></tr>
+      <tr><td><code>6</code></td><td>Pregao Eletronico</td></tr>
+      <tr><td><code>8</code></td><td>Dispensa de Licitacao</td></tr>
+      <tr><td><code>5</code></td><td>Concorrencia Eletronica</td></tr>
+      <tr><td><code>9</code></td><td>Inexigibilidade de Licitacao</td></tr>
+      <tr><td><code>12</code></td><td>Credenciamento</td></tr>
+    </table>
+
+    <h4>Resposta</h4>
+    <p>O formato pode ser um objeto com <code>data</code> (array) e <code>totalRegistros</code> (integer), ou diretamente um array. Tratar ambos os formatos:</p>
+<pre>// Formato 1: objeto paginado
+{
+  "totalRegistros": 142,
+  "data": [
+    {
+      "numeroControlePNCP": "00394460000141-1-000001/2026",
+      "orgaoEntidade": {
+        "cnpj": "00394460000141",
+        "razaoSocial": "PREFEITURA MUNICIPAL DE SAO PAULO"
+      },
+      "anoCompra": 2026,
+      "sequencialCompra": 1,
+      "objetoCompra": "Aquisicao de materiais de limpeza...",
+      "valorTotalEstimado": 125000.00,
+      "valorTotalHomologado": 98500.00,
+      "modalidadeNome": "Pregao - Eletronico",
+      "linkSistemaOrigem": "https://pncp.gov.br/app/editais/..."
+    }
+  ]
+}
+
+// Formato 2: array direto
+[ { ... }, { ... } ]</pre>
+  </div>
+
+  <div class="card">
+    <h3>4.2 Buscar Itens de uma Contratacao</h3>
+    <p><span class="badge badge-api">GET</span> <code>https://pncp.gov.br/api/pncp/v1/orgaos/{cnpj}/compras/{ano}/{seq}/itens</code></p>
+
+    <h4>Parametros de Path</h4>
+    <table class="api-table">
+      <tr><th>Parametro</th><th>Tipo</th><th>Descricao</th></tr>
+      <tr><td><code>{cnpj}</code></td><td>string</td><td>CNPJ do orgao contratante (14 digitos, sem formatacao)</td></tr>
+      <tr><td><code>{ano}</code></td><td>integer</td><td>Ano da compra (ex: <code>2026</code>)</td></tr>
+      <tr><td><code>{seq}</code></td><td>integer</td><td>Sequencial da compra (ex: <code>1</code>)</td></tr>
+    </table>
+
+    <h4>Resposta</h4>
+    <p>Array de itens. O campo critico e <code>temResultado</code> (boolean) — indica se o item ja possui fornecedor vencedor.</p>
+<pre>[
+  {
+    "numeroItem": 1,
+    "descricao": "Detergente liquido 500ml",
+    "temResultado": true,
+    "quantidade": 100,
+    "valorUnitarioEstimado": 5.50
+  },
+  {
+    "numeroItem": 2,
+    "descricao": "Agua sanitaria 1L",
+    "temResultado": false,
+    ...
+  }
+]</pre>
+    <div class="info-box">
+      <strong>Estrategia:</strong> Buscar o primeiro item com <code>temResultado === true</code> e consultar seus resultados. Se nenhum item tem resultado, a contratacao e ignorada.
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>4.3 Buscar Resultado (Fornecedor Vencedor) de um Item</h3>
+    <p><span class="badge badge-api">GET</span> <code>https://pncp.gov.br/api/pncp/v1/orgaos/{cnpj}/compras/{ano}/{seq}/itens/{numItem}/resultados</code></p>
+
+    <h4>Parametros de Path</h4>
+    <table class="api-table">
+      <tr><th>Parametro</th><th>Tipo</th><th>Descricao</th></tr>
+      <tr><td><code>{cnpj}</code></td><td>string</td><td>CNPJ do orgao contratante</td></tr>
+      <tr><td><code>{ano}</code></td><td>integer</td><td>Ano da compra</td></tr>
+      <tr><td><code>{seq}</code></td><td>integer</td><td>Sequencial da compra</td></tr>
+      <tr><td><code>{numItem}</code></td><td>integer</td><td>Numero do item (1-based)</td></tr>
+    </table>
+
+    <h4>Resposta</h4>
+    <p>Array com resultados. Usar o primeiro elemento (<code>[0]</code>):</p>
+<pre>[
+  {
+    "nomeRazaoSocialFornecedor": "EMPRESA XYZ COMERCIO LTDA",
+    "niFornecedor": "12345678000199",
+    "porteFornecedorNome": "Micro Empresa",
+    "porteFornecedorId": 1,
+    "naturezaJuridicaNome": "Sociedade Empresaria Limitada",
+    "valorTotalHomologado": 98500.00,
+    "aplicacaoBeneficioMeEpp": true
+  }
+]</pre>
+
+    <h4>Campos Extraidos</h4>
+    <table class="api-table">
+      <tr><th>Campo API</th><th>Campo no resultado</th><th>Uso</th></tr>
+      <tr><td><code>nomeRazaoSocialFornecedor</code></td><td><code>fornecedor</code></td><td>Exibir na tabela e ranking</td></tr>
+      <tr><td><code>niFornecedor</code></td><td><code>cnpj</code></td><td>Formatar como CNPJ/CPF e exibir</td></tr>
+      <tr><td><code>porteFornecedorNome</code></td><td><code>porte</code></td><td>Input para <code>normalizePorte()</code></td></tr>
+      <tr><td><code>porteFornecedorId</code></td><td><code>porteId</code></td><td>Fallback numerico para classificacao</td></tr>
+      <tr><td><code>naturezaJuridicaNome</code></td><td><code>natureza</code></td><td>Grafico de natureza juridica</td></tr>
+      <tr><td><code>valorTotalHomologado</code></td><td><code>valorHom</code></td><td>KPIs, graficos e tabela</td></tr>
+      <tr><td><code>aplicacaoBeneficioMeEpp</code></td><td><code>beneficioMeEpp</code></td><td>Contagem de licitacoes com beneficio</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ====== 5. API IBGE ====== -->
+<div class="section" id="api-ibge">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 5. API IBGE — Municipios</h2>
+
+  <div class="card">
+    <h3>Listar Municipios de uma UF</h3>
+    <p><span class="badge badge-api">GET</span> <code>https://servicodados.ibge.gov.br/api/v1/localidades/estados/{codigoIBGE}/municipios?orderBy=nome</code></p>
+    <p>Chamada quando o usuario seleciona uma UF no select <code>fornUf</code>. Popula dinamicamente o select <code>fornMun</code>.</p>
+
+    <h4>Mapeamento UF &rarr; Codigo IBGE</h4>
+<pre>const UF_IBGE = {
+  AC:12, AL:27, AM:13, AP:16, BA:29, CE:23, DF:53, ES:32, GO:52,
+  MA:21, MG:31, MS:50, MT:51, PA:15, PB:25, PE:26, PI:22, PR:41,
+  RJ:33, RN:24, RO:11, RR:14, RS:43, SC:42, SE:28, SP:35, TO:17
+};</pre>
+
+    <h4>Resposta</h4>
+<pre>[
+  { "id": 3550308, "nome": "Sao Paulo" },
+  { "id": 3509502, "nome": "Campinas" },
+  ...
+]</pre>
+
+    <h4>Cache</h4>
+    <p>Os municipios sao armazenados em <code>fornMunicipiosCache[uf]</code> (objeto em memoria). Se a UF ja foi consultada, o select e populado do cache sem nova requisicao. Caso especial: <strong>DF nao possui municipios</strong> — o select permanece desabilitado.</p>
+  </div>
+</div>
+
+<!-- ====== 6. CORS ====== -->
+<div class="section" id="cors">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 6. Estrategia de CORS Proxy</h2>
+
+  <div class="card">
+    <h3>O Problema</h3>
+    <p>A API do PNCP (<code>pncp.gov.br</code>) nao envia headers CORS (<code>Access-Control-Allow-Origin</code>), impedindo requisicoes diretas de um frontend hospedado em outro dominio (como GitHub Pages). A solucao e utilizar CORS proxies publicos como intermediarios.</p>
+  </div>
+
+  <div class="card">
+    <h3>Implementacao: fetchPncpApi()</h3>
+    <p>A funcao tenta cada proxy em sequencia. Se todos falharem, tenta acesso direto (funciona se hospedado no mesmo dominio ou via extensao de navegador).</p>
+
+<pre>const PNCP_PROXIES = [
+  'https://api.allorigins.win/raw?url=',
+  'https://corsproxy.io/?url=',
+  'https://api.codetabs.com/v1/proxy?quest='
+];
+
+async function fetchPncpApi(url) {
+  for (const proxy of PNCP_PROXIES) {
+    try {
+      const r = await fetch(proxy + encodeURIComponent(url));
+      if (r.ok) return await r.json();
+    } catch (_) {}
+  }
+  // Fallback: acesso direto
+  try {
+    const r = await fetch(url);
+    if (r.ok) return await r.json();
+  } catch (_) {}
+  return null;
+}</pre>
+
+    <div class="warn-box">
+      <strong>Importante:</strong> Proxies publicos sao instáveis. Se um proxy cair, os demais fazem fallback. Para deploy institucional, o ideal e usar um proxy proprio (Nginx reverse proxy ou Cloud Function).
+    </div>
+  </div>
+</div>
+
+<!-- ====== 7. CLASSIFICACAO ====== -->
+<div class="section" id="classificacao">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 7. Classificacao de Porte Empresarial</h2>
+
+  <div class="card">
+    <h3>Funcao normalizePorte(nome, id)</h3>
+    <p>A API do PNCP retorna o porte do fornecedor como texto (<code>porteFornecedorNome</code>) e ID numerico (<code>porteFornecedorId</code>). A funcao normaliza ambos para 4 categorias:</p>
+
+<pre>function normalizePorte(nome, id) {
+  if (!nome && !id) return 'Demais';
+  const n = (nome || '').toLowerCase();
+
+  // Classificacao por texto
+  if (n.includes('micro empresa') || n.includes('microempresa') || n === 'me')
+    return 'ME';
+  if (n.includes('pequeno porte') || n === 'epp')
+    return 'EPP';
+  if (n.includes('microempreendedor') || n === 'mei')
+    return 'MEI';
+
+  // Fallback por ID numerico
+  if (id === 1) return 'ME';
+  if (id === 2) return 'EPP';
+  if (id === 4) return 'MEI';
+
+  return 'Demais';
+}</pre>
+
+    <h4>Tabela de Classificacao</h4>
+    <table class="api-table">
+      <tr><th>Porte</th><th>Texto na API</th><th>ID</th><th>Cor no Dashboard</th><th>Significado</th></tr>
+      <tr><td><strong>ME</strong></td><td>"Micro Empresa" / "Microempresa"</td><td>1</td><td><code>#61b466</code> (verde)</td><td>Microempresa — faturamento ate R$ 360 mil/ano</td></tr>
+      <tr><td><strong>EPP</strong></td><td>"Empresa de Pequeno Porte"</td><td>2</td><td><code>#9ff0bd</code> (verde claro)</td><td>Empresa de Pequeno Porte — R$ 360 mil a R$ 4,8 mi/ano</td></tr>
+      <tr><td><strong>MEI</strong></td><td>"Microempreendedor Individual"</td><td>4</td><td><code>#f39d72</code> (laranja)</td><td>Microempreendedor Individual — ate R$ 81 mil/ano</td></tr>
+      <tr><td><strong>Demais</strong></td><td>Qualquer outro / nao informado</td><td>Outro</td><td><code>#2a4fda</code> (azul)</td><td>Medio ou grande porte</td></tr>
+    </table>
+
+    <div class="info-box">
+      <strong>MPE = ME + EPP.</strong> No dashboard, o KPI "MPE" soma Microempresas e Empresas de Pequeno Porte. Este e o grupo que goza de beneficios da LC 123/2006.
+    </div>
+  </div>
+</div>
+
+<!-- ====== 8. CONTROLES ====== -->
+<div class="section" id="controles">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 8. Controles de Entrada</h2>
+
+  <div class="card">
+    <h3>8.1 Selecao de UF</h3>
+    <p>Select HTML com as 27 siglas de UF. Ao mudar, dispara <code>carregarMunicipiosForn(uf)</code> que busca municipios na API IBGE e popula o select de municipios.</p>
+  </div>
+
+  <div class="card">
+    <h3>8.2 Selecao de Municipio</h3>
+    <p>Select populado dinamicamente via API IBGE. Valor e o <code>id</code> IBGE do municipio (codigo de 7 digitos). Opcao "Todo o Estado" envia consulta sem filtro de municipio.</p>
+    <div class="info-box">
+      <strong>Impacto no desempenho:</strong> Com municipio, ate 5 paginas (250 contratacoes) por combinacao. Sem municipio, apenas 1 pagina (50 contratacoes) por combinacao, limitando a amostra mas evitando sobrecarga da API.
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>8.3 Seletor de Meses (Multi-Select com Checkboxes)</h3>
+    <p>Dropdown customizado com checkboxes para cada mes. O botao exibe o estado atual.</p>
+
+    <h4>Componentes</h4>
+    <ul>
+      <li><code>fornMesBtn</code> — Botao que exibe o label (ex: "3 meses selecionados")</li>
+      <li><code>fornMesDropdown</code> — Dropdown com checkboxes (inicialmente display:none)</li>
+      <li><code>fornMesAll</code> — Checkbox "Todos os Meses" (master toggle)</li>
+      <li><code>.fornMesCb</code> — Checkboxes individuais, cada um com value = "01" a "10"</li>
+    </ul>
+
+    <h4>Funcoes</h4>
+<pre>function toggleFornMesDropdown() {
+  // Alterna visibilidade do dropdown
+}
+
+function toggleFornMesAll(checked) {
+  // Marca/desmarca todos os checkboxes de mes
+  document.querySelectorAll('.fornMesCb').forEach(cb => cb.checked = checked);
+  updateFornMesLabel();
+}
+
+function updateFornMesLabel() {
+  const mesesNomes = {
+    '01':'Jan','02':'Fev','03':'Mar','04':'Abr','05':'Mai',
+    '06':'Jun','07':'Jul','08':'Ago','09':'Set','10':'Out'
+  };
+  const selected = getSelectedMeses();
+  if (selected.length === 0) label = 'Selecione Meses';
+  else if (selected.length === 10) label = 'Todos (Jan-Out)';
+  else if (selected.length <= 3) label = selected.map(m => mesesNomes[m]).join(', ');
+  else label = selected.length + ' meses selecionados';
+}
+
+function getSelectedMeses() {
+  return [...document.querySelectorAll('.fornMesCb:checked')]
+    .map(cb => cb.value).sort();
+}</pre>
+
+    <p>O dropdown fecha automaticamente ao clicar fora via <code>document.addEventListener('click', ...)</code>.</p>
+  </div>
+
+  <div class="card">
+    <h3>8.4 Filtro de Modalidade</h3>
+    <p>Select simples com 5 opcoes + "Todas Modalidades". Quando selecionada, filtra para apenas aquela modalidade. Quando vazio, consulta todas as 5 modalidades (5 requests por mes).</p>
+  </div>
+</div>
+
+<!-- ====== 9. FLUXO DE CONSULTA ====== -->
+<div class="section" id="fluxo-consulta">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 9. Fluxo de Consulta (Pseudocodigo)</h2>
+
+  <div class="card">
+    <h3>consultarFornecedores() — Fluxo Completo</h3>
+<pre>async function consultarFornecedores():
+  // 1. Validacao
+  uf = select#fornUf.value          // obrigatorio
+  meses = getSelectedMeses()         // pelo menos 1
+  mod = select#fornMod.value         // opcional
+  mun = select#fornMun.value         // opcional (codigo IBGE)
+
+  if (!uf || meses.length === 0): mostrar erro, retornar
+
+  // 2. Configuracao
+  mods = mod ? [parseInt(mod)] : [6, 8, 5, 9, 12]
+  maxPages = mun ? 5 : 1            // FORN_MAX_PAGES se municipio
+  BATCH = 5                          // FORN_BATCH: requests paralelos
+  DELAY = 200                        // FORN_DELAY: ms entre lotes
+
+  // 3. Montar jobs (mes x modalidade)
+  listingJobs = []
+  para cada mes em meses:
+    lastDay = ultimo dia do mes
+    di = "2026{mes}01"
+    df = "2026{mes}{lastDay}"
+    para cada m em mods:
+      listingJobs.push({ mes, m, di, df })
+
+  // 4. FASE 1: Buscar contratacoes (pag 1)
+  allItems = []
+  para cada lote de BATCH jobs:
+    resultados = await Promise.allSettled(lote.map(job =>
+      fetchPncpApi(PNCP_BASE + '/contratacoes/publicacao?' + params)
+    ))
+    concatenar items em allItems
+    // Se municipio e totalRegistros > 50: agendar paginas extras
+    aguardar DELAY ms
+
+  // 5. Paginas extras (apenas com municipio)
+  se houver paginas extras:
+    buscar em lotes de BATCH com mesma logica
+
+  // 6. Deduplicar
+  unique = deduplicate(allItems, por numeroControlePNCP ou cnpj-ano-seq)
+  contratacoes = unique.slice(0, mun ? 200 : 50)
+
+  // 7. FASE 2: Buscar fornecedores
+  resultados = []
+  para cada lote de BATCH contratacoes:
+    promises = lote.map(async c => {
+      cnpj = c.orgaoEntidade.cnpj
+      ano = c.anoCompra
+      seq = c.sequencialCompra
+
+      // 7a. Buscar itens
+      itens = await fetchPncpApi('/orgaos/{cnpj}/compras/{ano}/{seq}/itens')
+      itemComResultado = itens.find(it => it.temResultado)
+      se nenhum: retornar null
+
+      // 7b. Buscar resultado (fornecedor vencedor)
+      numItem = itemComResultado.numeroItem || 1
+      res = await fetchPncpApi('/orgaos/{cnpj}/compras/{ano}/{seq}/itens/{numItem}/resultados')
+      retornar objeto com fornecedor, cnpj, porte, valorHom, valorEst, etc.
+    })
+    aguardar DELAY ms
+
+  // 8. FASE 3: Renderizar
+  renderFornecedores(resultados, localLabel, mesLabel)</pre>
+  </div>
+
+  <div class="card">
+    <h3>Constantes de Performance</h3>
+    <table class="api-table">
+      <tr><th>Constante</th><th>Valor</th><th>Funcao</th></tr>
+      <tr><td><code>FORN_DELAY</code></td><td><code>200</code> ms</td><td>Pausa entre lotes para nao sobrecarregar a API</td></tr>
+      <tr><td><code>FORN_BATCH</code></td><td><code>5</code></td><td>Numero de requests paralelos por lote</td></tr>
+      <tr><td><code>FORN_MAX_PAGES</code></td><td><code>5</code></td><td>Maximo de paginas ao consultar com municipio</td></tr>
+    </table>
+    <div class="warn-box">
+      <strong>Rate limiting:</strong> A API do PNCP pode retornar 429 (Too Many Requests). Os CORS proxies adicionam overhead. Uma consulta com municipio e 3 meses tipicamente leva 30-120 segundos.
+    </div>
+  </div>
+</div>
+
+<!-- ====== 10. VISUALIZACOES ====== -->
+<div class="section" id="visualizacoes">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 10. Visualizacoes e KPIs</h2>
+
+  <div class="card">
+    <h3>10.1 KPIs (6 cards)</h3>
+    <table class="api-table">
+      <tr><th>KPI</th><th>Calculo</th><th>Cor</th></tr>
+      <tr><td>Contratacoes Consultadas</td><td><code>data.length</code></td><td><code>var(--rose)</code></td></tr>
+      <tr><td>MPE (ME + EPP)</td><td><code>(mpeCount / total * 100).toFixed(1) + '%'</code></td><td><code>var(--green)</code></td></tr>
+      <tr><td>MEI</td><td><code>(meiCount / total * 100).toFixed(1) + '%'</code></td><td><code>var(--orange)</code></td></tr>
+      <tr><td>Demais (Medio/Grande)</td><td><code>(demaisCount / total * 100).toFixed(1) + '%'</code></td><td><code>var(--accent)</code></td></tr>
+      <tr><td>Total Homologado</td><td><code>formatCurrency(totalHom)</code></td><td><code>var(--cyan)</code></td></tr>
+      <tr><td>Economia Media</td><td><code>((estimado - homologado) / estimado * 100).toFixed(1) + '%'</code></td><td><code>var(--purple)</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>10.2 Barra de Distribuicao por Porte</h3>
+    <p>Barra horizontal segmentada (reutiliza a classe <code>.pdde-exec-bar</code>) dividida em 3 segmentos proporcionais:</p>
+    <ul>
+      <li><span style="color:#61b466">&#9679;</span> <strong>MPE (ME + EPP)</strong> — verde <code>#61b466</code></li>
+      <li><span style="color:#f39d72">&#9679;</span> <strong>MEI</strong> — laranja <code>#f39d72</code></li>
+      <li><span style="color:#2a4fda">&#9679;</span> <strong>Demais</strong> — azul <code>#2a4fda</code></li>
+    </ul>
+    <p>Cada segmento exibe a contagem se a largura for > 8%.</p>
+  </div>
+
+  <div class="card">
+    <h3>10.3 Graficos (Chart.js 4.4.4)</h3>
+    <table class="api-table">
+      <tr><th>#</th><th>Tipo</th><th>Canvas ID</th><th>Dados</th></tr>
+      <tr><td>1</td><td>Doughnut</td><td><code>chartFornPorte</code></td><td>Contratacoes por porte (ME, EPP, MEI, Demais)</td></tr>
+      <tr><td>2</td><td>Bar (vertical)</td><td><code>chartFornValor</code></td><td>Valor homologado por porte — eixo Y com formatCurrency()</td></tr>
+      <tr><td>3</td><td>Bar (horizontal)</td><td><code>chartFornTop10</code></td><td>Top 10 fornecedores por valor — nome truncado em 30 chars. Cor por porte</td></tr>
+      <tr><td>4</td><td>Bar (grouped)</td><td><code>chartFornEconomia</code></td><td>Estimado vs Homologado por porte — 2 datasets (azul/verde)</td></tr>
+      <tr><td>5</td><td>Doughnut</td><td><code>chartFornNatureza</code></td><td>Top 6 naturezas juridicas — cores: purple, indigo, blue, navy, cyan, green</td></tr>
+      <tr><td>6</td><td>Bar (vertical)</td><td><code>chartFornModalidade</code></td><td>Modalidade de contratacao — contagem. Cores: rose, pink, purple, indigo, blue</td></tr>
+    </table>
+
+    <h4>Paleta de Cores por Porte</h4>
+<pre>ME       = '#61b466'   // verde
+EPP      = '#9ff0bd'   // verde claro
+MEI      = '#f39d72'   // laranja
+Demais   = '#2a4fda'   // azul sebrae
+Fallback = '#8b9dc3'   // cinza azulado</pre>
+
+    <h4>Paleta de Cores por Natureza Juridica</h4>
+<pre>['#be64e3', '#8f85f4', '#2a4fda', '#0b2574', '#65b7fb', '#61b466']</pre>
+
+    <h4>Paleta de Cores por Modalidade</h4>
+<pre>['#e0565d', '#ff80c8', '#be64e3', '#8f85f4', '#2a4fda']</pre>
+  </div>
+
+  <div class="card">
+    <h3>10.4 Barra de Progresso</h3>
+    <p>Exibida durante a consulta com 4 componentes:</p>
+    <ul>
+      <li><strong>fornProgressLabel:</strong> Texto descritivo da etapa (ex: "Buscando contratacoes...", "Consultando fornecedores...")</li>
+      <li><strong>fornProgressPct:</strong> Percentual numerico + tempo decorrido</li>
+      <li><strong>fornProgressBar:</strong> Barra visual (width animada via CSS transition)</li>
+      <li><strong>fornProgressDetail:</strong> Detalhe do lote atual</li>
+    </ul>
+
+    <h4>Fases do Progresso</h4>
+    <table class="api-table">
+      <tr><th>Fase</th><th>Intervalo %</th><th>Atividade</th></tr>
+      <tr><td>Busca de contratacoes</td><td>0–15%</td><td>Pagina 1 de cada combinacao mes/modalidade</td></tr>
+      <tr><td>Paginas extras</td><td>~16%</td><td>Paginas adicionais (apenas com municipio)</td></tr>
+      <tr><td>Consulta fornecedores</td><td>20–95%</td><td>Busca itens e resultados por contratacao</td></tr>
+      <tr><td>Renderizacao</td><td>95–100%</td><td>Montar graficos, KPIs e tabela</td></tr>
+    </table>
+
+    <p>O timer de tempo decorrido atualiza a cada 1 segundo via <code>setInterval</code>.</p>
+  </div>
+</div>
+
+<!-- ====== 11. TABELA ====== -->
+<div class="section" id="tabela">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 11. Tabela de Resultados</h2>
+
+  <div class="card">
+    <h3>Estrutura da Tabela</h3>
+    <p>Exibe todos os fornecedores vencedores, ordenados por valor homologado (decrescente).</p>
+
+    <table class="api-table">
+      <tr><th>Coluna</th><th>Campo</th><th>Formatacao</th></tr>
+      <tr><td>FORNECEDOR</td><td><code>fornecedor</code></td><td>Texto truncado com tooltip no hover. Font-weight:600</td></tr>
+      <tr><td>CNPJ/CPF</td><td><code>cnpj</code></td><td>Formatado via <code>formatCnpj()</code> — CNPJ (14 dig) ou CPF (11 dig)</td></tr>
+      <tr><td>PORTE</td><td><code>normalizePorte()</code></td><td>Badge colorido: fundo = cor do porte, texto branco, border-radius:10px</td></tr>
+      <tr><td>OBJETO</td><td><code>objeto</code></td><td>Truncado em 120 chars, tooltip com texto completo</td></tr>
+      <tr><td>ORGAO</td><td><code>orgao</code></td><td>Razao social do orgao contratante</td></tr>
+      <tr><td>VAL. ESTIMADO</td><td><code>valorEst</code></td><td><code>R$ xx.xxx,xx</code> — cor: <code>var(--accent)</code></td></tr>
+      <tr><td>VAL. HOMOLOGADO</td><td><code>valorHom</code></td><td><code>R$ xx.xxx,xx</code> — cor: <code>var(--green)</code>, font-weight:600</td></tr>
+      <tr><td>LINK</td><td><code>linkSistemaOrigem</code></td><td>Link "Ver" abrindo em nova aba. Cor: <code>var(--rose)</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Funcao formatCnpj()</h3>
+<pre>function formatCnpj(ni) {
+  if (!ni) return '—';
+  ni = ni.replace(/\D/g, '');
+  if (ni.length === 14)
+    return ni.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/,
+                       '$1.$2.$3/$4-$5');
+  if (ni.length === 11)
+    return ni.replace(/^(\d{3})(\d{3})(\d{3})(\d{2})$/,
+                       '$1.$2.$3-$4');
+  return ni;
+}</pre>
+  </div>
+</div>
+
+<!-- ====== 12. WHATSAPP ====== -->
+<div class="section" id="whatsapp">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 12. Exportacao WhatsApp</h2>
+
+  <div class="card">
+    <h3>generateFornExportText()</h3>
+    <p>Gera texto formatado para compartilhamento via WhatsApp. Estrutura:</p>
+    <ul>
+      <li><strong>Cabecalho:</strong> Titulo "PIPPA — Fornecedores PNCP" + data de geracao</li>
+      <li><strong>Filtros aplicados:</strong> UF, Municipio, Modalidade</li>
+      <li><strong>Panorama:</strong> Total de contratacoes, % MPE, % MEI, % Demais, Total Homologado, Economia Media</li>
+      <li><strong>Valor por Porte:</strong> Cada porte com formatCurrency() e contagem de contratacoes</li>
+      <li><strong>Top 5 Fornecedores:</strong> Nome (60 chars), valor homologado, porte, objeto (80 chars)</li>
+      <li><strong>Rodape:</strong> Fonte PNCP + assinatura PIPPA/Sebrae</li>
+    </ul>
+    <p>Aberto via <code>window.open('https://wa.me/?text=' + encodeURIComponent(msg))</code>.</p>
+  </div>
+</div>
+
+<!-- ====== 13. DESIGN ====== -->
+<div class="section" id="design">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 13. Design System</h2>
+
+  <div class="card">
+    <h3>Identidade Visual Sebrae (Brandbook PIPPA)</h3>
+    <table class="api-table">
+      <tr><th>Elemento</th><th>Especificacao</th></tr>
+      <tr><td>Cor primaria</td><td><code>#2a4fda</code> (Azul Sebrae)</td></tr>
+      <tr><td>Cor accent (dark mode)</td><td><code>#65b7fb</code> (Ceu)</td></tr>
+      <tr><td>Cor da view Fornecedores</td><td><code>#e0565d</code> (Rose) — usada no botao de consulta e badges</td></tr>
+      <tr><td>Fonte de titulos</td><td>Plus Jakarta Sans (600-800)</td></tr>
+      <tr><td>Fonte de corpo</td><td>Figtree (300-700)</td></tr>
+      <tr><td>Background (light)</td><td><code>#eff3ee</code></td></tr>
+      <tr><td>Background (dark)</td><td><code>#080f1e</code></td></tr>
+      <tr><td>Surface (light)</td><td><code>#ffffff</code></td></tr>
+      <tr><td>Surface (dark)</td><td><code>#0f1a2e</code></td></tr>
+      <tr><td>Border radius</td><td><code>8px</code> (botoes e inputs), <code>10px</code> (cards)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Tema Claro/Escuro</h3>
+    <p>Controlado pelo atributo <code>data-theme</code> no <code>&lt;html&gt;</code>. Inicializado via script inline no <code>&lt;head&gt;</code> que verifica <code>localStorage.getItem('pippa-theme')</code> ou <code>prefers-color-scheme</code>. Toggle via funcao <code>toggleTheme()</code>.</p>
+  </div>
+
+  <div class="card">
+    <h3>Funcoes de Formatacao</h3>
+<pre>function formatCurrency(v) {
+  if (!v || v <= 0) return 'N/I';
+  if (v >= 1e9) return 'R$ ' + (v/1e9).toFixed(2) + ' bi';
+  if (v >= 1e6) return 'R$ ' + (v/1e6).toFixed(1) + ' mi';
+  if (v >= 1e3) return 'R$ ' + (v/1e3).toFixed(0) + ' mil';
+  return 'R$ ' + v.toFixed(0);
+}</pre>
+  </div>
+</div>
+
+<!-- ====== 14. REPLICACAO ====== -->
+<div class="section" id="replicacao">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 14. Passo a Passo de Replicacao</h2>
+
+  <div class="card">
+    <h3>Pre-requisitos</h3>
+    <ul>
+      <li>Nenhum backend — tudo roda no navegador</li>
+      <li>Chart.js 4.4.4 via CDN: <code>https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js</code></li>
+      <li>Google Fonts: Figtree + Plus Jakarta Sans</li>
+      <li>Acesso a internet (APIs PNCP e IBGE sao consultadas em tempo real)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Etapas de Implementacao</h3>
+    <ol class="step-list">
+      <li><strong>Criar o HTML base</strong> com CSS variables do design system (tema claro e escuro), incluir Chart.js e Google Fonts via CDN. Adicionar o script de inicializacao de tema no &lt;head&gt;.</li>
+      <li><strong>Montar o header</strong> com logo, titulo "Fornecedores PNCP — Consulta sob Demanda", e os controles de entrada: select UF, select Municipio (inicialmente desabilitado), seletor de meses (dropdown customizado com checkboxes), select Modalidade e botao "Consultar Fornecedores".</li>
+      <li><strong>Implementar carregarMunicipiosForn(uf)</strong> — ao mudar o select de UF, buscar municipios via API IBGE e popular o select de municipios. Cachear resultado em memoria. Tratar DF como caso especial (sem municipios).</li>
+      <li><strong>Implementar o seletor multi-select de meses</strong> com dropdown, checkbox master "Todos", e funcao updateFornMesLabel() para atualizar o label do botao.</li>
+      <li><strong>Implementar fetchPncpApi(url)</strong> com cascata de 3 CORS proxies + fallback direto. Retornar JSON parseado ou null.</li>
+      <li><strong>Implementar consultarFornecedores()</strong> seguindo o fluxo de 3 fases descrito na secao 9. Usar Promise.allSettled para lotes paralelos de 5 (FORN_BATCH). Incluir barra de progresso com timer.</li>
+      <li><strong>Implementar normalizePorte(nome, id)</strong> conforme a tabela de classificacao (secao 7).</li>
+      <li><strong>Implementar renderFornecedores(data, localLabel, mesLabel)</strong> — calcular agregacoes por porte, natureza juridica e modalidade. Renderizar 6 KPIs, barra de distribuicao, 6 graficos Chart.js e tabela.</li>
+      <li><strong>Implementar formatCnpj(ni)</strong> para formatacao de CNPJ (14 digitos) e CPF (11 digitos).</li>
+      <li><strong>Implementar generateFornExportText()</strong> para exportacao via WhatsApp com panorama, valores por porte e top 5 fornecedores.</li>
+      <li><strong>Testar</strong> com diferentes recortes: SP capital (grande volume), DF (sem municipios), estado inteiro vs. municipio especifico. Verificar se a barra de progresso funciona e se os graficos renderizam corretamente.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Checklist de Validacao</h3>
+    <ul>
+      <li>&#9744; Selecionar UF popula municipios via API IBGE</li>
+      <li>&#9744; DF nao exibe select de municipios</li>
+      <li>&#9744; Seletor de meses permite multi-selecao com "Todos"</li>
+      <li>&#9744; Consulta com municipio busca ate 5 paginas</li>
+      <li>&#9744; Consulta sem municipio busca apenas 1 pagina</li>
+      <li>&#9744; Barra de progresso atualiza com % e tempo decorrido</li>
+      <li>&#9744; Contratacoes duplicadas sao deduplicadas</li>
+      <li>&#9744; Porte classificado corretamente (ME, EPP, MEI, Demais)</li>
+      <li>&#9744; 6 graficos renderizam com cores corretas</li>
+      <li>&#9744; Tabela exibe CNPJ formatado e link para PNCP</li>
+      <li>&#9744; Exportacao WhatsApp gera texto com top 5</li>
+      <li>&#9744; Tema claro/escuro funciona em todos os componentes</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ====== 15. ADAPTACAO ====== -->
+<div class="section" id="adaptacao">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 15. Guia de Adaptacao e Extensao</h2>
+
+  <div class="card">
+    <h3>Substituir CORS Proxies por Proxy Proprio</h3>
+    <p>Para deploy institucional, configure um reverse proxy (Nginx ou Cloud Function) que adicione headers CORS:</p>
+<pre># Nginx reverse proxy
+location /api/pncp/ {
+    proxy_pass https://pncp.gov.br/api/;
+    add_header Access-Control-Allow-Origin *;
+    add_header Access-Control-Allow-Methods "GET, OPTIONS";
+}
+
+# Atualizar no JS:
+const PNCP_PROXIES = ['/api/pncp/'];</pre>
+  </div>
+
+  <div class="card">
+    <h3>Adicionar Mais Meses</h3>
+    <p>O seletor atual vai de Janeiro a Outubro. Para estender, adicione mais <code>&lt;label&gt;</code> com checkboxes no dropdown <code>fornMesDropdown</code> e atualize o mapeamento <code>mesesNomes</code> em <code>updateFornMesLabel()</code> e <code>consultarFornecedores()</code>.</p>
+  </div>
+
+  <div class="card">
+    <h3>Consultar Mais de um Ano</h3>
+    <p>Atualmente fixo em 2026. Para tornar dinamico, adicione um select de ano e substitua os <code>"2026"</code> hardcoded por <code>anoSelecionado</code> na construcao das datas <code>di</code> e <code>df</code>.</p>
+  </div>
+
+  <div class="card">
+    <h3>Aumentar Cobertura de Contratacoes</h3>
+    <p>Ajustar as constantes:</p>
+    <ul>
+      <li><code>FORN_MAX_PAGES</code>: Aumentar de 5 para 10 (mais contratacoes por consulta com municipio)</li>
+      <li><code>maxContratacoes</code>: Atualmente 200 (com municipio) / 50 (sem). Aumentar para cobrir mais fornecedores</li>
+      <li><code>FORN_DELAY</code>: Aumentar se a API retornar muitos 429</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Tradeoff:</strong> Mais contratacoes = mais tempo de consulta. Uma consulta com 200 contratacoes pode levar 2-3 minutos.
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Integrar com Contrata+Brasil</h3>
+    <p>O portal <strong>Contrata+Brasil</strong> (contratamaisbrasil.sistema.gov.br) oferece oportunidades especificas para MEI, restritas a <strong>prestacao de servicos</strong> e <strong>fornecimento de alimentos</strong>. Para integrar:</p>
+    <ul>
+      <li>Verificar se a contratacao tem origem no Contrata+Brasil (campo <code>linkSistemaOrigem</code>)</li>
+      <li>Cruzar com classificacao de setor (mesma logica da view Oportunidades em Compras Publicas)</li>
+      <li>Destacar com badge especial "Portal MEI" na tabela de resultados</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Exportar para CSV/Excel</h3>
+    <p>Adicionar botao que converta o array <code>_fornLastData</code> em CSV com colunas: Fornecedor, CNPJ, Porte, Objeto, Orgao, Valor Estimado, Valor Homologado, Link. Usar <code>Blob</code> + <code>URL.createObjectURL</code> para download.</p>
+  </div>
+</div>
+
+</div><!-- /.main -->
+
+<!-- ====== FOOTER ====== -->
+<div class="footer">
+  PIPPA — Plataforma de Inteligencia em Politicas Publicas Aplicadas<br>
+  Sebrae Nacional — Observatorio Setorial Territorial<br>
+  Metodologia: Vigilancia Estrategica em Inteligencia Organizacional (Albuquerque, 2024)<br>
+  Fonte de dados: PNCP — Portal Nacional de Contratacoes Publicas (pncp.gov.br) | IBGE Localidades
+</div>
+
+<script>
+function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('pippa-theme',n)}
+</script>
+</body>
+</html>

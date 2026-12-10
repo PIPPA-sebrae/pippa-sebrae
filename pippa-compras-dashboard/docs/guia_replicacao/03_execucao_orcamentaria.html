@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIPPA Compras Publicas | Guia de Replicacao — Execucao Orcamentaria Estadual</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script>(function(){var t=localStorage.getItem('pippa-theme');if(!t)t=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --azul-sebrae:#2a4fda;--atlantico:#0b2574;--ceu:#65b7fb;--offwhite:#eff3ee;
+  --font-heading:'Plus Jakarta Sans',sans-serif;--font-body:'Figtree',sans-serif;
+  --bg:#eff3ee;--surface:#ffffff;--surface2:#f5f7f4;
+  --border:rgba(0,0,0,.1);--border-hover:rgba(42,79,218,.35);
+  --text:#1a1a1a;--text-muted:#6b7280;--text-accent:#2a4fda;
+  --accent:#2a4fda;--accent-hover:#1e3fb8;--accent-light:rgba(42,79,218,.08);
+  --emerald:#61b466;--purple:#be64e3;--blue:#2a4fda;--amber:#f39d72;--cyan:#65b7fb;--red:#e0565d;--pink:#ff80c8;--teal:#61b466;
+  --secondary:#6b7280;--muted:#6b7280;
+  --highlight-bg:rgba(42,79,218,.06);--accent-ring:rgba(42,79,218,.12);
+  --shadow:0 1px 3px rgba(0,0,0,.06);--shadow-md:0 4px 12px rgba(0,0,0,.08);
+  --scrollbar-track:#eff3ee;--scrollbar-thumb:rgba(42,79,218,.2);
+  --radius:12px;
+}
+[data-theme="dark"]{
+  --bg:#080f1e;--surface:#0f1a2e;--surface2:#162038;
+  --border:rgba(255,255,255,.08);--border-hover:rgba(101,183,251,.35);
+  --text:#eff3ee;--text-muted:#8b9dc3;--text-accent:#65b7fb;
+  --accent:#65b7fb;--accent-hover:#90ccfd;--accent-light:rgba(101,183,251,.08);
+  --secondary:#8b9dc3;--muted:#8b9dc3;
+  --highlight-bg:rgba(101,183,251,.08);--accent-ring:rgba(101,183,251,.12);
+  --shadow:0 1px 3px rgba(0,0,0,.3);--shadow-md:0 4px 12px rgba(0,0,0,.4);
+  --scrollbar-track:#080f1e;--scrollbar-thumb:rgba(42,79,218,.3);
+}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);transition:background .3s,color .3s;line-height:1.6;min-height:100vh}
+
+.header{background:var(--surface);padding:12px 24px;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.header-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:1rem}
+.header-brand{display:flex;align-items:center;gap:.8rem}
+.header-logo{width:40px;height:40px;background:var(--accent);border:none;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:#fff;font-weight:800}
+.header h1{font-size:1.2rem;font-weight:700;letter-spacing:-.5px;color:var(--text-accent);font-family:var(--font-heading)}
+.header-sub{font-size:.72rem;color:var(--text-muted);margin-top:.1rem}
+.nav-btns{display:flex;gap:.5rem;align-items:center}
+.nav-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem 1rem;border-radius:8px;font-size:.75rem;font-weight:600;text-decoration:none;border:1px solid var(--border);color:var(--text-muted);transition:all .2s;cursor:pointer;background:none}
+.nav-btn:hover{background:var(--surface2);border-color:var(--accent);color:var(--accent)}
+
+.main{max-width:1100px;margin:0 auto;padding:2rem 1.5rem}
+
+.toc{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:2rem}
+.toc h2{font-size:.85rem;font-weight:700;margin-bottom:.8rem;color:var(--text-accent);font-family:var(--font-heading)}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.5rem}
+.toc a{display:block;padding:.4rem .8rem;border-radius:6px;font-size:.78rem;color:var(--secondary);text-decoration:none;transition:all .2s}
+.toc a:hover{background:var(--accent-light);color:var(--accent)}
+.toc a .num{color:var(--accent);font-weight:700;margin-right:.4rem}
+
+.section{margin-bottom:2.5rem}
+.section-title{font-size:1rem;font-weight:700;margin-bottom:1rem;padding-bottom:.5rem;border-bottom:2px solid var(--accent);color:var(--text);font-family:var(--font-heading);display:flex;align-items:center;gap:8px}
+.section-title .icon{font-size:1.1rem}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:1rem;transition:border-color .2s}
+.card:hover{border-color:var(--border-hover)}
+.card h3{font-size:.85rem;font-weight:700;margin-bottom:.6rem;color:var(--text);font-family:var(--font-heading)}
+.card h4{font-size:.8rem;font-weight:600;margin:.8rem 0 .4rem;color:var(--text-accent)}
+.card p,.card li{font-size:.8rem;color:var(--secondary);line-height:1.7}
+.card ul,.card ol{margin:.4rem 0 0 1.2rem}
+.card li{margin-bottom:.3rem}
+
+code{background:var(--accent-light);padding:1px 6px;border-radius:4px;font-size:.75rem;font-family:'Consolas','Monaco','Courier New',monospace;color:var(--text-accent)}
+
+pre{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:1rem;overflow-x:auto;margin:.8rem 0;font-size:.73rem;line-height:1.6;font-family:'Consolas','Monaco','Courier New',monospace;color:var(--text)}
+
+.api-table{width:100%;border-collapse:collapse;margin:.8rem 0;font-size:.75rem}
+.api-table th{text-align:left;padding:8px 10px;background:var(--surface2);border:1px solid var(--border);color:var(--text);font-weight:600;font-size:.68rem;text-transform:uppercase;letter-spacing:.5px}
+.api-table td{padding:8px 10px;border:1px solid var(--border);color:var(--secondary);vertical-align:top}
+.api-table td code{background:var(--accent-light);padding:1px 4px;border-radius:3px;font-size:.7rem;color:var(--text-accent)}
+.api-table tr:hover td{background:var(--highlight-bg)}
+
+.diagram{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:1.2rem;overflow-x:auto;margin:.8rem 0;font-family:'Consolas','Monaco','Courier New',monospace;font-size:.72rem;line-height:1.5;color:var(--text);white-space:pre}
+
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:4px;font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.badge-api{background:rgba(79,140,255,.15);color:var(--blue)}
+.badge-pipeline{background:rgba(245,158,11,.15);color:var(--amber)}
+.badge-frontend{background:rgba(168,85,247,.15);color:var(--purple)}
+.badge-backend{background:rgba(97,180,102,.15);color:var(--emerald)}
+.badge-design{background:rgba(224,86,93,.15);color:var(--red)}
+.badge-data{background:rgba(101,183,251,.15);color:var(--cyan)}
+
+.warn-box{background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.15);border-radius:8px;padding:.8rem 1rem;font-size:.78rem;color:var(--amber);margin:.8rem 0;line-height:1.5}
+.info-box{background:var(--highlight-bg);border:1px solid var(--accent-ring);border-radius:8px;padding:.8rem 1rem;font-size:.78rem;color:var(--secondary);margin:.8rem 0;line-height:1.5}
+.info-box strong{color:var(--text)}
+.success-box{background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.15);border-radius:8px;padding:.8rem 1rem;font-size:.78rem;color:var(--emerald);margin:.8rem 0;line-height:1.5}
+
+.file-tree{margin:.5rem 0;font-size:.75rem;line-height:1.8}
+.file-tree .dir{color:var(--text-accent);font-weight:600}
+.file-tree .file{color:var(--secondary)}
+.file-tree .desc{color:var(--muted);font-style:italic}
+
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.8rem;margin:.8rem 0}
+.stat-box{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:1rem;text-align:center}
+.stat-box .val{font-size:1.3rem;font-weight:800;color:var(--text);font-family:var(--font-heading)}
+.stat-box .lbl{font-size:.62rem;font-weight:500;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:.5px}
+
+.step-list{counter-reset:steps;list-style:none;margin:.5rem 0;padding:0}
+.step-list li{counter-increment:steps;position:relative;padding-left:2.2rem;margin-bottom:.8rem;font-size:.8rem;color:var(--secondary);line-height:1.6}
+.step-list li::before{content:counter(steps);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--accent-light);color:var(--accent);font-size:.65rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+
+.footer{text-align:center;padding:1.5rem;border-top:1px solid var(--border);color:var(--text-muted);font-size:.68rem;margin-top:2rem}
+
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--scrollbar-track)}
+::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:3px}
+@media(max-width:700px){
+  .header{padding:12px 16px}
+  .main{padding:1rem}
+  .toc-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+}
+.icon-sun{display:none}
+[data-theme="dark"] .icon-sun{display:inline}
+[data-theme="dark"] .icon-moon{display:none}
+@media print{
+  .header{position:relative}
+  .nav-btns{display:none}
+  body{background:#fff;color:#000}
+  .card,.toc,.diagram,pre{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<!-- ====== HEADER ====== -->
+<div class="header">
+  <div class="header-top">
+    <div class="header-brand">
+      <div class="header-logo">EO</div>
+      <div>
+        <h1>Execucao Orcamentaria Estadual</h1>
+        <div class="header-sub">Guia de Replicacao Completa &mdash; Ferramenta 3 de 6 | Dezembro 2026</div>
+      </div>
+    </div>
+    <div class="nav-btns">
+      <a class="nav-btn" href="../../../pippa-portal/index.html"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Portal</a>
+      <a class="nav-btn" href="../../index.html">Dashboard</a>
+      <a class="nav-btn" href="index.html">Guias</a>
+      <button class="nav-btn" onclick="window.print()">Imprimir</button>
+      <button class="nav-btn" onclick="toggleTheme()" aria-label="Alternar tema" title="Alternar tema" style="padding:.5rem .6rem"><svg class="icon-moon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<!-- ====== MAIN ====== -->
+<div class="main">
+
+<!-- Intro -->
+<div class="info-box" style="margin-bottom:2rem">
+  <strong>Finalidade deste documento:</strong> fornecer toda a informacao necessaria &mdash; contextual, funcional, tecnica e metodologica &mdash; para que qualquer pessoa ou LLM possa <strong>replicar integralmente</strong> a ferramenta Execucao Orcamentaria Estadual a partir do zero, sem acesso ao codigo-fonte original. Este guia faz parte do conjunto de replicacao do PIPPA Compras Publicas (ferramenta 3 de 6).
+</div>
+
+<!-- TOC -->
+<div class="toc" id="toc">
+  <h2>Indice</h2>
+  <div class="toc-grid">
+    <a href="#contexto"><span class="num">1</span> Contexto Institucional</a>
+    <a href="#especificacao"><span class="num">2</span> Especificacao Funcional</a>
+    <a href="#fonte"><span class="num">3</span> Fonte de Dados &mdash; API SICONFI</a>
+    <a href="#modelo"><span class="num">4</span> Modelo de Dados</a>
+    <a href="#coleta"><span class="num">5</span> Script de Coleta (Python)</a>
+    <a href="#injecao"><span class="num">6</span> Injecao de Dados no HTML</a>
+    <a href="#navegacao"><span class="num">7</span> Navegacao e Filtros</a>
+    <a href="#kpis"><span class="num">8</span> KPIs e Indicadores</a>
+    <a href="#visualizacoes"><span class="num">9</span> Visualizacoes (Chart.js)</a>
+    <a href="#whatsapp"><span class="num">10</span> Exportacao WhatsApp</a>
+    <a href="#design"><span class="num">11</span> Design System</a>
+    <a href="#replicacao"><span class="num">12</span> Guia de Replicacao Passo a Passo</a>
+    <a href="#adaptacao"><span class="num">13</span> Adaptacao e Extensao</a>
+    <a href="#metodologia"><span class="num">14</span> Referencia Metodologica</a>
+  </div>
+</div>
+
+<!-- ====== 1. CONTEXTO INSTITUCIONAL ====== -->
+<div class="section" id="contexto">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 1. Contexto Institucional</h2>
+
+  <div class="card">
+    <h3>O que e o PIPPA Compras Publicas</h3>
+    <p>O PIPPA Compras Publicas e um hub de inteligencia com 6 ferramentas integradas em um unico arquivo HTML, parte da Plataforma de Inteligencia em Politicas Publicas Aplicadas (PIPPA) do Sebrae Nacional. Monitora oportunidades de venda ao governo para MPEs, repasses educacionais (PDDE/PNAE), execucao orcamentaria estadual e contratacoes publicas.</p>
+    <p>Este guia cobre especificamente a <strong>Ferramenta 3: Execucao Orcamentaria Estadual</strong>, que mostra empenhado, liquidado e pago dos 27 estados brasileiros com base nos dados do RREO publicados no SICONFI/Tesouro Nacional.</p>
+  </div>
+
+  <div class="card">
+    <h3>Ciclo PIPPA</h3>
+    <p>Toda ferramenta PIPPA segue o ciclo de inteligencia: <strong>Observar</strong> (captar dados de fontes oficiais) &rarr; <strong>Compreender</strong> (processar e agregar) &rarr; <strong>Aplicar</strong> (visualizar com insights) &rarr; <strong>Transformar</strong> (subsidiar decisoes). Esta ferramenta segue rigorosamente esse fluxo.</p>
+  </div>
+
+  <div class="card">
+    <h3>Publico e Proposito</h3>
+    <ul>
+      <li><strong>Gestores publicos:</strong> monitorar taxa de execucao de seus estados e comparar com a media nacional</li>
+      <li><strong>Analistas do Sebrae:</strong> identificar estados com baixa execucao orcamentaria para direcionar acoes de apoio a MPEs</li>
+      <li><strong>Pesquisadores:</strong> serie historica de 7 anos da execucao orcamentaria de todos os estados brasileiros</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Numeros do Sistema</h3>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="val">27</div><div class="lbl">UFs Monitoradas</div></div>
+      <div class="stat-box"><div class="val">7</div><div class="lbl">Anos (2020-2026)</div></div>
+      <div class="stat-box"><div class="val">~189</div><div class="lbl">Registros no Cache</div></div>
+      <div class="stat-box"><div class="val">3</div><div class="lbl">Fases da Despesa</div></div>
+      <div class="stat-box"><div class="val">5</div><div class="lbl">Graficos</div></div>
+      <div class="stat-box"><div class="val">1</div><div class="lbl">API Publica</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== 2. ESPECIFICACAO FUNCIONAL ====== -->
+<div class="section" id="especificacao">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 2. Especificacao Funcional</h2>
+
+  <div class="card">
+    <h3>Visao Geral da Ferramenta</h3>
+    <p>A Execucao Orcamentaria Estadual e uma view dentro do dashboard PIPPA Compras Publicas que visualiza as tres fases da despesa publica estadual: <strong>Empenhado</strong> (comprometido por lei), <strong>Liquidado</strong> (verificado/conferido) e <strong>Pago</strong> (desembolsado). Os dados sao coletados via script Python e embarcados no HTML como constante JavaScript.</p>
+  </div>
+
+  <div class="card">
+    <h3>Requisitos Funcionais</h3>
+    <table class="api-table">
+      <tr><th>Codigo</th><th>Requisito</th><th>Detalhe</th></tr>
+      <tr><td><code>RF-01</code></td><td>Exibir KPIs do ano mais recente</td><td>Empenhado, Liquidado, Pago e Taxa de Execucao</td></tr>
+      <tr><td><code>RF-02</code></td><td>Barra de execucao visual</td><td>Pago (verde) | Liquidado nao pago (azul) | Empenhado nao liquidado (cinza)</td></tr>
+      <tr><td><code>RF-03</code></td><td>Navegacao hierarquica</td><td>Brasil &rarr; Regiao &rarr; Estado (3 niveis)</td></tr>
+      <tr><td><code>RF-04</code></td><td>Filtro por ano</td><td>Selecionar ano especifico ou todos os anos</td></tr>
+      <tr><td><code>RF-05</code></td><td>Evolucao anual em grafico</td><td>Empenhado vs Liquidado vs Pago ao longo dos anos</td></tr>
+      <tr><td><code>RF-06</code></td><td>Taxa de execucao temporal</td><td>Grafico de linha com Pago/Empenhado por ano</td></tr>
+      <tr><td><code>RF-07</code></td><td>Ranking de UFs/regioes</td><td>Barras horizontais ordenadas por valor empenhado</td></tr>
+      <tr><td><code>RF-08</code></td><td>Ranking taxa de execucao</td><td>Barras horizontais com cores semaforo (&ge;90% verde, &ge;80% amarelo, &lt;80% vermelho)</td></tr>
+      <tr><td><code>RF-09</code></td><td>Diferenca Empenhado - Pago</td><td>Grafico de barras com cores semaforo por magnitude</td></tr>
+      <tr><td><code>RF-10</code></td><td>Tabela detalhada</td><td>Tabela com ano, empenhado, liquidado, pago e taxa. 2026 marcado com asterisco</td></tr>
+      <tr><td><code>RF-11</code></td><td>Termometro de qualidade</td><td>Barra no header: verde (&ge;85%), amarelo (&ge;70%), vermelho (&lt;70%)</td></tr>
+      <tr><td><code>RF-12</code></td><td>Exportacao WhatsApp</td><td>Texto formatado com panorama geral e serie historica</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Fluxo do Usuario</h3>
+    <div class="diagram">
+Landing Page (hub) ──▶ Clica "Execucao Orcamentaria Estadual"
+                              │
+                              ▼
+                   loadExecData() carrega dados de EXEC_CACHE
+                              │
+                              ▼
+                   renderExecDashboard() exibe KPIs + graficos
+                              │
+                   ┌──────────┼──────────┐
+                   ▼          ▼          ▼
+              Mudar Ano   Mudar Nivel  Mudar Regiao/UF
+                   │          │          │
+                   └──────────┼──────────┘
+                              ▼
+                   getExecFiltered() filtra EXEC_CACHE
+                              │
+                              ▼
+                   renderExecDashboard() re-renderiza tudo</div>
+  </div>
+</div>
+
+<!-- ====== 3. FONTE DE DADOS ====== -->
+<div class="section" id="fonte">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 3. Fonte de Dados &mdash; API SICONFI</h2>
+
+  <div class="card">
+    <h3>Sobre o SICONFI</h3>
+    <p>O <strong>SICONFI</strong> (Sistema de Informacoes Contabeis e Fiscais do Setor Publico Brasileiro) e mantido pela Secretaria do Tesouro Nacional e disponibiliza dados fiscais e contabeis de todos os entes da federacao. O <strong>RREO</strong> (Relatorio Resumido de Execucao Orcamentaria) e um dos demonstrativos publicados bimestralmente.</p>
+    <div class="info-box">
+      <strong>Vantagem:</strong> API publica REST, sem autenticacao, com dados de todos os 27 estados. Dados oficiais auditados pelo Tesouro Nacional.
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Endpoint da API</h3>
+    <table class="api-table">
+      <tr><th>Campo</th><th>Valor</th></tr>
+      <tr><td>URL Base</td><td><code>https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo</code></td></tr>
+      <tr><td>Metodo</td><td><code>GET</code></td></tr>
+      <tr><td>Autenticacao</td><td>Nenhuma (API publica)</td></tr>
+      <tr><td>Formato de Resposta</td><td>JSON</td></tr>
+      <tr><td>Rate Limiting</td><td>Sim (HTTP 429 em excesso de requisicoes)</td></tr>
+      <tr><td>CORS</td><td>Habilitado (acesso direto de browser e possivel mas nao utilizado)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Parametros da Requisicao</h3>
+    <table class="api-table">
+      <tr><th>Parametro</th><th>Tipo</th><th>Obrigatorio</th><th>Descricao</th><th>Exemplo</th></tr>
+      <tr><td><code>an_exercicio</code></td><td>Integer</td><td>Sim</td><td>Ano do exercicio fiscal</td><td><code>2025</code></td></tr>
+      <tr><td><code>nr_periodo</code></td><td>Integer</td><td>Sim</td><td>Bimestre: 1 a 6. Periodo 6 = acumulado do ano inteiro</td><td><code>6</code></td></tr>
+      <tr><td><code>co_tipo_demonstrativo</code></td><td>String</td><td>Sim</td><td>Tipo do demonstrativo. Sempre <code>"RREO"</code></td><td><code>RREO</code></td></tr>
+      <tr><td><code>id_ente</code></td><td>Integer</td><td>Sim</td><td>Codigo IBGE do ente (estado). Ver tabela abaixo</td><td><code>35</code> (SP)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Mapeamento UF &rarr; Codigo IBGE (id_ente)</h3>
+    <table class="api-table">
+      <tr><th>UF</th><th>id_ente</th><th>UF</th><th>id_ente</th><th>UF</th><th>id_ente</th></tr>
+      <tr><td>RO</td><td><code>11</code></td><td>MA</td><td><code>21</code></td><td>MG</td><td><code>31</code></td></tr>
+      <tr><td>AC</td><td><code>12</code></td><td>PI</td><td><code>22</code></td><td>ES</td><td><code>32</code></td></tr>
+      <tr><td>AM</td><td><code>13</code></td><td>CE</td><td><code>23</code></td><td>RJ</td><td><code>33</code></td></tr>
+      <tr><td>RR</td><td><code>14</code></td><td>RN</td><td><code>24</code></td><td>SP</td><td><code>35</code></td></tr>
+      <tr><td>PA</td><td><code>15</code></td><td>PB</td><td><code>25</code></td><td>PR</td><td><code>41</code></td></tr>
+      <tr><td>AP</td><td><code>16</code></td><td>PE</td><td><code>26</code></td><td>SC</td><td><code>42</code></td></tr>
+      <tr><td>TO</td><td><code>17</code></td><td>AL</td><td><code>27</code></td><td>RS</td><td><code>43</code></td></tr>
+      <tr><td></td><td></td><td>SE</td><td><code>28</code></td><td>MS</td><td><code>50</code></td></tr>
+      <tr><td></td><td></td><td>BA</td><td><code>29</code></td><td>MT</td><td><code>51</code></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td>GO</td><td><code>52</code></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td>DF</td><td><code>53</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Estrutura da Resposta JSON</h3>
+    <p>A API retorna um objeto com chave <code>items</code>, um array de objetos. Cada objeto contem:</p>
+    <pre>{
+  "items": [
+    {
+      "exercicio": 2025,
+      "cod_conta": "DespesasExcetoIntraOrcamentarias",
+      "coluna": "EMPENHADAS ATÉ O 6º BIMESTRE",
+      "valor": 75804338821.01,
+      "instituicao": "ESTADO",
+      "uf": "PR",
+      ...
+    },
+    {
+      "cod_conta": "DespesasExcetoIntraOrcamentarias",
+      "coluna": "LIQUIDADAS ATÉ O 6º BIMESTRE",
+      "valor": 72137782678.39,
+      ...
+    },
+    {
+      "cod_conta": "DespesasExcetoIntraOrcamentarias",
+      "coluna": "PAGAS ATÉ O 6º BIMESTRE",
+      "valor": 71741735742.80,
+      ...
+    },
+    ...  // muitas outras contas (receitas, etc.)
+  ]
+}</pre>
+    <div class="warn-box">
+      <strong>Atencao:</strong> A resposta contem dezenas de itens para diferentes contas. Apenas os itens com <code>cod_conta === "DespesasExcetoIntraOrcamentarias"</code> sao relevantes. O campo <code>coluna</code> determina qual fase da despesa: procure os textos "EMPENHADAS ATE", "LIQUIDADAS ATE" e "PAGAS ATE".
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Logica de Extracao de Valores</h3>
+    <p>Para cada item retornado pela API:</p>
+    <pre>para cada item nos items:
+    se item.cod_conta != "DespesasExcetoIntraOrcamentarias":
+        ignorar
+
+    coluna = item.coluna
+    valor = item.valor ou 0
+
+    se "EMPENHADAS ATE" esta em coluna:
+        empenhado = valor
+    senao se "LIQUIDADAS ATE" esta em coluna:
+        liquidado = valor
+    senao se "PAGAS ATE" esta em coluna:
+        pago = valor</pre>
+  </div>
+
+  <div class="card">
+    <h3>Deteccao de Periodo Disponivel</h3>
+    <p>Nem todos os periodos estao disponiveis para todos os anos (especialmente o ano corrente). O script usa a funcao <code>find_latest_period()</code> que testa periodos de 6 (ano completo) ate 1 (1o bimestre) em um estado de referencia (RO, codigo 11) ate encontrar dados:</p>
+    <pre>funcao find_latest_period(ano, ente_ref=11):
+    para periodo de 6 ate 1:
+        resposta = GET /rreo?an_exercicio={ano}&nr_periodo={periodo}
+                            &co_tipo_demonstrativo=RREO&id_ente={ente_ref}
+        se resposta.items nao vazio:
+            retorna periodo
+    retorna None</pre>
+    <div class="info-box">
+      <strong>Na pratica:</strong> anos completos (2020-2025) usam periodo 6. O ano corrente (2026) pode usar periodo 3, 4 ou 5 dependendo de quando a coleta e feita. Em novembro/2026, o periodo disponivel era 4 (ate agosto/2026).
+    </div>
+  </div>
+</div>
+
+<!-- ====== 4. MODELO DE DADOS ====== -->
+<div class="section" id="modelo">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 4. Modelo de Dados</h2>
+
+  <div class="card">
+    <h3>Esquema do EXEC_CACHE</h3>
+    <p>Os dados coletados sao armazenados como uma constante JavaScript no HTML. Cada registro representa um estado em um ano.</p>
+    <table class="api-table">
+      <tr><th>Campo</th><th>Tipo</th><th>Descricao</th><th>Exemplo</th></tr>
+      <tr><td><code>ano</code></td><td>Integer</td><td>Ano do exercicio fiscal</td><td><code>2025</code></td></tr>
+      <tr><td><code>uf</code></td><td>String(2)</td><td>Sigla da unidade federativa</td><td><code>"SP"</code></td></tr>
+      <tr><td><code>nome</code></td><td>String</td><td>Nome completo do estado (sem acentos)</td><td><code>"Sao Paulo"</code></td></tr>
+      <tr><td><code>regiao</code></td><td>String(2)</td><td>Codigo da regiao: NO, NE, SE, CO, SU</td><td><code>"SE"</code></td></tr>
+      <tr><td><code>empenhado</code></td><td>Float</td><td>Total empenhado em reais (arredondado 2 casas)</td><td><code>371170443635.10</code></td></tr>
+      <tr><td><code>liquidado</code></td><td>Float</td><td>Total liquidado em reais</td><td><code>355439276197.86</code></td></tr>
+      <tr><td><code>pago</code></td><td>Float</td><td>Total pago em reais</td><td><code>335617652049.38</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Mapeamento UF &rarr; Regiao</h3>
+    <table class="api-table">
+      <tr><th>Regiao</th><th>Codigo</th><th>UFs</th></tr>
+      <tr><td>Norte</td><td><code>NO</code></td><td>AC, AM, AP, PA, RO, RR, TO</td></tr>
+      <tr><td>Nordeste</td><td><code>NE</code></td><td>AL, BA, CE, MA, PB, PE, PI, RN, SE</td></tr>
+      <tr><td>Sudeste</td><td><code>SE</code></td><td>ES, MG, RJ, SP</td></tr>
+      <tr><td>Centro-Oeste</td><td><code>CO</code></td><td>DF, GO, MS, MT</td></tr>
+      <tr><td>Sul</td><td><code>SU</code></td><td>PR, RS, SC</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Mapeamento UF &rarr; Nome Completo</h3>
+    <pre>UF_NOMES = {
+    "AC":"Acre", "AL":"Alagoas", "AM":"Amazonas", "AP":"Amapa",
+    "BA":"Bahia", "CE":"Ceara", "DF":"Distrito Federal",
+    "ES":"Espirito Santo", "GO":"Goias", "MA":"Maranhao",
+    "MG":"Minas Gerais", "MS":"Mato Grosso do Sul",
+    "MT":"Mato Grosso", "PA":"Para", "PB":"Paraiba",
+    "PE":"Pernambuco", "PI":"Piaui", "PR":"Parana",
+    "RJ":"Rio de Janeiro", "RN":"Rio Grande do Norte",
+    "RO":"Rondonia", "RR":"Roraima", "RS":"Rio Grande do Sul",
+    "SC":"Santa Catarina", "SE":"Sergipe", "SP":"Sao Paulo",
+    "TO":"Tocantins"
+}</pre>
+  </div>
+
+  <div class="card">
+    <h3>Exemplo de Registro</h3>
+    <pre>{
+    "ano": 2025,
+    "uf": "SP",
+    "nome": "Sao Paulo",
+    "regiao": "SE",
+    "empenhado": 371170443635.10,
+    "liquidado": 355439276197.86,
+    "pago": 335617652049.38
+}
+// Taxa de execucao: (335.6 bi / 371.1 bi) * 100 = 90.4%</pre>
+  </div>
+
+  <div class="card">
+    <h3>Volume de Dados</h3>
+    <p>O cache contem 27 UFs &times; 7 anos (2020&ndash;2026) = <strong>189 registros</strong>. O JSON total ocupa aproximadamente <strong>50 KB</strong> dentro do HTML. A constante e declarada como:</p>
+    <pre>const EXEC_CACHE = [{...}, {...}, ...];  // 189 objetos
+const EXEC_CACHE_DATE = '22/11/2026';     // data da ultima coleta</pre>
+  </div>
+</div>
+
+<!-- ====== 5. SCRIPT DE COLETA ====== -->
+<div class="section" id="coleta">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 5. Script de Coleta (Python)</h2>
+
+  <div class="card">
+    <h3>Visao Geral</h3>
+    <p>A coleta e feita pela funcao <code>collect_siconfi()</code> no arquivo <code>scripts/update_compras.py</code>. O script percorre todos os anos e todas as UFs, consultando a API SICONFI para cada combinacao.</p>
+    <div class="info-box">
+      <strong>Tempo de execucao:</strong> ~15-20 minutos para coletar todos os 27 estados &times; 7 anos com delay de 1.5s entre requisicoes.
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Dependencias</h3>
+    <pre>pip install requests</pre>
+    <p>Python 3.8+. Nenhuma outra dependencia alem da biblioteca <code>requests</code>.</p>
+  </div>
+
+  <div class="card">
+    <h3>Pseudocodigo Completo do Coletor</h3>
+    <pre>funcao collect_siconfi():
+    ano_atual = ano corrente
+    ano_inicio = ano_atual - 6
+    anos = [ano_inicio .. ano_atual]  // ex: [2020, 2021, ..., 2026]
+    resultados = []
+
+    // Fase 1: Detectar periodo disponivel para cada ano
+    para cada ano em anos:
+        periodo = find_latest_period(ano, ente_referencia=11)  // RO
+        year_periods[ano] = periodo
+        // Exemplo: 2020-2025 → periodo 6, 2026 → periodo 4
+
+    // Fase 2: Coletar dados de cada UF para cada ano
+    para cada ano em anos:
+        periodo = year_periods[ano]
+        se periodo == None: continuar
+
+        para cada (uf, ente) em UF_IBGE ordenado:
+            resposta = GET /rreo?an_exercicio={ano}
+                                &nr_periodo={periodo}
+                                &co_tipo_demonstrativo=RREO
+                                &id_ente={ente}
+
+            se resposta.status == 429:  // rate limit
+                aguardar 30 segundos
+                tentar novamente
+
+            items = resposta.json().items
+            empenhado = 0, liquidado = 0, pago = 0
+
+            para cada item em items:
+                se item.cod_conta != "DespesasExcetoIntraOrcamentarias":
+                    continuar
+                coluna = item.coluna
+                valor = item.valor ou 0
+                se "EMPENHADAS ATE" em coluna: empenhado = valor
+                se "LIQUIDADAS ATE" em coluna: liquidado = valor
+                se "PAGAS ATE" em coluna: pago = valor
+
+            se empenhado > 0 ou liquidado > 0 ou pago > 0:
+                resultados.append({
+                    ano, uf, nome: UF_NOMES[uf],
+                    regiao: UF_REGIAO[uf],
+                    empenhado: round(empenhado, 2),
+                    liquidado: round(liquidado, 2),
+                    pago: round(pago, 2)
+                })
+
+            aguardar 1.5 segundos  // delay entre requests
+
+    ordenar resultados por (ano, uf)
+    retornar resultados</pre>
+  </div>
+
+  <div class="card">
+    <h3>Tratamento de Erros</h3>
+    <ul>
+      <li><strong>HTTP 429 (Rate Limit):</strong> aguarda 30 segundos e retenta uma vez</li>
+      <li><strong>HTTP != 200:</strong> incrementa contador de erros, pula para proxima UF</li>
+      <li><strong>Excecao de rede:</strong> imprime erro, incrementa contador, continua</li>
+      <li><strong>Periodo nao encontrado:</strong> pula o ano inteiro com aviso no log</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Execucao</h3>
+    <pre># Apenas execucao orcamentaria (pula PNCP Monitor)
+python scripts/update_compras.py --skip-pncp
+
+# Atualiza tudo (PNCP Monitor + SICONFI)
+python scripts/update_compras.py
+
+# Apenas PNCP Monitor (pula SICONFI)
+python scripts/update_compras.py --skip-siconfi</pre>
+  </div>
+</div>
+
+<!-- ====== 6. INJECAO DE DADOS NO HTML ====== -->
+<div class="section" id="injecao">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 6. Injecao de Dados no HTML</h2>
+
+  <div class="card">
+    <h3>Mecanismo de Injecao</h3>
+    <p>O script <code>update_compras.py</code> usa regex para substituir os valores das constantes JavaScript diretamente no <code>index.html</code>. A funcao <code>replace_js_var()</code> e responsavel por isso.</p>
+    <pre>funcao replace_js_var(html, nome_variavel, valor, is_string=False):
+    se is_string:
+        padrao = /const {nome_variavel} = '[^']*';/
+        substituto = "const {nome_variavel} = '{valor}';"
+    senao:
+        padrao = /const {nome_variavel} = \[.*?\];/  (com DOTALL)
+        novo_json = JSON.stringify(valor)
+        substituto = "const {nome_variavel} = {novo_json};"
+
+    html = padrao.sub(substituto, html)
+    retorna html</pre>
+    <p>As variaveis atualizadas sao:</p>
+    <table class="api-table">
+      <tr><th>Variavel</th><th>Tipo</th><th>Conteudo</th></tr>
+      <tr><td><code>EXEC_CACHE</code></td><td>Array de objetos</td><td>Dados de execucao orcamentaria de todos os estados</td></tr>
+      <tr><td><code>EXEC_CACHE_DATE</code></td><td>String</td><td>Data da coleta no formato <code>dd/mm/yyyy</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Formato no HTML</h3>
+    <pre>&lt;script&gt;
+// ... outras constantes ...
+const EXEC_CACHE = [
+  {"ano":2020,"uf":"AC","nome":"Acre","regiao":"NO",
+   "empenhado":6419960382.82,"liquidado":6076628899.89,"pago":6017560131.37},
+  // ... 188 registros adicionais ...
+];
+const EXEC_CACHE_DATE = '22/11/2026';
+// ... codigo de renderizacao ...
+&lt;/script&gt;</pre>
+  </div>
+</div>
+
+<!-- ====== 7. NAVEGACAO E FILTROS ====== -->
+<div class="section" id="navegacao">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 7. Navegacao e Filtros</h2>
+
+  <div class="card">
+    <h3>Sistema de Views (SPA)</h3>
+    <p>O dashboard PIPPA Compras Publicas e uma SPA (Single Page Application) com 7 views. A Execucao Orcamentaria e a view <code>viewExecucao</code>, ativada pela funcao <code>showView('execucao')</code>.</p>
+    <pre>funcao showView(view):
+    desativar todas as views
+    ativar a view correspondente
+    scroll para topo
+    se view == 'execucao' e nao execLoaded:
+        execLoaded = true
+        setTimeout(loadExecData, 200)  // lazy loading</pre>
+  </div>
+
+  <div class="card">
+    <h3>Niveis de Navegacao</h3>
+    <table class="api-table">
+      <tr><th>Nivel</th><th>Controle</th><th>Comportamento</th></tr>
+      <tr><td><code>brasil</code></td><td>Select <code>execNivel</code></td><td>Agrega todos os 27 estados. Rankings nao disponiveis</td></tr>
+      <tr><td><code>regiao</code></td><td>Select <code>execNivel</code> + <code>execRegiao</code></td><td>Filtra por regiao. Rankings mostram 5 regioes</td></tr>
+      <tr><td><code>estado</code></td><td>Select <code>execNivel</code> + <code>execRegiao</code> + <code>execUf</code></td><td>Filtra por UF individual. Rankings mostram UFs da regiao</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Logica do getExecFiltered()</h3>
+    <pre>funcao getExecFiltered():
+    nivel = document.getElementById('execNivel').value
+    regiao = document.getElementById('execRegiao').value
+    uf = document.getElementById('execUf').value
+    ano = document.getElementById('execAno').value
+
+    // Controle de visibilidade dos selects
+    mostrar execRegiao se nivel == 'regiao' ou nivel == 'estado'
+    mostrar execUf se nivel == 'estado'
+
+    filtered = EXEC_CACHE
+    se regiao: filtered = filtered.filter(d => d.regiao == regiao)
+    se nivel == 'estado' e uf: filtered = filtered.filter(d => d.uf == uf)
+    se ano: filtered = filtered.filter(d => d.ano == parseInt(ano))
+
+    retornar { filtered, nivel, regiao, uf }</pre>
+  </div>
+
+  <div class="card">
+    <h3>Funcoes de Agregacao</h3>
+    <h4>aggregateByYear(data)</h4>
+    <p>Soma empenhado, liquidado e pago por ano. Retorna array ordenado por ano.</p>
+    <pre>funcao aggregateByYear(data):
+    mapa = {}
+    para cada d em data:
+        se d.ano nao em mapa:
+            mapa[d.ano] = { ano: d.ano, empenhado: 0, liquidado: 0, pago: 0 }
+        mapa[d.ano].empenhado += d.empenhado
+        mapa[d.ano].liquidado += d.liquidado
+        mapa[d.ano].pago += d.pago
+    retornar valores(mapa).ordenar_por(a.ano)</pre>
+
+    <h4>aggregateByGroup(data, key, year)</h4>
+    <p>Filtra por ano e agrupa por chave (regiao ou uf). Retorna array ordenado por empenhado decrescente.</p>
+    <pre>funcao aggregateByGroup(data, key, year):
+    yr = data.filter(d => d.ano == year)
+    mapa = {}
+    para cada d em yr:
+        k = d[key]  // ex: "SE" ou "SP"
+        se k nao em mapa:
+            mapa[k] = { label, key: k, empenhado: 0, liquidado: 0, pago: 0 }
+        mapa[k].empenhado += d.empenhado
+        mapa[k].liquidado += d.liquidado
+        mapa[k].pago += d.pago
+    retornar valores(mapa).ordenar_por(empenhado DESC)</pre>
+  </div>
+</div>
+
+<!-- ====== 8. KPIs E INDICADORES ====== -->
+<div class="section" id="kpis">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 8. KPIs e Indicadores</h2>
+
+  <div class="card">
+    <h3>Painel de KPIs</h3>
+    <p>Quatro indicadores exibidos em cards no topo da view, sempre referentes ao <strong>ano mais recente</strong> dos dados filtrados:</p>
+    <table class="api-table">
+      <tr><th>KPI</th><th>Formula</th><th>Cor</th><th>Formato</th></tr>
+      <tr><td>Empenhado</td><td>Soma empenhado do ano mais recente</td><td><code>var(--accent)</code> azul</td><td>R$ formatado</td></tr>
+      <tr><td>Liquidado</td><td>Soma liquidado do ano mais recente</td><td><code>var(--green)</code> verde</td><td>R$ formatado</td></tr>
+      <tr><td>Pago</td><td>Soma pago do ano mais recente</td><td><code>var(--cyan)</code> ciano</td><td>R$ formatado</td></tr>
+      <tr><td>Taxa de Execucao</td><td><code>(pago / empenhado) &times; 100</code></td><td><code>var(--orange)</code> laranja</td><td>Percentual com 1 decimal</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Barra de Execucao Visual</h3>
+    <p>Uma barra horizontal dividida em tres segmentos proporcionais ao empenhado total:</p>
+    <table class="api-table">
+      <tr><th>Segmento</th><th>Cor</th><th>Formula</th></tr>
+      <tr><td>Pago</td><td><code>#61b466</code> (verde)</td><td><code>pago / empenhado &times; 100</code></td></tr>
+      <tr><td>Liquidado nao pago</td><td><code>#2a4fda</code> (azul)</td><td><code>(liquidado - pago) / empenhado &times; 100</code></td></tr>
+      <tr><td>Empenhado nao liquidado</td><td><code>#8b9dc3</code> (cinza)</td><td><code>(empenhado - liquidado) / empenhado &times; 100</code></td></tr>
+    </table>
+    <p>Se o segmento tiver mais de 8% de largura, exibe o valor em reais dentro do segmento.</p>
+  </div>
+
+  <div class="card">
+    <h3>Termometro de Qualidade</h3>
+    <p>Badge no header que muda de cor conforme a taxa de execucao:</p>
+    <table class="api-table">
+      <tr><th>Taxa</th><th>Classe CSS</th><th>Cor</th><th>Texto</th></tr>
+      <tr><td>&ge; 85%</td><td><code>thermo-green</code></td><td>Verde</td><td>"{scope} {ano}: {taxa}% executado — R$ {pago} pago"</td></tr>
+      <tr><td>&ge; 70%</td><td><code>thermo-yellow</code></td><td>Amarelo</td><td>"{scope} {ano}: {taxa}% executado"</td></tr>
+      <tr><td>&lt; 70%</td><td><code>thermo-red</code></td><td>Vermelho</td><td>"{scope} {ano}: {taxa}% executado — R$ {pendente} pendente"</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ====== 9. VISUALIZACOES ====== -->
+<div class="section" id="visualizacoes">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 9. Visualizacoes (Chart.js)</h2>
+
+  <div class="card">
+    <h3>Dependencia</h3>
+    <pre>&lt;script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"&gt;&lt;/script&gt;</pre>
+    <p>Versao fixa 4.4.4 via CDN jsDelivr. Nenhum plugin adicional necessario.</p>
+  </div>
+
+  <div class="card">
+    <h3>Grafico 1: Evolucao Anual</h3>
+    <table class="api-table">
+      <tr><th>Campo</th><th>Valor</th></tr>
+      <tr><td>Tipo</td><td><code>bar</code> (agrupado)</td></tr>
+      <tr><td>Canvas ID</td><td><code>chartExecEvolucao</code></td></tr>
+      <tr><td>Eixo X</td><td>Anos</td></tr>
+      <tr><td>Eixo Y</td><td>Valor em reais (formatado com <code>formatCurrency</code>)</td></tr>
+      <tr><td>Datasets</td><td>3: Empenhado (azul <code>rgba(59,130,246,.7)</code>), Liquidado (verde <code>rgba(34,197,94,.7)</code>), Pago (ciano <code>rgba(6,182,212,.7)</code>)</td></tr>
+      <tr><td>Opcoes</td><td><code>borderRadius: 4</code>, <code>barPercentage: 0.8</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Grafico 2: Taxa de Execucao por Ano</h3>
+    <table class="api-table">
+      <tr><th>Campo</th><th>Valor</th></tr>
+      <tr><td>Tipo</td><td><code>line</code></td></tr>
+      <tr><td>Canvas ID</td><td><code>chartExecTaxa</code></td></tr>
+      <tr><td>Dados</td><td><code>taxas = byYear.map(d =&gt; d.pago / d.empenhado * 100)</code></td></tr>
+      <tr><td>Cor</td><td>Linha <code>#61b466</code>, fill <code>rgba(34,197,94,.15)</code></td></tr>
+      <tr><td>Escala Y</td><td><code>min: 0, max: 100</code>, ticks com <code>%</code></td></tr>
+      <tr><td>Opcoes</td><td><code>tension: 0.3</code>, <code>pointRadius: 5</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Grafico 3: Ranking Empenhado</h3>
+    <table class="api-table">
+      <tr><th>Campo</th><th>Valor</th></tr>
+      <tr><td>Tipo</td><td><code>bar</code> (horizontal)</td></tr>
+      <tr><td>Canvas ID</td><td><code>chartExecRanking</code></td></tr>
+      <tr><td>Condicao</td><td>Aparece somente quando nivel e "regiao" ou "estado"</td></tr>
+      <tr><td>Dados</td><td><code>aggregateByGroup(filtered, rankKey, latestYear)</code></td></tr>
+      <tr><td>Cores</td><td>Se regiao: cores por regiao. Se estado: todas laranja <code>#f39d72</code></td></tr>
+      <tr><td>Opcoes</td><td><code>indexAxis: 'y'</code>, sem legenda</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Grafico 4: Ranking Taxa de Execucao</h3>
+    <table class="api-table">
+      <tr><th>Campo</th><th>Valor</th></tr>
+      <tr><td>Tipo</td><td><code>bar</code> (horizontal)</td></tr>
+      <tr><td>Canvas ID</td><td><code>chartExecRankingTaxa</code></td></tr>
+      <tr><td>Condicao</td><td>Aparece somente quando nivel e "regiao" ou "estado"</td></tr>
+      <tr><td>Dados</td><td>Taxa = <code>pago / empenhado * 100</code> por grupo, ordenado DESC</td></tr>
+      <tr><td>Cores semaforo</td><td>&ge;90% <code>#61b466</code>, &ge;80% <code>#f59e0b</code>, &lt;80% <code>#ef4444</code></td></tr>
+      <tr><td>Escala X</td><td><code>min: 0, max: 100</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Grafico 5: Diferenca Empenhado - Pago</h3>
+    <table class="api-table">
+      <tr><th>Campo</th><th>Valor</th></tr>
+      <tr><td>Tipo</td><td><code>bar</code> (vertical)</td></tr>
+      <tr><td>Canvas ID</td><td><code>chartExecDiferenca</code></td></tr>
+      <tr><td>Dados</td><td><code>difs = byYear.map(d =&gt; d.empenhado - d.pago)</code></td></tr>
+      <tr><td>Cores</td><td>&gt;R$100 bi <code>#ef4444</code>, &gt;R$50 bi <code>#f59e0b</code>, demais <code>#61b466</code></td></tr>
+      <tr><td>Opcoes</td><td><code>barPercentage: 0.65</code>, sem legenda</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Tabela de Detalhamento</h3>
+    <p>Tabela HTML com 5 colunas: Ano, Empenhado, Liquidado, Pago e Taxa de Execucao. O ano 2026 recebe asterisco (<code>*</code>) e nota de rodape "dados ate ago/2026 (periodo 4 do RREO)". A cor da taxa segue o padrao semaforo.</p>
+  </div>
+
+  <div class="card">
+    <h3>Funcoes Auxiliares de Chart</h3>
+    <pre>// Cores dinamicas que respeitam o tema light/dark
+funcao chartTextColor():
+    retorna CSS var(--chart-text)  // #6b7280 light, #8b9dc3 dark
+
+funcao chartLabelColor():
+    retorna CSS var(--chart-label)  // #1a1a1a light, #eff3ee dark
+
+funcao chartGridColor():
+    retorna CSS var(--chart-grid)  // rgba(0,0,0,.06) light, rgba(139,157,195,.12) dark
+
+// Formatacao de moeda
+funcao formatCurrency(valor):
+    se valor >= 1_000_000_000: retorna "R$ " + (valor/1e9).toFixed(1) + " bi"
+    se valor >= 1_000_000: retorna "R$ " + (valor/1e6).toFixed(1) + " mi"
+    se valor >= 1_000: retorna "R$ " + (valor/1e3).toFixed(0) + " mil"
+    retorna "R$ " + valor.toFixed(0)</pre>
+  </div>
+
+  <div class="card">
+    <h3>Cores por Regiao</h3>
+    <table class="api-table">
+      <tr><th>Regiao</th><th>Codigo</th><th>Cor</th></tr>
+      <tr><td>Norte</td><td><code>NO</code></td><td><code>#65b7fb</code> (azul claro / ceu)</td></tr>
+      <tr><td>Nordeste</td><td><code>NE</code></td><td><code>#61b466</code> (verde)</td></tr>
+      <tr><td>Sudeste</td><td><code>SE</code></td><td><code>#f39d72</code> (laranja)</td></tr>
+      <tr><td>Centro-Oeste</td><td><code>CO</code></td><td><code>#be64e3</code> (roxo)</td></tr>
+      <tr><td>Sul</td><td><code>SU</code></td><td><code>#e0565d</code> (vermelho)</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ====== 10. EXPORTACAO WHATSAPP ====== -->
+<div class="section" id="whatsapp">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 10. Exportacao WhatsApp</h2>
+
+  <div class="card">
+    <h3>Funcao generateExecExportText()</h3>
+    <p>Gera texto formatado com emojis para compartilhamento via WhatsApp. O texto inclui:</p>
+    <ul>
+      <li>Header: titulo, data do relatorio e filtros aplicados</li>
+      <li>Panorama geral: empenhado, liquidado, pago e taxa de execucao</li>
+      <li>Evolucao por ano: lista com empenhado e taxa de cada ano</li>
+      <li>Se nivel Brasil sem filtro de ano: distribuicao por regiao do ano mais recente</li>
+      <li>Rodape: fonte e atribuicao PIPPA</li>
+    </ul>
+    <p>A funcao envia via <code>window.open('https://wa.me/?text=' + encodeURIComponent(msg))</code>.</p>
+  </div>
+</div>
+
+<!-- ====== 11. DESIGN SYSTEM ====== -->
+<div class="section" id="design">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 11. Design System</h2>
+
+  <div class="card">
+    <h3>Brandbook Sebrae / PIPPA</h3>
+    <table class="api-table">
+      <tr><th>Elemento</th><th>Especificacao</th></tr>
+      <tr><td>Cor primaria</td><td><code>#2a4fda</code> (azul Sebrae)</td></tr>
+      <tr><td>Cor secundaria (dark)</td><td><code>#65b7fb</code> (ceu)</td></tr>
+      <tr><td>Fonte de heading</td><td>Plus Jakarta Sans (700, 800)</td></tr>
+      <tr><td>Fonte de corpo</td><td>Figtree (300-700)</td></tr>
+      <tr><td>Background light</td><td><code>#eff3ee</code></td></tr>
+      <tr><td>Background dark</td><td><code>#080f1e</code></td></tr>
+      <tr><td>Surface light</td><td><code>#ffffff</code></td></tr>
+      <tr><td>Surface dark</td><td><code>#0f1a2e</code></td></tr>
+      <tr><td>Border radius</td><td><code>8px</code> (padrão)</td></tr>
+      <tr><td>Tema</td><td>Light/Dark automatico via <code>prefers-color-scheme</code> + toggle manual</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Paleta de Cores Funcional</h3>
+    <table class="api-table">
+      <tr><th>Variavel</th><th>Light</th><th>Dark</th><th>Uso</th></tr>
+      <tr><td><code>--accent</code></td><td><code>#2a4fda</code></td><td><code>#65b7fb</code></td><td>Empenhado, links, destaques</td></tr>
+      <tr><td><code>--green</code></td><td colspan="2"><code>#61b466</code></td><td>Liquidado, sucesso, pago</td></tr>
+      <tr><td><code>--cyan</code></td><td colspan="2"><code>#65b7fb</code></td><td>Pago, dados terciarios</td></tr>
+      <tr><td><code>--orange</code></td><td colspan="2"><code>#f39d72</code></td><td>Taxa de execucao, alertas</td></tr>
+      <tr><td><code>--rose</code></td><td colspan="2"><code>#e0565d</code></td><td>Erros, taxas baixas</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Layout da View</h3>
+    <div class="diagram">
++------------------------------------------------------------------+
+|  HEADER (sticky top)                                              |
+|  [← Voltar] [Logo + Sub] [i]  [Therm] [Ano▼] [Nivel▼] [Btn] [☾] |
++------------------------------------------------------------------+
+|                                                                    |
+|  SUMMARY BOX                                                       |
+|  Texto descritivo do RREO/SICONFI                                  |
+|                                                                    |
+|  FONTE (data da coleta)                                            |
+|                                                                    |
+|  KPI BAR: [Empenhado] [Liquidado] [Pago] [Taxa]                   |
+|                                                                    |
+|  EXECUTION BAR: [████ Pago ████|██ Liq ██|░ Emp ░]                |
+|                                                                    |
+|  +-----------------------------+  +-----------------------------+  |
+|  | Evolucao Anual (bar)        |  | Taxa Execucao (line)        |  |
+|  +-----------------------------+  +-----------------------------+  |
+|                                                                    |
+|  +-----------------------------+  +-----------------------------+  |
+|  | Ranking Empenhado (bar h)   |  | Ranking Taxa (bar h)        |  |
+|  +-----------------------------+  +-----------------------------+  |
+|                                                                    |
+|  +--------------------------------------------------------------+  |
+|  | Diferenca Empenhado - Pago (bar)                              |  |
+|  +--------------------------------------------------------------+  |
+|                                                                    |
+|  TABLE: Ano | Empenhado | Liquidado | Pago | Taxa                 |
++------------------------------------------------------------------+</div>
+  </div>
+</div>
+
+<!-- ====== 12. GUIA DE REPLICACAO PASSO A PASSO ====== -->
+<div class="section" id="replicacao">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 12. Guia de Replicacao Passo a Passo</h2>
+
+  <div class="card">
+    <h3>Pre-requisitos</h3>
+    <ul>
+      <li>Python 3.8+ com <code>requests</code></li>
+      <li>Navegador moderno (Chrome, Firefox, Edge, Safari)</li>
+      <li>Editor de texto/codigo</li>
+      <li>Nenhum servidor necessario — tudo roda no browser</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Passo a Passo</h3>
+    <ol class="step-list">
+      <li><strong>Criar estrutura de arquivos:</strong> Um unico arquivo <code>index.html</code> contera todo o dashboard. Opcionalmente, crie <code>scripts/update_compras.py</code> para automatizar a coleta.</li>
+      <li><strong>Montar o HTML base:</strong> Inclua a tag <code>&lt;script&gt;</code> do Chart.js 4.4.4 via CDN. Defina as variaveis CSS do design system (ver secao 11). Crie a estrutura da view com header, KPIs, graficos e tabela.</li>
+      <li><strong>Implementar os mapeamentos:</strong> Defina as constantes <code>UF_IBGE</code> (27 pares uf→codigo), <code>UF_NOMES</code>, <code>UF_REGIAO</code>, <code>REGIAO_NAMES</code> e <code>REGIAO_COLORS</code> conforme documentado na secao 4.</li>
+      <li><strong>Escrever o script de coleta:</strong> Implemente <code>collect_siconfi()</code> conforme o pseudocodigo da secao 5. Respeite o delay de 1.5s entre requisicoes e trate HTTP 429. Use <code>find_latest_period()</code> para detectar o periodo disponivel de cada ano.</li>
+      <li><strong>Executar a coleta inicial:</strong> Rode <code>python scripts/update_compras.py --skip-pncp</code>. O script le o HTML, substitui <code>EXEC_CACHE</code> e <code>EXEC_CACHE_DATE</code>, e salva de volta. Tempo: ~15-20 minutos.</li>
+      <li><strong>Implementar a funcao loadExecData():</strong> Popula os selects de UF e Ano a partir de <code>EXEC_CACHE</code>. Torna visiveis os containers de KPI, barra de execucao e tabela. Chama <code>renderExecDashboard()</code>.</li>
+      <li><strong>Implementar getExecFiltered():</strong> Filtra <code>EXEC_CACHE</code> pelos selects de nivel, regiao, UF e ano. Controla a visibilidade dos selects conforme o nivel selecionado.</li>
+      <li><strong>Implementar aggregateByYear() e aggregateByGroup():</strong> Funcoes de agregacao conforme pseudocodigo da secao 7.</li>
+      <li><strong>Implementar renderExecDashboard():</strong> Chama <code>getExecFiltered()</code>, pega o ano mais recente dos dados filtrados, calcula KPIs, renderiza barra de execucao, atualiza termometro, cria os 5 graficos Chart.js e popula a tabela.</li>
+      <li><strong>Conectar eventos:</strong> Os selects devem chamar <code>renderExecDashboard()</code> no <code>onchange</code>. O botao "Carregar Dados" reseta <code>execLoaded</code> e chama <code>loadExecData()</code>.</li>
+      <li><strong>Testar navegacao:</strong> Verifique que Brasil mostra dados agregados nacionais, Regiao filtra e mostra rankings de regioes, e Estado mostra rankings de UFs dentro da regiao.</li>
+      <li><strong>Implementar exportacao WhatsApp:</strong> Funcao <code>generateExecExportText()</code> que gera texto formatado. Botao chama <code>window.open('https://wa.me/?text=' + encodeURIComponent(msg))</code>.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Checklist de Validacao</h3>
+    <ul>
+      <li>&#9744; KPIs mostram valores corretos para o ano mais recente</li>
+      <li>&#9744; Barra de execucao soma 100% (Pago + Liq nao pago + Emp nao liq)</li>
+      <li>&#9744; Termometro muda de cor corretamente (&ge;85% verde, &ge;70% amarelo, &lt;70% vermelho)</li>
+      <li>&#9744; Filtro por ano funciona e atualiza todos os graficos</li>
+      <li>&#9744; Nivel Brasil nao exibe rankings (mostra mensagem orientando a mudar nivel)</li>
+      <li>&#9744; Nivel Regiao exibe 5 barras no ranking</li>
+      <li>&#9744; Nivel Estado filtra por UF e regiao simultaneamente</li>
+      <li>&#9744; Tabela marca 2026 com asterisco e nota de rodape</li>
+      <li>&#9744; Tema escuro funciona em todos os graficos (labels, grid, tooltip)</li>
+      <li>&#9744; WhatsApp abre com texto formatado correto</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ====== 13. ADAPTACAO E EXTENSAO ====== -->
+<div class="section" id="adaptacao">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 13. Adaptacao e Extensao</h2>
+
+  <div class="card">
+    <h3>Adicionar Mais Anos</h3>
+    <p>O script automaticamente calcula o range de anos como <code>[ano_atual - 6, ano_atual]</code>. Para mais anos, altere <code>start_year = current_year - N</code> na funcao <code>collect_siconfi()</code>. O frontend nao precisa de mudanca — os selects e graficos sao gerados dinamicamente a partir dos dados.</p>
+  </div>
+
+  <div class="card">
+    <h3>Adicionar Nivel Municipal</h3>
+    <p>A API SICONFI suporta municipios (usar <code>id_ente</code> com codigo IBGE de 7 digitos). Porem, o volume de dados seria enorme (5570 municipios &times; 7 anos). Estrategia sugerida:</p>
+    <ul>
+      <li>Manter apenas os 100 maiores municipios por estado</li>
+      <li>Usar coleta sob demanda (nao embarcar dados municipais)</li>
+      <li>Adicionar select de municipio similar ao PDDE/PNAE</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Decompor por Funcao Orcamentaria</h3>
+    <p>O RREO possui dados detalhados por funcao (educacao, saude, transporte, etc.). Para adicionar esta dimensao:</p>
+    <ul>
+      <li>Filtrar por diferentes valores de <code>cod_conta</code> alem de "DespesasExcetoIntraOrcamentarias"</li>
+      <li>Adicionar select de funcao e graficos comparativos</li>
+      <li>Aumentar o volume de dados embarcados significativamente</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Atualizar Dados</h3>
+    <p>Recomenda-se atualizar os dados a cada 2 meses (apos publicacao de novo bimestre no SICONFI). Fluxo:</p>
+    <ol class="step-list">
+      <li>Rodar <code>python scripts/update_compras.py --skip-pncp</code></li>
+      <li>Verificar que <code>EXEC_CACHE_DATE</code> foi atualizado no HTML</li>
+      <li>Testar localmente abrindo <code>index.html</code> no browser</li>
+      <li>Commitar e fazer push para deploy</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Converter para API Live</h3>
+    <p>E possivel consultar a API SICONFI diretamente do browser (tem CORS habilitado), eliminando a necessidade de dados embarcados. Porem, isso adicionaria ~189 requests no carregamento da pagina, tornando-a lenta. O modelo embarcado com coleta periodica e preferivel para dashboards publicos.</p>
+  </div>
+</div>
+
+<!-- ====== 14. REFERENCIA METODOLOGICA ====== -->
+<div class="section" id="metodologia">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 14. Referencia Metodologica</h2>
+
+  <div class="card">
+    <h3>Base Teorica</h3>
+    <p>Esta ferramenta segue a metodologia descrita em <strong>"Vigilancia Estrategica em Inteligencia Organizacional"</strong> (Albuquerque, Editora Dialetica, 2024). A execucao orcamentaria e um indicador critico do eixo <strong>Dados</strong> (disponibilidade de fontes oficiais) e do eixo <strong>Inteligencia</strong> (transformacao em insights acionaveis).</p>
+  </div>
+
+  <div class="card">
+    <h3>Principios de Visualizacao Aplicados</h3>
+    <ul>
+      <li><strong>Mantra de Shneiderman:</strong> Overview first (KPIs nacionais), zoom and filter (niveis + filtros), details-on-demand (tabela + tooltip)</li>
+      <li><strong>Semaforo visual:</strong> Cores verde/amarelo/vermelho comunicam desempenho sem necessidade de leitura numerica</li>
+      <li><strong>Fases da despesa:</strong> A barra de execucao visual comunica a proporcao em que o recurso empenhado foi efetivamente pago</li>
+      <li><strong>Comparabilidade:</strong> Rankings permitem comparar estados e regioes num mesmo referencial</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Glossario do Ciclo Orcamentario</h3>
+    <table class="api-table">
+      <tr><th>Termo</th><th>Definicao</th></tr>
+      <tr><td>Empenhado</td><td>Ato emanado da autoridade competente que cria para o Estado obrigacao de pagamento. E o comprometimento do orcamento.</td></tr>
+      <tr><td>Liquidado</td><td>Verificacao do direito adquirido pelo credor. Confirma-se que o servico foi prestado ou o bem entregue.</td></tr>
+      <tr><td>Pago</td><td>Desembolso efetivo do recurso. Extingue a obrigacao do ente publico.</td></tr>
+      <tr><td>Taxa de Execucao</td><td>Razao entre o valor pago e o empenhado. Indica o quanto do orcamento comprometido foi efetivamente desembolsado.</td></tr>
+      <tr><td>RREO</td><td>Relatorio Resumido de Execucao Orcamentaria. Demonstrativo bimestral obrigatorio por lei (Art. 165, §3o da CF e LRF).</td></tr>
+      <tr><td>SICONFI</td><td>Sistema de Informacoes Contabeis e Fiscais. Plataforma do Tesouro Nacional para coleta e consulta de dados fiscais.</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ====== FOOTER ====== -->
+<div class="footer">
+  PIPPA &mdash; Plataforma de Inteligencia em Politicas Publicas Aplicadas<br>
+  Sebrae Nacional &mdash; Observatorio Setorial Territorial<br>
+  Fonte: SICONFI/RREO &mdash; Tesouro Nacional (tesouro.gov.br)<br>
+  Metodologia: Vigilancia Estrategica em Inteligencia Organizacional (Albuquerque, 2024)
+</div>
+
+</div><!-- /main -->
+
+<script>
+function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('pippa-theme',n)}
+</script>
+</body>
+</html>

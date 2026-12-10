@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIPPA Compras Publicas | Guia de Replicacao — Analise do PDDE</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script>(function(){var t=localStorage.getItem('pippa-theme');if(!t)t=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --azul-sebrae:#2a4fda;--atlantico:#0b2574;--ceu:#65b7fb;--offwhite:#eff3ee;
+  --font-heading:'Plus Jakarta Sans',sans-serif;--font-body:'Figtree',sans-serif;
+  --bg:#eff3ee;--surface:#ffffff;--surface2:#f5f7f4;
+  --border:rgba(0,0,0,.1);--border-hover:rgba(42,79,218,.35);
+  --text:#1a1a1a;--text-muted:#6b7280;--text-accent:#2a4fda;
+  --accent:#2a4fda;--accent-hover:#1e3fb8;--accent-light:rgba(42,79,218,.08);
+  --emerald:#61b466;--purple:#be64e3;--blue:#2a4fda;--amber:#f39d72;--cyan:#65b7fb;--red:#e0565d;--pink:#ff80c8;--teal:#61b466;
+  --secondary:#6b7280;--muted:#6b7280;
+  --highlight-bg:rgba(42,79,218,.06);--accent-ring:rgba(42,79,218,.12);
+  --shadow:0 1px 3px rgba(0,0,0,.06);--shadow-md:0 4px 12px rgba(0,0,0,.08);
+  --scrollbar-track:#eff3ee;--scrollbar-thumb:rgba(42,79,218,.2);
+  --radius:12px;
+}
+[data-theme="dark"]{
+  --bg:#080f1e;--surface:#0f1a2e;--surface2:#162038;
+  --border:rgba(255,255,255,.08);--border-hover:rgba(101,183,251,.35);
+  --text:#eff3ee;--text-muted:#8b9dc3;--text-accent:#65b7fb;
+  --accent:#65b7fb;--accent-hover:#90ccfd;--accent-light:rgba(101,183,251,.08);
+  --secondary:#8b9dc3;--muted:#8b9dc3;
+  --highlight-bg:rgba(101,183,251,.08);--accent-ring:rgba(101,183,251,.12);
+  --shadow:0 1px 3px rgba(0,0,0,.3);--shadow-md:0 4px 12px rgba(0,0,0,.4);
+  --scrollbar-track:#080f1e;--scrollbar-thumb:rgba(42,79,218,.3);
+}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);transition:background .3s,color .3s;line-height:1.6;min-height:100vh}
+
+.header{background:var(--surface);padding:12px 24px;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.header-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:1rem}
+.header-brand{display:flex;align-items:center;gap:.8rem}
+.header-logo{width:40px;height:40px;background:var(--accent);border:none;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:#fff;font-weight:800}
+.header h1{font-size:1.2rem;font-weight:700;letter-spacing:-.5px;color:var(--text-accent);font-family:var(--font-heading)}
+.header-sub{font-size:.72rem;color:var(--text-muted);margin-top:.1rem}
+.nav-btns{display:flex;gap:.5rem;align-items:center}
+.nav-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem 1rem;border-radius:8px;font-size:.75rem;font-weight:600;text-decoration:none;border:1px solid var(--border);color:var(--text-muted);transition:all .2s;cursor:pointer;background:none}
+.nav-btn:hover{background:var(--surface2);border-color:var(--accent);color:var(--accent)}
+
+.main{max-width:1100px;margin:0 auto;padding:2rem 1.5rem}
+
+.toc{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:2rem}
+.toc h2{font-size:.85rem;font-weight:700;margin-bottom:.8rem;color:var(--text-accent);font-family:var(--font-heading)}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.5rem}
+.toc a{display:block;padding:.4rem .8rem;border-radius:6px;font-size:.78rem;color:var(--secondary);text-decoration:none;transition:all .2s}
+.toc a:hover{background:var(--accent-light);color:var(--accent)}
+.toc a .num{color:var(--accent);font-weight:700;margin-right:.4rem}
+
+.section{margin-bottom:2.5rem}
+.section-title{font-size:1rem;font-weight:700;margin-bottom:1rem;padding-bottom:.5rem;border-bottom:2px solid var(--accent);color:var(--text);font-family:var(--font-heading);display:flex;align-items:center;gap:8px}
+.section-title .icon{font-size:1.1rem}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:1rem;transition:border-color .2s}
+.card:hover{border-color:var(--border-hover)}
+.card h3{font-size:.85rem;font-weight:700;margin-bottom:.6rem;color:var(--text);font-family:var(--font-heading)}
+.card h4{font-size:.8rem;font-weight:600;margin:.8rem 0 .4rem;color:var(--text-accent)}
+.card p,.card li{font-size:.8rem;color:var(--secondary);line-height:1.7}
+.card ul,.card ol{margin:.4rem 0 0 1.2rem}
+.card li{margin-bottom:.3rem}
+
+code{background:var(--accent-light);padding:1px 6px;border-radius:4px;font-size:.75rem;font-family:'Consolas','Monaco','Courier New',monospace;color:var(--text-accent)}
+
+pre{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:1rem;overflow-x:auto;margin:.8rem 0;font-size:.73rem;line-height:1.6;font-family:'Consolas','Monaco','Courier New',monospace;color:var(--text)}
+
+.api-table{width:100%;border-collapse:collapse;margin:.8rem 0;font-size:.75rem}
+.api-table th{text-align:left;padding:8px 10px;background:var(--surface2);border:1px solid var(--border);color:var(--text);font-weight:600;font-size:.68rem;text-transform:uppercase;letter-spacing:.5px}
+.api-table td{padding:8px 10px;border:1px solid var(--border);color:var(--secondary);vertical-align:top}
+.api-table td code{background:var(--accent-light);padding:1px 4px;border-radius:3px;font-size:.7rem;color:var(--text-accent)}
+.api-table tr:hover td{background:var(--highlight-bg)}
+
+.diagram{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:1.2rem;overflow-x:auto;margin:.8rem 0;font-family:'Consolas','Monaco','Courier New',monospace;font-size:.72rem;line-height:1.5;color:var(--text);white-space:pre}
+
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:4px;font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.badge-api{background:rgba(79,140,255,.15);color:var(--blue)}
+.badge-pipeline{background:rgba(245,158,11,.15);color:var(--amber)}
+.badge-frontend{background:rgba(168,85,247,.15);color:var(--purple)}
+.badge-backend{background:rgba(97,180,102,.15);color:var(--emerald)}
+.badge-design{background:rgba(224,86,93,.15);color:var(--red)}
+.badge-data{background:rgba(101,183,251,.15);color:var(--cyan)}
+
+.warn-box{background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.15);border-radius:8px;padding:.8rem 1rem;font-size:.78rem;color:var(--amber);margin:.8rem 0;line-height:1.5}
+.info-box{background:var(--highlight-bg);border:1px solid var(--accent-ring);border-radius:8px;padding:.8rem 1rem;font-size:.78rem;color:var(--secondary);margin:.8rem 0;line-height:1.5}
+.info-box strong{color:var(--text)}
+.success-box{background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.15);border-radius:8px;padding:.8rem 1rem;font-size:.78rem;color:var(--emerald);margin:.8rem 0;line-height:1.5}
+
+.file-tree{margin:.5rem 0;font-size:.75rem;line-height:1.8}
+.file-tree .dir{color:var(--text-accent);font-weight:600}
+.file-tree .file{color:var(--secondary)}
+.file-tree .desc{color:var(--muted);font-style:italic}
+
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.8rem;margin:.8rem 0}
+.stat-box{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:1rem;text-align:center}
+.stat-box .val{font-size:1.3rem;font-weight:800;color:var(--text);font-family:var(--font-heading)}
+.stat-box .lbl{font-size:.62rem;font-weight:500;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:.5px}
+
+.step-list{counter-reset:steps;list-style:none;margin:.5rem 0;padding:0}
+.step-list li{counter-increment:steps;position:relative;padding-left:2.2rem;margin-bottom:.8rem;font-size:.8rem;color:var(--secondary);line-height:1.6}
+.step-list li::before{content:counter(steps);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--accent-light);color:var(--accent);font-size:.65rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+
+.footer{text-align:center;padding:1.5rem;border-top:1px solid var(--border);color:var(--text-muted);font-size:.68rem;margin-top:2rem}
+
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--scrollbar-track)}
+::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:3px}
+@media(max-width:700px){
+  .header{padding:12px 16px}
+  .main{padding:1rem}
+  .toc-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+}
+.icon-sun{display:none}
+[data-theme="dark"] .icon-sun{display:inline}
+[data-theme="dark"] .icon-moon{display:none}
+@media print{
+  .header{position:relative}
+  .nav-btns{display:none}
+  body{background:#fff;color:#000}
+  .card,.toc,.diagram,pre{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<!-- ====== HEADER ====== -->
+<div class="header">
+  <div class="header-top">
+    <div class="header-brand">
+      <div class="header-logo">PD</div>
+      <div>
+        <h1>Analise do PDDE</h1>
+        <div class="header-sub">Guia de Replicacao Completa &mdash; v1.0 | Dezembro 2026</div>
+      </div>
+    </div>
+    <div class="nav-btns">
+      <a class="nav-btn" href="../../../pippa-portal/index.html"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Portal</a>
+      <a class="nav-btn" href="../../index.html">Dashboard</a>
+      <a class="nav-btn" href="index.html">Guias</a>
+      <button class="nav-btn" onclick="window.print()">Imprimir</button>
+      <button class="nav-btn" onclick="toggleTheme()" aria-label="Alternar tema" title="Alternar tema" style="padding:.5rem .6rem"><svg class="icon-moon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<!-- ====== MAIN ====== -->
+<div class="main">
+
+<!-- Intro -->
+<div class="info-box" style="margin-bottom:2rem">
+  <strong>Finalidade deste documento:</strong> fornecer toda a informacao necessaria &mdash; contextual, funcional, tecnica e metodologica &mdash; para que qualquer pessoa ou LLM possa <strong>replicar integralmente</strong> a ferramenta Analise do PDDE do PIPPA Compras Publicas a partir do zero, sem acesso ao codigo-fonte original. Faz parte do conjunto de guias de replicacao do PIPPA Compras Publicas.
+</div>
+
+<!-- TOC -->
+<div class="toc" id="toc">
+  <h2>Indice</h2>
+  <div class="toc-grid">
+    <a href="#contexto"><span class="num">1</span> Contexto Institucional</a>
+    <a href="#especificacao"><span class="num">2</span> Especificacao Funcional</a>
+    <a href="#fontes"><span class="num">3</span> Fontes de Dados</a>
+    <a href="#modelos"><span class="num">4</span> Modelos de Dados e Schemas</a>
+    <a href="#pipeline"><span class="num">5</span> Pipeline de Processamento</a>
+    <a href="#injecao"><span class="num">6</span> Injecao de Dados no HTML</a>
+    <a href="#navegacao"><span class="num">7</span> Hierarquia de Navegacao</a>
+    <a href="#visualizacoes"><span class="num">8</span> Visualizacoes e Graficos</a>
+    <a href="#componentes"><span class="num">9</span> Componentes Frontend</a>
+    <a href="#design"><span class="num">10</span> Design System</a>
+    <a href="#whatsapp"><span class="num">11</span> Exportacao WhatsApp</a>
+    <a href="#replicacao"><span class="num">12</span> Guia de Replicacao Passo a Passo</a>
+    <a href="#adaptacao"><span class="num">13</span> Guia de Adaptacao e Extensao</a>
+    <a href="#metodologia"><span class="num">14</span> Referencia Metodologica</a>
+  </div>
+</div>
+
+<!-- ====== 1. CONTEXTO INSTITUCIONAL ====== -->
+<div class="section" id="contexto">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 1. Contexto Institucional</h2>
+
+  <div class="card">
+    <h3>O que e a PIPPA</h3>
+    <p><strong>PIPPA &mdash; Plataforma de Inteligencia em Politicas Publicas Aplicadas</strong> e um ecossistema de 25 ferramentas e 44 dashboards desenvolvido pela <strong>Unidade de Politicas Publicas (UPP)</strong> do <strong>Sebrae Nacional</strong>. Seu objetivo e transformar dados publicos governamentais em inteligencia acionavel para apoiar a incidencia politica do Sebrae em favor dos pequenos negocios.</p>
+
+    <div class="stats-grid">
+      <div class="stat-box"><div class="val">25</div><div class="lbl">Ferramentas</div></div>
+      <div class="stat-box"><div class="val">44</div><div class="lbl">Dashboards</div></div>
+      <div class="stat-box"><div class="val">70</div><div class="lbl">Cubos OLAP</div></div>
+      <div class="stat-box"><div class="val">18</div><div class="lbl">APIs Integradas</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Ciclo PIPPA</h3>
+    <p>Toda ferramenta PIPPA opera dentro de um ciclo de 4 fases:</p>
+    <ul>
+      <li><strong>Observar:</strong> coleta sistematica de dados publicos (APIs, portais, CSVs oficiais)</li>
+      <li><strong>Compreender:</strong> processamento, enriquecimento e classificacao dos dados brutos</li>
+      <li><strong>Aplicar:</strong> visualizacao interativa para tomada de decisao</li>
+      <li><strong>Transformar:</strong> incidencia politica baseada em evidencias</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>O que e o PDDE</h3>
+    <p>O <strong>Programa Dinheiro Direto na Escola (PDDE)</strong> e um programa do <strong>FNDE/MEC</strong> que transfere recursos financeiros diretamente as escolas publicas da educacao basica. Os repasses sao divididos em duas categorias:</p>
+    <ul>
+      <li><strong>Custeio:</strong> manutencao, conservacao e pequenos reparos nas instalacoes escolares</li>
+      <li><strong>Capital:</strong> aquisicao de equipamentos e material permanente</li>
+    </ul>
+    <p>A ferramenta Analise do PDDE no PIPPA Compras Publicas permite visualizar a evolucao dos repasses por UF, regiao, municipio e escola, identificando padroes territoriais e temporais no investimento educacional.</p>
+  </div>
+
+  <div class="card">
+    <h3>Posicionamento dentro do PIPPA Compras Publicas</h3>
+    <p>O PIPPA Compras Publicas e um hub de inteligencia com 6 ferramentas integradas em um unico arquivo HTML (SPA). A Analise do PDDE e a <strong>ferramenta #2</strong>, acessada via card na landing page. Usa <strong>dados embarcados</strong> (nao depende de API em tempo real), carregados com lazy loading quando o usuario navega para esta view.</p>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="val">2</div><div class="lbl">View no Hub</div></div>
+      <div class="stat-box"><div class="val">~243</div><div class="lbl">Registros UF/Ano</div></div>
+      <div class="stat-box"><div class="val">4</div><div class="lbl">Niveis Navegacao</div></div>
+      <div class="stat-box"><div class="val">6</div><div class="lbl">Visualizacoes</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== 2. ESPECIFICACAO FUNCIONAL ====== -->
+<div class="section" id="especificacao">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 2. Especificacao Funcional</h2>
+
+  <div class="card">
+    <h3>Requisitos Funcionais</h3>
+    <ul>
+      <li>Visualizar repasses PDDE por ano, UF, regiao e municipio</li>
+      <li>Drill-down hierarquico: Brasil &rarr; Regiao &rarr; Estado &rarr; Municipio</li>
+      <li>Separar e comparar componentes Custeio vs Capital</li>
+      <li>KPIs: Total Repassado, Custeio, Capital, Escolas Atendidas</li>
+      <li>Barra de execucao visual mostrando proporcao Custeio / Capital</li>
+      <li>6 graficos interativos via Chart.js (evolucao, comparacao, ranking, escolas, proporcao)</li>
+      <li>Tabela detalhada com dados por ano ou por municipio</li>
+      <li>Exportacao via WhatsApp com estatisticas formatadas</li>
+      <li>Lazy loading &mdash; dados carregados apenas quando usuario acessa a view</li>
+      <li>Tema claro/escuro sincronizado com preferencia do sistema</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Comportamento de Navegacao</h3>
+    <p>O usuario acessa via card #2 na landing page do PIPPA Compras Publicas. Ao clicar, a funcao <code>showView('pdde')</code> e chamada, que:</p>
+    <ol class="step-list">
+      <li>Esconde todas as views (<code>.view</code>) e mostra <code>#viewPdde</code></li>
+      <li>Verifica flag <code>pddeLoaded</code> &mdash; se falso, chama <code>loadPddeData()</code> com 200ms de delay</li>
+      <li><code>loadPddeData()</code> popula o select de anos a partir dos dados embarcados</li>
+      <li>Chama <code>renderPddeDashboard()</code> para gerar todas as visualizacoes</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Dados Embarcados vs API Live</h3>
+    <div class="info-box">
+      <strong>Esta ferramenta usa dados embarcados</strong> (constantes JavaScript no HTML), nao faz requisicoes a APIs em tempo real. Os dados sao coletados offline via scripts Python e inseridos no HTML como arrays JSON.
+    </div>
+  </div>
+</div>
+
+<!-- ====== 3. FONTES DE DADOS ====== -->
+<div class="section" id="fontes">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 3. Fontes de Dados</h2>
+
+  <div class="card">
+    <h3>Plataforma Antonieta de Barros &mdash; FNDE</h3>
+    <table class="api-table">
+      <tr><th>Atributo</th><th>Valor</th></tr>
+      <tr><td>Nome</td><td>SIGEF / Plataforma Antonieta de Barros</td></tr>
+      <tr><td>Instituicao</td><td>FNDE &mdash; Fundo Nacional de Desenvolvimento da Educacao (MEC)</td></tr>
+      <tr><td>URL</td><td><code>https://www.fnde.gov.br/sigefweb/index.php/liberacoes</code></td></tr>
+      <tr><td>Tipo</td><td><span class="badge badge-pipeline">MANUAL + CSV</span></td></tr>
+      <tr><td>Autenticacao</td><td>Nenhuma (portal publico), mas exige <strong>CAPTCHA</strong> visual</td></tr>
+      <tr><td>Formato</td><td>CSV / Excel exportados manualmente pelo usuario</td></tr>
+      <tr><td>Cobertura</td><td>2018 a 2026, todas as 27 UFs</td></tr>
+      <tr><td>Programa</td><td>PDDE Basico</td></tr>
+    </table>
+
+    <div class="warn-box">
+      <strong>Atencao:</strong> O FNDE nao possui API REST publica para consulta de repasses PDDE. Os dados devem ser obtidos manualmente via portal web, selecionando programa, ano e UF, resolvendo CAPTCHA e exportando CSV/Excel. Nao e possivel automatizar esta etapa com scraping convencional.
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Procedimento de Coleta Manual</h3>
+    <ol class="step-list">
+      <li>Acessar <code>https://www.fnde.gov.br/sigefweb/index.php/liberacoes</code></li>
+      <li>Selecionar programa: <strong>PDDE</strong></li>
+      <li>Selecionar ano desejado (repetir para cada ano: 2018-2026)</li>
+      <li>Selecionar UF (repetir para cada uma das 27 UFs)</li>
+      <li>Resolver CAPTCHA visual</li>
+      <li>Exportar CSV/Excel &rarr; salvar em <code>scripts/data/pdde_raw/</code></li>
+    </ol>
+    <p>Alternativamente, colocar JSONs ja processados diretamente em <code>scripts/data/pdde_cache.json</code> e <code>scripts/data/pdde_mun.json</code>.</p>
+  </div>
+</div>
+
+<!-- ====== 4. MODELOS DE DADOS ====== -->
+<div class="section" id="modelos">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 4. Modelos de Dados e Schemas</h2>
+
+  <div class="card">
+    <h3>PDDE_CACHE &mdash; Dados Agregados por UF e Ano</h3>
+    <p>Array de objetos JavaScript embarcado como constante no HTML. Cada registro representa um par UF/ano.</p>
+    <table class="api-table">
+      <tr><th>Campo</th><th>Tipo</th><th>Descricao</th><th>Exemplo</th></tr>
+      <tr><td><code>uf</code></td><td>string</td><td>Sigla da UF (2 caracteres)</td><td><code>"SP"</code></td></tr>
+      <tr><td><code>ano</code></td><td>integer</td><td>Ano do repasse (2018-2026)</td><td><code>2024</code></td></tr>
+      <tr><td><code>custeio</code></td><td>float</td><td>Valor total de custeio em R$</td><td><code>65266436.83</code></td></tr>
+      <tr><td><code>capital</code></td><td>float</td><td>Valor total de capital em R$</td><td><code>17817489.77</code></td></tr>
+      <tr><td><code>total</code></td><td>float</td><td>Custeio + Capital em R$</td><td><code>83083926.60</code></td></tr>
+      <tr><td><code>escolas</code></td><td>integer</td><td>Numero de escolas atendidas</td><td><code>2512</code></td></tr>
+      <tr><td><code>municipios</code></td><td>integer</td><td>Numero de municipios atendidos</td><td><code>100</code></td></tr>
+      <tr><td><code>alunos</code></td><td>integer</td><td>Numero de alunos beneficiados</td><td><code>6305426</code></td></tr>
+    </table>
+    <p>Volume: 27 UFs &times; 9 anos = <strong>~243 registros</strong>.</p>
+    <pre>const PDDE_CACHE = [
+  {uf:"AC",ano:2018,custeio:6047885.11,capital:1695429.08,total:7743314.19,escolas:152,municipios:16,alunos:385038},
+  {uf:"AC",ano:2019,custeio:3307511.23,capital:1001778.24,total:4309289.47,escolas:51,municipios:11,alunos:288098},
+  // ... ~241 registros adicionais
+];</pre>
+  </div>
+
+  <div class="card">
+    <h3>PDDE_MUN_RAW &mdash; Dados Municipais</h3>
+    <p>Array de arrays (formato compacto para reduzir tamanho). Cada sub-array contem dados de um municipio em um ano.</p>
+    <table class="api-table">
+      <tr><th>Indice</th><th>Campo</th><th>Tipo</th><th>Descricao</th></tr>
+      <tr><td><code>[0]</code></td><td>uf</td><td>string</td><td>Sigla da UF</td></tr>
+      <tr><td><code>[1]</code></td><td>cod_municipio</td><td>string</td><td>Codigo IBGE do municipio</td></tr>
+      <tr><td><code>[2]</code></td><td>nome_municipio</td><td>string</td><td>Nome do municipio</td></tr>
+      <tr><td><code>[3]</code></td><td>ano</td><td>integer</td><td>Ano do repasse</td></tr>
+      <tr><td><code>[4]</code></td><td>total</td><td>float</td><td>Valor total repassado</td></tr>
+      <tr><td><code>[5]</code></td><td>custeio</td><td>float</td><td>Valor de custeio</td></tr>
+      <tr><td><code>[6]</code></td><td>capital</td><td>float</td><td>Valor de capital</td></tr>
+      <tr><td><code>[7]</code></td><td>escolas</td><td>integer</td><td>Numero de escolas</td></tr>
+    </table>
+    <p>Parseado em tempo de execucao pela funcao <code>pddeParseMun()</code> que converte cada array em objeto nomeado:</p>
+    <pre>function pddeParseMun() {
+  if (pddeMunParsed) return pddeMunParsed;
+  pddeMunParsed = PDDE_MUN_RAW.map(r =&gt; ({
+    uf: r[0], cod: r[1], mun: r[2], ano: r[3],
+    total: r[4], custeio: r[5], capital: r[6], escolas: r[7]
+  }));
+  return pddeMunParsed;
+}</pre>
+  </div>
+
+  <div class="card">
+    <h3>Mapas de Referencia</h3>
+    <p>Quatro constantes auxiliares mapeiam UFs para regioes, nomes e cores:</p>
+    <table class="api-table">
+      <tr><th>Constante</th><th>Tipo</th><th>Descricao</th><th>Exemplo</th></tr>
+      <tr><td><code>PDDE_UF_REGIAO</code></td><td>object</td><td>UF &rarr; codigo regiao</td><td><code>{AC:'NO', SP:'SE', ...}</code></td></tr>
+      <tr><td><code>PDDE_UF_NOME</code></td><td>object</td><td>UF &rarr; nome completo</td><td><code>{AC:'Acre', SP:'Sao Paulo', ...}</code></td></tr>
+      <tr><td><code>PDDE_REGIAO_NAMES</code></td><td>object</td><td>codigo &rarr; nome regiao</td><td><code>{NO:'Norte', NE:'Nordeste', ...}</code></td></tr>
+      <tr><td><code>PDDE_REGIAO_COLORS</code></td><td>object</td><td>codigo &rarr; cor hex</td><td><code>{NO:'#65b7fb', NE:'#61b466', ...}</code></td></tr>
+    </table>
+    <h4>Mapeamento Completo UF &rarr; Regiao</h4>
+    <pre>const PDDE_UF_REGIAO = {
+  AC:'NO', AL:'NE', AM:'NO', AP:'NO', BA:'NE', CE:'NE', DF:'CO',
+  ES:'SE', GO:'CO', MA:'NE', MG:'SE', MS:'CO', MT:'CO', PA:'NO',
+  PB:'NE', PE:'NE', PI:'NE', PR:'SU', RJ:'SE', RN:'NE', RO:'NO',
+  RR:'NO', RS:'SU', SC:'SU', SE:'NE', SP:'SE', TO:'NO'
+};</pre>
+    <h4>Cores por Regiao</h4>
+    <pre>const PDDE_REGIAO_COLORS = {
+  NO: '#65b7fb',  // Azul ceu
+  NE: '#61b466',  // Verde
+  SE: '#f39d72',  // Laranja
+  CO: '#be64e3',  // Roxo
+  SU: '#e0565d'   // Vermelho
+};</pre>
+  </div>
+</div>
+
+<!-- ====== 5. PIPELINE DE PROCESSAMENTO ====== -->
+<div class="section" id="pipeline">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 5. Pipeline de Processamento (Python)</h2>
+
+  <div class="card">
+    <h3>Visao Geral do Pipeline</h3>
+    <div class="diagram">
+CSVs do SIGEF/FNDE          collect_pdde_pnae.py         update_compras.py
+(pdde_raw/*.csv)     ----&gt;   pdde_cache.json       ----&gt;  const PDDE_CACHE = [...]
+                             pdde_mun.json                const PDDE_MUN_RAW = [...]
+                                                          (dentro do index.html)</div>
+    <p>O pipeline tem duas etapas: (1) processamento de CSVs brutos em JSON e (2) injecao dos JSONs no HTML.</p>
+  </div>
+
+  <div class="card">
+    <h3>Etapa 1: collect_pdde_pnae.py &mdash; Processamento de CSVs</h3>
+    <p>Script: <code>scripts/collect_pdde_pnae.py</code></p>
+
+    <h4>Entrada</h4>
+    <ul>
+      <li>CSVs em <code>scripts/data/pdde_raw/*.csv</code> (delimitador: <code>;</code>)</li>
+      <li>Ou JSONs ja prontos em <code>scripts/data/pdde_cache.json</code> e <code>scripts/data/pdde_mun.json</code></li>
+    </ul>
+
+    <h4>Deteccao de Encoding</h4>
+    <pre>encoding = "utf-8"
+try:
+    with open(f, encoding="utf-8") as fh:
+        fh.read(100)
+except UnicodeDecodeError:
+    encoding = "latin-1"</pre>
+
+    <h4>Nomes de Colunas Flexiveis</h4>
+    <p>O script aceita multiplos nomes para cada campo, acomodando variacoes entre exportacoes do SIGEF:</p>
+    <table class="api-table">
+      <tr><th>Campo Logico</th><th>Nomes Aceitos</th></tr>
+      <tr><td>UF</td><td><code>uf</code></td></tr>
+      <tr><td>Ano</td><td><code>ano</code>, <code>exercicio</code></td></tr>
+      <tr><td>Custeio</td><td><code>custeio</code>, <code>valor_custeio</code></td></tr>
+      <tr><td>Capital</td><td><code>capital</code>, <code>valor_capital</code></td></tr>
+      <tr><td>Total</td><td><code>total</code>, <code>valor_total</code> (ou custeio + capital se ausente)</td></tr>
+      <tr><td>Escola</td><td><code>escola</code>, <code>cod_escola</code></td></tr>
+      <tr><td>Municipio</td><td><code>municipio</code>, <code>nome_municipio</code></td></tr>
+      <tr><td>Cod. Municipio</td><td><code>cod_municipio</code>, <code>codigo_municipio</code></td></tr>
+      <tr><td>Alunos</td><td><code>alunos</code>, <code>qtd_alunos</code></td></tr>
+    </table>
+
+    <h4>Conversao de Numeros Brasileiros</h4>
+    <pre>def to_float(v):
+    if not v:
+        return 0
+    return float(v.replace(".", "").replace(",", "."))</pre>
+    <p>Converte formato brasileiro (<code>1.234.567,89</code>) para float Python (<code>1234567.89</code>).</p>
+
+    <h4>Agregacao por UF/Ano</h4>
+    <p>Registros individuais de escola sao agregados por chave <code>UF_ano</code>. Escolas e municipios sao contados por <code>set()</code> para evitar duplicatas:</p>
+    <pre>key = f"{uf}_{ano}"
+uf_year[key]["custeio"] += custeio
+uf_year[key]["capital"] += capital
+uf_year[key]["total"] += total
+uf_year[key]["escolas"].add(escola)      # set para deduplicar
+uf_year[key]["municipios"].add(mun)      # set para deduplicar
+uf_year[key]["alunos"] += alunos</pre>
+
+    <h4>Agregacao Municipal</h4>
+    <p>Registros tambem sao agregados por chave <code>UF|cod_municipio|nome_municipio|ano</code> para gerar dados municipais.</p>
+
+    <h4>Saidas</h4>
+    <ul>
+      <li><code>scripts/data/pdde_cache.json</code> &mdash; array de objetos {uf, ano, custeio, capital, total, escolas, municipios, alunos}</li>
+      <li><code>scripts/data/pdde_mun.json</code> &mdash; array de arrays [uf, cod, nome, ano, total, custeio, capital, escolas]</li>
+    </ul>
+
+    <h4>Uso</h4>
+    <pre>python scripts/collect_pdde_pnae.py          # processa CSVs se existirem
+python scripts/collect_pdde_pnae.py --check   # verifica dados existentes</pre>
+  </div>
+
+  <div class="card">
+    <h3>Pseudocodigo Completo do Processamento PDDE</h3>
+    <pre>FUNCAO processar_pdde_csvs(diretorio_csv):
+    arquivos = listar_csvs(diretorio_csv)
+    SE nenhum arquivo: RETORNAR nulo
+
+    uf_ano = {}   // chave: "UF_ano", valor: {custeio, capital, total, escolas(set), municipios(set), alunos}
+    mun_data = {} // chave: "UF|cod|nome|ano"
+
+    PARA CADA arquivo EM arquivos:
+        encoding = detectar_encoding(arquivo)  // utf-8 ou latin-1
+        leitor = ler_csv(arquivo, delimitador=";", encoding)
+        normalizar_cabecalhos(leitor)          // strip + lowercase
+
+        PARA CADA linha EM leitor:
+            normalizar_campos(linha)           // strip keys e values
+            uf = linha["uf"].upper()
+            SE uf invalido: PULAR
+
+            ano = inteiro(linha["ano"] OU linha["exercicio"])
+            custeio = numero_br(linha["custeio"] OU linha["valor_custeio"])
+            capital = numero_br(linha["capital"] OU linha["valor_capital"])
+            total = numero_br(linha["total"]) OU (custeio + capital)
+
+            chave = f"{uf}_{ano}"
+            acumular(uf_ano[chave], custeio, capital, total)
+            adicionar_escola_set(uf_ano[chave], linha)
+            adicionar_municipio_set(uf_ano[chave], linha)
+            acumular_alunos(uf_ano[chave], linha)
+
+            SE municipio E cod_municipio:
+                chave_mun = f"{uf}|{cod}|{nome}|{ano}"
+                acumular(mun_data[chave_mun], total, custeio, capital)
+                adicionar_escola_set(mun_data[chave_mun], linha)
+
+    cache = ordenar_por(uf_ano, (uf, ano))
+    // Converter sets em contagem: escolas = len(set), municipios = len(set)
+    mun_raw = ordenar_por(mun_data, (uf, cod, ano))
+    // Formato: [uf, cod, nome, ano, total, custeio, capital, len(escolas)]
+
+    RETORNAR cache, mun_raw</pre>
+  </div>
+</div>
+
+<!-- ====== 6. INJECAO DE DADOS ====== -->
+<div class="section" id="injecao">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 6. Injecao de Dados no HTML</h2>
+
+  <div class="card">
+    <h3>update_compras.py &mdash; Mecanismo de Substituicao</h3>
+    <p>Script: <code>scripts/update_compras.py --with-pdde</code></p>
+    <p>Le os arquivos JSON gerados e substitui as constantes JavaScript no <code>index.html</code> usando regex:</p>
+
+    <pre>def replace_js_var(html, varname, value, is_string=False):
+    if is_string:
+        pattern = re.compile(
+            r"(const\s+" + re.escape(varname) + r"\s*=\s*)'[^']*';",
+        )
+        replacement = r"\g&lt;1&gt;'" + value + "';"
+    else:
+        pattern = re.compile(
+            r"(const\s+" + re.escape(varname) + r"\s*=\s*)\[.*?\];",
+            re.DOTALL,
+        )
+        new_json = json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+        replacement = r"\g&lt;1&gt;" + new_json + ";"
+    new_html, count = pattern.subn(replacement, html)
+    return new_html</pre>
+
+    <h4>Variaveis Substituidas para PDDE</h4>
+    <table class="api-table">
+      <tr><th>Variavel JS</th><th>Fonte JSON</th><th>Tipo</th></tr>
+      <tr><td><code>PDDE_CACHE</code></td><td><code>scripts/data/pdde_cache.json</code></td><td>Array de objetos</td></tr>
+      <tr><td><code>PDDE_CACHE_DATE</code></td><td>Data atual (dd/mm/aaaa)</td><td>String</td></tr>
+      <tr><td><code>PDDE_MUN_RAW</code></td><td><code>scripts/data/pdde_mun.json</code></td><td>Array de arrays</td></tr>
+    </table>
+
+    <h4>Uso</h4>
+    <pre>python scripts/update_compras.py --with-pdde   # injeta PDDE + PNAE se JSONs existirem
+python scripts/update_compras.py --with-pdde --skip-pncp --skip-siconfi  # so PDDE/PNAE</pre>
+  </div>
+</div>
+
+<!-- ====== 7. HIERARQUIA DE NAVEGACAO ====== -->
+<div class="section" id="navegacao">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 7. Hierarquia de Navegacao (Drill-Down)</h2>
+
+  <div class="card">
+    <h3>4 Niveis Hierarquicos</h3>
+    <p>O select <code>pddeNivel</code> controla a granularidade dos dados. Cada nivel mostra/esconde selects adicionais:</p>
+    <div class="diagram">
+Nivel         Selects Visiveis               Dados Usados
+------        --------------------           -----------------------
+Brasil        (nenhum adicional)             PDDE_CACHE (todos)
+Regiao        pddeRegiao                     PDDE_CACHE filtrado por regiao
+Estado        pddeUf                         PDDE_CACHE filtrado por UF
+Municipio     pddeUf + pddeMun              PDDE_MUN_RAW filtrado</div>
+
+    <h4>Logica de Visibilidade</h4>
+    <pre>function onPddeNivelChange() {
+  const nivel = document.getElementById('pddeNivel').value;
+  regSel.style.display  = nivel === 'regiao' ? '' : 'none';
+  ufSel.style.display   = (nivel === 'estado' || nivel === 'municipio') ? '' : 'none';
+  munSel.style.display  = 'none'; // so aparece apos selecionar UF no nivel municipio
+
+  // Popula UFs no select se necessario
+  if ((nivel === 'estado' || nivel === 'municipio') &amp;&amp; ufSel.options.length &lt;= 1) {
+    Object.keys(PDDE_UF_NOME).sort().forEach(u =&gt; { ... });
+  }
+  // Popula municipios se nivel=municipio e UF selecionada
+  if (nivel === 'municipio' &amp;&amp; ufSel.value) {
+    populatePddeMun(ufSel.value);
+    munSel.style.display = '';
+  }
+  renderPddeDashboard();
+}</pre>
+  </div>
+
+  <div class="card">
+    <h3>Funcao getPddeFiltered &mdash; Filtragem de Dados</h3>
+    <p>Retorna array filtrado de acordo com selects ativos:</p>
+    <pre>function getPddeFiltered() {
+  const nivel = document.getElementById('pddeNivel').value;
+
+  // Nivel municipio usa PDDE_MUN_RAW (parseado)
+  SE nivel === 'municipio':
+    dados = pddeParseMun()
+    SE uf selecionada: filtrar por uf
+    SE municipio selecionado: filtrar por cod
+    SE ano selecionado: filtrar por ano
+    RETORNAR dados
+
+  // Demais niveis usam PDDE_CACHE
+  dados = PDDE_CACHE
+  SE nivel === 'regiao' E regiao selecionada:
+    filtrar por PDDE_UF_REGIAO[d.uf] === regiao
+  SE nivel === 'estado' E uf selecionada:
+    filtrar por d.uf === uf
+  SE ano selecionado:
+    filtrar por d.ano === parseInt(ano)
+  RETORNAR dados
+}</pre>
+  </div>
+
+  <div class="card">
+    <h3>Populacao Dinamica de Municipios</h3>
+    <p>Quando o usuario seleciona uma UF no nivel Municipio, a funcao <code>populatePddeMun(uf)</code> popula o select de municipios:</p>
+    <pre>function populatePddeMun(uf) {
+  const muns = pddeParseMun().filter(d =&gt; d.uf === uf);
+  const unique = [...new Set(muns.map(d =&gt; d.cod + '|' + d.mun))]
+    .sort((a,b) =&gt; a.split('|')[1].localeCompare(b.split('|')[1]));
+  // Adiciona opcao "Todos os Municipios" + cada municipio unico
+}</pre>
+  </div>
+</div>
+
+<!-- ====== 8. VISUALIZACOES ====== -->
+<div class="section" id="visualizacoes">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 8. Visualizacoes e Graficos</h2>
+
+  <div class="card">
+    <h3>Dependencias</h3>
+    <ul>
+      <li><strong>Chart.js 4.4.4</strong> via CDN: <code>https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js</code></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Funcoes de Agregacao</h3>
+
+    <h4>pddeAggByYear(data)</h4>
+    <p>Agrega dados por ano, somando custeio, capital, total, escolas e municipios:</p>
+    <pre>function pddeAggByYear(data) {
+  const map = {};
+  data.forEach(d =&gt; {
+    if (!map[d.ano]) map[d.ano] = {ano:d.ano, custeio:0, capital:0, total:0, escolas:0, municipios:0};
+    map[d.ano].custeio += d.custeio;
+    map[d.ano].capital += d.capital;
+    map[d.ano].total += d.total;
+    map[d.ano].escolas += d.escolas;
+    if (d.municipios !== undefined) map[d.ano].municipios += d.municipios;
+  });
+  return Object.values(map).sort((a,b) =&gt; a.ano - b.ano);
+}</pre>
+
+    <h4>pddeAggByGroup(data, groupFn, nameFn)</h4>
+    <p>Agrega dados por grupo arbitrario (regiao, UF, municipio), ordenando por total decrescente:</p>
+    <pre>function pddeAggByGroup(data, groupFn, nameFn) {
+  const map = {};
+  data.forEach(d =&gt; {
+    const g = groupFn(d);
+    if (!map[g]) map[g] = {key:g, name:nameFn(g), custeio:0, capital:0, total:0, escolas:0};
+    map[g].custeio += d.custeio;
+    map[g].capital += d.capital;
+    map[g].total += d.total;
+    map[g].escolas += d.escolas;
+  });
+  return Object.values(map).sort((a,b) =&gt; b.total - a.total);
+}</pre>
+  </div>
+
+  <div class="card">
+    <h3>Grafico 1: Evolucao Anual &mdash; Total Repassado</h3>
+    <table class="api-table">
+      <tr><th>Atributo</th><th>Valor</th></tr>
+      <tr><td>Canvas ID</td><td><code>chartPddeEvolucao</code></td></tr>
+      <tr><td>Tipo</td><td><code>bar</code></td></tr>
+      <tr><td>Labels</td><td>Anos (do <code>pddeAggByYear</code>)</td></tr>
+      <tr><td>Dataset</td><td>Total Repassado &mdash; cor <code>rgba(34,197,94,.7)</code> (verde)</td></tr>
+      <tr><td>Eixo Y</td><td>Valores monetarios (callback <code>formatCurrency</code>)</td></tr>
+      <tr><td>Legenda</td><td>Oculta</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Grafico 2: Custeio vs Capital por Ano</h3>
+    <table class="api-table">
+      <tr><th>Atributo</th><th>Valor</th></tr>
+      <tr><td>Canvas ID</td><td><code>chartPddeCusteioCapital</code></td></tr>
+      <tr><td>Tipo</td><td><code>bar</code> (grouped)</td></tr>
+      <tr><td>Dataset 1</td><td>Custeio &mdash; cor <code>rgba(59,130,246,.7)</code> (azul)</td></tr>
+      <tr><td>Dataset 2</td><td>Capital &mdash; cor <code>rgba(168,85,247,.7)</code> (roxo)</td></tr>
+      <tr><td>barPercentage</td><td>0.8</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Grafico 3: Ranking &mdash; Adaptativo por Nivel</h3>
+    <p>O grafico de ranking muda dinamicamente conforme o nivel de navegacao:</p>
+    <table class="api-table">
+      <tr><th>Nivel</th><th>Conteudo</th><th>Orientacao</th></tr>
+      <tr><td>Brasil</td><td>Total por Regiao (ano mais recente), cores regionais</td><td>Horizontal (indexAxis: 'y')</td></tr>
+      <tr><td>Regiao</td><td>Ranking de UFs na regiao (ano mais recente)</td><td>Horizontal</td></tr>
+      <tr><td>Municipio (UF selecionada, sem municipio)</td><td>Top 20 Municipios da UF (ano mais recente)</td><td>Horizontal</td></tr>
+      <tr><td>Municipio (municipio selecionado) ou Estado</td><td>Evolucao total por ano</td><td>Vertical</td></tr>
+    </table>
+    <p>Canvas ID: <code>chartPddeRanking</code>. Titulo dinamico via <code>document.getElementById('pddeChart3Title')</code>.</p>
+  </div>
+
+  <div class="card">
+    <h3>Grafico 4: Escolas Atendidas por Ano</h3>
+    <table class="api-table">
+      <tr><th>Atributo</th><th>Valor</th></tr>
+      <tr><td>Canvas ID</td><td><code>chartPddeEscolas</code></td></tr>
+      <tr><td>Tipo</td><td><code>line</code> com fill</td></tr>
+      <tr><td>Cor</td><td><code>#65b7fb</code> (azul ceu) com background <code>rgba(101,183,251,.15)</code></td></tr>
+      <tr><td>Tension</td><td>0.3 (curva suave)</td></tr>
+      <tr><td>Point radius</td><td>5</td></tr>
+      <tr><td>Tooltip</td><td><code>valor.toLocaleString('pt-BR') + ' escolas'</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Grafico 5: Proporcao Capital / Total (%)</h3>
+    <table class="api-table">
+      <tr><th>Atributo</th><th>Valor</th></tr>
+      <tr><td>Canvas ID</td><td><code>chartPddePropCapital</code></td></tr>
+      <tr><td>Tipo</td><td><code>line</code> com fill</td></tr>
+      <tr><td>Cor</td><td><code>#be64e3</code> (roxo)</td></tr>
+      <tr><td>Formula</td><td><code>(capital / total * 100)</code> para cada ano</td></tr>
+      <tr><td>Eixo Y</td><td>0% a 60%, formato <code>v.toFixed(0) + '%'</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Grafico 6: Tabela de Dados</h3>
+    <p>Tabela HTML dinamica (<code>id="pddeTable"</code>) que se adapta ao nivel:</p>
+    <ul>
+      <li><strong>Nivel municipio (UF selecionada, sem municipio):</strong> Mostra colunas Municipio, Total, Custeio, Capital, Escolas &mdash; top 50 municipios</li>
+      <li><strong>Demais niveis:</strong> Mostra colunas Ano, Total, Custeio, Capital, Escolas, Municipios</li>
+    </ul>
+    <p>Cabecalho e corpo sao gerados dinamicamente via <code>innerHTML</code>.</p>
+  </div>
+</div>
+
+<!-- ====== 9. COMPONENTES FRONTEND ====== -->
+<div class="section" id="componentes">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 9. Componentes Frontend</h2>
+
+  <div class="card">
+    <h3>KPIs (Indicadores Chave)</h3>
+    <p>Barra de 4 KPIs no topo da view:</p>
+    <table class="api-table">
+      <tr><th>ID</th><th>Label</th><th>Cor</th><th>Calculo</th></tr>
+      <tr><td><code>pddeKpiTotal</code></td><td>Total Repassado</td><td><code>var(--green)</code></td><td><code>sum(data.total)</code></td></tr>
+      <tr><td><code>pddeKpiCusteio</code></td><td>Custeio</td><td><code>var(--accent)</code></td><td><code>sum(data.custeio)</code></td></tr>
+      <tr><td><code>pddeKpiCapital</code></td><td>Capital</td><td><code>var(--purple)</code></td><td><code>sum(data.capital)</code></td></tr>
+      <tr><td><code>pddeKpiEscolas</code></td><td>Escolas Atendidas</td><td><code>var(--cyan)</code></td><td><code>sum(data.escolas)</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Barra de Execucao (Custeio vs Capital)</h3>
+    <p>Barra visual que mostra proporcao Custeio/Capital em segmentos coloridos:</p>
+    <ul>
+      <li>Custeio: <code>#2a4fda</code> (azul Sebrae)</li>
+      <li>Capital: <code>#be64e3</code> (roxo)</li>
+      <li>Labels abaixo com <code>&#9679;</code> colorido e porcentagem</li>
+      <li>Se segmento &gt; 10%, mostra valor monetario dentro da barra</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Termometro (Thermometer)</h3>
+    <p>Badge no header que mostra resumo do ano mais recente:</p>
+    <pre>el.textContent = `${latestAno}: ${formatCurrency(latestYr.total)} repassado — ${latestYr.escolas} escolas`;</pre>
+    <p>Classe CSS: <code>thermometer thermo-green</code></p>
+  </div>
+
+  <div class="card">
+    <h3>Bloco de Resumo (pdde-summary)</h3>
+    <p>Texto explicativo no topo da area de dados, dentro de <code>.pdde-summary</code>:</p>
+    <ul>
+      <li>Titulo em negrito: "PDDE &mdash; Programa Dinheiro Direto na Escola"</li>
+      <li>Descricao do programa e das categorias Custeio/Capital</li>
+      <li>Fonte em italico: "Plataforma Antonieta de Barros &mdash; FNDE (fnde.gov.br)"</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Bloco de Fonte (pddeFonte)</h3>
+    <p>Rodape fixo com atribuicao de dados:</p>
+    <pre>"Dados reais da Plataforma Antonieta de Barros — FNDE/MEC.
+ Produto de dados #24: Execucao financeira do PDDE Basico (2018-2026)."</pre>
+  </div>
+
+  <div class="card">
+    <h3>Funcao formatCurrency</h3>
+    <p>Funcao compartilhada entre todas as views, formata valores monetarios:</p>
+    <pre>function formatCurrency(v) {
+  if (v &gt;= 1e12) return 'R$ ' + (v/1e12).toFixed(2).replace('.',',') + ' tri';
+  if (v &gt;= 1e9)  return 'R$ ' + (v/1e9).toFixed(2).replace('.',',') + ' bi';
+  if (v &gt;= 1e6)  return 'R$ ' + (v/1e6).toFixed(1).replace('.',',') + ' mi';
+  if (v &gt;= 1e3)  return 'R$ ' + (v/1e3).toFixed(0).replace('.',',') + ' mil';
+  return 'R$ ' + v.toFixed(0);
+}</pre>
+  </div>
+</div>
+
+<!-- ====== 10. DESIGN SYSTEM ====== -->
+<div class="section" id="design">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 10. Design System</h2>
+
+  <div class="card">
+    <h3>Brandbook Sebrae</h3>
+    <p>O design segue o brandbook oficial PIPPA/Sebrae:</p>
+    <table class="api-table">
+      <tr><th>Elemento</th><th>Valor</th></tr>
+      <tr><td>Cor primaria</td><td><code>#2a4fda</code> (Azul Sebrae)</td></tr>
+      <tr><td>Fonte heading</td><td>Plus Jakarta Sans (600, 700, 800)</td></tr>
+      <tr><td>Fonte body</td><td>Figtree (300-700)</td></tr>
+      <tr><td>Background claro</td><td><code>#eff3ee</code> (offwhite)</td></tr>
+      <tr><td>Background escuro</td><td><code>#080f1e</code></td></tr>
+      <tr><td>Surface claro</td><td><code>#ffffff</code></td></tr>
+      <tr><td>Surface escuro</td><td><code>#0f1a2e</code></td></tr>
+      <tr><td>Border radius</td><td><code>8px</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Tema Claro/Escuro</h3>
+    <p>Suportado via atributo <code>data-theme</code> no <code>&lt;html&gt;</code>. Inicializado antes do render:</p>
+    <pre>(function(){
+  var t = localStorage.getItem('pippa-theme');
+  if (!t) t = window.matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', t);
+})()</pre>
+    <p>Alternado pelo botao toggle no header. Todas as cores do PDDE usam CSS custom properties, automaticamente adaptando-se ao tema.</p>
+  </div>
+
+  <div class="card">
+    <h3>Cores Especificas do PDDE</h3>
+    <table class="api-table">
+      <tr><th>Elemento</th><th>Cor</th><th>Uso</th></tr>
+      <tr><td>KPI Total</td><td><code>var(--green)</code> / <code>#61b466</code></td><td>Total Repassado</td></tr>
+      <tr><td>KPI Custeio</td><td><code>var(--accent)</code> / <code>#2a4fda</code></td><td>Valor de custeio</td></tr>
+      <tr><td>KPI Capital</td><td><code>var(--purple)</code> / <code>#be64e3</code></td><td>Valor de capital</td></tr>
+      <tr><td>KPI Escolas</td><td><code>var(--cyan)</code> / <code>#65b7fb</code></td><td>Escolas atendidas</td></tr>
+      <tr><td>Chart Evolucao</td><td><code>rgba(34,197,94,.7)</code></td><td>Barras do total anual</td></tr>
+      <tr><td>Chart Custeio</td><td><code>rgba(59,130,246,.7)</code></td><td>Barras de custeio</td></tr>
+      <tr><td>Chart Capital</td><td><code>rgba(168,85,247,.7)</code></td><td>Barras de capital</td></tr>
+      <tr><td>Chart Escolas</td><td><code>#65b7fb</code></td><td>Linha de escolas</td></tr>
+      <tr><td>Chart % Capital</td><td><code>#be64e3</code></td><td>Linha de proporcao</td></tr>
+      <tr><td>Regioes</td><td>PDDE_REGIAO_COLORS</td><td>Barras do ranking por regiao</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Layout de Graficos</h3>
+    <p>Os graficos sao organizados em linhas de 2 (<code>.charts-row-half</code>) e 1 (<code>.charts-row-full</code>):</p>
+    <div class="diagram">
++------- Evolucao Anual -------+------- Custeio vs Capital ------+
+|   chartPddeEvolucao (bar)    |  chartPddeCusteioCapital (bar)  |
++------------------------------+---------------------------------+
+
++-------- Ranking --------------+------- Escolas Atendidas ------+
+|   chartPddeRanking (bar)     |  chartPddeEscolas (line)        |
++------------------------------+---------------------------------+
+
++-------------- Proporcao Capital / Total (%) -----------------+
+|                chartPddePropCapital (line)                    |
++--------------------------------------------------------------+
+
++---------------- Tabela de Dados (pddeTable) ----------------+
+|                   Dados dinamicos por nivel                  |
++--------------------------------------------------------------+</pre>
+  </div>
+</div>
+
+<!-- ====== 11. EXPORTACAO WHATSAPP ====== -->
+<div class="section" id="whatsapp">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 11. Exportacao WhatsApp</h2>
+
+  <div class="card">
+    <h3>Funcao generatePddeExportText</h3>
+    <p>Gera texto formatado com emojis para compartilhamento via WhatsApp:</p>
+    <pre>Formato de saida:
+
+🏫 *PIPPA — Analise do PDDE*
+📅 Relatorio gerado em DD/MM/AAAA
+🔍 Filtros: Ano: 2024 | UF: SP — Sao Paulo
+
+📊 *PANORAMA GERAL*
+━━━━━━━━━━━━━━━━━━
+
+💰 *Total Repassado:* R$ XXX,XX mi
+📘 *Custeio:* R$ XXX,XX mi (XX,X%)
+📦 *Capital:* R$ XXX,XX mi (XX,X%)
+🏫 *Escolas Atendidas:* XX.XXX
+
+📈 *EVOLUCAO POR ANO*
+
+▸ *2018:* R$ XXX,XX mi — XXX escolas
+▸ *2019:* R$ XXX,XX mi — XXX escolas
+...
+
+🗺 *DISTRIBUICAO POR REGIAO (ano)*
+▸ Sudeste: R$ XXX,XX mi
+▸ Nordeste: R$ XXX,XX mi
+...
+
+🔗 Fonte: Plataforma Antonieta de Barros — FNDE (fnde.gov.br)
+📡 PIPPA — ...Sebrae Nacional</pre>
+
+    <p>A URL de compartilhamento e aberta via <code>window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank')</code>.</p>
+  </div>
+</div>
+
+<!-- ====== 12. GUIA DE REPLICACAO ====== -->
+<div class="section" id="replicacao">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 12. Guia de Replicacao Passo a Passo</h2>
+
+  <div class="card">
+    <h3>Pre-requisitos</h3>
+    <ul>
+      <li><strong>Python 3.8+</strong> (para scripts de processamento)</li>
+      <li><strong>Nenhuma dependencia Python</strong> para collect_pdde_pnae.py (usa apenas stdlib: csv, json, os, sys, pathlib, collections)</li>
+      <li>Navegador moderno com suporte a ES6+ e Chart.js</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Passo 1: Criar Estrutura de Diretorios</h3>
+    <pre>pippa-compras-dashboard/
+├── index.html                    # Dashboard principal (SPA)
+├── scripts/
+│   ├── collect_pdde_pnae.py     # Processador de CSVs
+│   ├── update_compras.py        # Injetor de dados
+│   └── data/
+│       ├── pdde_raw/            # CSVs brutos do SIGEF
+│       ├── pdde_cache.json      # Dados processados (UF/ano)
+│       └── pdde_mun.json        # Dados municipais processados</pre>
+  </div>
+
+  <div class="card">
+    <h3>Passo 2: Obter Dados do FNDE</h3>
+    <ol class="step-list">
+      <li>Acessar <code>fnde.gov.br/sigefweb/index.php/liberacoes</code></li>
+      <li>Para cada ano (2018-2026) e cada UF (27): selecionar programa PDDE, resolver CAPTCHA, exportar CSV</li>
+      <li>Salvar todos os CSVs em <code>scripts/data/pdde_raw/</code></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Passo 3: Processar CSVs</h3>
+    <pre>cd pippa-compras-dashboard
+python scripts/collect_pdde_pnae.py</pre>
+    <p>Gera <code>scripts/data/pdde_cache.json</code> e <code>scripts/data/pdde_mun.json</code>.</p>
+  </div>
+
+  <div class="card">
+    <h3>Passo 4: Construir o HTML</h3>
+    <p>Criar o <code>index.html</code> com a seguinte estrutura para a view PDDE:</p>
+
+    <h4>4a. HTML Estrutural</h4>
+    <pre>&lt;div id="viewPdde" class="view"&gt;
+  &lt;header class="header"&gt;
+    &lt;!-- Back button, logo, info button --&gt;
+    &lt;!-- Header controls: thermometer, carregar dados, selects (ano, nivel, regiao, uf, mun) --&gt;
+    &lt;!-- WhatsApp export, theme toggle --&gt;
+  &lt;/header&gt;
+  &lt;div class="pdde-main"&gt;
+    &lt;!-- Summary block --&gt;
+    &lt;!-- KPI bar (4 cards) --&gt;
+    &lt;!-- Execution bar (custeio vs capital) --&gt;
+    &lt;!-- Charts: 2 rows of 2 + 1 full-width --&gt;
+    &lt;!-- Data table --&gt;
+    &lt;!-- Source attribution --&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+
+    <h4>4b. Dados Embarcados</h4>
+    <pre>&lt;script&gt;
+const PDDE_UF_REGIAO = { AC:'NO', AL:'NE', ... };
+const PDDE_UF_NOME = { AC:'Acre', AL:'Alagoas', ... };
+const PDDE_REGIAO_NAMES = { NO:'Norte', NE:'Nordeste', SE:'Sudeste', CO:'Centro-Oeste', SU:'Sul' };
+const PDDE_REGIAO_COLORS = { NO:'#65b7fb', NE:'#61b466', SE:'#f39d72', CO:'#be64e3', SU:'#e0565d' };
+const PDDE_CACHE = [ /* dados de pdde_cache.json */ ];
+const PDDE_CACHE_DATE = 'DD/MM/AAAA';
+const PDDE_MUN_RAW = [ /* dados de pdde_mun.json */ ];
+&lt;/script&gt;</pre>
+
+    <h4>4c. Funcoes JavaScript Necessarias</h4>
+    <ul>
+      <li><code>pddeParseMun()</code> &mdash; converte PDDE_MUN_RAW de arrays para objetos (com cache)</li>
+      <li><code>onPddeNivelChange()</code> &mdash; controla visibilidade dos selects</li>
+      <li><code>onPddeUfChange()</code> &mdash; popula municipios quando UF muda</li>
+      <li><code>populatePddeMun(uf)</code> &mdash; popula select de municipios para UF</li>
+      <li><code>getPddeFiltered()</code> &mdash; retorna dados filtrados pelo estado dos selects</li>
+      <li><code>pddeAggByYear(data)</code> &mdash; agrega por ano</li>
+      <li><code>pddeAggByGroup(data, groupFn, nameFn)</code> &mdash; agrega por grupo arbitrario</li>
+      <li><code>loadPddeData()</code> &mdash; popula select de anos e chama render</li>
+      <li><code>renderPddeDashboard()</code> &mdash; gera todos os KPIs, graficos e tabela</li>
+      <li><code>generatePddeExportText()</code> &mdash; gera texto para WhatsApp</li>
+      <li><code>formatCurrency(v)</code> &mdash; formata valores monetarios</li>
+      <li><code>chartTextColor()</code>, <code>chartGridColor()</code>, <code>chartLabelColor()</code> &mdash; cores dinamicas do tema</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Passo 5: Injetar Dados no HTML</h3>
+    <pre>python scripts/update_compras.py --with-pdde --skip-pncp --skip-siconfi</pre>
+    <p>Ou manualmente: copiar conteudo dos JSONs para dentro das constantes <code>PDDE_CACHE</code> e <code>PDDE_MUN_RAW</code> no HTML.</p>
+  </div>
+
+  <div class="card">
+    <h3>Passo 6: Deploy</h3>
+    <ul>
+      <li><strong>GitHub Pages:</strong> commit do <code>index.html</code> na branch main</li>
+      <li><strong>GitLab Pages:</strong> CI/CD via <code>.gitlab-ci.yml</code> (copia index.html para public/)</li>
+      <li><strong>Qualquer servidor:</strong> servir index.html como arquivo estatico (nenhum backend necessario)</li>
+    </ul>
+    <pre># .gitlab-ci.yml
+pages:
+  stage: deploy
+  script:
+    - mkdir -p public
+    - cp index.html public/
+  artifacts:
+    paths:
+      - public
+  only:
+    - main</pre>
+  </div>
+</div>
+
+<!-- ====== 13. ADAPTACAO ====== -->
+<div class="section" id="adaptacao">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 13. Guia de Adaptacao e Extensao</h2>
+
+  <div class="card">
+    <h3>Adicionar Novos Anos</h3>
+    <ol class="step-list">
+      <li>Coletar CSVs do novo ano via SIGEF/FNDE</li>
+      <li>Salvar em <code>scripts/data/pdde_raw/</code></li>
+      <li>Executar <code>python scripts/collect_pdde_pnae.py</code></li>
+      <li>Executar <code>python scripts/update_compras.py --with-pdde</code></li>
+      <li>O select de anos se popula automaticamente a partir de <code>PDDE_CACHE</code></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Adicionar Novos KPIs</h3>
+    <p>Para adicionar um KPI (ex: alunos beneficiados):</p>
+    <ol class="step-list">
+      <li>Adicionar <code>&lt;div class="kpi-card"&gt;</code> na barra de KPIs</li>
+      <li>Em <code>renderPddeDashboard()</code>, calcular <code>data.reduce((s,d) =&gt; s + d.alunos, 0)</code></li>
+      <li>Atribuir ao <code>textContent</code> do novo KPI</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Adicionar Novo Grafico</h3>
+    <ol class="step-list">
+      <li>Adicionar <code>&lt;canvas id="chartPddeNovo"&gt;</code> em um <code>.chart-card</code></li>
+      <li>Em <code>renderPddeDashboard()</code>, criar nova instancia Chart.js</li>
+      <li>Registrar no objeto <code>pddeCharts</code> para destruir antes de recriar</li>
+      <li>Usar <code>chartOpts</code> como base para opcoes padrao</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Substituir por Outro Programa Educacional</h3>
+    <p>Para adaptar a ferramenta para outro programa (ex: PNAE, PDDE Integral, PDDE Estrutura):</p>
+    <ul>
+      <li>Manter mesma estrutura de dados: <code>{uf, ano, [campos de valor], escolas, municipios}</code></li>
+      <li>Ajustar nomes de campos e labels nos KPIs e graficos</li>
+      <li>Atualizar URL do SIGEF/FNDE e procedimento de coleta</li>
+      <li>Modificar <code>collect_pdde_pnae.py</code> para novos nomes de coluna se necessario</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ====== 14. REFERENCIA METODOLOGICA ====== -->
+<div class="section" id="metodologia">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 14. Referencia Metodologica</h2>
+
+  <div class="card">
+    <h3>Base Teorica</h3>
+    <p>Todas as ferramentas PIPPA seguem a metodologia de <strong>Vigilancia Estrategica em Inteligencia Organizacional</strong> (Albuquerque, 2024), que define 5 eixos para sistemas de visualizacao em observatorios de inteligencia:</p>
+    <ol>
+      <li><strong>Eixo Dados:</strong> coleta sistematica de fontes oficiais (FNDE/SIGEF neste caso)</li>
+      <li><strong>Eixo Visualizacao:</strong> hierarquia visual (KPIs &rarr; graficos &rarr; tabela), principio de Shneiderman (overview first, zoom and filter, details on demand)</li>
+      <li><strong>Eixo Narrativa:</strong> storytelling com dados &mdash; do panorama geral ao detalhe municipal</li>
+      <li><strong>Eixo Interacao:</strong> drill-down hierarquico (Brasil &rarr; Regiao &rarr; Estado &rarr; Municipio)</li>
+      <li><strong>Eixo Impacto:</strong> apoio a incidencia politica baseada em evidencias</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Dimensoes PIPPA Cobertas</h3>
+    <table class="api-table">
+      <tr><th>Dimensao</th><th>Cobertura nesta Ferramenta</th></tr>
+      <tr><td>Infraestrutura</td><td>HTML standalone, sem dependencias de servidor</td></tr>
+      <tr><td>Governanca</td><td>Dados oficiais do FNDE/MEC com atribuicao de fonte</td></tr>
+      <tr><td>Inteligencia</td><td>Classificacao Custeio/Capital, ranking territorial, evolucao temporal</td></tr>
+      <tr><td>Comunidade</td><td>Exportacao WhatsApp para disseminacao</td></tr>
+      <tr><td>Dados</td><td>Pipeline de coleta manual + processamento automatizado</td></tr>
+      <tr><td>Metodologia</td><td>Hierarquia de Shneiderman, storytelling com dados</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Referencia Bibliografica</h3>
+    <p>ALBUQUERQUE, Julio. <em>Vigilancia Estrategica em Inteligencia Organizacional: modelo conceitual para Observatorios</em>. Editora Dialetica, 2024. ISBN 978-65-XXX-XXXX-X.</p>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<!-- ====== FOOTER ====== -->
+<div class="footer">
+  PIPPA &mdash; Plataforma de Inteligencia em Politicas Publicas Aplicadas<br>
+  Sebrae Nacional &mdash; Observatorio Setorial Territorial<br>
+  Fonte: FNDE/Plataforma Antonieta de Barros (fnde.gov.br) | Guia de Replicacao v1.0 &mdash; Dezembro 2026
+</div>
+
+<script>
+function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('pippa-theme',n)}
+</script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIPPA Compras Publicas | Guias de Replicacao</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script>(function(){var t=localStorage.getItem('pippa-theme');if(!t)t=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --azul-sebrae:#2a4fda;--atlantico:#0b2574;--ceu:#65b7fb;--offwhite:#eff3ee;
+  --font-heading:'Plus Jakarta Sans',sans-serif;--font-body:'Figtree',sans-serif;
+  --bg:#eff3ee;--surface:#ffffff;--surface2:#f5f7f4;
+  --border:rgba(0,0,0,.1);--border-hover:rgba(42,79,218,.35);
+  --text:#1a1a1a;--text-muted:#6b7280;--text-accent:#2a4fda;
+  --accent:#2a4fda;--accent-hover:#1e3fb8;--accent-light:rgba(42,79,218,.08);
+  --green:#61b466;--orange:#f39d72;--purple:#be64e3;--cyan:#65b7fb;--rose:#e0565d;
+  --highlight-bg:rgba(42,79,218,.06);--accent-ring:rgba(42,79,218,.12);
+  --shadow:0 1px 3px rgba(0,0,0,.06);--shadow-md:0 4px 12px rgba(0,0,0,.08);
+  --scrollbar-track:#eff3ee;--scrollbar-thumb:rgba(42,79,218,.2);
+  --radius:12px;
+}
+[data-theme="dark"]{
+  --bg:#080f1e;--surface:#0f1a2e;--surface2:#162038;
+  --border:rgba(255,255,255,.08);--border-hover:rgba(101,183,251,.35);
+  --text:#eff3ee;--text-muted:#8b9dc3;--text-accent:#65b7fb;
+  --accent:#65b7fb;--accent-hover:#90ccfd;--accent-light:rgba(101,183,251,.08);
+  --highlight-bg:rgba(101,183,251,.08);--accent-ring:rgba(101,183,251,.12);
+  --shadow:0 1px 3px rgba(0,0,0,.3);--shadow-md:0 4px 12px rgba(0,0,0,.4);
+  --scrollbar-track:#080f1e;--scrollbar-thumb:rgba(42,79,218,.3);
+}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);min-height:100vh;transition:background .3s,color .3s}
+
+.header{background:var(--surface);border-bottom:1px solid var(--border);box-shadow:var(--shadow);padding:20px 24px;display:flex;align-items:center;justify-content:space-between}
+.header .logo{font-size:22px;font-weight:800;color:var(--text-accent);letter-spacing:-.5px}
+.header .logo-sub{font-size:13px;color:var(--text-muted);font-weight:400}
+.header-right{display:flex;align-items:center;gap:12px}
+
+.pippa-home-btn{display:inline-flex;align-items:center;gap:6px;background:var(--highlight-bg);border:1px solid var(--border);color:var(--text-accent);padding:7px 14px;border-radius:8px;font-size:12px;font-weight:600;text-decoration:none;transition:all .2s;white-space:nowrap}
+.pippa-home-btn:hover{background:var(--accent-ring);border-color:var(--accent);color:var(--text-accent)}
+.pippa-home-btn svg{width:16px;height:16px;flex-shrink:0}
+
+.nav-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem 1rem;border-radius:8px;font-size:.75rem;font-weight:600;text-decoration:none;border:1px solid var(--border);color:var(--text-muted);transition:all .2s;cursor:pointer;background:none}
+.nav-btn:hover{background:var(--surface2);border-color:var(--accent);color:var(--accent)}
+
+.theme-toggle{background:none;border:1px solid var(--border);color:var(--text-muted);width:36px;height:36px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.theme-toggle:hover{border-color:var(--accent);color:var(--text-accent)}
+.theme-toggle svg{width:18px;height:18px}
+.icon-moon{display:block}
+.icon-sun{display:none}
+[data-theme="dark"] .icon-sun{display:block}
+[data-theme="dark"] .icon-moon{display:none}
+
+.container{max-width:900px;margin:0 auto;padding:48px 24px}
+.title{text-align:center;margin-bottom:12px}
+.title h1{font-family:var(--font-heading);font-size:1.6rem;font-weight:800;color:var(--text-accent)}
+.title p{font-size:.88rem;color:var(--text-muted);margin-top:8px;max-width:650px;margin-left:auto;margin-right:auto;line-height:1.6}
+
+.info-box{background:var(--highlight-bg);border:1px solid var(--accent-ring);border-radius:var(--radius);padding:1rem 1.2rem;font-size:.82rem;color:var(--text-muted);margin:24px 0 36px;line-height:1.65;text-align:center}
+.info-box strong{color:var(--text)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1rem;margin-top:36px}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem 1.5rem 1.5rem 1.8rem;text-decoration:none;color:inherit;transition:all .25s;display:flex;gap:1.2rem;align-items:flex-start;position:relative;overflow:hidden;cursor:pointer}
+.card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px}
+.card:nth-child(1)::before{background:var(--accent)}
+.card:nth-child(2)::before{background:var(--green)}
+.card:nth-child(3)::before{background:var(--orange)}
+.card:nth-child(4)::before{background:var(--cyan)}
+.card:nth-child(5)::before{background:var(--purple)}
+.card:nth-child(6)::before{background:var(--rose)}
+.card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 8px 24px rgba(42,79,218,.12)}
+.card-num{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:800;flex-shrink:0}
+.card:nth-child(1) .card-num{background:rgba(42,79,218,.1);color:var(--accent)}
+.card:nth-child(2) .card-num{background:rgba(34,197,94,.12);color:var(--green)}
+.card:nth-child(3) .card-num{background:rgba(243,157,114,.1);color:var(--orange)}
+.card:nth-child(4) .card-num{background:rgba(101,183,251,.1);color:var(--cyan)}
+.card:nth-child(5) .card-num{background:rgba(168,85,247,.12);color:var(--purple)}
+.card:nth-child(6) .card-num{background:rgba(224,86,93,.1);color:var(--rose)}
+.card-body h3{font-size:.92rem;font-weight:700;margin-bottom:.35rem}
+.card-body p{font-size:.78rem;color:var(--text-muted);line-height:1.65}
+.card-body .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.card-body .tag{background:var(--surface2);border:1px solid var(--border);padding:2px 8px;border-radius:4px;font-size:.65rem;font-weight:600;color:var(--text-muted)}
+.card-arrow{position:absolute;right:1rem;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:1.2rem;transition:all .2s}
+.card:hover .card-arrow{transform:translateY(-50%) translateX(4px);color:var(--text-accent)}
+
+.footer{text-align:center;margin-top:48px;font-size:11px;color:var(--text-muted);line-height:1.6}
+
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--scrollbar-track)}
+::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:3px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.container{padding:24px 16px}}
+@media print{body{background:#fff;color:#000}.header{position:relative}.header-right{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div>
+    <div class="logo">PIPPA Compras Publicas</div>
+    <div class="logo-sub">Guias de Replicacao — Documentacao Completa para Reconstrucao</div>
+  </div>
+  <div class="header-right">
+    <a class="nav-btn" href="../../index.html">Dashboard</a>
+    <button class="nav-btn" onclick="window.print()">Imprimir</button>
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Alternar tema"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button>
+    <a href="../../../pippa-portal/index.html" class="pippa-home-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> PIPPA Portal</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="title">
+    <h1>Guias de Replicacao</h1>
+    <p>Documentacao completa para reconstruir cada ferramenta do PIPPA Compras Publicas a partir do zero. Cada guia contem contexto institucional, especificacao funcional, mapeamento de APIs, modelos de dados, logica de negocio, design system e passo a passo de implementacao.</p>
+  </div>
+
+  <div class="info-box">
+    <strong>Documento-piloto de replicacao PIPPA.</strong> Cada guia abaixo e autonomo — contem toda a informacao necessaria para que qualquer pessoa ou LLM reconstrua a ferramenta correspondente do zero, sem acesso ao codigo-fonte original. Seguem a metodologia de Vigilancia Estrategica em Inteligencia Organizacional (Albuquerque, 2024).
+  </div>
+
+  <div class="grid">
+    <a class="card" href="01_oportunidades_compras.html">
+      <div class="card-num">1</div>
+      <div class="card-body">
+        <h3>Oportunidades em Compras Publicas</h3>
+        <p>Radar de licitacoes abertas no PNCP — pregoes, dispensas, concorrencias. Classificacao automatica MPE/MEI, filtros por setor, modalidade, valor e urgencia. Dados em tempo real.</p>
+        <div class="tags">
+          <span class="tag">API PNCP Live</span>
+          <span class="tag">CORS Proxy</span>
+          <span class="tag">LC 123/2006</span>
+          <span class="tag">14 Setores</span>
+        </div>
+      </div>
+      <span class="card-arrow">&rsaquo;</span>
+    </a>
+
+    <a class="card" href="02_analise_pdde.html">
+      <div class="card-num">2</div>
+      <div class="card-body">
+        <h3>Analise do PDDE</h3>
+        <p>Repasses do Programa Dinheiro Direto na Escola por UF, regiao, municipio e escola — custeio, capital e escolas atendidas de 2018 a 2026. Dados embarcados do FNDE.</p>
+        <div class="tags">
+          <span class="tag">FNDE/SIGEF</span>
+          <span class="tag">Dados Embarcados</span>
+          <span class="tag">Custeio + Capital</span>
+        </div>
+      </div>
+      <span class="card-arrow">&rsaquo;</span>
+    </a>
+
+    <a class="card" href="03_execucao_orcamentaria.html">
+      <div class="card-num">3</div>
+      <div class="card-body">
+        <h3>Execucao Orcamentaria Estadual</h3>
+        <p>Empenhado, liquidado e pago dos 27 estados brasileiros — por regiao, UF e serie historica. Dados RREO/SICONFI do Tesouro Nacional, 2020 a 2026.</p>
+        <div class="tags">
+          <span class="tag">SICONFI/RREO</span>
+          <span class="tag">Dados Embarcados</span>
+          <span class="tag">27 UFs</span>
+        </div>
+      </div>
+      <span class="card-arrow">&rsaquo;</span>
+    </a>
+
+    <a class="card" href="04_analise_pnae.html">
+      <div class="card-num">4</div>
+      <div class="card-body">
+        <h3>Analise do PNAE</h3>
+        <p>Repasses do Programa Nacional de Alimentacao Escolar por UF, regiao e municipio — alunos, escolas e valor per capita. Serie historica de 2009 a 2026. Dados FNDE.</p>
+        <div class="tags">
+          <span class="tag">FNDE/SIGEF</span>
+          <span class="tag">Dados Embarcados</span>
+          <span class="tag">Per Capita</span>
+        </div>
+      </div>
+      <span class="card-arrow">&rsaquo;</span>
+    </a>
+
+    <a class="card" href="05_monitor_pncp.html">
+      <div class="card-num">5</div>
+      <div class="card-body">
+        <h3>Monitor PNCP — 5 Anos</h3>
+        <p>Monitoramento historico de contratacoes publicas — valores estimados, homologados e economia por regiao, estado e municipio. Dados coletados via API PNCP.</p>
+        <div class="tags">
+          <span class="tag">API PNCP</span>
+          <span class="tag">Coleta Python</span>
+          <span class="tag">Dados Embarcados</span>
+        </div>
+      </div>
+      <span class="card-arrow">&rsaquo;</span>
+    </a>
+
+    <a class="card" href="06_fornecedores_pncp.html">
+      <div class="card-num">6</div>
+      <div class="card-body">
+        <h3>Fornecedores PNCP</h3>
+        <p>Consulta sob demanda dos fornecedores vencedores de contratacoes publicas — empresa, CNPJ, porte (MPE, MEI, EPP), valores adjudicados. API PNCP em tempo real.</p>
+        <div class="tags">
+          <span class="tag">API PNCP Live</span>
+          <span class="tag">Porte Empresarial</span>
+          <span class="tag">CNPJ</span>
+        </div>
+      </div>
+      <span class="card-arrow">&rsaquo;</span>
+    </a>
+  </div>
+
+  <div class="footer">
+    PIPPA — Plataforma de Inteligencia em Politicas Publicas Aplicadas<br>
+    Sebrae Nacional — Observatorio Setorial Territorial<br>
+    Metodologia: Vigilancia Estrategica em Inteligencia Organizacional (Albuquerque, 2024)<br>
+    Fontes: PNCP (pncp.gov.br) | FNDE/Antonieta de Barros (fnde.gov.br) | SICONFI/Tesouro Nacional | IBGE
+  </div>
+</div>
+
+<script>
+function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('pippa-theme',n)}
+</script>
+</body>
+</html>
