@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIPPA Emendas Parlamentares | Guia de Replicação Completa</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script>(function(){var t=localStorage.getItem('pippa-theme');if(!t)t=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --azul-sebrae:#2a4fda;--atlantico:#0b2574;--ceu:#65b7fb;--offwhite:#eff3ee;
+  --font-heading:'Plus Jakarta Sans',sans-serif;--font-body:'Figtree',sans-serif;
+  --bg:#eff3ee;--surface:#ffffff;--surface2:#f5f7f4;
+  --border:rgba(0,0,0,.1);--border-hover:rgba(42,79,218,.35);
+  --text:#1a1a1a;--text-muted:#6b7280;--text-accent:#2a4fda;
+  --accent:#2a4fda;--accent-hover:#1e3fb8;--accent-light:rgba(42,79,218,.08);
+  --emerald:#61b466;--purple:#be64e3;--blue:#2a4fda;--amber:#f39d72;--cyan:#65b7fb;--red:#e0565d;--pink:#ff80c8;--teal:#61b466;
+  --secondary:#6b7280;--muted:#6b7280;
+  --highlight-bg:rgba(42,79,218,.06);--accent-ring:rgba(42,79,218,.12);
+  --shadow:0 1px 3px rgba(0,0,0,.06);--shadow-md:0 4px 12px rgba(0,0,0,.08);
+  --scrollbar-track:#eff3ee;--scrollbar-thumb:rgba(42,79,218,.2);
+  --radius:12px;
+}
+[data-theme="dark"]{
+  --bg:#080f1e;--surface:#0f1a2e;--surface2:#162038;
+  --border:rgba(255,255,255,.08);--border-hover:rgba(101,183,251,.35);
+  --text:#eff3ee;--text-muted:#8b9dc3;--text-accent:#65b7fb;
+  --accent:#65b7fb;--accent-hover:#90ccfd;--accent-light:rgba(101,183,251,.08);
+  --secondary:#8b9dc3;--muted:#8b9dc3;
+  --highlight-bg:rgba(101,183,251,.08);--accent-ring:rgba(101,183,251,.12);
+  --shadow:0 1px 3px rgba(0,0,0,.3);--shadow-md:0 4px 12px rgba(0,0,0,.4);
+  --scrollbar-track:#080f1e;--scrollbar-thumb:rgba(42,79,218,.3);
+}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);transition:background .3s,color .3s;line-height:1.6;min-height:100vh}
+
+.header{background:var(--surface);padding:12px 24px;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.header-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:1rem}
+.header-brand{display:flex;align-items:center;gap:.8rem}
+.header-logo{width:40px;height:40px;background:var(--accent);border:none;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:#fff;font-weight:800}
+.header h1{font-size:1.2rem;font-weight:700;letter-spacing:-.5px;color:var(--text-accent);font-family:var(--font-heading)}
+.header-sub{font-size:.72rem;color:var(--text-muted);margin-top:.1rem}
+.nav-btns{display:flex;gap:.5rem;align-items:center}
+.nav-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem 1rem;border-radius:8px;font-size:.75rem;font-weight:600;text-decoration:none;border:1px solid var(--border);color:var(--text-muted);transition:all .2s;cursor:pointer;background:none}
+.nav-btn:hover{background:var(--surface2);border-color:var(--accent);color:var(--accent)}
+
+.main{max-width:1100px;margin:0 auto;padding:2rem 1.5rem}
+
+.toc{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:2rem}
+.toc h2{font-size:.85rem;font-weight:700;margin-bottom:.8rem;color:var(--text-accent);font-family:var(--font-heading)}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.5rem}
+.toc a{display:block;padding:.4rem .8rem;border-radius:6px;font-size:.78rem;color:var(--secondary);text-decoration:none;transition:all .2s}
+.toc a:hover{background:var(--accent-light);color:var(--accent)}
+.toc a .num{color:var(--accent);font-weight:700;margin-right:.4rem}
+
+.section{margin-bottom:2.5rem}
+.section-title{font-size:1rem;font-weight:700;margin-bottom:1rem;padding-bottom:.5rem;border-bottom:2px solid var(--accent);color:var(--text);font-family:var(--font-heading);display:flex;align-items:center;gap:8px}
+.section-title .icon{font-size:1.1rem}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:1rem;transition:border-color .2s}
+.card:hover{border-color:var(--border-hover)}
+.card h3{font-size:.85rem;font-weight:700;margin-bottom:.6rem;color:var(--text);font-family:var(--font-heading)}
+.card h4{font-size:.8rem;font-weight:600;margin:.8rem 0 .4rem;color:var(--text-accent)}
+.card p,.card li{font-size:.8rem;color:var(--secondary);line-height:1.7}
+.card ul,.card ol{margin:.4rem 0 0 1.2rem}
+.card li{margin-bottom:.3rem}
+
+code{background:var(--accent-light);padding:1px 6px;border-radius:4px;font-size:.75rem;font-family:'Consolas','Monaco','Courier New',monospace;color:var(--text-accent)}
+
+pre{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:1rem;overflow-x:auto;margin:.8rem 0;font-size:.73rem;line-height:1.6;font-family:'Consolas','Monaco','Courier New',monospace;color:var(--text)}
+
+.api-table{width:100%;border-collapse:collapse;margin:.8rem 0;font-size:.75rem}
+.api-table th{text-align:left;padding:8px 10px;background:var(--surface2);border:1px solid var(--border);color:var(--text);font-weight:600;font-size:.68rem;text-transform:uppercase;letter-spacing:.5px}
+.api-table td{padding:8px 10px;border:1px solid var(--border);color:var(--secondary);vertical-align:top}
+.api-table td code{background:var(--accent-light);padding:1px 4px;border-radius:3px;font-size:.7rem;color:var(--text-accent)}
+.api-table tr:hover td{background:var(--highlight-bg)}
+
+.diagram{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:1.2rem;overflow-x:auto;margin:.8rem 0;font-family:'Consolas','Monaco','Courier New',monospace;font-size:.72rem;line-height:1.5;color:var(--text);white-space:pre}
+
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:4px;font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.badge-api{background:rgba(79,140,255,.15);color:var(--blue)}
+.badge-pipeline{background:rgba(245,158,11,.15);color:var(--amber)}
+.badge-frontend{background:rgba(168,85,247,.15);color:var(--purple)}
+.badge-backend{background:rgba(97,180,102,.15);color:var(--emerald)}
+.badge-design{background:rgba(224,86,93,.15);color:var(--red)}
+.badge-data{background:rgba(101,183,251,.15);color:var(--cyan)}
+
+.warn-box{background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.15);border-radius:8px;padding:.8rem 1rem;font-size:.78rem;color:var(--amber);margin:.8rem 0;line-height:1.5}
+.info-box{background:var(--highlight-bg);border:1px solid var(--accent-ring);border-radius:8px;padding:.8rem 1rem;font-size:.78rem;color:var(--secondary);margin:.8rem 0;line-height:1.5}
+.info-box strong{color:var(--text)}
+.success-box{background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.15);border-radius:8px;padding:.8rem 1rem;font-size:.78rem;color:var(--emerald);margin:.8rem 0;line-height:1.5}
+
+.file-tree{margin:.5rem 0;font-size:.75rem;line-height:1.8}
+.file-tree .dir{color:var(--text-accent);font-weight:600}
+.file-tree .file{color:var(--secondary)}
+.file-tree .desc{color:var(--muted);font-style:italic}
+
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.8rem;margin:.8rem 0}
+.stat-box{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:1rem;text-align:center}
+.stat-box .val{font-size:1.3rem;font-weight:800;color:var(--text);font-family:var(--font-heading)}
+.stat-box .lbl{font-size:.62rem;font-weight:500;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:.5px}
+
+.step-list{counter-reset:steps;list-style:none;margin:.5rem 0;padding:0}
+.step-list li{counter-increment:steps;position:relative;padding-left:2.2rem;margin-bottom:.8rem;font-size:.8rem;color:var(--secondary);line-height:1.6}
+.step-list li::before{content:counter(steps);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--accent-light);color:var(--accent);font-size:.65rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+
+.footer{text-align:center;padding:1.5rem;border-top:1px solid var(--border);color:var(--text-muted);font-size:.68rem;margin-top:2rem}
+
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--scrollbar-track)}
+::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:3px}
+@media(max-width:700px){
+  .header{padding:12px 16px}
+  .main{padding:1rem}
+  .toc-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media print{
+  .header{position:relative}
+  .nav-btns{display:none}
+  body{background:#fff;color:#000}
+  .card,.toc,.diagram,pre{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<!-- ====== HEADER ====== -->
+<div class="header">
+  <div class="header-top">
+    <div class="header-brand">
+      <div class="header-logo">EP</div>
+      <div>
+        <h1>PIPPA Emendas Parlamentares</h1>
+        <div class="header-sub">Guia de Replica&ccedil;&atilde;o Completa &mdash; v1.0 | Dezembro 2026</div>
+      </div>
+    </div>
+    <div class="nav-btns">
+      <button class="nav-btn" onclick="window.print()">Imprimir</button>
+      <button class="nav-btn" onclick="toggleTheme()">Tema</button>
+      <a class="nav-btn" href="documentacao_tecnica.html">Doc T&eacute;cnica</a>
+      <a class="nav-btn" href="../output/pippa_emendas_completo.html">Dashboard</a>
+    </div>
+  </div>
+</div>
+
+<!-- ====== MAIN ====== -->
+<div class="main">
+
+<!-- Intro -->
+<div class="info-box" style="margin-bottom:2rem">
+  <strong>Finalidade deste documento:</strong> fornecer toda a informa&ccedil;&atilde;o necess&aacute;ria &mdash; contextual, funcional, t&eacute;cnica e metodol&oacute;gica &mdash; para que qualquer pessoa ou LLM possa <strong>replicar integralmente</strong> o PIPPA Emendas Parlamentares a partir do zero, sem acesso ao c&oacute;digo-fonte original. Este &eacute; o documento-piloto do padr&atilde;o de replica&ccedil;&atilde;o PIPPA, aplic&aacute;vel a todas as 25 ferramentas da plataforma.
+</div>
+
+<!-- TOC -->
+<div class="toc" id="toc">
+  <h2>&Iacute;ndice</h2>
+  <div class="toc-grid">
+    <a href="#contexto"><span class="num">1</span> Contexto Institucional</a>
+    <a href="#especificacao"><span class="num">2</span> Especifica&ccedil;&atilde;o Funcional</a>
+    <a href="#fontes"><span class="num">3</span> Fontes de Dados &mdash; Mapa Completo</a>
+    <a href="#modelos"><span class="num">4</span> Modelos de Dados e Schemas</a>
+    <a href="#pipeline"><span class="num">5</span> Pipeline &mdash; L&oacute;gica por Fase</a>
+    <a href="#dashboard"><span class="num">6</span> Gera&ccedil;&atilde;o do Dashboard</a>
+    <a href="#api"><span class="num">7</span> API Backend (Opcional)</a>
+    <a href="#cache"><span class="num">8</span> Sistema de Cache</a>
+    <a href="#design"><span class="num">9</span> Design System e Brandbook</a>
+    <a href="#decisoes"><span class="num">10</span> Decis&otilde;es de Design e Justificativas</a>
+    <a href="#configuracao"><span class="num">11</span> Configura&ccedil;&atilde;o Completa</a>
+    <a href="#replicacao"><span class="num">12</span> Guia de Replica&ccedil;&atilde;o Passo a Passo</a>
+    <a href="#adaptacao"><span class="num">13</span> Guia de Adapta&ccedil;&atilde;o e Extens&atilde;o</a>
+    <a href="#cicd"><span class="num">14</span> CI/CD e Deploy</a>
+    <a href="#manutencao"><span class="num">15</span> Manuten&ccedil;&atilde;o e Monitoramento</a>
+    <a href="#metodologia"><span class="num">16</span> Refer&ecirc;ncia Metodol&oacute;gica</a>
+  </div>
+</div>
+
+<!-- ====== 1. CONTEXTO INSTITUCIONAL ====== -->
+<div class="section" id="contexto">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 1. Contexto Institucional</h2>
+
+  <div class="card">
+    <h3>O que &eacute; a PIPPA</h3>
+    <p><strong>PIPPA &mdash; Plataforma de Intelig&ecirc;ncia em Pol&iacute;ticas P&uacute;blicas Aplicadas</strong> &eacute; um ecossistema de 25 ferramentas e 44 dashboards desenvolvido pela <strong>Unidade de Pol&iacute;ticas P&uacute;blicas (UPP)</strong> do <strong>Sebrae Nacional</strong>. Seu objetivo &eacute; transformar dados p&uacute;blicos governamentais em intelig&ecirc;ncia acion&aacute;vel para apoiar a incid&ecirc;ncia pol&iacute;tica do Sebrae em favor dos pequenos neg&oacute;cios.</p>
+
+    <div class="stats-grid">
+      <div class="stat-box"><div class="val">25</div><div class="lbl">Ferramentas</div></div>
+      <div class="stat-box"><div class="val">44</div><div class="lbl">Dashboards</div></div>
+      <div class="stat-box"><div class="val">70</div><div class="lbl">Cubos OLAP</div></div>
+      <div class="stat-box"><div class="val">18</div><div class="lbl">APIs Integradas</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Ciclo PIPPA</h3>
+    <p>Toda ferramenta PIPPA opera dentro de um ciclo de 4 fases:</p>
+    <table class="api-table">
+      <tr><th>Fase</th><th>Descri&ccedil;&atilde;o</th><th>No PIPPA Emendas</th></tr>
+      <tr><td><strong>Observar</strong></td><td>Coletar e organizar dados de fontes p&uacute;blicas</td><td>Download de 4 fontes governamentais (CGU, Tesouro, C&acirc;mara, Senado)</td></tr>
+      <tr><td><strong>Compreender</strong></td><td>Enriquecer, cruzar e validar dados</td><td>Fuzzy matching de parlamentares, valida&ccedil;&atilde;o cruzada Portal vs Tesouro</td></tr>
+      <tr><td><strong>Aplicar</strong></td><td>Visualizar e comunicar insights</td><td>Dashboard interativo com 9 visualiza&ccedil;&otilde;es, filtros, exporta&ccedil;&atilde;o</td></tr>
+      <tr><td><strong>Transformar</strong></td><td>Subsidiar decis&otilde;es e incid&ecirc;ncia pol&iacute;tica</td><td>Identifica&ccedil;&atilde;o de oportunidades para o Sebrae em emendas parlamentares</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Tr&ecirc;s Pilares da PIPPA</h3>
+    <ol>
+      <li><strong>Observar e analisar</strong> &mdash; monitoramento cont&iacute;nuo do ambiente legislativo e or&ccedil;ament&aacute;rio</li>
+      <li><strong>Experimentar e aprender</strong> &mdash; prototipagem r&aacute;pida de ferramentas, valida&ccedil;&atilde;o com usu&aacute;rios internos</li>
+      <li><strong>Informar e subsidiar a incid&ecirc;ncia</strong> &mdash; gera&ccedil;&atilde;o de insumos para a atua&ccedil;&atilde;o pol&iacute;tica do Sebrae</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Seis Dimens&otilde;es da PIPPA</h3>
+    <table class="api-table">
+      <tr><th>Dimens&atilde;o</th><th>Descri&ccedil;&atilde;o</th><th>No PIPPA Emendas</th></tr>
+      <tr><td><strong>Infraestrutura</strong></td><td>Hosting, CI/CD, servidores</td><td>GitHub Pages + GitHub Actions (semanal)</td></tr>
+      <tr><td><strong>Governan&ccedil;a</strong></td><td>Padr&otilde;es, documenta&ccedil;&atilde;o, replica&ccedil;&atilde;o</td><td>Este documento + documentacao_tecnica.html</td></tr>
+      <tr><td><strong>Intelig&ecirc;ncia</strong></td><td>An&aacute;lises, cruzamentos, insights</td><td>Valida&ccedil;&atilde;o cruzada, enriquecimento partid&aacute;rio</td></tr>
+      <tr><td><strong>Comunidade</strong></td><td>Usu&aacute;rios, stakeholders, feedback</td><td>UPP, assessorias parlamentares, unidades estaduais</td></tr>
+      <tr><td><strong>Dados</strong></td><td>Fontes, qualidade, atualiza&ccedil;&atilde;o</td><td>4 APIs governamentais, term&ocirc;metro de qualidade</td></tr>
+      <tr><td><strong>Metodologia</strong></td><td>Framework te&oacute;rico, boas pr&aacute;ticas de VI</td><td>Shneiderman (overview+zoom+filter+details), storytelling com dados</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Onde o PIPPA Emendas se encaixa</h3>
+    <p>O PIPPA Emendas &eacute; uma ferramenta de <strong>intelig&ecirc;ncia or&ccedil;ament&aacute;ria</strong> dentro do eixo legislativo da PIPPA. Ele permite que a equipe da UPP e as unidades estaduais do Sebrae:</p>
+    <ul>
+      <li>Identifiquem quais parlamentares destinam emendas para &aacute;reas relevantes ao Sebrae</li>
+      <li>Acompanhem a execu&ccedil;&atilde;o or&ccedil;ament&aacute;ria (empenhado vs pago) por estado, partido e setor</li>
+      <li>Detectem oportunidades de articula&ccedil;&atilde;o com parlamentares para pol&iacute;ticas p&uacute;blicas de apoio a MPEs</li>
+      <li>Monitorem diverg&ecirc;ncias entre fontes de dados governamentais (controle de qualidade)</li>
+      <li>Gerem insumos para a estrat&eacute;gia de incid&ecirc;ncia pol&iacute;tica do Sistema Sebrae</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Problema que Resolve</h3>
+    <p>Dados de emendas parlamentares no Brasil est&atilde;o dispersos em m&uacute;ltiplas fontes governamentais (Portal da Transpar&ecirc;ncia, Tesouro Nacional, C&acirc;mara, Senado), com formatos incompat&iacute;veis, sem cruzamento entre autor e partido, e sem visualiza&ccedil;&atilde;o integrada. O PIPPA Emendas consolida essas 4 fontes, enriquece com dados partid&aacute;rios via fuzzy matching, valida cruzadamente os valores financeiros e entrega um dashboard interativo single-file que funciona offline.</p>
+  </div>
+</div>
+
+<!-- ====== 2. ESPECIFICAÇÃO FUNCIONAL ====== -->
+<div class="section" id="especificacao">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 2. Especifica&ccedil;&atilde;o Funcional</h2>
+
+  <div class="card">
+    <h3>Funcionalidades do Dashboard</h3>
+    <table class="api-table">
+      <tr><th>Funcionalidade</th><th>Descri&ccedil;&atilde;o</th><th>Tipo de Visualiza&ccedil;&atilde;o</th></tr>
+      <tr><td>KPIs principais</td><td>Total empenhado, liquidado, pago, taxa de execu&ccedil;&atilde;o, contagem de emendas</td><td>Cards num&eacute;ricos</td></tr>
+      <tr><td>KPIs de qualidade</td><td>% match exato, fuzzy, n&atilde;o encontrado, n&atilde;o aplic&aacute;vel</td><td>Barra segmentada + legenda</td></tr>
+      <tr><td>S&eacute;rie temporal</td><td>Evolu&ccedil;&atilde;o anual de valores (2015&ndash;atual)</td><td>Line chart (Chart.js)</td></tr>
+      <tr><td>Por estado (UF)</td><td>Distribui&ccedil;&atilde;o geogr&aacute;fica dos valores</td><td>Bar chart horizontal + mapa</td></tr>
+      <tr><td>Por partido</td><td>Top partidos por valor empenhado</td><td>Bar chart</td></tr>
+      <tr><td>Por tipo de emenda</td><td>Individual, bancada, comiss&atilde;o, relator</td><td>Stacked bar / treemap</td></tr>
+      <tr><td>Por fun&ccedil;&atilde;o or&ccedil;ament&aacute;ria</td><td>Sa&uacute;de, educa&ccedil;&atilde;o, etc.</td><td>Treemap + tabela</td></tr>
+      <tr><td>Por autor</td><td>Top parlamentares por volume de emendas</td><td>Tabela orden&aacute;vel com busca</td></tr>
+      <tr><td>Por munic&iacute;pio</td><td>Top munic&iacute;pios beneficiados</td><td>Tabela com filtro por UF</td></tr>
+      <tr><td>Term&ocirc;metro de qualidade</td><td>Resultado da valida&ccedil;&atilde;o cruzada Portal vs Tesouro</td><td>Indicador verde/amarelo/vermelho</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Filtros Interativos</h3>
+    <p>Todos os filtros influenciam <strong>todas as visualiza&ccedil;&otilde;es simultaneamente</strong> (princ&iacute;pio de consist&ecirc;ncia PIPPA):</p>
+    <table class="api-table">
+      <tr><th>Filtro</th><th>Localiza&ccedil;&atilde;o</th><th>Tipo</th><th>Comportamento</th></tr>
+      <tr><td>Ano (range)</td><td>Header</td><td>2 selects (De/At&eacute;)</td><td>Filtra dados pelo intervalo de anos</td></tr>
+      <tr><td>UF</td><td>Header + Sidebar</td><td>Select + chips</td><td>Filtra por estado de destino</td></tr>
+      <tr><td>Munic&iacute;pio</td><td>Header</td><td>Select din&acirc;mico (depende da UF)</td><td>Filtra por munic&iacute;pio</td></tr>
+      <tr><td>Regi&atilde;o</td><td>Sidebar</td><td>Chips (Norte, Nordeste, etc.)</td><td>Filtra por regi&atilde;o geogr&aacute;fica</td></tr>
+      <tr><td>Partido</td><td>Sidebar</td><td>Chips din&acirc;micos (gerados dos dados)</td><td>Filtra por partido do autor</td></tr>
+      <tr><td>Setor (fun&ccedil;&atilde;o)</td><td>Sidebar</td><td>Chips din&acirc;micos</td><td>Filtra por fun&ccedil;&atilde;o or&ccedil;ament&aacute;ria</td></tr>
+      <tr><td>Busca global</td><td>Sidebar</td><td>Input de texto</td><td>Busca em estado, autor, partido (texto livre)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Abas do Dashboard</h3>
+    <p>O dashboard &eacute; organizado em abas de navega&ccedil;&atilde;o:</p>
+    <ol>
+      <li><strong>Vis&atilde;o Geral</strong> &mdash; KPIs, s&eacute;rie temporal, distribui&ccedil;&atilde;o por tipo e regi&atilde;o</li>
+      <li><strong>Estados</strong> &mdash; Ranking por UF, mapa, detalhamento por estado</li>
+      <li><strong>Partidos</strong> &mdash; Ranking por partido, compara&ccedil;&atilde;o temporal</li>
+      <li><strong>Autores</strong> &mdash; Tabela de parlamentares com busca, partido, UF, valores</li>
+      <li><strong>Fun&ccedil;&otilde;es</strong> &mdash; Distribui&ccedil;&atilde;o por &aacute;rea or&ccedil;ament&aacute;ria (treemap)</li>
+      <li><strong>Setores</strong> &mdash; An&aacute;lise setorial cruzada</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Modos de Opera&ccedil;&atilde;o</h3>
+    <table class="api-table">
+      <tr><th>Modo</th><th>Comando</th><th>Resultado</th><th>Uso</th></tr>
+      <tr><td><span class="badge badge-pipeline">CLI</span></td><td><code>python gerar_dashboard.py</code></td><td>HTML em output/</td><td>Desenvolvimento, execu&ccedil;&atilde;o manual</td></tr>
+      <tr><td><span class="badge badge-pipeline">CLI filtrado</span></td><td><code>python gerar_dashboard.py --ano 2025</code></td><td>HTML filtrado por ano</td><td>An&aacute;lises espec&iacute;ficas</td></tr>
+      <tr><td><span class="badge badge-pipeline">CLI sem dashboard</span></td><td><code>python gerar_dashboard.py --skip-dashboard</code></td><td>Apenas parquets</td><td>Pipeline de dados puro</td></tr>
+      <tr><td><span class="badge badge-backend">API</span></td><td><code>python api.py</code></td><td>Servidor REST na porta 8050</td><td>Integra&ccedil;&otilde;es, desenvolvimento</td></tr>
+      <tr><td><span class="badge badge-data">CI/CD</span></td><td>GitHub Actions (semanal)</td><td>HTML atualizado + push</td><td>Produ&ccedil;&atilde;o autom&aacute;tica</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ====== 3. FONTES DE DADOS ====== -->
+<div class="section" id="fontes">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 3. Fontes de Dados &mdash; Mapa Completo</h2>
+
+  <div class="card">
+    <h3>3.1 Portal da Transpar&ecirc;ncia &mdash; CGU <span class="badge badge-api">DOWNLOAD</span></h3>
+    <table class="api-table">
+      <tr><th>Atributo</th><th>Valor</th></tr>
+      <tr><td>URL</td><td><code>https://dadosabertos-download.cgu.gov.br/PortalDaTransparencia/saida/emendas-parlamentares/EmendasParlamentares.zip</code></td></tr>
+      <tr><td>Autentica&ccedil;&atilde;o</td><td>Nenhuma (dado aberto)</td></tr>
+      <tr><td>Formato</td><td>ZIP contendo um CSV</td></tr>
+      <tr><td>Encoding do CSV</td><td>Latin-1 (ISO 8859-1)</td></tr>
+      <tr><td>Separador</td><td>Ponto-e-v&iacute;rgula (<code>;</code>)</td></tr>
+      <tr><td>Decimais</td><td>V&iacute;rgula como separador decimal, ponto como separador de milhar</td></tr>
+      <tr><td>Tamanho</td><td>~32 MB (ZIP) / ~47 MB (CSV extra&iacute;do) / ~94.000 linhas</td></tr>
+      <tr><td>Atualiza&ccedil;&atilde;o</td><td>Di&aacute;ria</td></tr>
+      <tr><td>Cobertura temporal</td><td>2014+ (usamos 2015+ por qualidade de dados)</td></tr>
+      <tr><td>Timeout de download</td><td>120 segundos</td></tr>
+      <tr><td>Cache TTL</td><td>24 horas</td></tr>
+    </table>
+
+    <h4>Mapeamento Completo de Colunas (COLUNAS_RENOMEAR)</h4>
+    <p>O CSV original cont&eacute;m colunas em portugu&ecirc;s com espa&ccedil;os. O pipeline renomeia 26 colunas para nomes normalizados:</p>
+    <table class="api-table">
+      <tr><th>Coluna Original (CSV)</th><th>Coluna Renomeada</th><th>Tipo</th></tr>
+      <tr><td>C&oacute;digo da Emenda</td><td><code>codigo_emenda</code></td><td>str</td></tr>
+      <tr><td>Ano da Emenda</td><td><code>ano</code></td><td>Int64</td></tr>
+      <tr><td>Tipo de Emenda</td><td><code>tipo_emenda</code></td><td>str</td></tr>
+      <tr><td>Nome do Autor da Emenda</td><td><code>nome_autor</code></td><td>str</td></tr>
+      <tr><td>N&uacute;mero da Emenda</td><td><code>numero_emenda</code></td><td>str</td></tr>
+      <tr><td>Localidade do Gasto</td><td><code>localidade</code></td><td>str</td></tr>
+      <tr><td>C&oacute;d. IBGE do Munic&iacute;pio</td><td><code>cod_ibge_municipio</code></td><td>str</td></tr>
+      <tr><td>Nome do Munic&iacute;pio</td><td><code>municipio</code></td><td>str</td></tr>
+      <tr><td>UF do Munic&iacute;pio</td><td><code>uf_destino</code></td><td>str</td></tr>
+      <tr><td>Regi&atilde;o</td><td><code>regiao</code></td><td>str</td></tr>
+      <tr><td>Nome Fun&ccedil;&atilde;o</td><td><code>funcao</code></td><td>str</td></tr>
+      <tr><td>Nome Subfun&ccedil;&atilde;o</td><td><code>subfuncao</code></td><td>str</td></tr>
+      <tr><td>Nome Programa</td><td><code>programa</code></td><td>str</td></tr>
+      <tr><td>Nome A&ccedil;&atilde;o</td><td><code>acao</code></td><td>str</td></tr>
+      <tr><td>Linguagem Cidad&atilde;</td><td><code>linguagem_cidada</code></td><td>str</td></tr>
+      <tr><td>Nome &Oacute;rg&atilde;o Superior</td><td><code>orgao_superior</code></td><td>str</td></tr>
+      <tr><td>Nome &Oacute;rg&atilde;o</td><td><code>orgao</code></td><td>str</td></tr>
+      <tr><td>Nome Unidade Gestora</td><td><code>unidade_gestora</code></td><td>str</td></tr>
+      <tr><td>N&uacute;mero Conv&ecirc;nio/Instrumento</td><td><code>numero_convenio</code></td><td>str</td></tr>
+      <tr><td>Valor Empenhado</td><td><code>valor_empenhado</code></td><td>float</td></tr>
+      <tr><td>Valor Liquidado</td><td><code>valor_liquidado</code></td><td>float</td></tr>
+      <tr><td>Valor Pago</td><td><code>valor_pago</code></td><td>float</td></tr>
+      <tr><td>Valor Restos a Pagar Inscritos</td><td><code>valor_rp_inscrito</code></td><td>float</td></tr>
+      <tr><td>Valor Restos a Pagar Cancelados</td><td><code>valor_rp_cancelado</code></td><td>float</td></tr>
+      <tr><td>Valor Restos a Pagar Pagos</td><td><code>valor_rp_pago</code></td><td>float</td></tr>
+      <tr><td>Valor Restos a Pagar Exerc&iacute;cio</td><td><code>valor_rp_exercicio</code></td><td>float</td></tr>
+    </table>
+
+    <h4>Transforma&ccedil;&otilde;es Aplicadas</h4>
+    <ol>
+      <li><strong>Convers&atilde;o de valores monet&aacute;rios:</strong> As 6 colunas de valor s&atilde;o strings no formato brasileiro (<code>"1.234.567,89"</code>). A convers&atilde;o remove pontos de milhar e substitui v&iacute;rgula por ponto: <code>str.replace(".", "").replace(",", ".").astype(float)</code></li>
+      <li><strong>Filtro temporal:</strong> Remove emendas com <code>ano &lt; 2015</code> (dados de 2014 s&atilde;o incompletos)</li>
+      <li><strong>Classifica&ccedil;&atilde;o de localidade:</strong> Baseado no conte&uacute;do da coluna, classifica como <code>municipal</code>, <code>estadual</code>, <code>nacional</code> ou <code>sem_informacao</code></li>
+      <li><strong>Limpeza de NAs:</strong> Substitui "Sem informa&ccedil;&atilde;o" por <code>pd.NA</code></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>3.2 Tesouro Transparente <span class="badge badge-api">DOWNLOAD</span></h3>
+    <table class="api-table">
+      <tr><th>Atributo</th><th>Valor</th></tr>
+      <tr><td>URL</td><td><code>https://www.tesourotransparente.gov.br/ckan/dataset/83e419da-1552-46bf-bfc3-05160b2c46c9/resource/66d69917-a5d8-4500-b4b2-ef1f5d062430/download/emendas-parlamentares.csv</code></td></tr>
+      <tr><td>Autentica&ccedil;&atilde;o</td><td>Nenhuma</td></tr>
+      <tr><td>Formato</td><td>CSV direto (sem ZIP)</td></tr>
+      <tr><td>Encoding</td><td>Latin-1</td></tr>
+      <tr><td>Separador</td><td>Ponto-e-v&iacute;rgula (<code>;</code>)</td></tr>
+      <tr><td>Tamanho</td><td>~67 MB</td></tr>
+      <tr><td>Atualiza&ccedil;&atilde;o</td><td>Mensal</td></tr>
+      <tr><td>Uso no pipeline</td><td>Valida&ccedil;&atilde;o cruzada dos valores pagos (contra Portal da Transpar&ecirc;ncia)</td></tr>
+      <tr><td>Timeout</td><td>180 segundos</td></tr>
+      <tr><td>Cache TTL</td><td>7 dias</td></tr>
+    </table>
+
+    <h4>Mapeamento de Colunas (Tesouro)</h4>
+    <table class="api-table">
+      <tr><th>Coluna Original</th><th>Coluna Renomeada</th></tr>
+      <tr><td>Nome Ente</td><td><code>nome_ente</code></td></tr>
+      <tr><td>UF</td><td><code>uf</code></td></tr>
+      <tr><td>Codigo Siafi</td><td><code>cod_siafi</code></td></tr>
+      <tr><td>Codigo IBGE</td><td><code>cod_ibge</code></td></tr>
+      <tr><td>Data</td><td><code>data</code></td></tr>
+      <tr><td>Ano</td><td><code>ano</code></td></tr>
+      <tr><td>Mes</td><td><code>mes</code></td></tr>
+      <tr><td>Tipo Ente</td><td><code>tipo_ente</code></td></tr>
+      <tr><td>OB</td><td><code>ordem_bancaria</code></td></tr>
+      <tr><td>CNPJ do Favorecido</td><td><code>cnpj_favorecido</code></td></tr>
+      <tr><td>Nome Favorecido</td><td><code>nome_favorecido</code></td></tr>
+      <tr><td>Nome Emenda</td><td><code>tipo_emenda</code></td></tr>
+      <tr><td>Transferencia Especial</td><td><code>transferencia_especial</code></td></tr>
+      <tr><td>Categoria Economica Despesa</td><td><code>categoria_despesa</code></td></tr>
+      <tr><td>Valor</td><td><code>valor</code></td></tr>
+    </table>
+
+    <h4>Transforma&ccedil;&otilde;es</h4>
+    <ol>
+      <li>Convers&atilde;o de valor: mesmo padr&atilde;o brasileiro (remove pontos, v&iacute;rgula &rarr; ponto)</li>
+      <li>Filtro temporal: <code>ano &ge; 2015</code></li>
+      <li>Limpeza de c&oacute;d. IBGE: <code>str.strip()</code></li>
+      <li>Agrega&ccedil;&atilde;o para valida&ccedil;&atilde;o: <code>groupby(["uf", "ano"]).sum("valor")</code> &rarr; coluna <code>valor_tesouro</code></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>3.3 API C&acirc;mara dos Deputados <span class="badge badge-api">REST</span></h3>
+    <table class="api-table">
+      <tr><th>Atributo</th><th>Valor</th></tr>
+      <tr><td>Base URL</td><td><code>https://dadosabertos.camara.leg.br/api/v2</code></td></tr>
+      <tr><td>Endpoint</td><td><code>GET /deputados</code></td></tr>
+      <tr><td>Par&acirc;metros</td><td><code>idLegislatura={id}&amp;ordem=ASC&amp;ordenarPor=nome&amp;pagina={n}&amp;itens=100</code></td></tr>
+      <tr><td>Autentica&ccedil;&atilde;o</td><td>Nenhuma (API aberta)</td></tr>
+      <tr><td>Formato de resposta</td><td>JSON</td></tr>
+      <tr><td>Pagina&ccedil;&atilde;o</td><td>Campo <code>links[].rel == "next"</code> indica pr&oacute;xima p&aacute;gina</td></tr>
+      <tr><td>Itens por p&aacute;gina</td><td>100</td></tr>
+      <tr><td>Rate limit</td><td>Delay de 200ms entre p&aacute;ginas (<code>time.sleep(0.2)</code>)</td></tr>
+      <tr><td>Campos extra&iacute;dos</td><td><code>nome</code>, <code>siglaPartido</code>, <code>siglaUf</code>, <code>id</code></td></tr>
+      <tr><td>Legislaturas consultadas</td><td>55 (2015&ndash;2019), 56 (2019&ndash;2023), 57 (2023&ndash;2027)</td></tr>
+      <tr><td>Cache TTL</td><td>7 dias</td></tr>
+    </table>
+
+    <h4>Estrutura da Resposta JSON</h4>
+    <pre>{
+  "dados": [
+    {
+      "id": 12345,
+      "nome": "FULANO DE TAL",
+      "siglaPartido": "PT",
+      "siglaUf": "SP",
+      "urlFoto": "..."
+    }
+  ],
+  "links": [
+    {"rel": "next", "href": "...?pagina=2&amp;itens=100"}
+  ]
+}</pre>
+
+    <h4>Normaliza&ccedil;&atilde;o de Nomes</h4>
+    <p>Cada nome de deputado &eacute; normalizado para cria&ccedil;&atilde;o do &iacute;ndice de match:</p>
+    <ol>
+      <li>Remover acentos: <code>unicodedata.normalize("NFD")</code> + filtrar combining characters</li>
+      <li>Converter para mai&uacute;sculas: <code>.upper()</code></li>
+      <li>Remover espa&ccedil;os extras: <code>.strip()</code></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>3.4 API Senado Federal <span class="badge badge-api">REST</span></h3>
+    <table class="api-table">
+      <tr><th>Atributo</th><th>Valor</th></tr>
+      <tr><td>Base URL</td><td><code>https://legis.senado.leg.br/dadosabertos</code></td></tr>
+      <tr><td>Autentica&ccedil;&atilde;o</td><td>Nenhuma</td></tr>
+      <tr><td>Header obrigat&oacute;rio</td><td><code>Accept: application/json</code> (padr&atilde;o retorna XML)</td></tr>
+      <tr><td>Rate limit</td><td>Delay de 300ms entre chamadas de detalhe</td></tr>
+      <tr><td>Cache TTL</td><td>7 dias</td></tr>
+    </table>
+
+    <h4>Estrat&eacute;gia de Coleta (3 endpoints, em cascata)</h4>
+    <table class="api-table">
+      <tr><th>#</th><th>Endpoint</th><th>Prop&oacute;sito</th></tr>
+      <tr><td>1</td><td><code>GET /senador/lista/legislatura/{id}</code></td><td>Lista de senadores por legislatura (pode ter dados parciais para suplentes)</td></tr>
+      <tr><td>2</td><td><code>GET /senador/lista/atual</code></td><td>Lista de senadores em exerc&iacute;cio (merge para completar dados)</td></tr>
+      <tr><td>3</td><td><code>GET /senador/{codigo}</code></td><td>Fallback para senadores sem partido/UF nos endpoints anteriores</td></tr>
+    </table>
+
+    <h4>L&oacute;gica de Merge</h4>
+    <ol>
+      <li>Buscar lista por legislatura (endpoint 1)</li>
+      <li>Buscar lista atual (endpoint 2)</li>
+      <li>Fazer merge: para cada senador da lista por legislatura que n&atilde;o tenha partido ou UF, buscar na lista atual</li>
+      <li>Para senadores que ainda n&atilde;o t&ecirc;m partido/UF ap&oacute;s o merge, buscar detalhe individual (endpoint 3) com delay de 300ms</li>
+    </ol>
+
+    <h4>Campos Extra&iacute;dos</h4>
+    <pre>NomeParlamentar       -> nome
+SiglaPartidoParlamentar -> partido (sigla)
+UfParlamentar          -> uf (sigla)
+CodigoParlamentar      -> id_externo</pre>
+
+    <div class="warn-box"><strong>Aten&ccedil;&atilde;o:</strong> A API do Senado pode retornar dict ou list para o mesmo campo em diferentes chamadas. O coletor precisa tratar ambos os formatos com verifica&ccedil;&atilde;o <code>isinstance(data, list)</code>.</div>
+  </div>
+</div>
+
+<!-- ====== 4. MODELOS DE DADOS ====== -->
+<div class="section" id="modelos">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 4. Modelos de Dados e Schemas</h2>
+
+  <div class="card">
+    <h3>Enums</h3>
+    <table class="api-table">
+      <tr><th>Enum</th><th>Valores</th><th>Uso</th></tr>
+      <tr><td><code>TipoEmenda</code></td><td>INDIVIDUAL_DEFINIDA, INDIVIDUAL_ESPECIAL, BANCADA, COMISSAO, RELATOR, DESCONHECIDO</td><td>Classifica&ccedil;&atilde;o do tipo de emenda</td></tr>
+      <tr><td><code>MatchConfianca</code></td><td>EXATO, FUZZY, NAO_ENCONTRADO, NAO_APLICAVEL</td><td>N&iacute;vel de confian&ccedil;a do match autor&rarr;parlamentar</td></tr>
+      <tr><td><code>LocalidadeTipo</code></td><td>MUNICIPAL, ESTADUAL, NACIONAL, SEM_INFORMACAO</td><td>Tipo de localidade de destino</td></tr>
+      <tr><td><code>QualityStatus</code></td><td>OK, ALERTA, CRITICO</td><td>Status da valida&ccedil;&atilde;o cruzada</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Dataclasses</h3>
+
+    <h4>Parlamentar</h4>
+    <pre>@dataclass
+class Parlamentar:
+    nome: str               # Nome completo
+    nome_normalizado: str   # Sem acentos, uppercase
+    partido: str            # Sigla (PT, PL, MDB, etc.)
+    uf: str                 # Sigla da UF
+    legislatura: int        # 55, 56, ou 57
+    casa: str               # "camara" ou "senado"
+    id_externo: str         # ID na API de origem</pre>
+
+    <h4>Emenda (22 campos)</h4>
+    <pre>@dataclass
+class Emenda:
+    codigo_emenda: str
+    ano: int
+    tipo_emenda: str
+    nome_autor: str
+    numero_emenda: str
+    localidade: str
+    cod_ibge_municipio: str
+    municipio: str
+    uf_destino: str
+    regiao: str
+    funcao: str
+    subfuncao: str
+    valor_empenhado: float
+    valor_liquidado: float
+    valor_pago: float
+    valor_rp_inscrito: float
+    valor_rp_cancelado: float
+    valor_rp_pago: float
+    partido: str | None          # Adicionado na fase 2
+    uf_autor: str | None         # Adicionado na fase 2
+    legislatura: int | None      # Adicionado na fase 2
+    match_confianca: str | None  # Adicionado na fase 2</pre>
+
+    <h4>QualityFlag</h4>
+    <pre>@dataclass
+class QualityFlag:
+    uf: str
+    ano: int
+    valor_portal: float     # Soma de valor_pago no Portal da Transparencia
+    valor_tesouro: float    # Soma de valor no Tesouro Transparente
+    divergencia_pct: float  # abs(portal - tesouro) / max(portal, tesouro) * 100
+    status: str             # "OK" | "ALERTA" | "CRITICO"</pre>
+
+    <h4>PipelineStats</h4>
+    <pre>@dataclass
+class PipelineStats:
+    total_emendas: int
+    total_autores_unicos: int
+    match_exato: int
+    match_fuzzy: int
+    match_nao_encontrado: int
+    match_nao_aplicavel: int
+    quality_flags_alerta: int
+    quality_flags_critico: int</pre>
+  </div>
+
+  <div class="card">
+    <h3>Schema do DataFrame Final (emendas_enriquecidas)</h3>
+    <table class="api-table">
+      <tr><th>Coluna</th><th>Tipo</th><th>Origem</th><th>Descri&ccedil;&atilde;o</th></tr>
+      <tr><td><code>codigo_emenda</code></td><td>str</td><td>CGU</td><td>Identificador &uacute;nico</td></tr>
+      <tr><td><code>ano</code></td><td>Int64</td><td>CGU</td><td>Ano da emenda (2015+)</td></tr>
+      <tr><td><code>tipo_emenda</code></td><td>str</td><td>CGU</td><td>Ex: "Emenda Individual - Transfer&ecirc;ncias Especiais"</td></tr>
+      <tr><td><code>nome_autor</code></td><td>str</td><td>CGU</td><td>Nome do parlamentar autor</td></tr>
+      <tr><td><code>uf_destino</code></td><td>str</td><td>CGU + IBGE</td><td>UF de destino do recurso</td></tr>
+      <tr><td><code>municipio</code></td><td>str</td><td>CGU</td><td>Munic&iacute;pio de destino</td></tr>
+      <tr><td><code>cod_ibge_municipio</code></td><td>str</td><td>CGU</td><td>C&oacute;digo IBGE 7 d&iacute;gitos</td></tr>
+      <tr><td><code>regiao</code></td><td>str</td><td>CGU + IBGE</td><td>Norte, Nordeste, Sudeste, Sul, Centro-Oeste</td></tr>
+      <tr><td><code>funcao</code></td><td>str</td><td>CGU</td><td>Fun&ccedil;&atilde;o or&ccedil;ament&aacute;ria (Sa&uacute;de, Educa&ccedil;&atilde;o, etc.)</td></tr>
+      <tr><td><code>subfuncao</code></td><td>str</td><td>CGU</td><td>Subfun&ccedil;&atilde;o or&ccedil;ament&aacute;ria</td></tr>
+      <tr><td><code>valor_empenhado</code></td><td>float</td><td>CGU</td><td>Valor empenhado (R$)</td></tr>
+      <tr><td><code>valor_liquidado</code></td><td>float</td><td>CGU</td><td>Valor liquidado (R$)</td></tr>
+      <tr><td><code>valor_pago</code></td><td>float</td><td>CGU</td><td>Valor pago (R$)</td></tr>
+      <tr><td><code>valor_rp_inscrito</code></td><td>float</td><td>CGU</td><td>Restos a pagar inscritos</td></tr>
+      <tr><td><code>valor_rp_cancelado</code></td><td>float</td><td>CGU</td><td>Restos a pagar cancelados</td></tr>
+      <tr><td><code>valor_rp_pago</code></td><td>float</td><td>CGU</td><td>Restos a pagar pagos</td></tr>
+      <tr><td><code>partido</code></td><td>str</td><td>Enriquecimento</td><td>Partido do autor (via match)</td></tr>
+      <tr><td><code>uf_autor</code></td><td>str</td><td>Enriquecimento</td><td>UF do autor (via match)</td></tr>
+      <tr><td><code>legislatura</code></td><td>int</td><td>Enriquecimento</td><td>55, 56 ou 57</td></tr>
+      <tr><td><code>match_confianca</code></td><td>str</td><td>Enriquecimento</td><td>exato, fuzzy, nao_encontrado, nao_aplicavel</td></tr>
+      <tr><td><code>localidade_tipo</code></td><td>str</td><td>Derivado</td><td>municipal, estadual, nacional, sem_informacao</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Agrega&ccedil;&otilde;es Geradas (8 Parquets)</h3>
+    <table class="api-table">
+      <tr><th>Arquivo</th><th>Groupby</th><th>Colunas Agregadas</th></tr>
+      <tr><td><code>emendas_enriquecidas_{s}.parquet</code></td><td>&mdash; (linha por emenda)</td><td>Todas as 21 colunas</td></tr>
+      <tr><td><code>agg_por_estado_{s}.parquet</code></td><td>uf_destino, ano</td><td>valor_empenhado (sum), valor_liquidado (sum), valor_pago (sum), qtd_emendas (count)</td></tr>
+      <tr><td><code>agg_por_municipio_{s}.parquet</code></td><td>cod_ibge, municipio, uf_destino</td><td>valor_empenhado, valor_liquidado, valor_pago, qtd_emendas</td></tr>
+      <tr><td><code>agg_por_autor_{s}.parquet</code></td><td>nome_autor, partido, uf_autor, match_confianca</td><td>valor_empenhado, valor_pago, qtd_emendas</td></tr>
+      <tr><td><code>agg_por_partido_{s}.parquet</code></td><td>partido, ano</td><td>valor_empenhado, valor_pago, qtd_emendas</td></tr>
+      <tr><td><code>agg_por_tipo_{s}.parquet</code></td><td>tipo_emenda, ano</td><td>valor_empenhado, valor_pago, qtd_emendas</td></tr>
+      <tr><td><code>agg_por_funcao_{s}.parquet</code></td><td>funcao, ano</td><td>valor_empenhado, valor_pago, qtd_emendas</td></tr>
+      <tr><td><code>agg_serie_temporal_{s}.parquet</code></td><td>ano</td><td>valor_empenhado, valor_liquidado, valor_pago, qtd_emendas</td></tr>
+    </table>
+    <p><em>Sufixo <code>{s}</code>:</em> <code>_completo</code> (todos os anos) ou <code>_2025</code> (filtrado por ano).</p>
+  </div>
+</div>
+
+<!-- ====== 5. PIPELINE ====== -->
+<div class="section" id="pipeline">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 5. Pipeline &mdash; L&oacute;gica Completa por Fase</h2>
+
+  <div class="card">
+    <h3>Vis&atilde;o Geral do Pipeline</h3>
+    <div class="diagram">
+Assinatura: run_pipeline(ano_filtro: int | None = None) -> tuple[DataFrame, list[QualityFlag], PipelineStats]
+
+Orquestrador: pipeline.py
+Entrypoint:   gerar_dashboard.py
+
+5 fases sequenciais:
+  FASE 1: Coleta          -> 2 DataFrames (portal + tesouro) + 2 listas (deputados + senadores)
+  FASE 2: Enriquecimento  -> DataFrame com 4 novas colunas (partido, uf_autor, legislatura, match_confianca)
+  FASE 3: Filtro           -> DataFrame filtrado por ano (se --ano especificado)
+  FASE 4: Validacao        -> list[QualityFlag] com divergencias Portal vs Tesouro
+  FASE 5: Persistencia     -> 8 arquivos .parquet + 1 quality_report.json</div>
+  </div>
+
+  <div class="card">
+    <h3>Fase 1 &mdash; Coleta <span class="badge badge-pipeline">DATA COLLECTION</span></h3>
+
+    <h4>1A. Portal da Transpar&ecirc;ncia (PortalTransparenciaCollector)</h4>
+    <ol>
+      <li>Verificar cache: se <code>data/raw/emendas_portal.csv</code> existe e tem menos de 24h, usar o cache</li>
+      <li>Sen&atilde;o: fazer GET na URL do ZIP (timeout 120s)</li>
+      <li>Extrair o primeiro arquivo CSV do ZIP</li>
+      <li>Ler CSV com <code>pd.read_csv(sep=";", encoding="latin-1", dtype=str, low_memory=False)</code></li>
+      <li>Renomear colunas conforme COLUNAS_RENOMEAR (26 mapeamentos)</li>
+      <li>Converter 6 colunas de valor: <code>str.replace(".", "").replace(",", ".").astype(float)</code></li>
+      <li>Converter <code>ano</code> para <code>Int64</code>, filtrar <code>ano &ge; 2015</code></li>
+      <li>Classificar <code>localidade_tipo</code></li>
+      <li>Substituir "Sem informa&ccedil;&atilde;o" por <code>pd.NA</code></li>
+      <li>Retornar DataFrame (~94k linhas, 26 colunas)</li>
+    </ol>
+
+    <h4>1B. Tesouro Transparente (TesouroTransparenteCollector)</h4>
+    <ol>
+      <li>Verificar cache: se <code>data/raw/repasses_tesouro.csv</code> existe e &eacute; recente</li>
+      <li>Sen&atilde;o: download direto do CSV (~67 MB, timeout 180s)</li>
+      <li>Ler CSV com mesmos par&acirc;metros (latin-1, sep=;)</li>
+      <li>Renomear colunas (15 mapeamentos)</li>
+      <li>Converter coluna <code>valor</code> (formato brasileiro &rarr; float)</li>
+      <li>Filtrar <code>ano &ge; 2015</code></li>
+      <li>M&eacute;todo <code>agregar_por_uf_ano()</code>: groupby UF+ano, sum(valor) &rarr; <code>valor_tesouro</code></li>
+    </ol>
+
+    <h4>1C. API C&acirc;mara (CamaraApiCollector)</h4>
+    <ol>
+      <li>Para cada legislatura em [55, 56, 57]:</li>
+      <li>Verificar cache (SHA-256 de <code>{"legislatura": id}</code>)</li>
+      <li>Se n&atilde;o em cache: paginar GET <code>/deputados?idLegislatura={id}&amp;itens=100</code></li>
+      <li>Seguir links "next" at&eacute; n&atilde;o haver mais p&aacute;ginas</li>
+      <li>Delay de 200ms entre p&aacute;ginas</li>
+      <li>Criar objetos Parlamentar(nome, nome_normalizado, partido, uf, legislatura, casa="camara", id)</li>
+      <li>Salvar em cache (TTL 7 dias)</li>
+    </ol>
+
+    <h4>1D. API Senado (SenadoApiCollector)</h4>
+    <ol>
+      <li>Para cada legislatura em [55, 56, 57]:</li>
+      <li>GET <code>/senador/lista/legislatura/{id}</code> (com header <code>Accept: application/json</code>)</li>
+      <li>GET <code>/senador/lista/atual</code></li>
+      <li>Merge: completar partido/UF ausentes com dados da lista atual</li>
+      <li>Para senadores ainda sem partido/UF: GET <code>/senador/{codigo}</code> (com delay 300ms)</li>
+      <li>Tratar respostas que podem ser dict ou list (API inconsistente)</li>
+      <li>Criar objetos Parlamentar(casa="senado")</li>
+      <li>Salvar em cache (TTL 7 dias)</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Fase 2 &mdash; Enriquecimento <span class="badge badge-pipeline">ENRICHMENT</span></h3>
+
+    <h4>2A. PartidoResolver</h4>
+    <p>Respons&aacute;vel por resolver: dado o <code>nome_autor</code> de uma emenda, qual o partido, UF e legislatura do parlamentar?</p>
+
+    <h4>Passo 1: Construir &iacute;ndice</h4>
+    <pre>indice = {}  # dict[int, dict[str, Parlamentar]]  (legislatura -> nome_normalizado -> Parlamentar)
+para cada parlamentar coletado (Camara + Senado):
+    chave = normalizar(parlamentar.nome)  # remove acentos, uppercase
+    indice[parlamentar.legislatura][chave] = parlamentar</pre>
+
+    <h4>Passo 2: Para cada emenda no DataFrame</h4>
+    <pre>para cada emenda:
+    se tipo_emenda in {"Emenda de Bancada", "Emenda de Comissao", "Emenda de Relator"}:
+        match_confianca = "nao_aplicavel"
+        continuar (nao busca autor)
+
+    legislatura = identificar_legislatura(emenda.ano)
+        # 2015-2018 -> 55, 2019-2022 -> 56, 2023-2026 -> 57
+
+    nome_normalizado = normalizar(emenda.nome_autor)
+
+    # Tentativa 1: match exato
+    se nome_normalizado in indice[legislatura]:
+        parlamentar = indice[legislatura][nome_normalizado]
+        match_confianca = "exato"
+
+    # Tentativa 2: fuzzy match (se rapidfuzz disponivel)
+    senao se HAS_RAPIDFUZZ:
+        melhor_score = 0
+        para cada nome_candidato in indice[legislatura]:
+            score = rapidfuzz.fuzz.ratio(nome_normalizado, nome_candidato)
+            se score > melhor_score:
+                melhor_score = score
+                melhor_match = nome_candidato
+        se melhor_score >= 85:  # FUZZY_MATCH_THRESHOLD
+            parlamentar = indice[legislatura][melhor_match]
+            match_confianca = "fuzzy"
+        senao:
+            match_confianca = "nao_encontrado"
+
+    # Resultado: adicionar 4 colunas
+    emenda.partido = parlamentar.partido (ou None)
+    emenda.uf_autor = parlamentar.uf (ou None)
+    emenda.legislatura = legislatura
+    emenda.match_confianca = match_confianca</pre>
+
+    <h4>2B. IbgeNormalizer</h4>
+    <p>Preenche UF e regi&atilde;o quando faltantes, usando o c&oacute;digo IBGE do munic&iacute;pio:</p>
+    <pre>COD_UF_IBGE = {
+    "11": "RO", "12": "AC", "13": "AM", "14": "RR", "15": "PA", "16": "AP", "17": "TO",
+    "21": "MA", "22": "PI", "23": "CE", "24": "RN", "25": "PB", "26": "PE", "27": "AL",
+    "28": "SE", "29": "BA",
+    "31": "MG", "32": "ES", "33": "RJ", "35": "SP",
+    "41": "PR", "42": "SC", "43": "RS",
+    "50": "MS", "51": "MT", "52": "GO", "53": "DF"
+}
+
+para cada emenda com uf_destino vazio e cod_ibge_municipio preenchido:
+    prefixo = cod_ibge_municipio[:2]
+    emenda.uf_destino = COD_UF_IBGE[prefixo]
+    emenda.regiao = UF_REGIAO[emenda.uf_destino]  # mapeamento UF -> regiao</pre>
+  </div>
+
+  <div class="card">
+    <h3>Fase 3 &mdash; Filtro por Ano (Opcional)</h3>
+    <pre>se ano_filtro especificado:
+    df = df[df["ano"] == ano_filtro]
+    sufixo = f"_{ano_filtro}"
+senao:
+    sufixo = "_completo"</pre>
+  </div>
+
+  <div class="card">
+    <h3>Fase 4 &mdash; Valida&ccedil;&atilde;o Cruzada <span class="badge badge-pipeline">QUALITY</span></h3>
+
+    <h4>L&oacute;gica</h4>
+    <pre>1. Agregar Portal: df_portal.groupby(["uf_destino", "ano"])["valor_pago"].sum()
+2. Agregar Tesouro: TesouroCollector.agregar_por_uf_ano() -> groupby(["uf", "ano"])["valor"].sum()
+3. Merge dos dois DataFrames por (UF, ano)
+4. Para cada par (UF, ano):
+    divergencia_pct = abs(valor_portal - valor_tesouro) / max(valor_portal, valor_tesouro) * 100
+    se divergencia_pct < 5.0:    status = "OK"
+    se 5.0 <= divergencia_pct < 15.0:  status = "ALERTA"
+    se divergencia_pct >= 15.0:  status = "CRITICO"
+    criar QualityFlag(uf, ano, valor_portal, valor_tesouro, divergencia_pct, status)</pre>
+
+    <h4>Limiares (config.py)</h4>
+    <table class="api-table">
+      <tr><th>Status</th><th>Diverg&ecirc;ncia</th><th>Cor no dashboard</th><th>Significado</th></tr>
+      <tr><td style="color:#22c55e;font-weight:600">OK</td><td>&lt; 5%</td><td>Verde</td><td>Valores consistentes entre fontes</td></tr>
+      <tr><td style="color:#f59e0b;font-weight:600">ALERTA</td><td>5% &ndash; 15%</td><td>Amarelo</td><td>Diverg&ecirc;ncia moderada, investigar</td></tr>
+      <tr><td style="color:#ef4444;font-weight:600">CR&Iacute;TICO</td><td>&ge; 15%</td><td>Vermelho</td><td>Diverg&ecirc;ncia significativa, dados possivelmente incorretos</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Fase 5 &mdash; Persist&ecirc;ncia <span class="badge badge-pipeline">STORAGE</span></h3>
+    <ol>
+      <li>Salvar DataFrame enriquecido como <code>emendas_enriquecidas_{sufixo}.parquet</code></li>
+      <li>Gerar 7 agrega&ccedil;&otilde;es (groupby) e salvar como parquets individuais</li>
+      <li>Gerar quality report JSON com stats do pipeline e lista de flags</li>
+      <li>Todos os arquivos s&atilde;o salvos em <code>data/processed/</code></li>
+    </ol>
+
+    <h4>Formato do Quality Report JSON</h4>
+    <pre>{
+  "stats": {
+    "total_emendas": 94231,
+    "total_autores_unicos": 1847,
+    "match_exato": 52340,
+    "match_fuzzy": 3120,
+    "match_nao_encontrado": 8771,
+    "match_nao_aplicavel": 30000,
+    "quality_flags_alerta": 12,
+    "quality_flags_critico": 2,
+    "timestamp": "2026-12-10T10:30:00"
+  },
+  "flags": [
+    {"uf": "SP", "ano": 2024, "valor_portal": 5234567890.12,
+     "valor_tesouro": 5198765432.10, "divergencia_pct": 0.69, "status": "OK"},
+    ...
+  ]
+}</pre>
+  </div>
+</div>
+
+<!-- ====== 6. GERAÇÃO DO DASHBOARD ====== -->
+<div class="section" id="dashboard">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 6. Gera&ccedil;&atilde;o do Dashboard</h2>
+
+  <div class="card">
+    <h3>Fluxo de Gera&ccedil;&atilde;o</h3>
+    <div class="diagram">
+8 parquets
+    |
+    v
+dashboard_builder.py
+    build_all_data(df_estado, df_municipio, df_autor, df_partido,
+                   df_tipo, df_serie, df_emendas, df_funcao)
+    |
+    v
+dict com 9 datasets (Python)
+    |
+    v
+html_renderer.py
+    render_dashboard(data, stats, quality_flags, df_estado, ano_filtro)
+    |
+    v
+HTML single-file (~2 MB)
+    const DATA = { ...dados... }  (JSON embarcado)
+    CSS (inline, design system PIPPA)
+    JavaScript (Chart.js + logica de filtros)</div>
+  </div>
+
+  <div class="card">
+    <h3>dashboard_builder.py &mdash; 9 Fun&ccedil;&otilde;es de Agrega&ccedil;&atilde;o</h3>
+    <table class="api-table">
+      <tr><th>Fun&ccedil;&atilde;o</th><th>Input</th><th>Output</th><th>Campos</th></tr>
+      <tr><td><code>build_estado_data</code></td><td>agg_por_estado</td><td><code>estados[]</code></td><td>uf, ano, empenhado, liquidado, pago, qtd</td></tr>
+      <tr><td><code>build_partido_data</code></td><td>agg_por_partido</td><td><code>partidos[]</code></td><td>partido, ano, empenhado, pago, qtd</td></tr>
+      <tr><td><code>build_autor_data</code></td><td>agg_por_autor</td><td><code>autores[]</code></td><td>nome, partido, uf, empenhado, pago, confianca, qtd</td></tr>
+      <tr><td><code>build_serie_data</code></td><td>agg_serie_temporal</td><td><code>serie[]</code></td><td>ano, empenhado, pago, liquidado, qtd</td></tr>
+      <tr><td><code>build_tipo_data</code></td><td>agg_por_tipo</td><td><code>tipos[]</code></td><td>tipo, tipo_original, ano, empenhado, pago, qtd</td></tr>
+      <tr><td><code>build_tipo_uf_data</code></td><td>emendas_enriquecidas</td><td><code>tipos_uf[]</code></td><td>tipo, ano, uf, empenhado, pago, qtd</td></tr>
+      <tr><td><code>build_funcao_data</code></td><td>agg_por_funcao</td><td><code>funcoes[]</code></td><td>funcao, ano, empenhado, pago, qtd</td></tr>
+      <tr><td><code>build_funcao_uf_data</code></td><td>emendas_enriquecidas</td><td><code>funcoes_uf[]</code></td><td>funcao, ano, uf, empenhado, pago, qtd</td></tr>
+      <tr><td><code>build_municipio_data</code></td><td>agg_por_municipio</td><td><code>municipios[]</code></td><td>municipio, uf, empenhado, liquidado, pago, qtd</td></tr>
+    </table>
+    <p><strong>Filtro em autores:</strong> <code>build_autor_data</code> filtra apenas autores com <code>match_confianca</code> "exato" ou "fuzzy" (exclui <code>nao_encontrado</code> e <code>nao_aplicavel</code>), e ordena por <code>valor_empenhado</code> descrescente.</p>
+    <p><strong>Convers&atilde;o de UF:</strong> Fun&ccedil;&atilde;o <code>_to_sigla(nome)</code> converte nomes completos ("S&atilde;o Paulo") para siglas ("SP") usando os dicionarios <code>UF_CODES</code> e <code>UF_SIGLAS</code>.</p>
+  </div>
+
+  <div class="card">
+    <h3>html_renderer.py &mdash; Estrutura do HTML Gerado</h3>
+    <p>O renderer gera um HTML completo (~2.300 linhas de template) com:</p>
+    <ol>
+      <li><strong>Head:</strong> Meta tags, Google Fonts (Figtree + Plus Jakarta Sans), Chart.js 4.4.4 CDN, chartjs-chart-treemap 2.3.1 CDN</li>
+      <li><strong>Script de tema:</strong> L&ecirc; <code>localStorage('pippa-theme')</code>, aplica light/dark antes do render</li>
+      <li><strong>CSS completo:</strong> ~820 linhas com CSS custom properties (design system PIPPA)</li>
+      <li><strong>Header sticky:</strong> Logo, t&iacute;tulo, term&ocirc;metro de qualidade, filtros de ano/UF/munic&iacute;pio, bot&otilde;es</li>
+      <li><strong>Sidebar:</strong> Busca global, filtros por regi&atilde;o (chips), UF, partido, setor</li>
+      <li><strong>KPIs:</strong> 4 cards (empenhado, liquidado, pago, execu&ccedil;&atilde;o %) + 4 cards secund&aacute;rios (match stats)</li>
+      <li><strong>Abas:</strong> 6 tabs com conte&uacute;do din&acirc;mico via JavaScript</li>
+      <li><strong>Charts:</strong> Chart.js com configura&ccedil;&atilde;o din&acirc;mica (bar, line, doughnut, treemap)</li>
+      <li><strong>Tabelas:</strong> Orden&aacute;veis por coluna, com busca, pagina&ccedil;&atilde;o</li>
+      <li><strong>Modal info:</strong> Sobre o painel, fontes de dados, metodologia</li>
+      <li><strong>Footer:</strong> PIPPA | UPP | Sebrae Nacional, timestamp de gera&ccedil;&atilde;o</li>
+      <li><strong>Dados embarcados:</strong> <code>const DATA = {json.dumps(data)}</code></li>
+      <li><strong>JavaScript:</strong> L&oacute;gica de filtros, renderiza&ccedil;&atilde;o de charts, interatividade</li>
+    </ol>
+
+    <h4>Dados Injetados no HTML</h4>
+    <pre>const DATA = {dados_json};
+const SERIES_COLORS = {series_json};
+// DATA contem: estados[], partidos[], autores[], serie[], tipos[],
+//              tipos_uf[], funcoes[], funcoes_uf[], municipios[]</pre>
+
+    <h4>Princ&iacute;pio: Filtros Influenciam Tudo</h4>
+    <p>A fun&ccedil;&atilde;o <code>applyAllFilters()</code> coleta o estado de todos os filtros (ano range, UF, munic&iacute;pio, regi&atilde;o, partido, setor, busca) e re-renderiza todos os charts e tabelas com os dados filtrados. Nenhuma visualiza&ccedil;&atilde;o &eacute; independente dos filtros.</p>
+  </div>
+</div>
+
+<!-- ====== 7. API BACKEND ====== -->
+<div class="section" id="api">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 7. API Backend (Opcional)</h2>
+
+  <div class="card">
+    <h3>Vis&atilde;o Geral</h3>
+    <p>O backend &eacute; <strong>opcional</strong> &mdash; o deploy de produ&ccedil;&atilde;o usa apenas o HTML est&aacute;tico. O <code>api.py</code> serve para desenvolvimento local e integra&ccedil;&otilde;es futuras.</p>
+    <table class="api-table">
+      <tr><th>Framework</th><td>FastAPI</td></tr>
+      <tr><th>Porta</th><td>8050</td></tr>
+      <tr><th>CORS</th><td>Aberto (<code>allow_origins=["*"]</code>)</td></tr>
+      <tr><th>Comando</th><td><code>python api.py</code> ou <code>uvicorn api:app --port 8050</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Endpoints</h3>
+    <table class="api-table">
+      <tr><th>M&eacute;todo</th><th>Rota</th><th>Descri&ccedil;&atilde;o</th><th>Par&acirc;metros</th></tr>
+      <tr><td>GET</td><td><code>/</code></td><td>Serve o HTML do dashboard</td><td>&mdash;</td></tr>
+      <tr><td>GET</td><td><code>/api/dados</code></td><td>Retorna dados agregados dos parquets como JSON</td><td><code>?ano=2025</code> (opcional)</td></tr>
+      <tr><td>POST</td><td><code>/api/pipeline</code></td><td>Dispara pipeline em background (BackgroundTasks)</td><td><code>?ano=2025</code> (opcional)</td></tr>
+      <tr><td>GET</td><td><code>/api/pipeline/status</code></td><td>Status: <code>{"running": bool, "last_error": str|null}</code></td><td>&mdash;</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ====== 8. CACHE ====== -->
+<div class="section" id="cache">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 8. Sistema de Cache</h2>
+
+  <div class="card">
+    <h3>CacheManager</h3>
+    <table class="api-table">
+      <tr><th>Atributo</th><th>Valor</th></tr>
+      <tr><td>Tipo</td><td>Filesystem (n&atilde;o requer Redis/BD)</td></tr>
+      <tr><td>Chave</td><td>SHA-256 do JSON dos par&acirc;metros da chamada</td></tr>
+      <tr><td>Formato</td><td>JSON (APIs) ou arquivo bruto (CSVs)</td></tr>
+      <tr><td>TTL Downloads (CGU)</td><td>24 horas (<code>CACHE_TTL_DOWNLOAD = 86400</code>)</td></tr>
+      <tr><td>TTL APIs (C&acirc;mara/Senado)</td><td>7 dias (<code>CACHE_TTL_API = 604800</code>)</td></tr>
+      <tr><td>Diret&oacute;rio CSVs</td><td><code>data/raw/</code></td></tr>
+      <tr><td>Diret&oacute;rio APIs</td><td><code>data/cache/</code></td></tr>
+    </table>
+
+    <h4>Interface</h4>
+    <pre>class CacheManager:
+    def __init__(self, base_dir: Path, ttl_seconds: int)
+    def get(self, params: dict) -> dict | None     # Busca por SHA-256 do params
+    def set(self, params: dict, data: dict)         # Salva JSON com SHA-256 key
+    def get_file_path(self, name: str) -> Path      # Retorna caminho para arquivo nomeado
+    def is_fresh(self, name: str) -> bool            # Verifica se arquivo existe e esta dentro do TTL
+    def clear(self)                                  # Remove todos os arquivos do diretorio</pre>
+  </div>
+</div>
+
+<!-- ====== 9. DESIGN SYSTEM ====== -->
+<div class="section" id="design">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 9. Design System e Brandbook Sebrae</h2>
+
+  <div class="card">
+    <h3>Refer&ecirc;ncia Visual: Brandbook Sebrae</h3>
+    <p>Todas as ferramentas PIPPA seguem o brandbook do Sebrae, adaptado para dashboards de dados:</p>
+    <table class="api-table">
+      <tr><th>Elemento</th><th>Especifica&ccedil;&atilde;o</th></tr>
+      <tr><td>Cor prim&aacute;ria (Azul Sebrae)</td><td><code>#2a4fda</code></td></tr>
+      <tr><td>Cor prim&aacute;ria (Dark mode)</td><td><code>#65b7fb</code> (C&eacute;u)</td></tr>
+      <tr><td>Fundo (Light)</td><td><code>#eff3ee</code> (Offwhite)</td></tr>
+      <tr><td>Fundo (Dark)</td><td><code>#080f1e</code></td></tr>
+      <tr><td>Surface (Light)</td><td><code>#ffffff</code></td></tr>
+      <tr><td>Surface (Dark)</td><td><code>#0f1a2e</code></td></tr>
+      <tr><td>Fonte de t&iacute;tulos</td><td>Plus Jakarta Sans (600&ndash;800)</td></tr>
+      <tr><td>Fonte de corpo</td><td>Figtree (300&ndash;500)</td></tr>
+      <tr><td>Fonte de c&oacute;digo</td><td>Consolas, Monaco, Courier New</td></tr>
+      <tr><td>Border radius</td><td>8px (dashboard) / 12px (documenta&ccedil;&atilde;o)</td></tr>
+      <tr><td>Gradiente padr&atilde;o</td><td>45&deg;</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Paleta Completa (Light Theme)</h3>
+    <table class="api-table">
+      <tr><th>Token CSS</th><th>Hex</th><th>Uso</th></tr>
+      <tr><td><code>--azul-sebrae</code></td><td><code>#2a4fda</code></td><td>Cor institucional</td></tr>
+      <tr><td><code>--atlantico</code></td><td><code>#0b2574</code></td><td>Azul profundo</td></tr>
+      <tr><td><code>--ceu</code></td><td><code>#65b7fb</code></td><td>Azul claro / accent dark</td></tr>
+      <tr><td><code>--offwhite</code></td><td><code>#eff3ee</code></td><td>Fundo principal</td></tr>
+      <tr><td><code>--accent</code></td><td><code>#2a4fda</code></td><td>Destaques, links, bot&otilde;es</td></tr>
+      <tr><td><code>--purple</code></td><td><code>#be64e3</code></td><td>Categorias</td></tr>
+      <tr><td><code>--pink</code></td><td><code>#e0565d</code></td><td>Categorias</td></tr>
+      <tr><td><code>--alert</code></td><td><code>#ef4444</code></td><td>Erros e alertas</td></tr>
+      <tr><td><code>--success</code></td><td><code>#22c55e</code></td><td>Sucesso e valida&ccedil;&atilde;o</td></tr>
+      <tr><td><code>--warning</code></td><td><code>#f59e0b</code></td><td>Aten&ccedil;&atilde;o</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Paleta de S&eacute;ries (15 cores para Chart.js)</h3>
+    <pre>SERIES_COLORS = [
+    "#2a4fda",  // 1. Azul Sebrae
+    "#61b466",  // 2. Verde
+    "#f39d72",  // 3. Laranja claro
+    "#be64e3",  // 4. Roxo
+    "#e0565d",  // 5. Coral
+    "#65b7fb",  // 6. Azul ceu
+    "#22c55e",  // 7. Verde claro
+    "#ff80c8",  // 8. Rosa
+    "#f97316",  // 9. Laranja
+    "#8b9dc3",  // 10. Cinza azulado
+    "#14b8a6",  // 11. Teal
+    "#dc2626",  // 12. Vermelho
+    "#8b5cf6",  // 13. Violeta
+    "#2563eb",  // 14. Azul royal
+    "#6b7280",  // 15. Cinza
+]</pre>
+  </div>
+
+  <div class="card">
+    <h3>Layout do Dashboard</h3>
+    <div class="diagram">
++-----------------------------------------------------------------------+
+|  HEADER (sticky top)                                                   |
+|  [Logo PIPPA] [Titulo] [Termometro] [Filtros: Ano De/Ate, UF, Mun]   |
++-----------------------------------------------------------------------+
+|         |                                                              |
+| SIDEBAR |  MAIN CONTENT                                               |
+| 280px   |                                                              |
+|         |  KPI BAR (4 cards primarios)                                 |
+| [Busca] |  [Empenhado] [Liquidado] [Pago] [Execucao %]                |
+|         |                                                              |
+| Regiao  |  KPI BAR SECONDARY (4 cards match stats)                    |
+| [chips] |  [Exato] [Fuzzy] [Nao encontrado] [Nao aplicavel]           |
+|         |                                                              |
+| UF      |  TABS                                                       |
+| [chips] |  [Visao Geral] [Estados] [Partidos] [Autores] [Funcoes]     |
+|         |                                                              |
+| Partido |  TAB CONTENT                                                 |
+| [chips] |  +--------------------+  +--------------------+             |
+|         |  | Chart.js Canvas    |  | Chart.js Canvas    |             |
+| Setor   |  | (bar/line/doughnut)|  | (treemap/stacked)  |             |
+| [chips] |  +--------------------+  +--------------------+             |
+|         |  +----------------------------------------------+            |
+|         |  | Tabela interativa (ordenavel, busca)          |            |
+|         |  +----------------------------------------------+            |
+|         |                                                              |
+| Footer  |  QUALITY SECTION                                             |
+| sidebar |  Termometro + match stats bar + flags de validacao           |
+|         |                                                              |
++-----------------------------------------------------------------------+
+|  FOOTER BAR                                                            |
+|  PIPPA | UPP | Sebrae Nacional | Timestamp de geracao                  |
++-----------------------------------------------------------------------+</div>
+  </div>
+</div>
+
+<!-- ====== 10. DECISÕES DE DESIGN ====== -->
+<div class="section" id="decisoes">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 10. Decis&otilde;es de Design e Justificativas</h2>
+
+  <div class="card">
+    <h3>Por que HTML single-file?</h3>
+    <p><strong>Decis&atilde;o:</strong> Gerar um &uacute;nico arquivo HTML com CSS, JS e dados embarcados.</p>
+    <p><strong>Justificativas:</strong></p>
+    <ul>
+      <li><strong>Zero depend&ecirc;ncia de servidor:</strong> O HTML funciona offline, em qualquer navegador, sem backend</li>
+      <li><strong>Deploy trivial:</strong> Basta copiar 1 arquivo para qualquer servidor web est&aacute;tico</li>
+      <li><strong>Compartilhamento:</strong> Pode ser enviado por email, WhatsApp ou USB</li>
+      <li><strong>Versionamento:</strong> Git rastreia o HTML como arquivo &uacute;nico</li>
+      <li><strong>Contexto Sebrae:</strong> A TI do Sebrae n&atilde;o suporta facilmente SPAs com build tooling &mdash; HTML puro elimina barreiras</li>
+    </ul>
+    <p><strong>Trade-off:</strong> Arquivo de ~2 MB (dados embarcados). Aceit&aacute;vel para o volume de dados atual (~94k emendas).</p>
+  </div>
+
+  <div class="card">
+    <h3>Por que Chart.js (n&atilde;o Plotly/D3)?</h3>
+    <p><strong>Decis&atilde;o:</strong> Chart.js 4.4.4 via CDN + chartjs-chart-treemap para treemaps.</p>
+    <p><strong>Justificativas:</strong></p>
+    <ul>
+      <li><strong>Leveza:</strong> Chart.js (~200 KB via CDN) vs Plotly (~3.4 MB). Cr&iacute;tico para HTML single-file</li>
+      <li><strong>API simples:</strong> Configura&ccedil;&atilde;o declarativa (JSON), n&atilde;o requer conhecimento de D3</li>
+      <li><strong>Canvas-based:</strong> Performance superior com muitos pontos de dados (vs SVG do D3)</li>
+      <li><strong>Ecossistema:</strong> Plugins como treemap, zoom, annotation dispon&iacute;veis</li>
+      <li><strong>Consist&ecirc;ncia PIPPA:</strong> Todas as ferramentas PIPPA v2.0+ usam Chart.js, garantindo experi&ecirc;ncia visual uniforme</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Por que Parquet (n&atilde;o SQLite/JSON)?</h3>
+    <p><strong>Decis&atilde;o:</strong> Apache Parquet via pyarrow para persist&ecirc;ncia intermedi&aacute;ria.</p>
+    <p><strong>Justificativas:</strong></p>
+    <ul>
+      <li><strong>Compress&atilde;o:</strong> ~5x menor que CSV para o mesmo dataset</li>
+      <li><strong>Tipos preservados:</strong> Int64, float, strings mantidos sem ambiguidade (CSV perde tipos)</li>
+      <li><strong>Leitura r&aacute;pida:</strong> Columnar, leitura seletiva de colunas</li>
+      <li><strong>Ecossistema Python:</strong> pandas.read_parquet() &eacute; nativo, sem config extra</li>
+      <li><strong>N&atilde;o requer servidor:</strong> Diferente de SQLite, n&atilde;o precisa de locking/connections</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Por que fuzzy match com rapidfuzz?</h3>
+    <p><strong>Problema:</strong> O nome do autor no CSV do Portal da Transpar&ecirc;ncia nem sempre corresponde exatamente ao nome do parlamentar nas APIs da C&acirc;mara/Senado (varia&ccedil;&otilde;es de acentua&ccedil;&atilde;o, abrevia&ccedil;&otilde;es, nomes sociais).</p>
+    <p><strong>Decis&atilde;o:</strong> Match exato primeiro, fuzzy match (rapidfuzz.fuzz.ratio) como fallback com threshold de 85.</p>
+    <p><strong>Justificativas:</strong></p>
+    <ul>
+      <li><strong>rapidfuzz vs fuzzywuzzy:</strong> rapidfuzz &eacute; 10x mais r&aacute;pido (implementa&ccedil;&atilde;o C++)</li>
+      <li><strong>Threshold 85:</strong> Calibrado empiricamente &mdash; abaixo de 85 h&aacute; muitos falsos positivos; acima de 90 perde matches leg&iacute;timos</li>
+      <li><strong>Graceful degradation:</strong> Se rapidfuzz n&atilde;o estiver instalado (<code>HAS_RAPIDFUZZ = False</code>), o pipeline funciona apenas com match exato</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Por que valida&ccedil;&atilde;o cruzada Portal vs Tesouro?</h3>
+    <p><strong>Problema:</strong> O Portal da Transpar&ecirc;ncia (CGU) e o Tesouro Transparente publicam dados sobre as mesmas emendas, mas com metodologias e timing de atualiza&ccedil;&atilde;o diferentes. Diverg&ecirc;ncias podem indicar problemas de qualidade dos dados.</p>
+    <p><strong>Decis&atilde;o:</strong> Comparar totais de valor_pago por UF/ano entre as duas fontes. Classificar diverg&ecirc;ncias em 3 n&iacute;veis (OK/ALERTA/CR&Iacute;TICO).</p>
+    <p><strong>Justificativas:</strong></p>
+    <ul>
+      <li><strong>Transpar&ecirc;ncia:</strong> O usu&aacute;rio sabe a qualidade dos dados que est&aacute; visualizando</li>
+      <li><strong>Detec&ccedil;&atilde;o de problemas:</strong> Se o CGU mudar o formato do CSV, a diverg&ecirc;ncia dispara alertas autom&aacute;ticos</li>
+      <li><strong>Confidence scoring:</strong> Um term&ocirc;metro visual (verde/amarelo/vermelho) no header do dashboard</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Por que cache filesystem (n&atilde;o Redis)?</h3>
+    <p><strong>Decis&atilde;o:</strong> CacheManager baseado em arquivos JSON no filesystem com TTL por modifica&ccedil;&atilde;o de arquivo.</p>
+    <p><strong>Justificativas:</strong></p>
+    <ul>
+      <li><strong>Zero depend&ecirc;ncia:</strong> N&atilde;o requer Redis, Memcached ou qualquer servi&ccedil;o externo</li>
+      <li><strong>Funciona em CI/CD:</strong> GitHub Actions simplesmente escreve/l&ecirc; arquivos</li>
+      <li><strong>Inspecion&aacute;vel:</strong> Humanos podem abrir o JSON de cache e verificar os dados</li>
+      <li><strong>Determinismo:</strong> SHA-256 dos par&acirc;metros garante cache key &uacute;nica e reprodut&iacute;vel</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Por que Python puro (n&atilde;o Airflow/Prefect)?</h3>
+    <p><strong>Decis&atilde;o:</strong> Pipeline implementado em Python puro com um &uacute;nico orquestrador (<code>pipeline.py</code>).</p>
+    <p><strong>Justificativas:</strong></p>
+    <ul>
+      <li><strong>Simplicidade:</strong> O pipeline tem 5 fases sequenciais, executa em ~10 minutos. N&atilde;o precisa de DAGs ou workers distribu&iacute;dos</li>
+      <li><strong>Portabilidade:</strong> Funciona com <code>python gerar_dashboard.py</code> em qualquer m&aacute;quina com Python 3.10+</li>
+      <li><strong>CI/CD trivial:</strong> GitHub Actions roda o script diretamente, sem instalar Airflow</li>
+      <li><strong>Baixa barreira:</strong> Qualquer desenvolvedor Python consegue entender e modificar o pipeline</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ====== 11. CONFIGURAÇÃO ====== -->
+<div class="section" id="configuracao">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 11. Configura&ccedil;&atilde;o Completa (config.py)</h2>
+
+  <div class="card">
+    <h3>Todas as Constantes</h3>
+    <table class="api-table">
+      <tr><th>Constante</th><th>Valor</th><th>Uso</th></tr>
+      <tr><td><code>PORTAL_TRANSPARENCIA_CSV_URL</code></td><td>URL do ZIP CGU</td><td>Download de emendas</td></tr>
+      <tr><td><code>TESOURO_TRANSPARENTE_CSV_URL</code></td><td>URL do CSV Tesouro</td><td>Download de repasses</td></tr>
+      <tr><td><code>CAMARA_API_BASE</code></td><td><code>https://dadosabertos.camara.leg.br/api/v2</code></td><td>API de deputados</td></tr>
+      <tr><td><code>SENADO_API_BASE</code></td><td><code>https://legis.senado.leg.br/dadosabertos</code></td><td>API de senadores</td></tr>
+      <tr><td><code>LEGISLATURAS</code></td><td><code>{55: 2015-2018, 56: 2019-2022, 57: 2023-2026}</code></td><td>Mapeamento legislatura &rarr; per&iacute;odo</td></tr>
+      <tr><td><code>PORTAL_CSV_ENCODING</code></td><td><code>"latin-1"</code></td><td>Encoding do CSV CGU</td></tr>
+      <tr><td><code>PORTAL_CSV_SEPARATOR</code></td><td><code>";"</code></td><td>Separador do CSV CGU</td></tr>
+      <tr><td><code>TESOURO_CSV_ENCODING</code></td><td><code>"latin-1"</code></td><td>Encoding do CSV Tesouro</td></tr>
+      <tr><td><code>TESOURO_CSV_SEPARATOR</code></td><td><code>";"</code></td><td>Separador do CSV Tesouro</td></tr>
+      <tr><td><code>ANO_MINIMO</code></td><td><code>2015</code></td><td>Filtro de dados (2014 incompleto)</td></tr>
+      <tr><td><code>DIVERGENCIA_ALERTA_PCT</code></td><td><code>5.0</code></td><td>Limiar para alerta de qualidade</td></tr>
+      <tr><td><code>DIVERGENCIA_CRITICO_PCT</code></td><td><code>15.0</code></td><td>Limiar para cr&iacute;tico de qualidade</td></tr>
+      <tr><td><code>FUZZY_MATCH_THRESHOLD</code></td><td><code>85</code></td><td>Score m&iacute;nimo (0&ndash;100) para fuzzy match</td></tr>
+      <tr><td><code>CACHE_TTL_DOWNLOAD</code></td><td><code>86400</code> (24h)</td><td>TTL para CSVs baixados</td></tr>
+      <tr><td><code>CACHE_TTL_API</code></td><td><code>604800</code> (7 dias)</td><td>TTL para dados de parlamentares</td></tr>
+      <tr><td><code>FONT_HEADING</code></td><td><code>"Plus Jakarta Sans", sans-serif</code></td><td>Fonte de t&iacute;tulos</td></tr>
+      <tr><td><code>FONT_BODY</code></td><td><code>"Figtree", sans-serif</code></td><td>Fonte de corpo</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Mapeamento de Estados</h3>
+    <pre>UF_CODES = {
+    "AC": "Acre", "AL": "Alagoas", "AM": "Amazonas", "AP": "Amapa",
+    "BA": "Bahia", "CE": "Ceara", "DF": "Distrito Federal", "ES": "Espirito Santo",
+    "GO": "Goias", "MA": "Maranhao", "MG": "Minas Gerais", "MS": "Mato Grosso do Sul",
+    "MT": "Mato Grosso", "PA": "Para", "PB": "Paraiba", "PE": "Pernambuco",
+    "PI": "Piaui", "PR": "Parana", "RJ": "Rio de Janeiro", "RN": "Rio Grande do Norte",
+    "RO": "Rondonia", "RR": "Roraima", "RS": "Rio Grande do Sul", "SC": "Santa Catarina",
+    "SE": "Sergipe", "SP": "Sao Paulo", "TO": "Tocantins"
+}
+
+REGIOES = {
+    "Norte": ["AC", "AM", "AP", "PA", "RO", "RR", "TO"],
+    "Nordeste": ["AL", "BA", "CE", "MA", "PB", "PE", "PI", "RN", "SE"],
+    "Sudeste": ["ES", "MG", "RJ", "SP"],
+    "Sul": ["PR", "RS", "SC"],
+    "Centro-Oeste": ["DF", "GO", "MS", "MT"]
+}</pre>
+  </div>
+
+  <div class="card">
+    <h3>Tipos de Emenda</h3>
+    <pre>TIPOS_EMENDA = {
+    "individual_definida": "Emenda Individual - Transferencias com Finalidade Definida",
+    "individual_especial": "Emenda Individual - Transferencias Especiais",
+    "bancada":             "Emenda de Bancada",
+    "comissao":            "Emenda de Comissao",
+    "relator":             "Emenda de Relator"
+}
+
+TIPOS_SEM_AUTOR_INDIVIDUAL = {
+    "Emenda de Bancada", "Emenda de Comissao", "Emenda de Relator"
+}</pre>
+  </div>
+</div>
+
+<!-- ====== 12. GUIA DE REPLICAÇÃO ====== -->
+<div class="section" id="replicacao">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 12. Guia de Replica&ccedil;&atilde;o Passo a Passo</h2>
+
+  <div class="card">
+    <h3>Pr&eacute;-requisitos</h3>
+    <table class="api-table">
+      <tr><th>Requisito</th><th>Valor</th></tr>
+      <tr><td>Python</td><td>3.10+ (testado com 3.12)</td></tr>
+      <tr><td>RAM</td><td>M&iacute;nimo 1 GB dispon&iacute;vel (CSVs carregados inteiros na mem&oacute;ria)</td></tr>
+      <tr><td>Disco</td><td>~200 MB tempor&aacute;rio durante execu&ccedil;&atilde;o</td></tr>
+      <tr><td>Rede</td><td>HTTPS de sa&iacute;da para .gov.br e jsdelivr.net</td></tr>
+      <tr><td>SO</td><td>Linux, Windows ou macOS</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Depend&ecirc;ncias Python</h3>
+    <table class="api-table">
+      <tr><th>Pacote</th><th>Vers&atilde;o</th><th>Uso</th><th>Obrigat&oacute;rio?</th></tr>
+      <tr><td><code>pandas</code></td><td>&ge; 2.0</td><td>Manipula&ccedil;&atilde;o de dados, leitura CSV, agrega&ccedil;&otilde;es</td><td>Sim</td></tr>
+      <tr><td><code>requests</code></td><td>&ge; 2.28</td><td>Downloads HTTP (CSVs e APIs REST)</td><td>Sim</td></tr>
+      <tr><td><code>pyarrow</code></td><td>&ge; 14.0</td><td>Leitura/escrita de Parquet</td><td>Sim</td></tr>
+      <tr><td><code>rapidfuzz</code></td><td>&ge; 3.0</td><td>Fuzzy string matching</td><td>N&atilde;o (graceful fallback)</td></tr>
+      <tr><td><code>fastapi</code></td><td>&ge; 0.100</td><td>Backend API REST</td><td>Somente se usar api.py</td></tr>
+      <tr><td><code>uvicorn</code></td><td>&ge; 0.20</td><td>Servidor ASGI</td><td>Somente se usar api.py</td></tr>
+    </table>
+    <pre># Pipeline (minimo)
+pip install pandas requests pyarrow rapidfuzz
+
+# Pipeline + Backend
+pip install pandas requests pyarrow rapidfuzz fastapi uvicorn</pre>
+  </div>
+
+  <div class="card">
+    <h3>Estrutura de Diret&oacute;rios a Criar</h3>
+    <div class="diagram">
+pippa-emendas/
++-- api.py
++-- docs/
+|   +-- guia_replicacao_completa.html
+|   +-- documentacao_tecnica.html
++-- scripts/
+|   +-- gerar_dashboard.py          # Entrypoint
+|   +-- pipeline.py                 # Orquestrador
+|   +-- config.py                   # Constantes
+|   +-- models.py                   # Dataclasses
+|   +-- cache_manager.py            # Cache filesystem
+|   +-- dashboard_builder.py        # Agrega DataFrames -> dicts
+|   +-- html_renderer.py            # Gera HTML single-file
+|   +-- collectors/
+|   |   +-- __init__.py
+|   |   +-- base.py
+|   |   +-- portal_transparencia.py
+|   |   +-- tesouro_transparente.py
+|   |   +-- camara_api.py
+|   |   +-- senado_api.py
+|   +-- enrichment/
+|       +-- __init__.py
+|       +-- partido_resolver.py
+|       +-- ibge_normalizer.py
++-- data/
+|   +-- raw/                        # Criado automaticamente
+|   +-- cache/                      # Criado automaticamente
+|   +-- processed/                  # Criado automaticamente
++-- output/                         # Criado automaticamente</pre>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Passo a Passo para Replicar do Zero</h3>
+    <ol class="step-list">
+      <li>Criar a estrutura de diret&oacute;rios conforme acima</li>
+      <li>Implementar <code>config.py</code> com todas as constantes da se&ccedil;&atilde;o 11</li>
+      <li>Implementar <code>models.py</code> com os enums e dataclasses da se&ccedil;&atilde;o 4</li>
+      <li>Implementar <code>cache_manager.py</code> com interface SHA-256 + TTL (se&ccedil;&atilde;o 8)</li>
+      <li>Implementar <code>collectors/base.py</code> (ABC com CacheManager injected)</li>
+      <li>Implementar os 4 coletores seguindo as especifica&ccedil;&otilde;es da se&ccedil;&atilde;o 3 (fontes de dados)</li>
+      <li>Implementar <code>enrichment/partido_resolver.py</code> seguindo o pseudoc&oacute;digo da se&ccedil;&atilde;o 5 (fase 2A)</li>
+      <li>Implementar <code>enrichment/ibge_normalizer.py</code> seguindo a l&oacute;gica da se&ccedil;&atilde;o 5 (fase 2B)</li>
+      <li>Implementar <code>pipeline.py</code> com as 5 fases sequenciais (se&ccedil;&atilde;o 5)</li>
+      <li>Implementar <code>dashboard_builder.py</code> com as 9 fun&ccedil;&otilde;es de agrega&ccedil;&atilde;o (se&ccedil;&atilde;o 6)</li>
+      <li>Implementar <code>html_renderer.py</code> com o template HTML completo (se&ccedil;&atilde;o 6 + se&ccedil;&atilde;o 9)</li>
+      <li>Implementar <code>gerar_dashboard.py</code> como entrypoint com argparse (se&ccedil;&atilde;o 2, modos de opera&ccedil;&atilde;o)</li>
+      <li>Executar: <code>cd scripts &amp;&amp; python gerar_dashboard.py</code></li>
+      <li>Verificar: abrir <code>output/pippa_emendas_completo.html</code> no navegador</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Checklist de Valida&ccedil;&atilde;o</h3>
+    <ul>
+      <li>Dashboard HTML carrega sem erros no console do navegador</li>
+      <li>KPIs exibem valores reais (n&atilde;o zero ou tra&ccedil;os)</li>
+      <li>Gr&aacute;ficos renderizam com dados (n&atilde;o ficam em branco)</li>
+      <li>Filtros de ano e UF alteram <strong>todas</strong> as visualiza&ccedil;&otilde;es simultaneamente</li>
+      <li>Term&ocirc;metro de qualidade mostra status (verde/amarelo/vermelho)</li>
+      <li>Tabela de autores mostra partido, UF e n&iacute;vel de confian&ccedil;a do match</li>
+      <li>Treemaps renderizam corretamente (fun&ccedil;&otilde;es or&ccedil;ament&aacute;rias)</li>
+      <li>Tema dark/light alterna corretamente (bot&atilde;o no header)</li>
+      <li>Busca global filtra dados em todas as abas</li>
+      <li>Quality report JSON existe em <code>output/</code> com stats v&aacute;lidas</li>
+      <li>8 arquivos parquet existem em <code>data/processed/</code></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ====== 13. ADAPTAÇÃO ====== -->
+<div class="section" id="adaptacao">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 13. Guia de Adapta&ccedil;&atilde;o e Extens&atilde;o</h2>
+
+  <div class="card">
+    <h3>Como adicionar uma nova fonte de dados</h3>
+    <ol class="step-list">
+      <li>Criar um novo coletor em <code>collectors/</code> herdando de <code>BaseCollector</code></li>
+      <li>Implementar o m&eacute;todo <code>collect(**kwargs) -> pd.DataFrame</code></li>
+      <li>Registrar o coletor no <code>__init__.py</code></li>
+      <li>Adicionar a chamada no <code>pipeline.py</code> (fase 1 &mdash; Coleta)</li>
+      <li>Se necess&aacute;rio, adicionar nova fase de enriquecimento ou nova agrega&ccedil;&atilde;o</li>
+      <li>Atualizar <code>config.py</code> com URLs e par&acirc;metros da nova fonte</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Como adicionar uma nova aba ao dashboard</h3>
+    <ol class="step-list">
+      <li>Criar uma nova fun&ccedil;&atilde;o <code>build_nova_data(df)</code> em <code>dashboard_builder.py</code></li>
+      <li>Adicionar o dataset ao dict retornado por <code>build_all_data()</code></li>
+      <li>No <code>html_renderer.py</code>: adicionar bot&atilde;o de aba no HTML (<code>&lt;button class="nav-tab"&gt;</code>)</li>
+      <li>Adicionar <code>&lt;div class="tab-content"&gt;</code> com os charts/tabelas da nova aba</li>
+      <li>No JavaScript embarcado: adicionar l&oacute;gica de renderiza&ccedil;&atilde;o e filtro para o novo dataset</li>
+      <li>Garantir que <code>applyAllFilters()</code> inclua o novo dataset na re-renderiza&ccedil;&atilde;o</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Como modificar os thresholds</h3>
+    <table class="api-table">
+      <tr><th>O que mudar</th><th>Onde</th><th>Impacto</th></tr>
+      <tr><td>Limiar de alerta/cr&iacute;tico</td><td><code>config.py</code>: <code>DIVERGENCIA_ALERTA_PCT</code>, <code>DIVERGENCIA_CRITICO_PCT</code></td><td>Muda a sensibilidade do term&ocirc;metro de qualidade</td></tr>
+      <tr><td>Threshold de fuzzy match</td><td><code>config.py</code>: <code>FUZZY_MATCH_THRESHOLD</code></td><td>Abaixar: mais matches (mais falsos positivos). Subir: menos matches (mais n&atilde;o encontrados)</td></tr>
+      <tr><td>Ano m&iacute;nimo</td><td><code>config.py</code>: <code>ANO_MINIMO</code></td><td>Incluir/excluir anos mais antigos</td></tr>
+      <tr><td>TTL de cache</td><td><code>config.py</code>: <code>CACHE_TTL_DOWNLOAD</code>, <code>CACHE_TTL_API</code></td><td>Frequ&ecirc;ncia de re-download</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Como trocar o design system</h3>
+    <ol class="step-list">
+      <li>Editar as paletas <code>COLORS_LIGHT</code> e <code>COLORS_DARK</code> em <code>config.py</code></li>
+      <li>Atualizar <code>SERIES_COLORS</code> para as novas cores de gr&aacute;ficos</li>
+      <li>Atualizar <code>FONT_HEADING</code> e <code>FONT_BODY</code></li>
+      <li>No <code>html_renderer.py</code>: atualizar o link do Google Fonts no <code>&lt;head&gt;</code></li>
+      <li>As CSS custom properties s&atilde;o propagadas automaticamente para todos os componentes</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Como adicionar uma nova agrega&ccedil;&atilde;o</h3>
+    <ol class="step-list">
+      <li>No <code>pipeline.py</code> (fase 5): adicionar o <code>groupby</code> e <code>.to_parquet()</code></li>
+      <li>No <code>dashboard_builder.py</code>: criar <code>build_novo_data(df)</code></li>
+      <li>Adicionar ao dict de <code>build_all_data()</code></li>
+      <li>No <code>gerar_dashboard.py</code>: ler o novo parquet e passar para <code>build_all_data()</code></li>
+      <li>No <code>html_renderer.py</code>: criar visualiza&ccedil;&atilde;o (chart ou tabela) para o novo dataset</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Como adicionar uma nova legislatura</h3>
+    <p>Quando iniciar a 58&ordf; legislatura (2027&ndash;2031):</p>
+    <ol class="step-list">
+      <li>Adicionar entrada no dict <code>LEGISLATURAS</code> em <code>config.py</code>:
+        <pre>58: {"inicio": 2027, "fim": 2030, "label": "58a (2027-2031)"}</pre>
+      </li>
+      <li>O pipeline automaticamente consultar&aacute; a nova legislatura nas APIs</li>
+      <li>O fuzzy match usar&aacute; o &iacute;ndice da nova legislatura para emendas de 2027+</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ====== 14. CI/CD ====== -->
+<div class="section" id="cicd">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 14. CI/CD e Deploy</h2>
+
+  <div class="card">
+    <h3>GitHub Actions Workflow</h3>
+    <pre>name: Update Emendas Parlamentares
+
+on:
+  schedule:
+    - cron: '0 11 * * 1'        # Segunda-feira 08:00 BRT (11:00 UTC)
+  workflow_dispatch:              # Botao manual no GitHub
+
+permissions:
+  contents: write
+
+jobs:
+  build-emendas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install pandas requests pyarrow rapidfuzz
+
+      - name: Run pipeline
+        working-directory: pippa-emendas/scripts
+        run: python gerar_dashboard.py
+
+      - name: Commit updated dashboard
+        run: |
+          if git diff --quiet pippa-emendas/output/ 2>/dev/null; then
+            echo "No changes in output"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add pippa-emendas/output/
+            git commit -m "chore: update emendas dashboard $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git push
+          fi</pre>
+  </div>
+
+  <div class="card">
+    <h3>URLs que precisam estar liberadas no firewall</h3>
+    <table class="api-table">
+      <tr><th>Destino</th><th>Porta</th><th>Protocolo</th><th>Uso</th></tr>
+      <tr><td><code>dadosabertos-download.cgu.gov.br</code></td><td>443</td><td>HTTPS</td><td>Download CSV emendas</td></tr>
+      <tr><td><code>www.tesourotransparente.gov.br</code></td><td>443</td><td>HTTPS</td><td>Download CSV repasses</td></tr>
+      <tr><td><code>dadosabertos.camara.leg.br</code></td><td>443</td><td>HTTPS</td><td>API C&acirc;mara</td></tr>
+      <tr><td><code>legis.senado.leg.br</code></td><td>443</td><td>HTTPS</td><td>API Senado</td></tr>
+      <tr><td><code>cdn.jsdelivr.net</code></td><td>443</td><td>HTTPS</td><td>Chart.js CDN (no browser do usu&aacute;rio final)</td></tr>
+      <tr><td><code>fonts.googleapis.com</code></td><td>443</td><td>HTTPS</td><td>Fontes Figtree + Plus Jakarta Sans (no browser)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Deploy em Servidor Interno (Sebrae)</h3>
+    <table class="api-table">
+      <tr><th>Op&ccedil;&atilde;o</th><th>Descri&ccedil;&atilde;o</th><th>Requisitos</th></tr>
+      <tr><td><strong>A: HTML Est&aacute;tico</strong> (recomendado)</td><td>Cron semanal executa pipeline, copia HTML para servidor web</td><td>Python 3.12 no servidor de build, Nginx/IIS para servir</td></tr>
+      <tr><td><strong>B: Backend + Frontend</strong></td><td><code>uvicorn api:app</code> serve dashboard e API REST</td><td>Python 3.12, 1 GB RAM, porta 8050</td></tr>
+      <tr><td><strong>C: Docker/K8s</strong></td><td>Container com pipeline + servidor</td><td>Docker, orquestrador (K8s/GKE)</td></tr>
+    </table>
+
+    <h4>Exemplo: Cron + Nginx (Op&ccedil;&atilde;o A)</h4>
+    <pre># Crontab (semanal, segunda 08h)
+0 8 * * 1 cd /opt/pippa-emendas/scripts && python gerar_dashboard.py
+
+# Nginx
+server {
+    listen 80;
+    server_name pippa.sebrae.com.br;
+    root /opt/pippa-emendas/output;
+    index pippa_emendas_completo.html;
+    location / { try_files $uri $uri/ =404; }
+}</pre>
+  </div>
+</div>
+
+<!-- ====== 15. MANUTENÇÃO ====== -->
+<div class="section" id="manutencao">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 15. Manuten&ccedil;&atilde;o e Monitoramento</h2>
+
+  <div class="card">
+    <h3>Pontos de Falha e Mitiga&ccedil;&otilde;es</h3>
+    <table class="api-table">
+      <tr><th>Ponto de Falha</th><th>Causa</th><th>Impacto</th><th>Mitiga&ccedil;&atilde;o</th></tr>
+      <tr><td>Download CGU</td><td>Servidor fora do ar ou lento</td><td>Pipeline falha na fase 1</td><td>Timeout de 120s + retry no pr&oacute;ximo schedule</td></tr>
+      <tr><td>API C&acirc;mara/Senado</td><td>Instabilidade das APIs p&uacute;blicas</td><td>Enriquecimento incompleto</td><td>Cache de 7 dias + graceful degradation</td></tr>
+      <tr><td>Formato CSV alterado</td><td>CGU muda nomes de colunas</td><td>Colunas n&atilde;o mapeadas</td><td>Mapeamento flex&iacute;vel por match parcial em <code>_limpar()</code></td></tr>
+      <tr><td>rapidfuzz indispon&iacute;vel</td><td>Falha na instala&ccedil;&atilde;o</td><td>Sem fuzzy match (s&oacute; exato)</td><td>Flag <code>HAS_RAPIDFUZZ</code>, pipeline continua</td></tr>
+      <tr><td>CDN Chart.js bloqueada</td><td>jsdelivr.net bloqueado na rede</td><td>Gr&aacute;ficos n&atilde;o renderizam</td><td>Hospedar Chart.js localmente</td></tr>
+      <tr><td>Nova legislatura</td><td>In&iacute;cio de nova legislatura</td><td>Emendas sem match</td><td>Adicionar entrada em <code>LEGISLATURAS</code></td></tr>
+      <tr><td>Mem&oacute;ria insuficiente</td><td>CSVs >100 MB carregados na RAM</td><td>OOM kill</td><td>M&iacute;nimo 1 GB dispon&iacute;vel, ou processar em chunks</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Indicadores para Monitorar</h3>
+    <ul>
+      <li><strong>Term&ocirc;metro de qualidade:</strong> Se mudar de verde para vermelho, investigar imediatamente</li>
+      <li><strong>Taxa de match exato:</strong> Deve ficar >50%. Se cair, pode indicar mudan&ccedil;a no formato dos nomes no CSV</li>
+      <li><strong>Taxa de match fuzzy:</strong> Normalmente 2&ndash;5%. Se subir muito, threshold pode precisar de ajuste</li>
+      <li><strong>Taxa de n&atilde;o encontrado:</strong> Se subir significativamente, nova legislatura pode n&atilde;o estar configurada</li>
+      <li><strong>Tamanho do HTML:</strong> Normalmente ~2 MB. Se crescer acima de 5 MB, considerar pagina&ccedil;&atilde;o</li>
+      <li><strong>Tempo de execu&ccedil;&atilde;o:</strong> Normalmente 5&ndash;10 min. Se ultrapassar 15 min, timeout no CI/CD</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ====== 16. METODOLOGIA ====== -->
+<div class="section" id="metodologia">
+  <h2 class="section-title"><span class="icon">&#9670;</span> 16. Refer&ecirc;ncia Metodol&oacute;gica</h2>
+
+  <div class="card">
+    <h3>Mantra de Visualiza&ccedil;&atilde;o (Shneiderman)</h3>
+    <p>O dashboard segue o mantra de Shneiderman aplicado a dados or&ccedil;ament&aacute;rios:</p>
+    <table class="api-table">
+      <tr><th>Princ&iacute;pio</th><th>Aplica&ccedil;&atilde;o no PIPPA Emendas</th></tr>
+      <tr><td><strong>Overview first</strong></td><td>KPIs e s&eacute;rie temporal na aba "Vis&atilde;o Geral" &mdash; o usu&aacute;rio v&ecirc; o panorama completo ao abrir</td></tr>
+      <tr><td><strong>Zoom and filter</strong></td><td>Filtros de ano, UF, regi&atilde;o, partido, setor permitem navegar do macro ao micro</td></tr>
+      <tr><td><strong>Details on demand</strong></td><td>Tabelas de autores e munic&iacute;pios com busca e ordena&ccedil;&atilde;o &mdash; detalhamento individual</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Framework de VI em Observat&oacute;rios de Intelig&ecirc;ncia</h3>
+    <p>Baseado na disserta&ccedil;&atilde;o "Visualiza&ccedil;&atilde;o da Informa&ccedil;&atilde;o em Observat&oacute;rios de Intelig&ecirc;ncia" (Editora Dial&eacute;tica, 2024), o PIPPA Emendas implementa os 5 eixos do modelo conceitual:</p>
+    <ol>
+      <li><strong>Dados:</strong> 4 fontes governamentais integradas, valida&ccedil;&atilde;o cruzada</li>
+      <li><strong>Visualiza&ccedil;&atilde;o:</strong> Charts adequados ao tipo de dado (bar, line, treemap), paleta acess&iacute;vel</li>
+      <li><strong>Intera&ccedil;&atilde;o:</strong> Filtros globais, busca, ordena&ccedil;&atilde;o, tooltips, tema dark/light</li>
+      <li><strong>Narrativa:</strong> KPIs como ponto de entrada, fluxo overview&rarr;detalhe</li>
+      <li><strong>Avalia&ccedil;&atilde;o:</strong> Term&ocirc;metro de qualidade, quality report JSON, stats de match</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Anti-padr&otilde;es Evitados</h3>
+    <ul>
+      <li><strong>Chartjunk:</strong> Sem efeitos 3D, gradientes decorativos ou anima&ccedil;&otilde;es desnecess&aacute;rias</li>
+      <li><strong>Filtros isolados:</strong> Todos os filtros afetam todas as visualiza&ccedil;&otilde;es (consist&ecirc;ncia)</li>
+      <li><strong>Dados sem contexto:</strong> KPIs sempre com label e unidade (R$, %, contagem)</li>
+      <li><strong>Cor sem significado:</strong> Paleta de s&eacute;ries consistente, sem cores aleat&oacute;rias</li>
+      <li><strong>Depend&ecirc;ncia de servidor:</strong> Dashboard funciona 100% offline (HTML single-file)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Princ&iacute;pios de Storytelling com Dados</h3>
+    <ul>
+      <li><strong>Hierarquia visual:</strong> KPIs (n&uacute;meros grandes) &rarr; Charts (padr&otilde;es) &rarr; Tabelas (detalhes)</li>
+      <li><strong>Compara&ccedil;&atilde;o:</strong> Empenhado vs Pago (execu&ccedil;&atilde;o), Portal vs Tesouro (qualidade)</li>
+      <li><strong>Tempo:</strong> S&eacute;rie temporal como espinha dorsal do dashboard</li>
+      <li><strong>Geografia:</strong> UF e regi&atilde;o como dimens&otilde;es de an&aacute;lise territorial</li>
+      <li><strong>Atores:</strong> Parlamentares, partidos e fun&ccedil;&otilde;es or&ccedil;ament&aacute;rias como recortes de interesse</li>
+    </ul>
+  </div>
+</div>
+
+</div> <!-- /main -->
+
+<!-- FOOTER -->
+<div class="footer">
+  PIPPA &mdash; Plataforma de Intelig&ecirc;ncia em Pol&iacute;ticas P&uacute;blicas Aplicadas<br>
+  Unidade de Pol&iacute;ticas P&uacute;blicas | Sebrae Nacional<br>
+  Guia de Replica&ccedil;&atilde;o Completa &mdash; v1.0 | Dezembro 2026<br>
+  <span style="color:var(--accent)">Documento-piloto do padr&atilde;o de replica&ccedil;&atilde;o PIPPA</span>
+</div>
+
+<script>
+function toggleTheme(){
+  var h=document.documentElement;
+  var t=h.getAttribute('data-theme')==='dark'?'light':'dark';
+  h.setAttribute('data-theme',t);
+  localStorage.setItem('pippa-theme',t);
+}
+</script>
+
+</body>
+</html>

@@ -188,6 +188,9 @@ body{font-family:var(--font-body);background:var(--bg-page);color:var(--text-pri
 .card-btn{display:inline-flex;align-items:center;gap:var(--sp-2);background:var(--btn-bg);color:var(--btn-text);border:1px solid var(--btn-border);padding:10px var(--sp-6);border-radius:var(--radius-md);font-size:13px;font-weight:600;font-family:var(--font-body);cursor:pointer;transition:all .2s;text-decoration:none;margin-top:var(--sp-2);}
 .card-btn:hover{background:var(--btn-hover-bg);color:#ffffff;transform:translateY(-1px);}
 .card-btn svg{width:14px;height:14px;}
+.card-btn-icon{font-size:15px;line-height:1;}
+.card-links{display:flex;gap:var(--sp-3);flex-wrap:wrap;margin-top:var(--sp-2);}
+.card-links .card-btn{flex:1;min-width:180px;justify-content:center;margin-top:0;}
 
 /* ══ Footer ═════════════════════════════════════ */
 .footer{text-align:center;padding:var(--sp-8) var(--sp-12);border-top:1px solid var(--border);font-size:11px;color:var(--text-muted);}
@@ -365,6 +368,10 @@ const TOOLS = [
     accent: "#8f85f4",
     icon: "🏛️",
     url: "../pippa-emendas/output/pippa_emendas_completo.html",
+    links: [
+      {label: "Acessar Dashboard", url: "../pippa-emendas/output/pippa_emendas_completo.html", icon: "📊"},
+      {label: "Guia de Replicação", url: "../pippa-emendas/docs/guia_replicacao_completa.html", icon: "📋"}
+    ],
     descricao: "Painel de inteligencia sobre emendas parlamentares federais (2015-2026). Consolida dados de todas as modalidades (individual, bancada, comissao, relator) cruzando Portal da Transparencia (CGU), Tesouro Transparente e APIs da Camara e Senado para identificar autores, partidos e taxas de execucao orcamentaria por estado e municipio.",
     features: ["Validacao cruzada CGU x Tesouro", "Matching de autores via API legislativa", "Treemap de partidos", "Serie historica 2015-2026", "Top autores por UF", "Tabela de 4.900+ municipios", "Exportar WhatsApp", "Diagnostico de qualidade"],
     destaque: "Acompanhe R$ 89+ bilhoes em emendas parlamentares. Descubra quais autores e partidos direcionam recursos para cada estado, com taxa de execucao orcamentaria e serie historica desde 2015. Dados cruzados de 3 fontes oficiais."
@@ -827,10 +834,16 @@ function renderCards() {
           <div class="expand-section">
             <div class="highlight-box">${t.destaque}</div>
           </div>
-          <a href="${t.url}" ${ext ? 'target="_blank" rel="noopener"' : ''} class="card-btn" onclick="event.stopPropagation()">
+          ${t.links ? `<div class="card-links">${t.links.map(l => {
+            const lext = l.url.startsWith("http");
+            return `<a href="${l.url}" ${lext ? 'target="_blank" rel="noopener"' : ''} class="card-btn" onclick="event.stopPropagation()">
+              <span class="card-btn-icon">${l.icon || ''}</span> ${l.label}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>`;
+          }).join("")}</div>` : `<a href="${t.url}" ${ext ? 'target="_blank" rel="noopener"' : ''} class="card-btn" onclick="event.stopPropagation()">
             Acessar Ferramenta
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </a>
+          </a>`}
         </div>
       </div>`;
     grid.appendChild(card);
