@@ -818,6 +818,10 @@ def render_dashboard(
     ::-webkit-scrollbar-thumb {{ background: var(--scrollbar-thumb); border-radius: 3px; }}
     ::-webkit-scrollbar-thumb:hover {{ background: var(--text-accent); }}
 
+    .pippa-home-btn{{display:flex;align-items:center;gap:6px;background:var(--highlight-bg);border:1px solid var(--border);color:var(--text-accent);padding:7px 14px;border-radius:8px;font-size:11.5px;font-weight:600;font-family:inherit;cursor:pointer;text-decoration:none;transition:all .2s;}}
+    .pippa-home-btn:hover{{background:var(--accent-ring);border-color:var(--accent);color:var(--text-accent);}}
+    .pippa-home-btn svg{{width:13px;height:13px;}}
+
     .theme-toggle {{
       display: inline-flex;
       align-items: center;
@@ -846,6 +850,7 @@ def render_dashboard(
         <div class="logo">PIPPA Emendas Parlamentares</div>
         <div class="logo-sub">Plataforma de Inteligencia em Politicas Publicas Aplicadas</div>
       </div>
+      <a href="../pippa-portal/index.html" class="pippa-home-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> PIPPA Portal</a>
       <button class="info-btn" onclick="toggleInfoModal()" title="Sobre o painel">i</button>
       <button class="theme-toggle" onclick="toggleTheme()" aria-label="Alternar tema"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button>
     </div>
