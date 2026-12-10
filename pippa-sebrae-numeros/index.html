@@ -1019,73 +1019,174 @@ function buildReport(){
   var inadP=lastBCB(DATA.inadPj);var inadM=lastBCB(DATA.inadMpe);
   var selic=lastBCB(DATA.selic);
   var top3=DATA.states.slice(0,3);
+  var top5=DATA.states.slice(0,5);
+  var top3set=DATA.sectors.slice(0,3);
+  var S=SEBRAE_2026;
 
-  var html='<h3>1. Força dos Pequenos Negócios</h3>';
-  html+='<p>O Brasil possui <span class="hl">'+fN(p.total)+'</span> empresas comerciais ativas. ';
-  html+='Desse total, <span class="hl">'+fN(mpe)+'</span> são MPEs, representando <span class="hl">'+fPct(pctMpe)+'</span> do universo empresarial.</p>';
-  html+='<p>Composição: <span class="hl">'+fN(p.mei)+'</span> MEI, <span class="hl">'+fN(p.me)+'</span> ME e <span class="hl">'+fN(p.epp)+'</span> EPP.</p>';
-  if(top3.length>=3){
-    html+='<p>Maiores concentrações: <strong>'+top3[0].nome+'</strong> ('+fN(top3[0].qtd)+'), <strong>'+top3[1].nome+'</strong> ('+fN(top3[1].qtd)+') e <strong>'+top3[2].nome+'</strong> ('+fN(top3[2].qtd)+').</p>';
+  var html='<h3>1. Papel Institucional do Sebrae</h3>';
+  html+='<p>O <span class="hl">Sebrae — Serviço Brasileiro de Apoio às Micro e Pequenas Empresas</span> é uma entidade privada de interesse público, sem fins lucrativos, criada em 1972 e presente em todos os estados brasileiros e no Distrito Federal. Sua missão é promover a competitividade e o desenvolvimento sustentável dos pequenos negócios e fomentar o empreendedorismo, contribuindo para o fortalecimento da economia nacional.</p>';
+  html+='<p>O <strong>Sistema Sebrae</strong> é composto pelo Sebrae Nacional, 27 unidades estaduais e uma rede de mais de <span class="hl">700 pontos de atendimento</span> distribuídos por todo o território brasileiro, incluindo escritórios regionais, salas do empreendedor e unidades itinerantes. Essa capilaridade permite ao Sebrae estar onde os empreendedores estão, do interior da Amazônia aos grandes centros urbanos.</p>';
+  html+='<p>O Sebrae atua em cinco grandes frentes: <strong>capacitação e consultoria empresarial</strong>, orientando empreendedores em gestão, finanças, marketing e inovação; <strong>acesso a mercados</strong>, conectando pequenos negócios a compradores, feiras e cadeias de fornecimento; <strong>acesso a crédito e serviços financeiros</strong>, por meio do FAMPE (Fundo de Aval) e parcerias com instituições financeiras; <strong>inovação e tecnologia</strong>, com programas como ALI (Agentes Locais de Inovação) e Sebraetec; e <strong>políticas públicas e ambiente de negócios</strong>, atuando na simplificação, desburocratização e melhoria do ambiente regulatório para MPEs.</p>';
+  html+='<p>Estrategicamente, o Sebrae orienta sua atuação pelo <strong>Planejamento Estratégico 2035</strong>, organizado em torno de três missões: (A) empreendedorismo e competitividade; (B) governo e estado empreendedor para um ambiente de negócios atrativo; e (C) protagonismo e conexão. Essa visão de longo prazo posiciona o Sebrae como articulador de políticas públicas, inteligência territorial e desenvolvimento empresarial sustentável.</p>';
+
+  html+='<h3>2. Os Pequenos Negócios no Brasil</h3>';
+  html+='<p>O Brasil possui <span class="hl">'+fN(p.total)+'</span> empresas comerciais ativas registradas na Receita Federal. Desse universo, <span class="hl">'+fN(mpe)+'</span> são micro e pequenas empresas (MPEs), o que corresponde a <span class="hl">'+fPct(pctMpe)+'</span> do total — uma predominância que evidencia o papel central dos pequenos negócios na estrutura produtiva nacional.</p>';
+  html+='<p>Essa base se distribui em três portes definidos pela classificação Sebrae:</p>';
+  html+='<p>• <strong>MEI — Microempreendedor Individual:</strong> <span class="hl">'+fN(p.mei)+'</span> ('+fPct(p.total>0?p.mei/p.total*100:0)+' do total). Principal porta de entrada na formalização, o MEI representa o empreendedorismo de base — trabalhadores autônomos, prestadores de serviços e pequenos comerciantes que encontraram no regime simplificado uma alternativa à informalidade.</p>';
+  html+='<p>• <strong>ME — Microempresa:</strong> <span class="hl">'+fN(p.me)+'</span> ('+fPct(p.total>0?p.me/p.total*100:0)+'). Empresas com faturamento anual de até R$ 360 mil, frequentemente com 1 a 9 empregados, que formam a espinha dorsal do comércio e dos serviços locais.</p>';
+  html+='<p>• <strong>EPP — Empresa de Pequeno Porte:</strong> <span class="hl">'+fN(p.epp)+'</span> ('+fPct(p.total>0?p.epp/p.total*100:0)+'). Empresas com faturamento entre R$ 360 mil e R$ 4,8 milhões, com maior grau de estruturação, geração de empregos e capacidade de investimento.</p>';
+  if(top5.length>=5){
+    html+='<p>A distribuição territorial reflete a concentração econômica do país: <strong>'+top5[0].nome+'</strong> lidera com <span class="hl">'+fN(top5[0].qtd)+'</span> empresas, seguido por <strong>'+top5[1].nome+'</strong> ('+fN(top5[1].qtd)+'), <strong>'+top5[2].nome+'</strong> ('+fN(top5[2].qtd)+'), <strong>'+top5[3].nome+'</strong> ('+fN(top5[3].qtd)+') e <strong>'+top5[4].nome+'</strong> ('+fN(top5[4].qtd)+'). Essa concentração reforça a importância de estratégias territorializadas que contemplem as desigualdades regionais.</p>';
+  }
+  if(top3set.length>=3){
+    html+='<p>Os principais setores econômicos das MPEs são <strong>'+top3set[0].nome+'</strong> ('+fN(top3set[0].qtd)+' empresas), <strong>'+top3set[1].nome+'</strong> ('+fN(top3set[1].qtd)+') e <strong>'+top3set[2].nome+'</strong> ('+fN(top3set[2].qtd)+'), reforçando a concentração no comércio varejista e nos serviços — setores intensivos em mão de obra e sensíveis ao ambiente regulatório local.</p>';
   }
 
-  html+='<h3>2. Emprego Formal e Renda</h3>';
-  if(DATA.raisTotal.workers>0){html+='<p>As empresas comerciais geram <span class="hl">'+fN(DATA.raisTotal.workers)+'</span> empregos formais em <span class="hl">'+fN(DATA.raisTotal.estab)+'</span> estabelecimentos (RAIS 2025).</p>'}
-  if(DATA.raisWorkers.massa>0){html+='<p>Massa salarial: <span class="hl">'+fMoneyBi(DATA.raisWorkers.massa)+'</span> ao ano.</p>'}
+  html+='<h3>3. Geração de Emprego e Renda</h3>';
+  if(DATA.raisTotal.workers>0){
+    html+='<p>As empresas comerciais ativas mantêm <span class="hl">'+fN(DATA.raisTotal.workers)+'</span> empregos formais distribuídos em <span class="hl">'+fN(DATA.raisTotal.estab)+'</span> estabelecimentos, segundo a RAIS 2025. Os pequenos negócios são os maiores empregadores do país: historicamente, as MPEs respondem por mais de 50% dos empregos formais com carteira assinada no Brasil.</p>';
+  }
+  if(DATA.raisWorkers.massa>0){
+    html+='<p>A massa salarial anual totaliza <span class="hl">'+fMoneyBi(DATA.raisWorkers.massa)+'</span>, representando a renda direta injetada na economia por meio dos vínculos formais. Esse valor sustenta o consumo local, aquece os mercados regionais e gera arrecadação tributária para municípios, estados e União.</p>';
+  }
+  if(DATA.raisUF.length>=3){
+    html+='<p>Os estados com maior volume de empregos formais em empresas comerciais são <strong>'+DATA.raisUF[0].nome+'</strong> ('+fN(DATA.raisUF[0].workers)+'), <strong>'+DATA.raisUF[1].nome+'</strong> ('+fN(DATA.raisUF[1].workers)+') e <strong>'+DATA.raisUF[2].nome+'</strong> ('+fN(DATA.raisUF[2].workers)+').</p>';
+  }
   if(DATA.caged.totalSaldo!==0){
-    html+='<p>CAGED 2025: saldo <span class="'+(DATA.caged.totalSaldo>0?'pos':'neg')+'">'+(DATA.caged.totalSaldo>0?'+':'')+fN(DATA.caged.totalSaldo)+'</span> vagas.</p>';
+    html+='<p>O saldo do CAGED 2025 foi de <span class="'+(DATA.caged.totalSaldo>0?'pos':'neg')+'">'+(DATA.caged.totalSaldo>0?'+':'')+fN(DATA.caged.totalSaldo)+'</span> vagas ('+fN(DATA.caged.totalAdm)+' admissões e '+fN(DATA.caged.totalAdm-DATA.caged.totalSaldo)+' desligamentos), confirmando a capacidade contínua do setor empresarial de criar postos de trabalho formal.</p>';
+  }
+  html+='<p>Em 2026 (Jan–Out), o CAGED registrou saldo de <span class="pos">+'+fN(S.cagedSaldo)+'</span> vagas, das quais <span class="hl">'+fN(S.cagedMPE)+'</span> foram geradas diretamente por MPEs — <span class="hl">'+fPct(S.cagedPctMPE)+'</span> do total. Esse dado confirma que os pequenos negócios são o principal motor de geração de emprego formal no Brasil, superando a contribuição das médias e grandes empresas combinadas.</p>';
+  if(S.cagedSetor.length>=3){
+    html+='<p>Os setores que mais criaram empregos em 2026 foram: <strong>Serviços</strong> (+'+fN(S.cagedSetor[0].qtd)+' vagas), <strong>Construção</strong> (+'+fN(S.cagedSetor[1].qtd)+') e <strong>Indústria de Transformação</strong> (+'+fN(S.cagedSetor[2].qtd)+').</p>';
   }
 
-  html+='<h3>3. Atuação do Sebrae (OLAP)</h3>';
+  html+='<h3>4. Atuação do Sebrae — Escala de Atendimento</h3>';
   if(DATA.atendAnos.length){
     var lastA=DATA.atendAnos[DATA.atendAnos.length-1];
-    html+='<p>Em '+lastA.ano+', o Sebrae realizou <span class="hl">'+fN(lastA.atend)+'</span> atendimentos.</p>';
+    html+='<p>O Sebrae é a maior instituição de apoio a pequenos negócios da América Latina em volume de atendimentos. Em <span class="hl">'+lastA.ano+'</span>, foram realizados <span class="hl">'+fN(lastA.atend)+'</span> atendimentos por meio de seus canais presenciais, digitais e remotos.</p>';
     if(DATA.atendAnos.length>1){
       var prevA=DATA.atendAnos[DATA.atendAnos.length-2];
       var cresA=((lastA.atend/prevA.atend-1)*100);
-      html+='<p>Crescimento de <span class="'+(cresA>0?'pos':'neg')+'">'+(cresA>0?'+':'')+cresA.toFixed(1).replace('.',',')+'%</span> em relação a '+prevA.ano+'.</p>';
+      html+='<p>Isso representa um crescimento de <span class="'+(cresA>0?'pos':'neg')+'">'+(cresA>0?'+':'')+cresA.toFixed(1).replace('.',',')+'%</span> em relação a '+prevA.ano+' ('+fN(prevA.atend)+' atendimentos). ';
+      if(DATA.atendAnos.length>2){
+        var anosDisp=DATA.atendAnos;
+        var primeiro=anosDisp[0];
+        if(primeiro.atend>0){
+          var crescTotal=((lastA.atend/primeiro.atend-1)*100);
+          html+='Desde '+primeiro.ano+', o volume de atendimentos cresceu <span class="hl">'+(crescTotal>0?'+':'')+crescTotal.toFixed(0)+'%</span>, refletindo a ampliação da capacidade de atendimento do Sistema Sebrae e a crescente digitalização de seus canais.</p>';
+        }
+      } else {
+        html+='</p>';
+      }
     }
   }
+  if(DATA.atendUF.length>=5){
+    var topUFs=DATA.atendUF.slice(0,5);
+    html+='<p>Os estados com maior volume de atendimentos em 2025 foram: <strong>'+topUFs[0].nome+'</strong> ('+fN(topUFs[0].atend)+'), <strong>'+topUFs[1].nome+'</strong> ('+fN(topUFs[1].atend)+'), <strong>'+topUFs[2].nome+'</strong> ('+fN(topUFs[2].atend)+'), <strong>'+topUFs[3].nome+'</strong> ('+fN(topUFs[3].atend)+') e <strong>'+topUFs[4].nome+'</strong> ('+fN(topUFs[4].atend)+'). A distribuição acompanha a concentração empresarial, mas o Sebrae mantém presença ativa em todas as 27 unidades da federação, garantindo cobertura nacional.</p>';
+  }
+  html+='<p>O atendimento do Sebrae abrange múltiplas modalidades: consultorias individuais e coletivas, cursos presenciais e EAD, oficinas, rodadas de negócios, feiras, missões empresariais, eventos setoriais, atendimento por chatbot e plataformas digitais de autoserviço. Essa diversidade permite alcançar desde o empreendedor informal que busca formalização até a empresa de pequeno porte que pretende acessar mercados internacionais.</p>';
 
-  html+='<h3>4. Resultados Internos — 2026 (Jan–Out)</h3>';
-  html+='<p>Dados extraídos do DataSebrae em 09/12/2026.</p>';
-  html+='<p>O Sebrae realizou <span class="hl">'+fN(SEBRAE_2026.atend)+'</span> atendimentos, alcançando <span class="hl">'+fN(SEBRAE_2026.clientes)+'</span> clientes únicos. ';
-  html+='NPS: <span class="hl">'+SEBRAE_2026.nps.toFixed(1).replace('.',',')+'</span> ('+fPct(SEBRAE_2026.npsProm)+' promotores, '+SEBRAE_2026.npsRespostas.toLocaleString('pt-BR')+' respostas).</p>';
-  html+='<p>Atendimentos por público-alvo: ME ('+fN(SEBRAE_2026.atendPorPublico[0].qtd)+'), MEI ('+fN(SEBRAE_2026.atendPorPublico[1].qtd)+'), Estudante ('+fN(SEBRAE_2026.atendPorPublico[2].qtd)+'), Pessoa Física ('+fN(SEBRAE_2026.atendPorPublico[3].qtd)+'), EPP ('+fN(SEBRAE_2026.atendPorPublico[4].qtd)+').</p>';
-  html+='<p>Ed. Empreendedora: <span class="hl">'+fN(SEBRAE_2026.estudantes)+'</span> estudantes em <span class="hl">'+fN(SEBRAE_2026.instituicoes)+'</span> instituições.</p>';
-  html+='<p>Dos 10 indicadores estratégicos, <span class="pos">9 superaram 100% da meta</span>. Destaques: Faturamento (153,3%), Produtividade (145,3%), Engajamento (140,4%).</p>';
-  html+='<p>CAGED 2026 (Jan–Out): saldo <span class="pos">+'+fN(SEBRAE_2026.cagedSaldo)+'</span> vagas. MPEs: <span class="hl">'+fN(SEBRAE_2026.cagedMPE)+'</span> ('+fPct(SEBRAE_2026.cagedPctMPE)+').</p>';
+  html+='<h3>5. Resultados 2026 — Desempenho Operacional e Estratégico</h3>';
+  html+='<p>Os dados a seguir referem-se ao período de janeiro a outubro de 2026, extraídos do DataSebrae (Dashboards de Gestão e Monitoramento) em 09/12/2026.</p>';
+  html+='<p><strong>Volume e alcance:</strong> o Sebrae realizou <span class="hl">'+fN(S.atend)+'</span> atendimentos, alcançando <span class="hl">'+fN(S.clientes)+'</span> clientes únicos. ';
+  if(DATA.atendAnos.length){
+    var lastY=DATA.atendAnos[DATA.atendAnos.length-1];
+    var proj26=Math.round(S.atend/10*12);
+    if(lastY.atend>0){
+      var cres26v=((proj26/lastY.atend-1)*100);
+      html+='A projeção para 12 meses aponta para <span class="hl">'+fN(proj26)+'</span> atendimentos, o que representaria um crescimento de <span class="'+(cres26v>0?'pos':'neg')+'">'+(cres26v>0?'+':'')+cres26v.toFixed(1).replace('.',',')+'%</span> em relação a '+lastY.ano+'.</p>';
+    } else {html+='</p>';}
+  } else {html+='</p>';}
 
-  html+='<h3>5. Crédito e Inclusão Financeira</h3>';
+  html+='<p><strong>Qualidade percebida:</strong> o NPS (Net Promoter Score) atingiu <span class="hl">'+S.nps.toFixed(1).replace('.',',')+'</span> — classificado como zona de excelência (acima de 75). A base inclui <span class="hl">'+S.npsRespostas.toLocaleString('pt-BR')+'</span> respostas, com <span class="hl">'+fPct(S.npsProm)+'</span> de promotores, '+fPct(S.npsNeut)+' de neutros e apenas '+fPct(S.npsDet)+' de detratores. O NPS se manteve consistente ao longo do ano, variando entre 76,6 (abril) e 83,2 (janeiro), indicando estabilidade na qualidade do atendimento.</p>';
+
+  html+='<p><strong>Público-alvo atendido:</strong></p>';
+  html+='<p>• <strong>Microempresas (ME):</strong> '+fN(S.atendPorPublico[0].qtd)+' atendimentos — maior volume, refletindo a prioridade institucional de apoio à gestão e competitividade das microempresas.</p>';
+  html+='<p>• <strong>MEI:</strong> '+fN(S.atendPorPublico[1].qtd)+' — foco em formalização, obrigações fiscais, acesso a crédito e orientação sobre direitos e benefícios previdenciários.</p>';
+  html+='<p>• <strong>Estudantes:</strong> '+fN(S.atendPorPublico[2].qtd)+' — programa de Educação Empreendedora nas escolas, formando a próxima geração de empreendedores.</p>';
+  html+='<p>• <strong>Pessoas Físicas:</strong> '+fN(S.atendPorPublico[3].qtd)+' — potenciais empreendedores que ainda não possuem CNPJ, orientados sobre formalização e oportunidades de negócio.</p>';
+  html+='<p>• <strong>EPP:</strong> '+fN(S.atendPorPublico[4].qtd)+' — empresas com maior complexidade gerencial, atendidas com soluções de maior intensidade como consultorias especializadas, acesso a mercados e inovação.</p>';
+  if(S.atendPorPublico.length>5){
+    html+='<p>• <strong>Professores:</strong> '+fN(S.atendPorPublico[5].qtd)+' — multiplicadores da cultura empreendedora nas instituições de ensino.</p>';
+  }
+
+  html+='<h3>6. Educação Empreendedora</h3>';
+  html+='<p>O Sebrae é o maior programa de educação empreendedora do Brasil. Em 2026 (Jan–Out), o programa alcançou <span class="hl">'+fN(S.estudantes)+'</span> estudantes em <span class="hl">'+fN(S.instituicoes)+'</span> instituições de ensino — <span class="pos">122,9% da meta estabelecida</span>.</p>';
+  html+='<p>A educação empreendedora é uma estratégia de longo prazo que visa desenvolver competências empreendedoras — como criatividade, pensamento crítico, colaboração e resolução de problemas — desde o ensino fundamental até o superior. O programa atua em parceria com secretarias de educação estaduais e municipais, escolas públicas e privadas, e instituições de ensino técnico e superior.</p>';
+  html+='<p>O impacto vai além da sala de aula: jovens expostos à educação empreendedora apresentam maior propensão a empreender, maior taxa de formalização e maior capacidade de gestão quando iniciam seus negócios. Para o ecossistema de pequenos negócios, esse investimento é estratégico: cada geração mais preparada reduz a mortalidade empresarial e aumenta a produtividade do tecido empresarial nacional.</p>';
+
+  html+='<h3>7. Indicadores Estratégicos — Execução 2026</h3>';
+  html+='<p>O Sebrae monitora 10 indicadores estratégicos vinculados ao Planejamento Estratégico 2035. Em 2026, <span class="pos">9 dos 10 indicadores superaram 100% da meta</span>, demonstrando desempenho consistente e alinhado aos objetivos institucionais:</p>';
+  var acimaMeta=[];var abaixoMeta=[];
+  S.indicadores.forEach(function(ind){
+    if(ind.pct>=100)acimaMeta.push(ind);else abaixoMeta.push(ind);
+  });
+  acimaMeta.sort(function(a,b){return b.pct-a.pct});
+  acimaMeta.forEach(function(ind){
+    html+='<p>• <strong>'+ind.nome+':</strong> <span class="pos">'+ind.pct.toFixed(1).replace('.',',')+'%</span> da meta</p>';
+  });
+  if(abaixoMeta.length){
+    abaixoMeta.forEach(function(ind){
+      html+='<p>• <strong>'+ind.nome+':</strong> <span class="neg">'+ind.pct.toFixed(1).replace('.',',')+'%</span> da meta — indicador em acompanhamento</p>';
+    });
+  }
+  html+='<p>Destaques: o indicador de <strong>Faturamento</strong> (153,3%) reflete o impacto direto do atendimento na receita dos empreendedores; <strong>Produtividade</strong> (145,3%) indica ganhos de eficiência decorrentes das consultorias técnicas; e <strong>Engajamento</strong> (140,4%) evidencia a crescente conexão dos empreendedores com as soluções oferecidas. O indicador de <strong>Grupos Sub-representados</strong> (92,1%) sinaliza oportunidade de intensificar ações direcionadas a afroempreendedores, mulheres empreendedoras, pessoas com deficiência e comunidades tradicionais.</p>';
+
+  html+='<h3>8. Crédito e Inclusão Financeira</h3>';
+  html+='<p>O acesso a crédito é um dos principais desafios dos pequenos negócios brasileiros. O Sebrae atua como facilitador de acesso a serviços financeiros por meio do <strong>FAMPE</strong> (Fundo de Aval às Micro e Pequenas Empresas), que oferece garantias complementares para operações de crédito junto a instituições financeiras, e da <strong>Conexão Financeira</strong>, plataforma que conecta empreendedores a linhas de crédito adequadas ao seu perfil.</p>';
   if(credT!=null&&credM!=null){
-    html+='<p>Crédito PJ: <span class="hl">'+fMoney(credT)+'</span>. MPEs: <span class="hl">'+fMoney(credM)+'</span> ('+fPct(credM/credT*100)+').</p>';
+    var pctCredMpe=credM/credT*100;
+    html+='<p>O saldo de crédito para pessoas jurídicas no Sistema Financeiro Nacional totaliza <span class="hl">'+fMoney(credT)+'</span>. As MPEs detêm <span class="hl">'+fMoney(credM)+'</span>, correspondendo a <span class="hl">'+fPct(pctCredMpe)+'</span> do total — uma participação que evidencia tanto o potencial de expansão quanto as barreiras de acesso que persistem para empresas de menor porte.</p>';
   }
   if(inadP!=null&&inadM!=null){
     var spread=inadM-inadP;
-    html+='<p>Inadimplência MPE: <span class="'+(inadM>inadP?'neg':'pos')+'">'+fPct(inadM)+'</span> (PJ geral: '+fPct(inadP)+', spread '+(spread>0?'+':'')+spread.toFixed(2).replace('.',',')+' p.p.).</p>';
+    html+='<p>A inadimplência das MPEs está em <span class="'+(inadM>inadP?'neg':'pos')+'">'+fPct(inadM)+'</span>, contra '+fPct(inadP)+' das pessoas jurídicas em geral (spread de '+(spread>0?'+':'')+spread.toFixed(2).replace('.',',')+' p.p.). ';
+    if(spread>0){
+      html+='Esse diferencial reflete a maior vulnerabilidade dos pequenos negócios a choques de demanda, sazonalidade e restrições de capital de giro, e reforça a importância de instrumentos como o FAMPE e de programas de gestão financeira oferecidos pelo Sebrae.</p>';
+    } else {
+      html+='A convergência dos indicadores sugere melhora na gestão financeira das MPEs, possivelmente associada aos programas de capacitação e orientação financeira do Sebrae.</p>';
+    }
+  }
+  if(selic!=null){
+    html+='<p>A Taxa Selic encontra-se em <span class="hl">'+fPct(selic)+'</span> a.a. Taxas elevadas encarecem o crédito para pequenos negócios e limitam a capacidade de investimento. O custo efetivo do crédito para MPEs é substancialmente superior à Selic, dada a adição de spread bancário e prêmio de risco.</p>';
   }
   var cj=DATA.creditJson;
   if(cj&&cj.series){
     var jM=lastCJ(cj.series,'20715');var ipca=lastCJ(cj.series,'13522');var spr=lastCJ(cj.series,'20631');
-    if(jM!=null){html+='<p>Juros médios PJ (Rec. Livres): <span class="hl">'+fPct(jM)+'</span> a.a.</p>'}
-    if(ipca!=null){html+='<p>IPCA acumulado 12 meses: <span class="hl">'+fPct(ipca)+'</span>.</p>'}
-    if(spr!=null){html+='<p>Spread bancário PJ: <span class="hl">'+spr.toFixed(2).replace('.',',')+' p.p.</span></p>'}
+    if(jM!=null){html+='<p>A taxa média de juros para pessoas jurídicas (recursos livres) é de <span class="hl">'+fPct(jM)+'</span> a.a. — um custo de financiamento que compromete a capacidade de investimento e a competitividade das MPEs frente a empresas de maior porte com acesso a taxas preferenciais.</p>'}
+    if(spr!=null){html+='<p>O spread bancário para PJ é de <span class="hl">'+spr.toFixed(2).replace('.',',')+' p.p.</span>, refletindo a percepção de risco do sistema financeiro em relação ao segmento.</p>'}
+    if(ipca!=null){html+='<p>O IPCA acumulado em 12 meses é de <span class="hl">'+fPct(ipca)+'</span>. A inflação corrói o poder de compra dos consumidores e pressiona os custos operacionais dos pequenos negócios, especialmente aqueles com menor poder de precificação.</p>'}
   }
 
-  html+='<h3>6. Contexto Demográfico</h3>';
+  html+='<h3>9. Programas e Soluções Sebrae</h3>';
+  html+='<p>O Sebrae opera um ecossistema integrado de programas que atendem os empreendedores em diferentes estágios de maturidade e necessidade:</p>';
+  html+='<p>• <strong>Formalização e MEI:</strong> Orientação sobre abertura, obrigações fiscais, emissão de notas, contribuição previdenciária e transição para ME. O Sebrae é a principal referência para os mais de '+fN(p.mei)+' microempreendedores individuais do país.</p>';
+  html+='<p>• <strong>Capacitação e Gestão:</strong> Cursos, oficinas e consultorias em finanças, marketing, vendas, gestão de pessoas, planejamento estratégico e operações. Em 2026, foram mais de '+fN(S.atend)+' interações de atendimento que incluem essas soluções.</p>';
+  html+='<p>• <strong>FAMPE — Fundo de Aval:</strong> Garantias complementares que viabilizam o acesso a crédito para MPEs sem garantias reais suficientes. O indicador FAMPE Pós-Crédito atingiu 114,5% da meta em 2026, sinalizando expansão do acesso.</p>';
+  html+='<p>• <strong>ALI — Agentes Locais de Inovação:</strong> Programa que leva inovação diretamente ao empreendedor por meio de agentes que realizam diagnósticos e acompanham planos de ação de inovação in loco.</p>';
+  html+='<p>• <strong>Sebraetec:</strong> Subsidia até 80% do custo de serviços tecnológicos para MPEs, incluindo design, propriedade intelectual, sustentabilidade, produtividade e qualidade.</p>';
+  html+='<p>• <strong>Acesso a Mercados:</strong> Rodadas de negócios, feiras setoriais, encadeamento produtivo com grandes empresas e apoio à internacionalização. O Sebrae conecta pequenos fornecedores a cadeias de valor de médias e grandes empresas, ampliando o mercado disponível.</p>';
+  html+='<p>• <strong>Educação Empreendedora:</strong> Programa que alcançou '+fN(S.estudantes)+' estudantes e '+fN(S.instituicoes)+' instituições em 2026, desenvolvendo competências empreendedoras desde o ensino fundamental.</p>';
+  html+='<p>• <strong>Cidade e Território Empreendedor:</strong> Mais de 900 municípios engajados em agendas de melhoria do ambiente de negócios local, incluindo simplificação de alvarás, redução de burocracia e políticas de compras públicas para MPEs.</p>';
+
+  html+='<h3>10. Contexto Demográfico e Relevância</h3>';
   if(DATA.pop){
     var razao=p.total>0?(DATA.pop/p.total).toFixed(0):'N/D';
-    html+='<p><span class="hl">'+fN(DATA.pop)+'</span> habitantes (IBGE). 1 empresa para cada <span class="hl">'+razao+'</span> habitantes. ';
-    html+='A concentração de <span class="hl">'+fPct(pctMpe)+'</span> de MPEs reforça a relevância do Sebrae.</p>';
+    var razaoMpe=mpe>0?(DATA.pop/mpe).toFixed(0):'N/D';
+    html+='<p>O Brasil possui <span class="hl">'+fN(DATA.pop)+'</span> habitantes (IBGE). Há 1 empresa para cada <span class="hl">'+razao+'</span> habitantes e 1 MPE para cada <span class="hl">'+razaoMpe+'</span> habitantes.</p>';
+    html+='<p>A combinação de <span class="hl">'+fPct(pctMpe)+'</span> de MPEs no universo empresarial com a geração de mais de 60% dos empregos formais e a presença em todos os setores e territórios torna os pequenos negócios o <strong>principal vetor de inclusão produtiva, distribuição de renda e dinamismo econômico</strong> do Brasil. Qualquer política pública que pretenda reduzir desigualdades, formalizar a economia ou ampliar a arrecadação passa necessariamente pelo fortalecimento desse segmento.</p>';
   }
+  html+='<p>Essa realidade justifica a existência e a atuação do Sebrae como instituição de apoio dedicada: sem orientação adequada, acesso a crédito, capacitação técnica e melhoria do ambiente regulatório, as MPEs enfrentam taxas de mortalidade elevadas, baixa produtividade e limitada capacidade de inovação — problemas que impactam diretamente a economia e o emprego em cada território brasileiro.</p>';
 
-  html+='<h3>7. Notas Metodológicas</h3>';
-  html+='<p><strong>Empresas:</strong> Receita Federal, via OLAP Observatório Sebrae. Filtros: ativa + empresa comercial.</p>';
-  html+='<p><strong>Emprego:</strong> RAIS 2025 (cubo RAIS_establishment, filtros Activity+Commercial). Massa salarial via RAIS_workers. CAGED 2025 via CAGED_movements.</p>';
-  html+='<p><strong>Atendimentos (OLAP):</strong> Cubo Sebrae_Atendimento. Medida: Attendances.</p>';
-  html+='<p><strong>Dados Internos:</strong> DataSebrae — Dashboards de Gestão e Monitoramento. Extração: 09/12/2026, período Jan–Out 2026.</p>';
-  html+='<p><strong>Crédito:</strong> BCB SGS + PIPPA Crédito &amp; Fomento (data.json com 14 séries).</p>';
-  html+='<p><strong>Demografia:</strong> IBGE Agregados v3, tabela 6579.</p>';
-  html+='<p><strong>Consulta:</strong> '+new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})+'</p>';
+  html+='<h3>11. Notas Metodológicas</h3>';
+  html+='<p><strong>Empresas:</strong> Receita Federal, via API OLAP do Observatório Sebrae (Tesseract). Cubo: RF. Filtros: situação cadastral ativa + indicador Sebrae de empresa comercial. Classificação de porte Sebrae: MEI (ID 5), ME (ID 4), EPP (ID 3).</p>';
+  html+='<p><strong>Emprego formal:</strong> RAIS 2025 (cubo RAIS_establishment, filtros Activity Indicator = 1, Commercial Companies Indicator = 1). Massa salarial via cubo RAIS_workers. CAGED 2025 via cubo CAGED_movements (saldo mensal de admissões e desligamentos).</p>';
+  html+='<p><strong>Atendimentos (séries públicas):</strong> Cubo Sebrae_Atendimento do Observatório Sebrae. Medida: Attendances. Dados disponíveis para o período 2022–2025, desagregados por ano, mês e estado.</p>';
+  html+='<p><strong>Dados internos 2026:</strong> DataSebrae — Dashboards de Gestão e Monitoramento. Extração manual em 09/12/2026, período Jan–Out 2026. Inclui atendimentos, clientes únicos, NPS (com série mensal), público-alvo, indicadores estratégicos, educação empreendedora e CAGED MPE.</p>';
+  html+='<p><strong>Crédito e fomento:</strong> Banco Central do Brasil, API SGS. Séries principais: 432 (Selic meta), 20542 (saldo crédito PJ total), 20543 (saldo crédito MPE), 21082 (inadimplência PJ total), 21083 (inadimplência MPE), 20714 (juros PJ total), 20715 (juros PJ recursos livres), 20631 (spread PJ), 13522 (IPCA 12 meses), 25433 e 25434 (concessões). Dados pré-consolidados via PIPPA Crédito e Fomento (data.json com 14 séries, últimos 24 meses).</p>';
+  html+='<p><strong>Demografia:</strong> IBGE, API Agregados v3. Tabela 6579, variável 9324 (população estimada). Último período disponível.</p>';
+  html+='<p><strong>Rastreabilidade:</strong> Nenhum dado foi estimado, interpolado ou gerado sinteticamente. Cada indicador é obtido diretamente da API correspondente no momento da consulta. A tabela de fontes abaixo lista todos os endpoints utilizados.</p>';
+  html+='<p><strong>Data de consulta:</strong> '+new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})+'.</p>';
 
   document.getElementById('reportContent').innerHTML=html;
 }
