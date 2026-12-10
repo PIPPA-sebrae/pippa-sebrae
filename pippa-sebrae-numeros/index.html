@@ -202,7 +202,7 @@ footer{text-align:center;padding:28px;border-top:1px solid var(--border);font-si
   <div class="source-bar">
     <span class="source-dot" style="background:var(--accent)"></span> <strong>Fontes ao vivo:</strong>
     Receita Federal (OLAP) ·
-    RAIS 2024 (OLAP) ·
+    RAIS 2025 (OLAP) ·
     CAGED (OLAP) ·
     Sebrae Atendimento (OLAP) ·
     IBGE (Agregados v3) ·
@@ -245,12 +245,12 @@ footer{text-align:center;padding:28px;border-top:1px solid var(--border);font-si
       <div class="kpi-icon">&#128188;</div>
       <div class="kpi-value" id="kEmpregos">—</div>
       <div class="kpi-label">Empregos Formais</div>
-      <div class="kpi-detail">RAIS 2024 — empresas comerciais ativas</div>
+      <div class="kpi-detail">RAIS 2025 — empresas comerciais ativas</div>
     </div>
     <div class="kpi kpi-green">
       <div class="kpi-icon">&#10010;</div>
       <div class="kpi-value" id="kCaged">—</div>
-      <div class="kpi-label">Saldo CAGED 2024</div>
+      <div class="kpi-label">Saldo CAGED 2025</div>
       <div class="kpi-detail">Empregos criados (admissões − desligamentos)</div>
     </div>
     <div class="kpi kpi-blue">
@@ -363,15 +363,15 @@ footer{text-align:center;padding:28px;border-top:1px solid var(--border);font-si
 
   <!-- TAB 1 — EMPREGO & RENDA -->
   <div id="tab1" class="tab-content">
-    <div class="section-title"><span class="dot" style="background:var(--teal)"></span> Emprego Formal — RAIS 2024</div>
+    <div class="section-title"><span class="dot" style="background:var(--teal)"></span> Emprego Formal — RAIS 2025</div>
     <div class="insight-grid" id="empregoInsights"></div>
     <div class="chart-card chart-full">
-      <div class="chart-header"><span class="chart-title">Empregos Formais por UF — Top 15 (Empresas Comerciais)</span><span class="chart-badge">RAIS 2024</span></div>
+      <div class="chart-header"><span class="chart-title">Empregos Formais por UF — Top 15 (Empresas Comerciais)</span><span class="chart-badge">RAIS 2025</span></div>
       <div class="chart-wrap" style="height:440px"><canvas id="chartRaisUF"></canvas></div>
     </div>
-    <div class="section-title"><span class="dot" style="background:var(--green)"></span> Criação de Empregos — CAGED 2024</div>
+    <div class="section-title"><span class="dot" style="background:var(--green)"></span> Criação de Empregos — CAGED 2025</div>
     <div class="chart-card chart-full">
-      <div class="chart-header"><span class="chart-title">Saldo Mensal de Emprego Formal (Admissões − Desligamentos)</span><span class="chart-badge">CAGED 2024</span></div>
+      <div class="chart-header"><span class="chart-title">Saldo Mensal de Emprego Formal (Admissões − Desligamentos)</span><span class="chart-badge">CAGED 2025</span></div>
       <div class="chart-wrap" style="height:340px"><canvas id="chartCaged"></canvas></div>
     </div>
     <div class="section-title" style="margin-top:18px"><span class="dot" style="background:var(--green)"></span> CAGED 2026 — Contribuição MPE</div>
@@ -481,8 +481,8 @@ footer{text-align:center;padding:28px;border-top:1px solid var(--border);font-si
     <h3>Fontes de Dados</h3>
     <ul>
       <li><strong>Receita Federal (RF)</strong> — via Observatório Sebrae (API OLAP/Tesseract). Cubo RF com empresas ativas por porte, estado e setor. Filtros: situação cadastral ativa + indicador Sebrae de empresa comercial.</li>
-      <li><strong>RAIS 2024</strong> — via Observatório Sebrae (API OLAP/Tesseract). Cubo RAIS_establishment com filtros Activity Indicator = 1, Commercial Companies Indicator = 1.</li>
-      <li><strong>CAGED</strong> — via Observatório Sebrae (API OLAP/Tesseract). Cubo CAGED_movements (saldo mensal). Year = 2024.</li>
+      <li><strong>RAIS 2025</strong> — via Observatório Sebrae (API OLAP/Tesseract). Cubo RAIS_establishment com filtros Activity Indicator = 1, Commercial Companies Indicator = 1.</li>
+      <li><strong>CAGED</strong> — via Observatório Sebrae (API OLAP/Tesseract). Cubo CAGED_movements (saldo mensal). Year = 2025.</li>
       <li><strong>Sebrae Atendimento</strong> — via Observatório Sebrae (API OLAP/Tesseract). Cubo Sebrae_Atendimento. Medida: Attendances.</li>
       <li><strong>Banco Central (BCB)</strong> — API SGS. Séries: 432 (Selic), 20539 (crédito PJ total), 20543 (crédito MPE), 21085 (inadimplência PJ), 21112 (inadimplência MPE).</li>
       <li><strong>IBGE</strong> — API Agregados v3. Tabela 6579 (população estimada).</li>
@@ -579,10 +579,10 @@ async function init(){
       safeFetch(rfUrl('Company Size Sebrae')),
       safeFetch(rfUrl('State')),
       safeFetch(rfUrl('Sector')),
-      safeFetch(olapUrl('RAIS_establishment','State','Number workers','Year=2024&Activity+Indicator=1&Commercial+Companies+Indicator=1')),
-      safeFetch(olapUrl('RAIS_establishment','Year','Number workers,Establishments','Year=2024&Activity+Indicator=1&Commercial+Companies+Indicator=1')),
-      safeFetch(olapUrl('RAIS_workers','Year','Workers,Salary Mass','Year=2024')),
-      safeFetch(olapUrl('CAGED_movements','Year,Month','Movement Balance,Admissions,Resignations','Year=2024')),
+      safeFetch(olapUrl('RAIS_establishment','State','Number workers','Year=2025&Activity+Indicator=1&Commercial+Companies+Indicator=1')),
+      safeFetch(olapUrl('RAIS_establishment','Year','Number workers,Establishments','Year=2025&Activity+Indicator=1&Commercial+Companies+Indicator=1')),
+      safeFetch(olapUrl('RAIS_workers','Year','Workers,Salary Mass','Year=2025')),
+      safeFetch(olapUrl('CAGED_movements','Year,Month','Movement Balance,Admissions,Resignations','Year=2025')),
       safeFetch(IBGE+'/6579/periodos/last/variaveis/9324?localidades=N1[all]'),
       safeFetch(olapUrl('Sebrae_Atendimento','Year','Attendances','')),
       safeFetch(olapUrl('Sebrae_Atendimento','State','Attendances','Year=2025')),
@@ -871,11 +871,11 @@ function buildCharts(){
 function buildEmpregoInsights(){
   var el=document.getElementById('empregoInsights');
   var items=[];
-  if(DATA.raisTotal.workers>0){items.push({value:fN(DATA.raisTotal.workers),label:'Empregos formais em empresas comerciais ativas (RAIS 2024)',cls:''})}
-  if(DATA.raisTotal.estab>0){items.push({value:fN(DATA.raisTotal.estab),label:'Estabelecimentos com vínculo ativo (RAIS 2024)',cls:''})}
-  if(DATA.raisWorkers.massa>0){items.push({value:fMoneyBi(DATA.raisWorkers.massa),label:'Massa salarial anual total (RAIS 2024)',cls:''})}
-  if(DATA.caged.totalSaldo!==0){items.push({value:(DATA.caged.totalSaldo>0?'+':'')+fN(DATA.caged.totalSaldo),label:'Saldo de empregos criados em 2024 (CAGED)',cls:DATA.caged.totalSaldo>0?'ok':'warn'})}
-  if(DATA.caged.totalAdm>0){items.push({value:fN(DATA.caged.totalAdm),label:'Admissões em 2024 (CAGED)',cls:''})}
+  if(DATA.raisTotal.workers>0){items.push({value:fN(DATA.raisTotal.workers),label:'Empregos formais em empresas comerciais ativas (RAIS 2025)',cls:''})}
+  if(DATA.raisTotal.estab>0){items.push({value:fN(DATA.raisTotal.estab),label:'Estabelecimentos com vínculo ativo (RAIS 2025)',cls:''})}
+  if(DATA.raisWorkers.massa>0){items.push({value:fMoneyBi(DATA.raisWorkers.massa),label:'Massa salarial anual total (RAIS 2025)',cls:''})}
+  if(DATA.caged.totalSaldo!==0){items.push({value:(DATA.caged.totalSaldo>0?'+':'')+fN(DATA.caged.totalSaldo),label:'Saldo de empregos criados em 2025 (CAGED)',cls:DATA.caged.totalSaldo>0?'ok':'warn'})}
+  if(DATA.caged.totalAdm>0){items.push({value:fN(DATA.caged.totalAdm),label:'Admissões em 2025 (CAGED)',cls:''})}
   el.innerHTML=items.map(function(it){return'<div class="insight-card '+it.cls+'"><div class="insight-value">'+it.value+'</div><div class="insight-label">'+it.label+'</div></div>'}).join('');
 }
 
@@ -889,8 +889,8 @@ function buildAtendInsights(){
     if(anos[i].ano===2024)a24=anos[i];
     if(anos[i].ano===2025)a25=anos[i];
   }
-  if(a25){items.push({value:fN(a25.atend),label:'Atendimentos em 2025 (consolidado)',cls:''})}
   items.push({value:fN(S.atend),label:'Atendimentos em 2026 (Jan–Out, parcial)',cls:'ok'});
+  if(a25){items.push({value:fN(a25.atend),label:'Atendimentos em 2025 (consolidado)',cls:''})}
   if(a24&&a25){
     var cres=((a25.atend/a24.atend-1)*100);
     items.push({value:(cres>0?'+':'')+cres.toFixed(1).replace('.',',')+'%',label:'Crescimento 2024 → 2025',cls:cres>0?'ok':'warn'});
@@ -1029,10 +1029,10 @@ function buildReport(){
   }
 
   html+='<h3>2. Emprego Formal e Renda</h3>';
-  if(DATA.raisTotal.workers>0){html+='<p>As empresas comerciais geram <span class="hl">'+fN(DATA.raisTotal.workers)+'</span> empregos formais em <span class="hl">'+fN(DATA.raisTotal.estab)+'</span> estabelecimentos (RAIS 2024).</p>'}
+  if(DATA.raisTotal.workers>0){html+='<p>As empresas comerciais geram <span class="hl">'+fN(DATA.raisTotal.workers)+'</span> empregos formais em <span class="hl">'+fN(DATA.raisTotal.estab)+'</span> estabelecimentos (RAIS 2025).</p>'}
   if(DATA.raisWorkers.massa>0){html+='<p>Massa salarial: <span class="hl">'+fMoneyBi(DATA.raisWorkers.massa)+'</span> ao ano.</p>'}
   if(DATA.caged.totalSaldo!==0){
-    html+='<p>CAGED 2024: saldo <span class="'+(DATA.caged.totalSaldo>0?'pos':'neg')+'">'+(DATA.caged.totalSaldo>0?'+':'')+fN(DATA.caged.totalSaldo)+'</span> vagas.</p>';
+    html+='<p>CAGED 2025: saldo <span class="'+(DATA.caged.totalSaldo>0?'pos':'neg')+'">'+(DATA.caged.totalSaldo>0?'+':'')+fN(DATA.caged.totalSaldo)+'</span> vagas.</p>';
   }
 
   html+='<h3>3. Atuação do Sebrae (OLAP)</h3>';
@@ -1080,7 +1080,7 @@ function buildReport(){
 
   html+='<h3>7. Notas Metodológicas</h3>';
   html+='<p><strong>Empresas:</strong> Receita Federal, via OLAP Observatório Sebrae. Filtros: ativa + empresa comercial.</p>';
-  html+='<p><strong>Emprego:</strong> RAIS 2024 (cubo RAIS_establishment, filtros Activity+Commercial). Massa salarial via RAIS_workers. CAGED 2024 via CAGED_movements.</p>';
+  html+='<p><strong>Emprego:</strong> RAIS 2025 (cubo RAIS_establishment, filtros Activity+Commercial). Massa salarial via RAIS_workers. CAGED 2025 via CAGED_movements.</p>';
   html+='<p><strong>Atendimentos (OLAP):</strong> Cubo Sebrae_Atendimento. Medida: Attendances.</p>';
   html+='<p><strong>Dados Internos:</strong> DataSebrae — Dashboards de Gestão e Monitoramento. Extração: 09/12/2026, período Jan–Out 2026.</p>';
   html+='<p><strong>Crédito:</strong> BCB SGS + PIPPA Crédito &amp; Fomento (data.json com 14 séries).</p>';
@@ -1095,9 +1095,9 @@ function buildSourcesTable(){
     ['Receita Federal (OLAP)','cube=RF, drilldowns=Company Size Sebrae','Empresas por porte','Trimestral'],
     ['Receita Federal (OLAP)','cube=RF, drilldowns=State','Empresas por UF','Trimestral'],
     ['Receita Federal (OLAP)','cube=RF, drilldowns=Sector','Empresas por setor','Trimestral'],
-    ['RAIS (OLAP)','cube=RAIS_establishment, Year=2024','Empregos formais por UF','Anual (2024)'],
-    ['RAIS (OLAP)','cube=RAIS_workers, Year=2024','Massa salarial','Anual (2024)'],
-    ['CAGED (OLAP)','cube=CAGED_movements, Year=2024','Saldo mensal de emprego','Mensal (2024)'],
+    ['RAIS (OLAP)','cube=RAIS_establishment, Year=2025','Empregos formais por UF','Anual (2025)'],
+    ['RAIS (OLAP)','cube=RAIS_workers, Year=2025','Massa salarial','Anual (2025)'],
+    ['CAGED (OLAP)','cube=CAGED_movements, Year=2025','Saldo mensal de emprego','Mensal (2025)'],
     ['Sebrae (OLAP)','cube=Sebrae_Atendimento, drilldowns=Year','Atendimentos por ano','2022–2025'],
     ['Sebrae (OLAP)','cube=Sebrae_Atendimento, drilldowns=State','Atendimentos por UF','Último ano'],
     ['Sebrae (OLAP)','cube=Sebrae_Atendimento, drilldowns=Month','Atendimentos mensais','Último ano'],
