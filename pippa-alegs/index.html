@@ -678,25 +678,22 @@ async function fetchSAPL(state,dateStart,dateEnd){
 
 async function fetchALMG(state,dateStart,dateEnd){
   let props=[];const tipos=['PL','PLC','PEC','PDL'];const year=dateStart.substring(0,4);
+  const seen=new Set();
   for(const tipo of tipos){
-    let page=1;let hasMore=true;let missStreak=0;
-    while(hasMore){
-      try{
-        const url=`${state.base}/api/v2/proposicoes/pesquisa/direcionada?tipo=${tipo}&ano=${year}&formato=json&numPagina=${page}`;
-        const d=await fetchWithTimeout(url,30000);
-        const r=d?.resultado||{};const items=r.listaItem||[];
-        let pageHits=0;
-        for(const p of items){if(!p)continue;
-          const dt=(p.dataPublicacao||'').substring(0,10);
-          if(dt&&dt>=dateStart&&dt<=dateEnd){pageHits++;
-            props.push({id:`MG-${p.numero}-${p.ano}`,sigla:p.siglaTipoProjeto||tipo,numero:p.numero||'',ano:p.ano||year,ementa:p.ementa||p.assunto||'',uf:'MG',assembleia:'ALMG',siglaTipo:p.siglaTipoProjeto||tipo,dataApresentacao:dt,url:`https://www.almg.gov.br/proposicoes/pesquisa/?tipoProjeto=${tipo}&numProjeto=${p.numero}&anoProjeto=${p.ano||year}`,em_tramitacao:true});
-          }
+    try{
+      const url=`${state.base}/api/v2/proposicoes/pesquisa/direcionada?tipo=${tipo}&ano=${year}&formato=json`;
+      const d=await fetchWithTimeout(url,30000);
+      const r=d?.resultado||{};const items=r.listaItem||[];
+      for(const p of items){if(!p)continue;
+        const dt=(p.dataPublicacao||'').substring(0,10);
+        if(dt&&dt>=dateStart&&dt<=dateEnd){
+          const key=`${p.siglaTipoProjeto||tipo}-${p.numero}-${p.ano}`;
+          if(seen.has(key))continue;
+          seen.add(key);
+          props.push({id:`MG-${key}`,sigla:p.siglaTipoProjeto||tipo,numero:p.numero||'',ano:p.ano||year,ementa:p.ementa||p.assunto||'',uf:'MG',assembleia:'ALMG',siglaTipo:p.siglaTipoProjeto||tipo,dataApresentacao:dt,url:`https://www.almg.gov.br/proposicoes/pesquisa/?tipoProjeto=${tipo}&numProjeto=${p.numero}&anoProjeto=${p.ano||year}`,em_tramitacao:true});
         }
-        if(pageHits===0)missStreak++;else missStreak=0;
-        const total=r.noOcorrencias||0;const pageSize=r.tamanhoPagina||20;
-        if(page*pageSize>=total||items.length===0||missStreak>=3)hasMore=false;else page++;
-      }catch(e){hasMore=false;console.warn(`ALMG ${tipo} p${page}:`,e.message);}
-    }
+      }
+    }catch(e){console.warn(`ALMG ${tipo}:`,e.message);}
   }
   return props;
 }
