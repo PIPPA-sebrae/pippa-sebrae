@@ -544,12 +544,12 @@
       <table class="priority-table">
         <thead><tr><th>Tipo</th><th>Estados</th><th>Endpoint</th></tr></thead>
         <tbody>
-          <tr><td>SAPL 3.x</td><td>AC, AL, AM, PB, PI, RO, RR, TO</td><td>sapl.al.{uf}.leg.br/api/</td></tr>
+          <tr><td>SAPL 3.x</td><td>AC, AL, AM, PI, RO, RR</td><td>sapl.al.{uf}.leg.br/api/</td></tr>
           <tr><td>PLE/CLDF</td><td>DF</td><td>ple.cl.df.gov.br/pleservico/api/public/</td></tr>
           <tr><td>API propria</td><td>MG</td><td>dadosabertos.almg.gov.br/api/v2/</td></tr>
         </tbody>
       </table>
-      <p style="margin-top:16px;font-size:12px;color:var(--text-muted)">A classificacao automatica e uma pre-triagem por palavras-chave. A validacao final deve ser feita por um analista de politicas publicas. Assembleias com CORS bloqueado podem nao retornar dados — verifique a barra de status. Cobertura: 10 UFs (AC, AL, AM, DF, MG, PB, PI, RO, RR, TO) via 3 APIs distintas.</p>
+      <p style="margin-top:16px;font-size:12px;color:var(--text-muted)">A classificacao automatica e uma pre-triagem por palavras-chave. A validacao final deve ser feita por um analista de politicas publicas. Assembleias com CORS bloqueado podem nao retornar dados — verifique a barra de status. Cobertura: 8 UFs (AC, AL, AM, DF, MG, PI, RO, RR) via 3 APIs distintas.</p>
     </div>
   </div>
 
@@ -562,14 +562,13 @@ const ALEGS = [
   { uf:'AM', nome:'Amazonas', sigla:'ALEAM', api:'sapl', base:'https://sapl.al.am.leg.br', regiao:'Norte' },
   { uf:'DF', nome:'Distrito Federal', sigla:'CLDF', api:'cldf', base:'https://ple.cl.df.gov.br/pleservico/api/public', regiao:'Centro-Oeste' },
   { uf:'MG', nome:'Minas Gerais', sigla:'ALMG', api:'almg', base:'https://dadosabertos.almg.gov.br', regiao:'Sudeste' },
-  { uf:'PB', nome:'Paraiba', sigla:'ALPB', api:'sapl', base:'https://sapl.al.pb.leg.br', regiao:'Nordeste' },
+
   { uf:'PI', nome:'Piaui', sigla:'ALEPI', api:'sapl', base:'https://sapl.al.pi.leg.br', regiao:'Nordeste' },
   { uf:'RO', nome:'Rondonia', sigla:'ALE-RO', api:'sapl', base:'https://sapl.al.ro.leg.br', regiao:'Norte' },
   { uf:'RR', nome:'Roraima', sigla:'ALE-RR', api:'sapl', base:'https://sapl.al.rr.leg.br', regiao:'Norte' },
-  { uf:'TO', nome:'Tocantins', sigla:'ALTO', api:'sapl', base:'https://sapl.al.to.leg.br', regiao:'Norte' },
 ];
 
-const UF_COLORS = { AC:'#e74c3c', AL:'#e67e22', AM:'#2ecc71', DF:'#3b82f6', MG:'#9b59b6', PB:'#2563eb', PI:'#f39c12', RO:'#c0392b', RR:'#27ae60', TO:'#d35400' };
+const UF_COLORS = { AC:'#e74c3c', AL:'#e67e22', AM:'#2ecc71', DF:'#3b82f6', MG:'#9b59b6', PI:'#f39c12', RO:'#c0392b', RR:'#27ae60' };
 
 let selectedStates = new Set();
 let allPropositions = [];
@@ -994,7 +993,7 @@ function exportWhatsApp(){
   const el=document.getElementById('thermometer');const thermoText=el.textContent;let thermoEmoji='🟢';if(el.classList.contains('thermo-red'))thermoEmoji='🔴';else if(el.classList.contains('thermo-orange'))thermoEmoji='🟠';else if(el.classList.contains('thermo-yellow'))thermoEmoji='🟡';
   text+=`Termômetro: ${thermoEmoji} ${thermoText}\n\n`;
   text+=`Próximos desdobramentos: `;const desdobramentos=[];if(p0p1.length>0)desdobramentos.push(`Acompanhar tramitação de ${p0p1.length} matéria(s) prioritária(s)`);if(p2.length>5)desdobramentos.push(`Monitorar ${p2.length} proposições em pauta`);const eixosPrincipais=eixosOrdenados.slice(0,2).map(e=>e[0]);if(eixosPrincipais.length>0)desdobramentos.push(`Eixos em destaque: ${eixosPrincipais.join(', ')}`);if(desdobramentos.length===0)desdobramentos.push('Acompanhar pauta legislativa nos próximos dias');text+=desdobramentos.join(' · ')+'\n\n';
-  text+=`—\nFontes: APIs SAPL 3.x (AC, AL, AM, PB, PI, RO, RR, TO) · PLE/CLDF (DF) · API Dados Abertos ALMG v2 (MG)\n`;
+  text+=`—\nFontes: APIs SAPL 3.x (AC, AL, AM, PI, RO, RR) · PLE/CLDF (DF) · API Dados Abertos ALMG v2 (MG)\n`;
   if(p0p1.length>0){text+=`Links das proposições prioritárias: `;text+=p0p1.filter(p=>p.url).slice(0,5).map(p=>`${p.sigla} ${p.numero}/${p.ano} (${p.url})`).join(', ');text+=`\n`;}
   text+=`\nConteúdo gerado por Inteligência Artificial (IA)`;
   document.getElementById('exportContent').textContent=text;
