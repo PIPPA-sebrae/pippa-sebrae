@@ -425,9 +425,9 @@
       </div>
 
       <div class="sidebar-footer">
-        PIPPA ALEGs v1.0<br>
+        PIPPA ALEGs v1.1<br>
         Sebrae Nacional — Observatorio<br>
-        SAPL 3.x (AC, AL, AM, PB, PI, RO, RR, TO) · ALMG
+        SAPL 3.x · PLE/CLDF · ALMG v2 — 10 UFs
       </div>
     </aside>
 
@@ -545,10 +545,11 @@
         <thead><tr><th>Tipo</th><th>Estados</th><th>Endpoint</th></tr></thead>
         <tbody>
           <tr><td>SAPL 3.x</td><td>AC, AL, AM, PB, PI, RO, RR, TO</td><td>sapl.al.{uf}.leg.br/api/</td></tr>
-          <tr><td>API propria</td><td>MG</td><td>dadosabertos.almg.gov.br/ws/</td></tr>
+          <tr><td>PLE/CLDF</td><td>DF</td><td>ple.cl.df.gov.br/pleservico/api/public/</td></tr>
+          <tr><td>API propria</td><td>MG</td><td>dadosabertos.almg.gov.br/api/v2/</td></tr>
         </tbody>
       </table>
-      <p style="margin-top:16px;font-size:12px;color:var(--text-muted)">A classificacao automatica e uma pre-triagem por palavras-chave. A validacao final deve ser feita por um analista de politicas publicas. Assembleias com CORS bloqueado podem nao retornar dados — verifique a barra de status.</p>
+      <p style="margin-top:16px;font-size:12px;color:var(--text-muted)">A classificacao automatica e uma pre-triagem por palavras-chave. A validacao final deve ser feita por um analista de politicas publicas. Assembleias com CORS bloqueado podem nao retornar dados — verifique a barra de status. Cobertura: 10 UFs (AC, AL, AM, DF, MG, PB, PI, RO, RR, TO) via 3 APIs distintas.</p>
     </div>
   </div>
 
@@ -559,6 +560,7 @@ const ALEGS = [
   { uf:'AC', nome:'Acre', sigla:'ALEAC', api:'sapl', base:'https://sapl.al.ac.leg.br', regiao:'Norte' },
   { uf:'AL', nome:'Alagoas', sigla:'ALE-AL', api:'sapl', base:'https://sapl.al.al.leg.br', regiao:'Nordeste' },
   { uf:'AM', nome:'Amazonas', sigla:'ALEAM', api:'sapl', base:'https://sapl.al.am.leg.br', regiao:'Norte' },
+  { uf:'DF', nome:'Distrito Federal', sigla:'CLDF', api:'cldf', base:'https://ple.cl.df.gov.br/pleservico/api/public', regiao:'Centro-Oeste' },
   { uf:'MG', nome:'Minas Gerais', sigla:'ALMG', api:'almg', base:'https://dadosabertos.almg.gov.br', regiao:'Sudeste' },
   { uf:'PB', nome:'Paraiba', sigla:'ALPB', api:'sapl', base:'https://sapl.al.pb.leg.br', regiao:'Nordeste' },
   { uf:'PI', nome:'Piaui', sigla:'ALEPI', api:'sapl', base:'https://sapl.al.pi.leg.br', regiao:'Nordeste' },
@@ -567,7 +569,7 @@ const ALEGS = [
   { uf:'TO', nome:'Tocantins', sigla:'ALTO', api:'sapl', base:'https://sapl.al.to.leg.br', regiao:'Norte' },
 ];
 
-const UF_COLORS = { AC:'#e74c3c', AL:'#e67e22', AM:'#2ecc71', MG:'#9b59b6', PB:'#2563eb', PI:'#f39c12', RO:'#c0392b', RR:'#27ae60', TO:'#d35400' };
+const UF_COLORS = { AC:'#e74c3c', AL:'#e67e22', AM:'#2ecc71', DF:'#3b82f6', MG:'#9b59b6', PB:'#2563eb', PI:'#f39c12', RO:'#c0392b', RR:'#27ae60', TO:'#d35400' };
 
 let selectedStates = new Set();
 let allPropositions = [];
@@ -668,7 +670,7 @@ async function fetchSAPL(state,dateStart,dateEnd){
         const sigla=tipoMap[m.tipo]||'';
         props.push({id:`${state.uf}-${m.id}`,sigla,numero:m.numero||'',ano:m.ano||dateStart.substring(0,4),ementa:m.ementa||'',uf:state.uf,assembleia:state.sigla,siglaTipo:sigla,dataApresentacao:dt,url:`${state.base}/materia/${m.id}`,em_tramitacao:m.em_tramitacao});
       }
-      if(!d.next||r.length<100)hasMore=false;else page++;
+      if(!d.pagination?.links?.next||r.length<100)hasMore=false;else page++;
     }catch(e){hasMore=false;if(props.length===0)throw e;}
   }
   return props;
@@ -680,7 +682,7 @@ async function fetchALMG(state,dateStart,dateEnd){
     let page=1;let hasMore=true;let missStreak=0;
     while(hasMore){
       try{
-        const url=`${state.base}/ws/proposicoes/pesquisa/direcionada?tipo=${tipo}&ano=${year}&formato=json&numPagina=${page}`;
+        const url=`${state.base}/api/v2/proposicoes/pesquisa/direcionada?tipo=${tipo}&ano=${year}&formato=json&numPagina=${page}`;
         const d=await fetchWithTimeout(url,30000);
         const r=d?.resultado||{};const items=r.listaItem||[];
         let pageHits=0;
@@ -699,9 +701,36 @@ async function fetchALMG(state,dateStart,dateEnd){
   return props;
 }
 
+async function fetchCLDF(state,dateStart,dateEnd){
+  let props=[];let page=0;let hasMore=true;
+  while(hasMore){
+    try{
+      const r=await fetch(`${state.base}/proposicao/filter?page=${page}&size=100&sort=dataLeitura,DESC`,{
+        method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({dataInicio:dateStart,dataFim:dateEnd,ementa:true})
+      });
+      if(!r.ok)throw new Error(`HTTP ${r.status}`);
+      const d=await r.json();
+      const items=d.content||[];
+      for(const p of items){
+        const sna=p.siglaNumeroAno||'';
+        const parts=sna.match(/^(\S+)\s+(\d+)\/(\d+)$/);
+        const sigla=parts?parts[1]:(p.tipoProposicao||'').split(' ').map(w=>w[0]).join('').toUpperCase();
+        const numero=parts?parts[2]:'';
+        const ano=parts?parts[3]:dateStart.substring(0,4);
+        const dt=p.dataLeitura||'';
+        props.push({id:`DF-${p.id}`,sigla,numero,ano,ementa:p.ementa||'',uf:'DF',assembleia:'CLDF',siglaTipo:sigla,dataApresentacao:dt,url:`https://ple.cl.df.gov.br/#/proposicao/${p.id}`,em_tramitacao:true});
+      }
+      if(page>=((d.totalPages||1)-1)||items.length===0)hasMore=false;else page++;
+    }catch(e){hasMore=false;if(props.length===0)throw e;}
+  }
+  return props;
+}
+
 async function fetchState(state,dateStart,dateEnd){
   if(state.api==='sapl')return await fetchSAPL(state,dateStart,dateEnd);
   if(state.api==='almg')return await fetchALMG(state,dateStart,dateEnd);
+  if(state.api==='cldf')return await fetchCLDF(state,dateStart,dateEnd);
   return [];
 }
 
@@ -968,7 +997,7 @@ function exportWhatsApp(){
   const el=document.getElementById('thermometer');const thermoText=el.textContent;let thermoEmoji='🟢';if(el.classList.contains('thermo-red'))thermoEmoji='🔴';else if(el.classList.contains('thermo-orange'))thermoEmoji='🟠';else if(el.classList.contains('thermo-yellow'))thermoEmoji='🟡';
   text+=`Termômetro: ${thermoEmoji} ${thermoText}\n\n`;
   text+=`Próximos desdobramentos: `;const desdobramentos=[];if(p0p1.length>0)desdobramentos.push(`Acompanhar tramitação de ${p0p1.length} matéria(s) prioritária(s)`);if(p2.length>5)desdobramentos.push(`Monitorar ${p2.length} proposições em pauta`);const eixosPrincipais=eixosOrdenados.slice(0,2).map(e=>e[0]);if(eixosPrincipais.length>0)desdobramentos.push(`Eixos em destaque: ${eixosPrincipais.join(', ')}`);if(desdobramentos.length===0)desdobramentos.push('Acompanhar pauta legislativa nos próximos dias');text+=desdobramentos.join(' · ')+'\n\n';
-  text+=`—\nFontes: APIs SAPL 3.x (AC, AL, AM, PB, PI, RO, RR, TO) · API Dados Abertos ALMG (MG)\n`;
+  text+=`—\nFontes: APIs SAPL 3.x (AC, AL, AM, PB, PI, RO, RR, TO) · PLE/CLDF (DF) · API Dados Abertos ALMG v2 (MG)\n`;
   if(p0p1.length>0){text+=`Links das proposições prioritárias: `;text+=p0p1.filter(p=>p.url).slice(0,5).map(p=>`${p.sigla} ${p.numero}/${p.ano} (${p.url})`).join(', ');text+=`\n`;}
   text+=`\nConteúdo gerado por Inteligência Artificial (IA)`;
   document.getElementById('exportContent').textContent=text;
